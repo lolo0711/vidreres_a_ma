@@ -1,3 +1,5 @@
-# Vidreres a mà 0.8
+# Vidreres a mà 0.9
 PWA independiente. Subir archivos a la raíz de main. Conserva vidPrefs y vidPosts.
 Agenda inicial verificada el 18/12/2026, no exhaustiva. Directorio de servicios: información municipal y boletín de noviembre de 2026. Horarios sujetos a cambios. Categorías comerciales sin fichas verificadas muestran el enlace al directorio. Widget nativo, guardias completas y buzón compartido pendientes. RSS opcional: el workflow requiere configuración y no garantiza publicación automática en Pages.
+
+0.9: rediseño visual, navegación con avisos, teléfonos compactos, mapas de comercios y estilos accesibles. Sin nuevos datos verificados ni widget nativo.
