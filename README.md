@@ -12,5 +12,5 @@ Modo sencillo, lectura, favorito local, guardias parciales, juegos y filtros vec
 
 0.13: portada compacta, navegación de cinco pestañas, fichas de zona con enlace cartográfico, categorías vecinales y aranés experimental con fallback catalán. Población y viviendas pendientes de fuentes verificadas.
 
-## 0.14
+## 0.15
 Portada compacta, navegación de cinco columnas, meteorología resumida y población provisional de cinco zonas (cifras de la propuesta anterior, pendientes de cotejo). Mapas externos y aranés experimental.
