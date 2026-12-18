@@ -6,3 +6,6 @@ Agenda inicial verificada el 18/12/2026, no exhaustiva. Directorio de servicios:
 
 ## 0.10
 Buzón vecinal separado de servicios, accesos directos por categoría y borradores locales conservados. No hay publicación compartida.
+
+## 0.12
+Modo sencillo, lectura, favorito local, guardias parciales, juegos y filtros vecinales. Sin nuevos datos externos verificados; fotos, trazados, horarios comerciales y guardias completas pendientes.
