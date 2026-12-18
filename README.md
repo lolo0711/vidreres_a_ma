@@ -1,2 +1,3 @@
-# Vidreres a mà 0.7
-Actualización incremental de 0.6. Conserva vidPrefs y vidPosts. Iconos PNG con URL nueva; Chrome controla el momento de renovación. Noticias: lector de municipal.json y script RSS experimental. La fuente RSS no se ha verificado en vivo. El workflow opcional actualiza el JSON en el repositorio; los commits con GITHUB_TOKEN no disparan automáticamente Pages, por lo que hace falta publicar manualmente o configurar un workflow de despliegue. Agenda, fotos autorizadas, GPX, guardias completas y administración compartida pendientes. No es una aplicación oficial.
+# Vidreres a mà 0.8
+PWA independiente. Subir archivos a la raíz de main. Conserva vidPrefs y vidPosts.
+Agenda inicial verificada el 18/12/2026, no exhaustiva. Directorio de servicios: información municipal y boletín de noviembre de 2026. Horarios sujetos a cambios. Categorías comerciales sin fichas verificadas muestran el enlace al directorio. Widget nativo, guardias completas y buzón compartido pendientes. RSS opcional: el workflow requiere configuración y no garantiza publicación automática en Pages.

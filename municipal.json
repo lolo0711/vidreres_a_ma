@@ -1,1 +1,69 @@
-{"updated":null,"news":[],"agenda":[]}
+{
+  "updated": "2026-12-18",
+  "agenda": [
+    {
+      "date": "2026-12-19",
+      "title": "Gran Tió i Fira de Nadal",
+      "es": "Gran Tió y feria navideña",
+      "time": "",
+      "place": "Vidreres",
+      "url": "https://vidreres.cat/agenda/gran-tio-i-fira-de-nadal-2/"
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Missa de Nadal",
+      "es": "Misa de Navidad",
+      "time": "10:30",
+      "place": "Santa Maria",
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Quina Sant Esteve",
+      "es": "Quina de Sant Esteve",
+      "time": "18:00",
+      "place": "Casino la Unió",
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Cursa de Sant Silvestre",
+      "es": "Carrera de San Silvestre",
+      "time": "10:00",
+      "place": "Pavelló",
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Els Pastorets",
+      "es": "Els Pastorets",
+      "time": "17:00 / 19:30",
+      "place": "Casino la Unió",
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Concert de Primer d’any",
+      "es": "Concierto de Año Nuevo",
+      "time": "19:00",
+      "place": "Casino la Unió",
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    },
+    {
+      "date": "2027-01-05",
+      "title": "Cavalcada de Reis",
+      "es": "Cabalgata de Reyes",
+      "time": "",
+      "place": "Vidreres",
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-11-28",
+      "title": "Programa de Nadal i Reis 2026–2027",
+      "es": "Programa de Navidad y Reyes 2026–2027",
+      "url": "https://vidreres.cat/viu-nadal-i-reis-a-vidreres-amb-activitats-per-a-totes-les-edats/"
+    }
+  ]
+}

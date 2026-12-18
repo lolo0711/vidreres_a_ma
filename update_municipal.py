@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from urllib.parse import urlparse
 from pathlib import Path
 p=Path('municipal.json'); data=json.loads(p.read_text())
-req=urllib.request.Request('https://vidreres.cat/feed/',headers={'User-Agent':'Vidreres-a-ma/0.7'})
+req=urllib.request.Request('https://vidreres.cat/feed/',headers={'User-Agent':'Vidreres-a-ma/0.8'})
 with urllib.request.urlopen(req,timeout=25) as r: root=ET.fromstring(r.read(2000000))
 items=[]
 for item in root.findall('./channel/item')[:15]:
