@@ -14,3 +14,6 @@ Modo sencillo, lectura, favorito local, guardias parciales, juegos y filtros vec
 
 ## 0.15
 Portada compacta, navegación de cinco columnas, meteorología resumida y población provisional de cinco zonas (cifras de la propuesta anterior, pendientes de cotejo). Mapas externos y aranés experimental.
+
+## 0.16
+Gráficas climáticas SVG, periodos completos de 1/5/10/20 años, extremos diarios y tabla desplegable. Fotografías y series demográficas aún pendientes de verificar.
