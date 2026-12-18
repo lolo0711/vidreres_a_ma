@@ -1,1 +1,2 @@
-Vidreres a mà 0.5 beta independiente. Subir todos los archivos a la raíz. Calendario ordinario estimado a partir de febrero 2026, no verificado para diciembre; excepciones heredadas de 0.4. No extrapola a 2027. Guardias parciales diciembre. Noticias y agenda no automatizadas. Icono inspirado en https://vidreres.cat/simbols-municipals/; revisar autorización antes de difusión pública. Navegación con History API; pendiente prueba Android.
+# Vidreres a mà 0.6
+Subir todos los archivos a la raíz del repositorio. Nuevas fichas bilingües de fiestas y rutas con enlaces oficiales, filtros y resumen del Ranxo. Fotografías enlazadas, no copiadas. Noticias, agenda, comercios y buzón compartido siguen pendientes de integración automática.
