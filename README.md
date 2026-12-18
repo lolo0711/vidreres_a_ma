@@ -1,3 +1,2 @@
-# Vidreres a mà 0.6
-Subir todos los archivos a la raíz del repositorio. Nuevas fichas bilingües de fiestas y rutas con enlaces oficiales, filtros y resumen del Ranxo. Fotografías enlazadas, no copiadas. Noticias, agenda, comercios y buzón compartido siguen pendientes de integración automática.
-Actualización 0.6 - Fiestas, tradiciones y rutas de senderismo y BTT.
+# Vidreres a mà 0.7
+Actualización incremental de 0.6. Conserva vidPrefs y vidPosts. Iconos PNG con URL nueva; Chrome controla el momento de renovación. Noticias: lector de municipal.json y script RSS experimental. La fuente RSS no se ha verificado en vivo. El workflow opcional actualiza el JSON en el repositorio; los commits con GITHUB_TOKEN no disparan automáticamente Pages, por lo que hace falta publicar manualmente o configurar un workflow de despliegue. Agenda, fotos autorizadas, GPX, guardias completas y administración compartida pendientes. No es una aplicación oficial.
