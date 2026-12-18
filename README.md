@@ -11,3 +11,6 @@ Buzón vecinal separado de servicios, accesos directos por categoría y borrador
 Modo sencillo, lectura, favorito local, guardias parciales, juegos y filtros vecinales. Sin nuevos datos externos verificados; fotos, trazados, horarios comerciales y guardias completas pendientes.
 
 0.13: portada compacta, navegación de cinco pestañas, fichas de zona con enlace cartográfico, categorías vecinales y aranés experimental con fallback catalán. Población y viviendas pendientes de fuentes verificadas.
+
+## 0.14
+Portada compacta, navegación de cinco columnas, meteorología resumida y población provisional de cinco zonas (cifras de la propuesta anterior, pendientes de cotejo). Mapas externos y aranés experimental.
