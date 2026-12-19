@@ -20,3 +20,6 @@ Gráficas climáticas SVG, periodos completos de 1/5/10/20 años, extremos diari
 
 ## 0.17
 Historical weather labels, coverage and shared reference coordinates; new directory sections and sports source links. No verified live sports integration or new photographs.
+
+## 0.18
+Iconos diferenciados, referencias de icono PWA renovadas y enlaces adaptados a móvil. Si Android conserva el icono anterior, reinstalar el acceso directo sin borrar datos del sitio.

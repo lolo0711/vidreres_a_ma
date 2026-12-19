@@ -1,4 +1,4 @@
-const C='vidreres-v017';
+const C='vidreres-v018';
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('vidreres-')&&k!==C)await caches.delete(k);await self.clients.claim();for(const c of await self.clients.matchAll({type:'window'})) {if(c.url.startsWith(self.registration.scope)) c.postMessage({type:'UPDATE_READY'});}})()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope)||u.pathname.endsWith('/version.json'))return;if(r.mode==='navigate')e.respondWith((async()=>{try{const res=await fetch(r,{cache:'no-store'});if(!res.ok)return res;const c=await caches.open(C);await c.put(new URL('index.html',self.registration.scope),res.clone());return res}catch{return await (await caches.open(C)).match(new URL('index.html',self.registration.scope))||Response.error()}})());});
