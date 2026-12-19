@@ -1,1 +1,238 @@
-{"season":"2026-2027","clubs":[],"status":"pending_verified_data","updatedAt":null,"source":null}
+{
+  "season": "2026-2027",
+  "clubs": [
+    {
+      "name": "Club Escola de Futbol Vidrerenca",
+      "sport": "football",
+      "teams": [
+        {
+          "id": "juvenil-f",
+          "name": "Juvenil femenino",
+          "gender": "female",
+          "category": "juvenil",
+          "rounds": [
+            {
+              "number": 1,
+              "date": "2026-10-28",
+              "results": [
+                [
+                  "Lloret",
+                  "2–1",
+                  "Sporting-Vidrerenca"
+                ]
+              ]
+            },
+            {
+              "number": 2,
+              "date": "2026-10-11",
+              "results": [
+                [
+                  "Sporting-Vidrerenca",
+                  "1–4",
+                  "Bescanó"
+                ]
+              ]
+            },
+            {
+              "number": 3,
+              "date": "2026-10-17",
+              "results": [
+                [
+                  "Roses",
+                  "1–0",
+                  "Sporting-Vidrerenca"
+                ]
+              ]
+            },
+            {
+              "number": 4,
+              "date": "2026-10-25",
+              "results": [
+                [
+                  "Sporting-Vidrerenca",
+                  "1–5",
+                  "Vall d’en Bas"
+                ]
+              ]
+            },
+            {
+              "number": 5,
+              "date": "2026-11-01",
+              "results": [
+                [
+                  "Sils",
+                  "1–1",
+                  "Sporting-Vidrerenca"
+                ]
+              ]
+            },
+            {
+              "number": 6,
+              "date": "2026-11-08",
+              "results": [
+                [
+                  "Sporting-Vidrerenca",
+                  "4–5",
+                  "Cassà"
+                ]
+              ]
+            },
+            {
+              "number": 7,
+              "date": "2026-11-15",
+              "results": [
+                [
+                  "Ripoll",
+                  "9–0",
+                  "Sporting-Vidrerenca"
+                ]
+              ]
+            },
+            {
+              "number": 8,
+              "date": "2026-12-04",
+              "results": [
+                [
+                  "Sporting-Vidrerenca",
+                  "0–2",
+                  "Cornellà del Terri"
+                ]
+              ]
+            },
+            {
+              "number": 9,
+              "date": "2026-11-29",
+              "results": [
+                [
+                  "Pontenc B",
+                  "5–2",
+                  "Sporting-Vidrerenca"
+                ]
+              ]
+            },
+            {
+              "number": 10,
+              "date": "2026-12-13",
+              "results": [
+                [
+                  "Sporting-Vidrerenca",
+                  "0–7",
+                  "Vilablareix"
+                ]
+              ],
+              "standings": [
+                [
+                  "Pos.",
+                  "Equipo",
+                  "Pts"
+                ],
+                [
+                  16,
+                  "Sporting-Vidrerenca",
+                  1
+                ]
+              ],
+              "statistics": [
+                [
+                  "PJ",
+                  "G",
+                  "E",
+                  "P",
+                  "GF",
+                  "GC"
+                ],
+                [
+                  10,
+                  0,
+                  1,
+                  9,
+                  10,
+                  41
+                ]
+              ]
+            },
+            {
+              "number": 11,
+              "date": "2026-12-20",
+              "upcoming": [
+                [
+                  "Figueres",
+                  "15:00",
+                  "Sporting-Vidrerenca"
+                ]
+              ]
+            }
+          ],
+          "source": "https://wanafutbol.com/equipo/ce-f-sporting-vidrerenca-segona-divisio-femeni-juvenil-a"
+        },
+        {
+          "id": "senior-a",
+          "name": "Segona Catalana",
+          "category": "senior",
+          "gender": "unknown",
+          "rounds": [],
+          "source": "https://wanafutbol.com/ca/club/ce-f-sporting-vidrerenca"
+        },
+        {
+          "id": "senior-b",
+          "name": "Quarta Catalana B",
+          "category": "senior",
+          "gender": "unknown",
+          "rounds": [],
+          "source": "https://wanafutbol.com/ca/club/ce-f-sporting-vidrerenca"
+        },
+        {
+          "id": "juvenil",
+          "name": "Juvenil Segona Divisió",
+          "category": "juvenil",
+          "gender": "unknown",
+          "rounds": [],
+          "source": "https://wanafutbol.com/ca/club/ce-f-sporting-vidrerenca"
+        },
+        {
+          "id": "cadet",
+          "name": "Cadet S16",
+          "category": "cadete",
+          "gender": "unknown",
+          "rounds": [],
+          "source": "https://wanafutbol.com/ca/club/ce-f-sporting-vidrerenca"
+        },
+        {
+          "id": "infantil",
+          "name": "Infantil S14",
+          "category": "infantil",
+          "gender": "unknown",
+          "rounds": [],
+          "source": "https://wanafutbol.com/ca/club/ce-f-sporting-vidrerenca"
+        },
+        {
+          "id": "alevi12",
+          "name": "Aleví S12",
+          "category": "alevin",
+          "gender": "unknown",
+          "rounds": [],
+          "source": "https://wanafutbol.com/ca/club/ce-f-sporting-vidrerenca"
+        },
+        {
+          "id": "alevi11",
+          "name": "Aleví S11",
+          "category": "alevin",
+          "gender": "unknown",
+          "rounds": [],
+          "source": "https://wanafutbol.com/ca/club/ce-f-sporting-vidrerenca"
+        },
+        {
+          "id": "benjami",
+          "name": "Benjamí S10",
+          "category": "benjamin",
+          "gender": "unknown",
+          "rounds": [],
+          "source": "https://wanafutbol.com/ca/club/ce-f-sporting-vidrerenca"
+        }
+      ]
+    }
+  ],
+  "status": "partial",
+  "updatedAt": "2026-12-19",
+  "source": "WanaFutbol · cobertura parcial; reutilización pendiente de confirmar"
+}
