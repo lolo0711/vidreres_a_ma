@@ -17,3 +17,6 @@ Portada compacta, navegación de cinco columnas, meteorología resumida y poblac
 
 ## 0.16
 Gráficas climáticas SVG, periodos completos de 1/5/10/20 años, extremos diarios y tabla desplegable. Fotografías y series demográficas aún pendientes de verificar.
+
+## 0.17
+Historical weather labels, coverage and shared reference coordinates; new directory sections and sports source links. No verified live sports integration or new photographs.
