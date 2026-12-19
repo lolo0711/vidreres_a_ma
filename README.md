@@ -26,3 +26,6 @@ Iconos diferenciados, referencias de icono PWA renovadas y enlaces adaptados a m
 
 ## 0.19
 Directorio deportivo filtrable, instalaciones municipales, iconos diferenciados y fechas legibles. Resultados y clasificaciones aún sin integración. Se mantiene el icono de instalación 0.18.
+
+## 0.21
+Jornada, clasificación y favoritos por equipo. Filtros de deporte, categoría y modalidad. El archivo sports.json sigue sin resultados verificados. Cada club admite teams con id, name, category (prebenjamin, benjamin, alevin, infantil, cadete, juvenil, junior, senior, other), gender (female, male, mixed), y matrices upcoming/results/standings. No hay sincronización federativa automática todavía.
