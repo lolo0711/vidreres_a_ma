@@ -1,0 +1,1 @@
+Rutas: se conservan referencias municipales de 0.40 y fotografía del castillo con atribución existente. Wikiloc: enlaces de búsqueda, no rutas verificadas ni mapas incrustados. Distancias y desniveles pendientes.
