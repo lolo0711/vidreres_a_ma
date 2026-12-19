@@ -57,3 +57,6 @@ Municipal elections route, historical results with source discrepancy noted, lib
 
 ## 0.35
 Clasificación única, estilos electorales y lista de lectura local.
+
+## 0.36
+Biblioteca: agenda, horario orientativo, archivo plegable. Ayuntamiento y elecciones: oposición publicada en 2023. Historia: enlace a ficha única de fiestas.
