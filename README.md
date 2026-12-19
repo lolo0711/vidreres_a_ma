@@ -29,3 +29,11 @@ Directorio deportivo filtrable, instalaciones municipales, iconos diferenciados 
 
 ## 0.21
 Jornada, clasificación y favoritos por equipo. Filtros de deporte, categoría y modalidad. El archivo sports.json sigue sin resultados verificados. Cada club admite teams con id, name, category (prebenjamin, benjamin, alevin, infantil, cadete, juvenil, junior, senior, other), gender (female, male, mixed), y matrices upcoming/results/standings. No hay sincronización federativa automática todavía.
+
+## 0.22
+Filtros deportivos plegables y opción de restablecerlos. La integración federativa sigue pendiente: FCBQ ofrece Open Data a clubes, pero no se ha confirmado acceso para esta aplicación. FCF no accesible durante la consulta. sports.json conserva el esquema existente; no se publican marcadores sin verificar. No hay actualización automática federativa activa.
+
+## 0.23
+Selector de jornadas disponibles, histórico por equipo y pestaña de estadísticas. Actualizar sports.json en GitHub sin cambiar la versión de la app. No contiene marcadores reales: acceso y reutilización pendientes. No hay automatización federativa.
+
+Esquema: cada club tiene name, sport y teams. Cada equipo tiene id estable, name, category, gender y rounds. Cada elemento de rounds tiene number (entero positivo), date (ISO), results, upcoming, standings y statistics (matrices de filas de texto/números). Las jornadas son las de cada competición, no necesariamente coinciden en fechas. En clasificación global se muestra la última jornada disponible por equipo. Añadir source y updatedAt al documento al publicar datos comprobados. Conservar jornadas previas al actualizar. No publicar datos personales de menores sin autorización.
