@@ -39,3 +39,6 @@ Selector de jornadas disponibles, histórico por equipo y pestaña de estadísti
 Esquema: cada club tiene name, sport y teams. Cada equipo tiene id estable, name, category, gender y rounds. Cada elemento de rounds tiene number (entero positivo), date (ISO), results, upcoming, standings y statistics (matrices de filas de texto/números). Las jornadas son las de cada competición, no necesariamente coinciden en fechas. En clasificación global se muestra la última jornada disponible por equipo. Añadir source y updatedAt al documento al publicar datos comprobados. Conservar jornadas previas al actualizar. No publicar datos personales de menores sin autorización.
 
 0.24: datos parciales de prueba, 10 resultados juvenil femenino, fuente WanaFutbol; autorización de reutilización pendiente, no publicar como servicio comercial sin verificar. Modalidades restantes sin confirmar.
+
+## 0.25
+Marcadores compactos, clasificación completa de ambos juveniles (consulta 19/12), cuatro resultados de básquet en tres equipos. Jornadas de básquet no confirmadas: se muestran por fecha. Cobertura parcial; permisos pendientes.

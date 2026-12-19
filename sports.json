@@ -16,7 +16,7 @@
               "date": "2026-10-28",
               "results": [
                 [
-                  "Lloret",
+                  "Atlètic Lloret",
                   "2–1",
                   "Sporting-Vidrerenca"
                 ]
@@ -163,7 +163,197 @@
               ]
             }
           ],
-          "source": "https://wanafutbol.com/equipo/ce-f-sporting-vidrerenca-segona-divisio-femeni-juvenil-a"
+          "source": "https://wanafutbol.com/equipo/ce-f-sporting-vidrerenca-segona-divisio-femeni-juvenil-a",
+          "latestStandings": [
+            [
+              "Pos.",
+              "Equipo",
+              "Pts",
+              "PJ",
+              "G",
+              "E",
+              "P",
+              "GF",
+              "GC"
+            ],
+            [
+              1,
+              "Vilablareix",
+              30,
+              10,
+              10,
+              0,
+              0,
+              67,
+              6
+            ],
+            [
+              2,
+              "Bescanó",
+              24,
+              10,
+              8,
+              0,
+              2,
+              33,
+              16
+            ],
+            [
+              3,
+              "UE Olot",
+              22,
+              9,
+              7,
+              1,
+              1,
+              45,
+              23
+            ],
+            [
+              4,
+              "Gerunda",
+              22,
+              10,
+              7,
+              1,
+              2,
+              47,
+              14
+            ],
+            [
+              5,
+              "Cornellà del Terri",
+              19,
+              11,
+              6,
+              1,
+              4,
+              36,
+              32
+            ],
+            [
+              6,
+              "Vall d’en Bas",
+              19,
+              11,
+              6,
+              1,
+              4,
+              35,
+              31
+            ],
+            [
+              7,
+              "Ripoll",
+              17,
+              10,
+              5,
+              2,
+              3,
+              47,
+              25
+            ],
+            [
+              8,
+              "Cassà",
+              13,
+              9,
+              4,
+              1,
+              4,
+              31,
+              36
+            ],
+            [
+              9,
+              "Palafrugell",
+              13,
+              10,
+              4,
+              1,
+              5,
+              19,
+              31
+            ],
+            [
+              10,
+              "Roses",
+              12,
+              10,
+              3,
+              3,
+              4,
+              18,
+              20
+            ],
+            [
+              11,
+              "Pontenc B",
+              11,
+              10,
+              3,
+              2,
+              5,
+              20,
+              23
+            ],
+            [
+              12,
+              "Sils",
+              10,
+              9,
+              3,
+              1,
+              5,
+              21,
+              24
+            ],
+            [
+              13,
+              "Figueres",
+              7,
+              9,
+              2,
+              1,
+              6,
+              21,
+              32
+            ],
+            [
+              14,
+              "Atlètic Lloret",
+              6,
+              10,
+              2,
+              0,
+              8,
+              9,
+              43
+            ],
+            [
+              15,
+              "Gironès-Sàbat",
+              3,
+              10,
+              1,
+              0,
+              9,
+              11,
+              73
+            ],
+            [
+              16,
+              "Sporting-Vidrerenca",
+              1,
+              10,
+              0,
+              1,
+              9,
+              10,
+              41
+            ]
+          ],
+          "standingsSource": "https://wanafutbol.com/competicion/segona-divisio-femeni-juvenil/grup-1"
         },
         {
           "id": "senior-a",
@@ -185,9 +375,305 @@
           "id": "juvenil",
           "name": "Juvenil Segona Divisió",
           "category": "juvenil",
-          "gender": "unknown",
-          "rounds": [],
-          "source": "https://wanafutbol.com/ca/club/ce-f-sporting-vidrerenca"
+          "gender": "male",
+          "rounds": [
+            {
+              "number": 1,
+              "date": "2026-10-03",
+              "results": [
+                [
+                  "Blanes",
+                  "6–1",
+                  "Sporting-Vidrerenca"
+                ]
+              ]
+            },
+            {
+              "number": 2,
+              "date": "2026-10-10",
+              "results": [
+                [
+                  "Sporting-Vidrerenca",
+                  "2–3",
+                  "Malgrat B"
+                ]
+              ]
+            },
+            {
+              "number": 3,
+              "date": "2026-10-18",
+              "results": [
+                [
+                  "Lloret B",
+                  "1–4",
+                  "Sporting-Vidrerenca"
+                ]
+              ]
+            },
+            {
+              "number": 4,
+              "date": "2026-10-24",
+              "results": [
+                [
+                  "Sporting-Vidrerenca",
+                  "2–1",
+                  "Hostalric"
+                ]
+              ]
+            },
+            {
+              "number": 5,
+              "date": "2026-10-31",
+              "results": [
+                [
+                  "Atlètic Lloret",
+                  "2–5",
+                  "Sporting-Vidrerenca"
+                ]
+              ]
+            },
+            {
+              "number": 6,
+              "date": "2026-11-07",
+              "results": [
+                [
+                  "Sporting-Vidrerenca",
+                  "3–0",
+                  "Sils"
+                ]
+              ]
+            },
+            {
+              "number": 7,
+              "date": "2026-11-14",
+              "results": [
+                [
+                  "Arbúcies",
+                  "3–0",
+                  "Sporting-Vidrerenca"
+                ]
+              ]
+            },
+            {
+              "number": 8,
+              "date": "2026-11-21",
+              "results": [
+                [
+                  "Sporting-Vidrerenca",
+                  "2–4",
+                  "Cal Aguido B"
+                ]
+              ]
+            },
+            {
+              "number": 9,
+              "date": "2026-11-29",
+              "results": [
+                [
+                  "Racing Blanenc",
+                  "3–4",
+                  "Sporting-Vidrerenca"
+                ]
+              ]
+            },
+            {
+              "number": 10,
+              "date": "2026-12-12",
+              "results": [
+                [
+                  "Sporting-Vidrerenca",
+                  "3–0",
+                  "Tordera B"
+                ]
+              ],
+              "statistics": [
+                [
+                  "PJ",
+                  "G",
+                  "E",
+                  "P",
+                  "GF",
+                  "GC"
+                ],
+                [
+                  10,
+                  6,
+                  0,
+                  4,
+                  26,
+                  23
+                ]
+              ]
+            }
+          ],
+          "source": "https://wanafutbol.com/equipo/ce-f-sporting-vidrerenca-juvenil-segona-divisio-a",
+          "latestStandings": [
+            [
+              "Pos.",
+              "Equipo",
+              "Pts",
+              "PJ",
+              "G",
+              "E",
+              "P",
+              "GF",
+              "GC"
+            ],
+            [
+              1,
+              "Breda",
+              27,
+              10,
+              9,
+              0,
+              1,
+              40,
+              14
+            ],
+            [
+              2,
+              "Arbúcies",
+              27,
+              10,
+              9,
+              0,
+              1,
+              45,
+              4
+            ],
+            [
+              3,
+              "Blanes",
+              25,
+              10,
+              8,
+              1,
+              1,
+              38,
+              13
+            ],
+            [
+              4,
+              "Tossa",
+              21,
+              10,
+              7,
+              0,
+              3,
+              35,
+              23
+            ],
+            [
+              5,
+              "Cal Aguido B",
+              20,
+              10,
+              6,
+              2,
+              2,
+              30,
+              17
+            ],
+            [
+              6,
+              "Sporting-Vidrerenca",
+              18,
+              10,
+              6,
+              0,
+              4,
+              26,
+              23
+            ],
+            [
+              7,
+              "Malgrat B",
+              12,
+              9,
+              4,
+              0,
+              5,
+              20,
+              20
+            ],
+            [
+              8,
+              "Sils",
+              11,
+              10,
+              3,
+              2,
+              5,
+              27,
+              27
+            ],
+            [
+              9,
+              "Hostalric",
+              11,
+              10,
+              3,
+              2,
+              5,
+              22,
+              34
+            ],
+            [
+              10,
+              "Lloret B",
+              10,
+              10,
+              3,
+              1,
+              6,
+              24,
+              34
+            ],
+            [
+              11,
+              "Racing Blanenc",
+              7,
+              10,
+              1,
+              4,
+              5,
+              20,
+              29
+            ],
+            [
+              12,
+              "Sant Hilari",
+              5,
+              10,
+              1,
+              2,
+              7,
+              23,
+              55
+            ],
+            [
+              13,
+              "Tordera B",
+              3,
+              10,
+              0,
+              3,
+              7,
+              17,
+              47
+            ],
+            [
+              14,
+              "Atlètic Lloret",
+              1,
+              9,
+              0,
+              1,
+              8,
+              9,
+              36
+            ]
+          ]
         },
         {
           "id": "cadet",
@@ -230,9 +716,98 @@
           "source": "https://wanafutbol.com/ca/club/ce-f-sporting-vidrerenca"
         }
       ]
+    },
+    {
+      "name": "Club Bàsquet Nou Caulès",
+      "sport": "basket",
+      "teams": [
+        {
+          "id": "bs",
+          "name": "Sénior masculino",
+          "category": "senior",
+          "gender": "male",
+          "source": "https://rebot.cat/club/383",
+          "rounds": [
+            {
+              "date": "2026-11-15",
+              "results": [
+                [
+                  "Nou Caulès",
+                  "51–61",
+                  "CB Verges"
+                ]
+              ]
+            },
+            {
+              "date": "2026-12-11",
+              "results": [
+                [
+                  "Nou Caulès",
+                  "60–93",
+                  "AE Fornells Groc"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bc",
+          "name": "Cadete masculino",
+          "category": "cadete",
+          "gender": "male",
+          "source": "https://rebot.cat/club/383",
+          "rounds": [
+            {
+              "date": "2026-12-12",
+              "results": [
+                [
+                  "Nou Caulès CM",
+                  "98–51",
+                  "Vilafant Negre"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bu",
+          "name": "Sub-25 masculino",
+          "category": "senior",
+          "gender": "male",
+          "source": "https://rebot.cat/club/383",
+          "rounds": [
+            {
+              "date": "2026-11-08",
+              "results": [
+                [
+                  "CB Quart",
+                  "72–43",
+                  "Nou Caulès S25"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bf",
+          "name": "Cadete femenino",
+          "category": "cadete",
+          "gender": "female",
+          "source": "https://rebot.cat/club/383",
+          "rounds": []
+        },
+        {
+          "id": "bm",
+          "name": "Mini masculino",
+          "category": "alevin",
+          "gender": "male",
+          "source": "https://rebot.cat/club/383",
+          "rounds": []
+        }
+      ]
     }
   ],
   "status": "partial",
   "updatedAt": "2026-12-19",
-  "source": "WanaFutbol · cobertura parcial; reutilización pendiente de confirmar"
+  "source": "WanaFutbol · El Rebot · cobertura parcial; permisos pendientes"
 }
