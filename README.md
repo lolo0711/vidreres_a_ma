@@ -51,3 +51,6 @@ Navegación deportiva simplificada, sin menús duplicados. Se conservan los dato
 
 ## 0.31
 Version única para configuración y pie. Aviso de actualización y búsqueda comercial por categoría en mapa.
+
+## 0.32
+Municipal elections route, historical results with source discrepancy noted, library activity archive, settings switch and sports CSS.
