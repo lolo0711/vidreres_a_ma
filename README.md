@@ -45,3 +45,6 @@ Marcadores compactos, clasificación completa de ambos juveniles (consulta 19/12
 
 ## 0.26
 Instalaciones con fuentes oficiales y enlaces a fotos; un resultado adicional de cadete masculino; ajustes de márgenes y navegación. Cobertura deportiva parcial, fotos integradas y permisos pendientes.
+
+## 0.29
+Navegación deportiva simplificada, sin menús duplicados. Se conservan los datos de 0.28. Fotografías autorizadas pendientes.
