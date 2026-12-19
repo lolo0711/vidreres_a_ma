@@ -48,3 +48,6 @@ Instalaciones con fuentes oficiales y enlaces a fotos; un resultado adicional de
 
 ## 0.29
 Navegación deportiva simplificada, sin menús duplicados. Se conservan los datos de 0.28. Fotografías autorizadas pendientes.
+
+## 0.31
+Version única para configuración y pie. Aviso de actualización y búsqueda comercial por categoría en mapa.
