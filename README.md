@@ -55,5 +55,5 @@ Version única para configuración y pie. Aviso de actualización y búsqueda co
 ## 0.32
 Municipal elections route, historical results with source discrepancy noted, library activity archive, settings switch and sports CSS.
 
-## 0.34
+## 0.35
 Clasificación única, estilos electorales y lista de lectura local.
