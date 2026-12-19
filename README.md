@@ -66,3 +66,6 @@ Educación: cinco centros, contactos publicados y formación complementaria. Ent
 
 ## 0.44
 Biblioteca compacta, horario por día y temporada, acciones de contacto, secciones plegables y búsqueda de rutas por nombre. Datos heredados sin nueva verificación; sin mapas de tracks ni fotos nuevas.
+
+## 0.47
+Biblioteca: CSS de contactos y horarios. Seis rutas con métricas oficiales, Correbous y fechas separadas de noticias y agenda. Sin nuevas fotos autorizadas, GPX ni sincronización automática de agenda, biblioteca o deportes.

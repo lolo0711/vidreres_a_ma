@@ -11,4 +11,4 @@ for item in root.findall('./channel/item')[:15]:
     if urlparse(url).scheme=='https' and urlparse(url).hostname in ('vidreres.cat','www.vidreres.cat') and title:
         items.append({'title':title,'url':url,'date':item.findtext('pubDate','')})
 if not items: raise RuntimeError('No valid RSS entries; keeping previous snapshot')
-data['news']=items; data['updated']=datetime.now(timezone.utc).isoformat(timespec='minutes'); p.write_text(json.dumps(data,ensure_ascii=False,indent=2))
+data['news']=items; data['newsUpdated']=datetime.now(timezone.utc).isoformat(timespec='minutes'); p.write_text(json.dumps(data,ensure_ascii=False,indent=2))
