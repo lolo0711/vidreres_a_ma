@@ -63,3 +63,6 @@ Biblioteca: agenda, horario orientativo, archivo plegable. Ayuntamiento y elecci
 
 ## 0.40
 Educación: cinco centros, contactos publicados y formación complementaria. Entidades: 18 fichas con búsqueda y filtro. Comercio: accesos al mercado y asociación comercial. Urbanizaciones: accesos a mapas, asociaciones y avisos. Rediseño compacto de biblioteca y gobierno. Sin servidor nuevo ni nuevas fotos.
+
+## 0.44
+Biblioteca compacta, horario por día y temporada, acciones de contacto, secciones plegables y búsqueda de rutas por nombre. Datos heredados sin nueva verificación; sin mapas de tracks ni fotos nuevas.
