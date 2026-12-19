@@ -60,3 +60,6 @@ Clasificación única, estilos electorales y lista de lectura local.
 
 ## 0.36
 Biblioteca: agenda, horario orientativo, archivo plegable. Ayuntamiento y elecciones: oposición publicada en 2023. Historia: enlace a ficha única de fiestas.
+
+## 0.40
+Educación: cinco centros, contactos publicados y formación complementaria. Entidades: 18 fichas con búsqueda y filtro. Comercio: accesos al mercado y asociación comercial. Urbanizaciones: accesos a mapas, asociaciones y avisos. Rediseño compacto de biblioteca y gobierno. Sin servidor nuevo ni nuevas fotos.
