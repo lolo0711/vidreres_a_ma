@@ -42,3 +42,6 @@ Esquema: cada club tiene name, sport y teams. Cada equipo tiene id estable, name
 
 ## 0.25
 Marcadores compactos, clasificación completa de ambos juveniles (consulta 19/12), cuatro resultados de básquet en tres equipos. Jornadas de básquet no confirmadas: se muestran por fecha. Cobertura parcial; permisos pendientes.
+
+## 0.26
+Instalaciones con fuentes oficiales y enlaces a fotos; un resultado adicional de cadete masculino; ajustes de márgenes y navegación. Cobertura deportiva parcial, fotos integradas y permisos pendientes.

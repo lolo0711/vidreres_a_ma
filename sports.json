@@ -755,7 +755,7 @@
           "name": "Cadete masculino",
           "category": "cadete",
           "gender": "male",
-          "source": "https://rebot.cat/club/383",
+          "source": "https://rebot.cat/cronica/partit/307946",
           "rounds": [
             {
               "date": "2026-12-12",
@@ -764,6 +764,16 @@
                   "Nou Caulès CM",
                   "98–51",
                   "Vilafant Negre"
+                ]
+              ]
+            },
+            {
+              "date": "2026-11-28",
+              "results": [
+                [
+                  "CB Sant Narcís B",
+                  "67–53",
+                  "Nou Caulès CM"
                 ]
               ]
             }
