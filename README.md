@@ -75,3 +75,6 @@ Historia por pestañas, cronología narrativa, gráfico demográfico y clasifica
 
 ## 0.51
 Navegación de historia con acceso directo a cifras; buzón compacto, filtros agrupados y resolución local de avisos.
+
+## 0.52
+Pestañas de historia en flujo normal, estilos vecinales y directorio parcial de 49 establecimientos. Fuente: https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis . Vigencia y reutilización del directorio completo pendientes de confirmar.
