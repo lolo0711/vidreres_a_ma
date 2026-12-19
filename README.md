@@ -72,3 +72,6 @@ Biblioteca: CSS de contactos y horarios. Seis rutas con métricas oficiales, Cor
 
 ## 0.50
 Historia por pestañas, cronología narrativa, gráfico demográfico y clasificación adaptable. Cobertura de resultados parcial; sin nuevos datos ni escudos.
+
+## 0.51
+Navegación de historia con acceso directo a cifras; buzón compacto, filtros agrupados y resolución local de avisos.
