@@ -69,3 +69,6 @@ Biblioteca compacta, horario por día y temporada, acciones de contacto, seccion
 
 ## 0.47
 Biblioteca: CSS de contactos y horarios. Seis rutas con métricas oficiales, Correbous y fechas separadas de noticias y agenda. Sin nuevas fotos autorizadas, GPX ni sincronización automática de agenda, biblioteca o deportes.
+
+## 0.50
+Historia por pestañas, cronología narrativa, gráfico demográfico y clasificación adaptable. Cobertura de resultados parcial; sin nuevos datos ni escudos.
