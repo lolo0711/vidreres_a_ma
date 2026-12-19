@@ -23,3 +23,6 @@ Historical weather labels, coverage and shared reference coordinates; new direct
 
 ## 0.18
 Iconos diferenciados, referencias de icono PWA renovadas y enlaces adaptados a móvil. Si Android conserva el icono anterior, reinstalar el acceso directo sin borrar datos del sitio.
+
+## 0.19
+Directorio deportivo filtrable, instalaciones municipales, iconos diferenciados y fechas legibles. Resultados y clasificaciones aún sin integración. Se mantiene el icono de instalación 0.18.
