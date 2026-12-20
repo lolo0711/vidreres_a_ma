@@ -92,3 +92,6 @@ Movilidad agrupa transporte público, recarga, rutas y coche compartido. Espai J
 
 ## 0.58
 Corrección visual de movilidad, formularios, accesos rápidos y cuenta atrás del Ranxo.
+
+## Beta 0.60
+Corrección de icono y filtros de Espai Jove.
