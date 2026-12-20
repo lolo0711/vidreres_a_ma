@@ -148,3 +148,6 @@ Instalación: descomprimir y sustituir los archivos de la raíz del proyecto en 
 
 ## 0.67
 Inicio visual, accesos temáticos, calendario mensual y ajustes de espaciado. Se conservan datos y funciones de 0.66.
+
+## 0.68
+Estilos de navegación, accesos y eventos.
