@@ -101,3 +101,14 @@ Cloudflare Web Analytics (visitas agregadas); acceso a compartir coche separado 
 
 ## 0.62
 Deportes: selector único, tres vistas principales, último resultado por equipo y filtros plegables. Espai Jove: menú independiente para quedadas y coche compartido. Gastronomía: 20 fichas, teléfonos y categorías; fotos y precios sin permiso o confirmación quedan pendientes.
+
+## 0.63 — Revisión exclusiva de Deportes (20/12/2026)
+- Se sustituye el módulo de competición anterior por una única navegación: competición, favoritos, clubes e instalaciones. Fútbol, baloncesto y fútbol sala separados; tres vistas principales; pulsando un equipo se accede a cinco últimos resultados disponibles, calendario y clasificación desplegable.
+- 23 fichas (Sporting Vidrerenca 9, Nou Caulès 6, Atlètic Vidreres FS 7, Joves de Vidreres 1). 18 clasificaciones orientativas: las 17 de fútbol/fútbol sala y la del sénior masculino de baloncesto. Los equipos con información incompleta no se mezclan con resultados válidos.
+- Nuevas fuentes: WanaFutbol (resultados enlazados a actas; clasificación orientativa), El Rebot y Basquet Hero. Los enlaces originales se incluyen en las fichas. Sin escudos ni fotos nuevos. Se mantiene la instalación PWA, preferencias y favoritos anteriores.
+- Actualizar solicita sports.json sin caché HTTP, conserva la copia anterior si hay un error, archivo inválido o desactualizado y distingue descarga de una consulta externa. El histórico, favoritos y datos publicados se conservan localmente. La fecha es la de publicación del conjunto, no la fecha de todos los partidos.
+- NO hay datos federativos en directo ni scraping automático. El archivo sports.json debe publicarse con datos comprobados y fecha ISO actual; se admiten actualizaciones parciales conservando equipos y jornadas previos. No cambiar la temporada sin actualizar el código y la copia inicial. Las fuentes permiten consultar información más reciente directamente. Hay cobertura parcial en baloncesto y algunos calendarios.
+- Próximo paso: registrar el dominio público de la PWA en el widget de WanaFutbol, respetando sus condiciones y atribución; consultar a FCBQ/club la disponibilidad de datos autorizados para baloncesto. No publicar comercialmente la recopilación sin confirmar las condiciones de reutilización.
+- Pruebas: sintaxis JS, validación de datos, generación de vistas, filtros, clasificaciones, cinco resultados, favoritos, navegación de clubes e instalaciones, actualización parcial y fallo de red mediante pruebas de lógica. Navegador visual/Android real pendiente (Chromium no estaba instalado).
+
+Para instalar: sustituir los archivos de la raíz del proyecto por los de este ZIP, incluyendo index.html, sports.json, version.json y sw.js. No eliminar datos ni desinstalar la PWA. El nuevo service worker cambia la versión de caché a 0.63.
