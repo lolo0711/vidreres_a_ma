@@ -83,3 +83,6 @@ Pestañas de historia en flujo normal, estilos vecinales y directorio parcial de
 
 ## 0.55
 Recarga eléctrica: directorio provisional, sin disponibilidad en directo. Espai Jove: prototipo local para adultos, sin publicación compartida.
+
+## 0.56
+Icono de recarga, formulario fecha/hora en filas independientes, fichas Electromaps y coordenadas Open Charge Map (CC BY 4.0). Disponibilidad en vivo no integrada: solicitar acceso https://www.mapareve.es/api-contacto. No se interpreta estado operativo como libre.
