@@ -80,3 +80,6 @@ Navegación de historia con acceso directo a cifras; buzón compacto, filtros ag
 Pestañas de historia en flujo normal, estilos vecinales y directorio parcial de 49 establecimientos. Fuente: https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis . Vigencia y reutilización del directorio completo pendientes de confirmar.
 
 0.54: ajustes visuales de buzón vecinal, comercios y gastronomía; precios pendientes de verificar.
+
+## 0.55
+Recarga eléctrica: directorio provisional, sin disponibilidad en directo. Espai Jove: prototipo local para adultos, sin publicación compartida.
