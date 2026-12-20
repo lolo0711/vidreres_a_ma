@@ -86,3 +86,6 @@ Recarga eléctrica: directorio provisional, sin disponibilidad en directo. Espai
 
 ## 0.56
 Icono de recarga, formulario fecha/hora en filas independientes, fichas Electromaps y coordenadas Open Charge Map (CC BY 4.0). Disponibilidad en vivo no integrada: solicitar acceso https://www.mapareve.es/api-contacto. No se interpreta estado operativo como libre.
+
+## 0.57
+Movilidad agrupa transporte público, recarga, rutas y coche compartido. Espai Jove enlaza a coche compartido. Formularios y filtros adaptados a pantallas estrechas. Trayectos guardados únicamente en local, sin reservas reales.
