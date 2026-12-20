@@ -145,3 +145,6 @@ Instalación: descomprimir y sustituir los archivos de la raíz del proyecto en 
 - Comprobadas sintaxis y lógica de listado, navegación e historial, filtros, favoritos, actualización y errores, desaparición de ofertas, idioma, modo sencillo y rutas de las secciones. Prueba visual en el teléfono todavía pendiente.
 
 Instalación: descomprimir y sustituir los archivos de la raíz del proyecto en GitHub. Caché PWA 0.66; no desinstalar ni borrar datos.
+
+## 0.67
+Inicio visual, accesos temáticos, calendario mensual y ajustes de espaciado. Se conservan datos y funciones de 0.66.
