@@ -89,3 +89,6 @@ Icono de recarga, formulario fecha/hora en filas independientes, fichas Electrom
 
 ## 0.57
 Movilidad agrupa transporte público, recarga, rutas y coche compartido. Espai Jove enlaza a coche compartido. Formularios y filtros adaptados a pantallas estrechas. Trayectos guardados únicamente en local, sin reservas reales.
+
+## 0.58
+Corrección visual de movilidad, formularios, accesos rápidos y cuenta atrás del Ranxo.
