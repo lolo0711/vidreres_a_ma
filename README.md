@@ -98,3 +98,6 @@ Corrección de icono y filtros de Espai Jove.
 
 ## Beta 0.61
 Cloudflare Web Analytics (visitas agregadas); acceso a compartir coche separado de las quedadas. Verificar recepcion de datos tras publicar y actualizar aviso de privacidad.
+
+## 0.62
+Deportes: selector único, tres vistas principales, último resultado por equipo y filtros plegables. Espai Jove: menú independiente para quedadas y coche compartido. Gastronomía: 20 fichas, teléfonos y categorías; fotos y precios sin permiso o confirmación quedan pendientes.
