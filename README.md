@@ -112,3 +112,11 @@ Deportes: selector único, tres vistas principales, último resultado por equipo
 - Pruebas: sintaxis JS, validación de datos, generación de vistas, filtros, clasificaciones, cinco resultados, favoritos, navegación de clubes e instalaciones, actualización parcial y fallo de red mediante pruebas de lógica. Navegador visual/Android real pendiente (Chromium no estaba instalado).
 
 Para instalar: sustituir los archivos de la raíz del proyecto por los de este ZIP, incluyendo index.html, sports.json, version.json y sw.js. No eliminar datos ni desinstalar la PWA. El nuevo service worker cambia la versión de caché a 0.63.
+
+## 0.64 — Deportes: navegación compacta
+- Cabecera de una línea con iconos de actualizar, favoritos y menú; los accesos a clubes e instalaciones pasan al menú de tres puntos.
+- Selector único de deporte, filtros por categoría/modalidad bajo un icono, y pestañas Partidos/Resultados/Clasificación con subrayado sin cajas. Los filtros activos se indican en una línea breve y tienen botones Limpiar/Aplicar dentro del panel.
+- Se elimina el aviso visual repetitivo de descarga correcta; se conserva fecha de publicación, hora de consulta, estado accesible y aviso visible si hay error o datos anteriores.
+- El equipo y marcador forman una tarjeta pulsable; favoritos conservan su propio botón y se mantiene el acceso a detalles de equipo.
+- No cambia sports.json ni los datos, favoritos, ajustes o secciones restantes de la 0.63. Actualización por GitHub con service worker de caché 0.64.
+- Verificadas sintaxis y lógica de las vistas, filtrado, favoritos, menús, clasificaciones, cinco resultados, actualización parcial y conservación de datos ante fallo de conexión. Falta prueba en el móvil real.
