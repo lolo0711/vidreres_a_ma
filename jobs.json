@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-20",
+  "offers": [
+    {
+      "id": "road",
+      "title": [
+        "Operari/ària de conservació de carreteres",
+        "Operario/a de mantenimiento de carreteras"
+      ],
+      "place": "Vidreres",
+      "area": "local",
+      "sector": "maintenance",
+      "shift": "full",
+      "contract": "permanent",
+      "salary": "28.214,84",
+      "salaryUnit": "year",
+      "published": "2026-12-18",
+      "ends": "2027-01-29",
+      "vacancies": 2,
+      "url": "https://ocupacio.selva.cat/oferta/operari-aria-de-conservacio-i-explotacio-de-carreteres",
+      "summary": [
+        "Manteniment de vies i senyalització.",
+        "Mantenimiento de vías y señalización."
+      ],
+      "conditions": [
+        "Dl–Dv, 7–15 h. Revisa els requisits de conducció a la fitxa.",
+        "L–V, 7–15 h. Revisa los requisitos de conducción en la ficha."
+      ]
+    },
+    {
+      "id": "clean",
+      "title": [
+        "Personal de neteja",
+        "Personal de limpieza"
+      ],
+      "place": "Maçanet de la Selva · Sils · Riudarenes",
+      "area": "near",
+      "sector": "cleaning",
+      "shift": "part",
+      "contract": "permanent",
+      "salary": "570",
+      "salaryUnit": "month",
+      "published": "2026-12-15",
+      "ends": "2027-01-15",
+      "vacancies": 1,
+      "url": "https://ocupacio.selva.cat/oferta/netejador-a-7",
+      "summary": [
+        "Neteja en comunitats de veïns.",
+        "Limpieza de comunidades de vecinos."
+      ]
+    },
+    {
+      "id": "build",
+      "title": [
+        "Ajudant de construcció",
+        "Ayudante de construcción"
+      ],
+      "place": "Sils",
+      "area": "near",
+      "sector": "construction",
+      "shift": "full",
+      "contract": "permanent",
+      "salary": "1.221–1.500",
+      "salaryUnit": "month",
+      "published": "2026-12-11",
+      "ends": "2027-01-11",
+      "vacancies": 1,
+      "url": "https://ocupacio.selva.cat/oferta/operari-a-de-la-construccio",
+      "summary": [
+        "Suport en el muntatge industrial. No exigeix experiència prèvia.",
+        "Apoyo al montaje industrial. No exige experiencia previa."
+      ]
+    },
+    {
+      "id": "roof",
+      "title": [
+        "Muntador/a de cobertes i façanes",
+        "Montador/a de cubiertas y fachadas"
+      ],
+      "place": "Sils",
+      "area": "near",
+      "sector": "construction",
+      "shift": "full",
+      "contract": "permanent",
+      "salary": "1.500–1.900",
+      "salaryUnit": "month",
+      "published": "2026-12-11",
+      "ends": "2027-01-11",
+      "vacancies": 1,
+      "url": "https://ocupacio.selva.cat/oferta/muntador-a-de-cobertes-i-facanes-industrials",
+      "summary": [
+        "Muntatge de naus industrials. Experiència prèvia i permís B.",
+        "Montaje de naves industriales. Experiencia previa y permiso B."
+      ]
+    },
+    {
+      "id": "nurse",
+      "title": [
+        "Infermer/a de residència",
+        "Enfermero/a de residencia"
+      ],
+      "place": "Girona",
+      "area": "region",
+      "sector": "health",
+      "shift": "full",
+      "contract": "permanent",
+      "salary": "30.000–35.000",
+      "salaryUnit": "year",
+      "published": "2026-12-17",
+      "ends": "2027-01-17",
+      "vacancies": 1,
+      "url": "https://ocupacio.selva.cat/oferta/infermer-a-rhs-residencia-gent-gran",
+      "summary": [
+        "Atenció i coordinació assistencial. Cal titulació d’infermeria.",
+        "Atención y coordinación asistencial. Requiere titulación de enfermería."
+      ]
+    },
+    {
+      "id": "garden",
+      "title": [
+        "Peó/ona de jardineria",
+        "Peón/a de jardinería"
+      ],
+      "place": "Ter-Brugent",
+      "area": "region",
+      "sector": "maintenance",
+      "shift": "full",
+      "contract": "temporary",
+      "salary": "1.697",
+      "salaryUnit": "month",
+      "published": "2026-12-16",
+      "ends": "2027-01-31",
+      "vacancies": 1,
+      "url": "https://ocupacio.selva.cat/oferta/peo-na-jardineria-programa-treball-i-formacio-1",
+      "summary": [
+        "Programa Treball i Formació de 9 mesos. Adreçat a persones aturades empadronades a la Selva amb requisits específics del SOC.",
+        "Programa Treball i Formació de 9 meses. Para personas desempleadas empadronadas en La Selva con requisitos específicos del SOC."
+      ],
+      "conditions": [
+        "14 pagues · Dl–Dv 7:30–14:30 h",
+        "14 pagas · L–V 7:30–14:30 h"
+      ]
+    },
+    {
+      "id": "access",
+      "title": [
+        "Auxiliar de control d’accessos",
+        "Auxiliar de control de accesos"
+      ],
+      "place": "Sant Feliu de Buixalleu",
+      "area": "region",
+      "sector": "services",
+      "shift": "full",
+      "contract": "permanent",
+      "salary": "17.094–18.004",
+      "salaryUnit": "year",
+      "published": "2026-12-04",
+      "ends": "2027-01-04",
+      "vacancies": 3,
+      "url": "https://ocupacio.selva.cat/oferta/auxiliar-de-serveis-per-a-control-daccessos",
+      "summary": [
+        "Recepció i control d’entrades en un centre industrial. No exigeix experiència.",
+        "Recepción y control de entradas en un centro industrial. No exige experiencia."
+      ],
+      "conditions": [
+        "Torns rotatius",
+        "Turnos rotativos"
+      ]
+    },
+    {
+      "id": "admin",
+      "title": [
+        "Administratiu/iva i atenció al client",
+        "Administrativo/a y atención al cliente"
+      ],
+      "place": "La Cellera de Ter",
+      "area": "region",
+      "sector": "admin",
+      "shift": "part",
+      "contract": "temporary",
+      "salary": "1.100–1.200",
+      "salaryUnit": "month",
+      "published": "2026-12-04",
+      "ends": "2026-12-31",
+      "vacancies": 1,
+      "url": "https://ocupacio.selva.cat/oferta/administratiu-iva-datencio-al-client-i-magatzem",
+      "summary": [
+        "Atenció al client i gestió de comandes. FP administrativa i experiència. Requisits de residència a la zona.",
+        "Atención al cliente y gestión de pedidos. FP administrativa y experiencia. Requisitos de residencia en la zona."
+      ],
+      "conditions": [
+        "Dl–Dv 9–15 h · 6 mesos",
+        "L–V 9–15 h · 6 meses"
+      ]
+    }
+  ]
+}
