@@ -134,3 +134,14 @@ Para instalar: sustituir los archivos de la raíz del proyecto por los de este Z
 - Pruebas: sintaxis JS, validación de datos, 8 fichas/11 vacantes, búsqueda, filtros persistentes, favoritos, idiomas CA/ES, caducidad, actualización y errores, formulario y textos escapados; comprobación de integración con navegación, portada y Deportes. La prueba visual en navegador y Android queda pendiente (Chromium no está instalado en este entorno).
 
 Instalación: descomprimir y sustituir los archivos de la raíz del proyecto en GitHub, incluyendo index.html, jobs.json, version.json y sw.js. La PWA usa caché 0.65. No es necesario borrar la aplicación ni sus datos.
+
+## 0.66 — Bolsa de trabajo compacta y ajuste de Gastronomía
+
+- Una sola cabecera de Bolsa de trabajo: actualizar y favoritos como iconos en la misma línea; se elimina el subtítulo duplicado. Las pestañas y el buscador siguen accesibles, con los filtros plegables.
+- Listado de ofertas reducido a puesto, municipio, número de vacantes, salario y jornada/contrato; iconos por sector y separadores ligeros. Recuento de ofertas y vacantes según filtros. Se mantiene la legibilidad con el tamaño de letra configurable y modo oscuro.
+- Pulsar una fila abre su detalle, con la información disponible, salario bruto, fechas, fuente y enlace oficial de inscripción. La estrella tiene su propia zona pulsable. Se mantienen los favoritos y filtros de la 0.65. Volver desde el detalle restaura la posición anterior de la lista; navegación atrás/adelante mediante historial.
+- Se elimina exclusivamente el acceso a «El Ranxo y tradiciones» de Gastronomía; la información de El Ranxo continúa en Fiestas y tradiciones y la cuenta atrás de Inicio. Se conservan las fichas gastronómicas, reservas y demás secciones.
+- Los datos de jobs.json y sports.json son exactamente los de 0.65; la actualización conserva el mecanismo y las limitaciones de esa versión.
+- Comprobadas sintaxis y lógica de listado, navegación e historial, filtros, favoritos, actualización y errores, desaparición de ofertas, idioma, modo sencillo y rutas de las secciones. Prueba visual en el teléfono todavía pendiente.
+
+Instalación: descomprimir y sustituir los archivos de la raíz del proyecto en GitHub. Caché PWA 0.66; no desinstalar ni borrar datos.
