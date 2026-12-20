@@ -95,3 +95,6 @@ Corrección visual de movilidad, formularios, accesos rápidos y cuenta atrás d
 
 ## Beta 0.60
 Corrección de icono y filtros de Espai Jove.
+
+## Beta 0.61
+Cloudflare Web Analytics (visitas agregadas); acceso a compartir coche separado de las quedadas. Verificar recepcion de datos tras publicar y actualizar aviso de privacidad.
