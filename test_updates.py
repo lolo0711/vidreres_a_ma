@@ -1,5 +1,4 @@
 import json
-import re
 import unittest
 from datetime import date
 from pathlib import Path
@@ -47,7 +46,7 @@ class Updates(unittest.TestCase):
 
     @patch.object(app, "TODAY", date(2026, 12, 21))
     def test_job(self):
-        text = """<h1>Test</h1> Data inici inscripcions 18/12/2026
+        text = """<h1>Test</h1> Publicada: divendres, 18 de desembre de 2026 Data inici inscripcions 18/12/2026
         Data fi inscripcions 29/01/2027 Descripció a Vidreres.
         Vacants 2 Contracte: Indefinit Horari: Jornada completa Salari: """
         url = app.JOBS+"oferta/test"
@@ -58,7 +57,8 @@ class Updates(unittest.TestCase):
     @patch.object(app, "fetch", side_effect=TimeoutError)
     @patch.object(app, "save")
     def test_failure(self, save, fetch):
-        app.main()
+        with patch("builtins.print"):
+            app.main()
         for call in save.call_args_list:
             path, data = call.args
             self.assertEqual(json.loads(path.read_text()), data)
@@ -88,3 +88,21 @@ class Updates(unittest.TestCase):
         self.assertEqual(app.guards()["2026-12-25"], [0, 1, 2, 3])
         fetch.return_value = "9:00 a 21:00"
         self.assertRaises(ValueError, app.guards)
+
+    def test_sport_updates(self):
+        from sports_import import merge
+        old = json.loads(Path("sports.json").read_text())
+        club = old['clubs'][0]
+        team = club['teams'][0]
+        row = next(r for r in team['rounds'] if r.get('results'))
+        match = row['results'][0]
+        update = dict(club=club['name'], id=team['id'], checkedAt=old['updatedAt'],
+                      source='https://www.fcf.cat/', matches=[dict(date=row['date'], kind='results', match=match)])
+        feed = dict(season=old['season'], updates=[update])
+        merged = merge(old, feed)
+        rows = merged['clubs'][0]['teams'][0]['rounds']
+        self.assertEqual(sum(match in r.get('results', []) for r in rows if r['date'] == row['date']), 1)
+        update['matches'][0]['match'] = [match[0], '???', match[2]]
+        self.assertRaises(ValueError, merge, old, feed)
+        update['source'] = 'https://example.com'
+        self.assertRaises(ValueError, merge, old, feed)

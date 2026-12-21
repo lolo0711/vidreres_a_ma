@@ -91,13 +91,22 @@
       "endTime": "12:00"
     },
     {
+      "date": "2026-12-25",
+      "title": "Missa de Nadal",
+      "es": "Misa de Navidad",
+      "time": "10:30",
+      "place": "Santa Maria",
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    },
+    {
       "date": "2026-12-26",
       "end": "2026-12-26",
       "title": "Quina de Sant Esteve",
       "url": "https://vidreres.cat/agenda/quina-de-sant-esteve-4/",
       "place": "Casino «La Unio»",
       "time": "18:00",
-      "endTime": "21:00"
+      "endTime": "21:00",
+      "es": "Quina de Sant Esteve"
     },
     {
       "date": "2026-12-27",
@@ -109,12 +118,22 @@
     },
     {
       "date": "2026-12-27",
+      "title": "Cursa de Sant Silvestre",
+      "es": "Carrera de San Silvestre",
+      "time": "10:00",
+      "place": "Pavelló",
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    },
+    {
+      "date": "2026-12-27",
       "end": "2026-12-27",
       "title": "Obra Els Pastorets",
       "url": "https://vidreres.cat/agenda/obra-els-pastorets-2/",
       "place": "Teatre Casino «La Unio»",
-      "time": "17:00",
-      "endTime": "21:00"
+      "time": "17:00 / 19:30",
+      "endTime": "21:00",
+      "es": "Els Pastorets",
+      "programme": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
     },
     {
       "date": "2026-12-28",
@@ -144,47 +163,6 @@
       "endTime": "18:30"
     },
     {
-      "date": "2027-01-05",
-      "end": "2027-01-05",
-      "title": "Conte i taller de fanalets «Els Reis Mags i els dolents dels contes»",
-      "url": "https://vidreres.cat/agenda/conte-i-taller-de-fanalets-els-reis-mags-i-els-dolents-dels-contes/",
-      "place": "Biblioteca Joan Rigau i Sala",
-      "time": "11:00",
-      "endTime": "13:00"
-    },
-    {
-      "date": "2026-12-25",
-      "title": "Missa de Nadal",
-      "es": "Misa de Navidad",
-      "time": "10:30",
-      "place": "Santa Maria",
-      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
-    },
-    {
-      "date": "2026-12-26",
-      "title": "Quina Sant Esteve",
-      "es": "Quina de Sant Esteve",
-      "time": "18:00",
-      "place": "Casino la Unió",
-      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
-    },
-    {
-      "date": "2026-12-27",
-      "title": "Cursa de Sant Silvestre",
-      "es": "Carrera de San Silvestre",
-      "time": "10:00",
-      "place": "Pavelló",
-      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
-    },
-    {
-      "date": "2026-12-27",
-      "title": "Els Pastorets",
-      "es": "Els Pastorets",
-      "time": "17:00 / 19:30",
-      "place": "Casino la Unió",
-      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
-    },
-    {
       "date": "2027-01-01",
       "title": "Concert de Primer d’any",
       "es": "Concierto de Año Nuevo",
@@ -199,6 +177,15 @@
       "time": "",
       "place": "Vidreres",
       "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    },
+    {
+      "date": "2027-01-05",
+      "end": "2027-01-05",
+      "title": "Conte i taller de fanalets «Els Reis Mags i els dolents dels contes»",
+      "url": "https://vidreres.cat/agenda/conte-i-taller-de-fanalets-els-reis-mags-i-els-dolents-dels-contes/",
+      "place": "Biblioteca Joan Rigau i Sala",
+      "time": "11:00",
+      "endTime": "13:00"
     }
   ],
   "news": [
@@ -493,5 +480,55 @@
       3
     ]
   },
-  "guardsUpdated": "2026-12-21"
+  "guardsUpdated": "2026-12-21",
+  "programme": [
+    {
+      "date": "2026-12-25",
+      "title": "Missa de Nadal",
+      "es": "Misa de Navidad",
+      "time": "10:30",
+      "place": "Santa Maria",
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Quina Sant Esteve",
+      "es": "Quina de Sant Esteve",
+      "time": "18:00",
+      "place": "Casino la Unió",
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Cursa de Sant Silvestre",
+      "es": "Carrera de San Silvestre",
+      "time": "10:00",
+      "place": "Pavelló",
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Els Pastorets",
+      "es": "Els Pastorets",
+      "time": "17:00 / 19:30",
+      "place": "Casino la Unió",
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Concert de Primer d’any",
+      "es": "Concierto de Año Nuevo",
+      "time": "19:00",
+      "place": "Casino la Unió",
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    },
+    {
+      "date": "2027-01-05",
+      "title": "Cavalcada de Reis",
+      "es": "Cabalgata de Reyes",
+      "time": "",
+      "place": "Vidreres",
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    }
+  ]
 }

@@ -106,16 +106,27 @@ def job(url, page):
     if not area or not start <= TODAY <= end or not 1 <= int(count[1]) <= 10000:
         return
     place = area[1]
-    contract = re.search(r"Contracte:\s*(Indefinit|Temporal)\b", text, re.I)
+    contract = re.search(r"(?:Durada contracte|Contracte:)\s*(Indefinit|Temporal)\b", text, re.I)
     hours = re.search(r"Horari:\s*([^:]{1,140}?)(?= Salari:| Tasques)", text)
+    pay = re.search(r"Salari:\s*([\d.,]+)\s*€\s*bruts/(any|mes)\b", text, re.I)
+    shift = re.search(r"Jornada (completa|parcial)", hours[1], re.I) if hours else None
+    published = re.search(r"Publicada: [^,]+, (\d+) (?:de |d[’'])(\w+) de (\d{4})", text)
+    if not published:
+        return
+    month = MONTHS.index(published[2].capitalize())+1
+    publication = date(int(published[3]), month, int(published[1]))
+    if publication > TODAY or publication > end:
+        return
     name = clean(title[1])
     if not name or len(name) > 200:
         return
     return dict(id="selva-" + hashlib.sha256(url.encode()).hexdigest()[:16],
                 title=[name]*2, place=place, area="local" if place == "Vidreres" else "near",
-                sector="other", shift="unknown",
+                sector="health" if "sociosanitària" in name.lower() else "other",
+                shift=("full" if shift[1].lower() == "completa" else "part") if shift else "unknown",
                 contract={"indefinit": "permanent", "temporal": "temporary"}.get(contract[1].lower() if contract else "", "unknown"),
-                salary="", salaryUnit="unknown", published=str(start), ends=str(end),
+                salary=pay[1] if pay else "", salaryUnit=("year" if pay[2].lower() == "any" else "month") if pay else "unknown",
+                published=str(publication), ends=str(end),
                 vacancies=int(count[1]), url=url, summary=[hours[1]]*2 if hours else ["Consulta la fitxa", "Consulta la ficha"])
 
 
@@ -128,7 +139,11 @@ def offers(old):
         if url in rows:
             continue
         time.sleep(1)
-        row = job(url, fetch(url))
+        try:
+            row = job(url, fetch(url))
+        except (ValueError, OSError):
+            print("::warning::Could not parse an individual offer")
+            continue
         if row:
             rows[url] = row
             added += 1
@@ -143,6 +158,26 @@ def save(path, data):
     tmp.replace(path)
 
 
+def merge_agenda(values, previous):
+    def identity(event):
+        title = re.sub(r"\b(obra|de)\b", " ", event["title"].casefold())
+        return event["date"], " ".join(title.split())
+    current = {identity(x): x for x in values}
+    for old in previous:
+        if "/wp-content/" not in old["url"] or old["date"] < str(TODAY):
+            continue
+        row = current.get(identity(old))
+        if row is None:
+            values.append(old)
+        else:
+            if old.get("es"):
+                row["es"] = old["es"]
+            if " / " in old["time"] and row["time"] in old["time"].split(" / "):
+                row["time"] = old["time"]
+                row["programme"] = old["url"]
+    return sorted(values, key=lambda x: (x["date"], x["time"]))
+
+
 def main():
     path = Path("municipal.json")
     data = json.loads(path.read_text())
@@ -153,9 +188,7 @@ def main():
             if not values:
                 raise ValueError("empty response")
             if key == "agenda":
-                keys = {(x["date"], x["title"].casefold()) for x in values}
-                values += [x for x in data[key] if "/wp-content/" in x["url"] and x["date"] >= str(TODAY)
-                           and (x["date"], x["title"].casefold()) not in keys]
+                values = merge_agenda(values, data.get("programme", data[key]))
             data[key] = values
             data[key+"Updated"] = str(TODAY)
         except Exception as error:

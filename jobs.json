@@ -198,22 +198,22 @@
       "id": "selva-6a6b7283b9309f54",
       "title": [
         "Professionals d'atenció sociosanitària",
-        "Professionals d'atenció sociosanitària"
+        "Profesionales de atención sociosanitaria"
       ],
       "place": "Sils",
       "area": "near",
-      "sector": "other",
-      "shift": "unknown",
-      "contract": "unknown",
-      "salary": "",
-      "salaryUnit": "unknown",
-      "published": "2026-11-16",
+      "sector": "health",
+      "shift": "full",
+      "contract": "permanent",
+      "salary": "700",
+      "salaryUnit": "month",
+      "published": "2026-11-14",
       "ends": "2026-12-31",
       "vacancies": 3,
       "url": "https://ocupacio.selva.cat/oferta/professionals-datencio-sociosanitaria",
       "summary": [
         "Jornada completa, caps de setmana en torn de matí i/o tarda.",
-        "Jornada completa, caps de setmana en torn de matí i/o tarda."
+        "Jornada completa, fines de semana en turno de mañana o tarde."
       ]
     }
   ]
