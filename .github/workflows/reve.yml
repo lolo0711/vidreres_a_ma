@@ -35,3 +35,18 @@ jobs:
           gh auth setup-git
           git pull --rebase origin desarrollo-0.78
           git push origin HEAD:refs/heads/desarrollo-0.78
+      - name: Validar identificadores EVSE publicados de Vidreres
+        env:
+          REVE_API_KEY: ${{ secrets.REVE_API_KEY }}
+        run: |
+          python -B - <<'PY'
+          from update_reve import fetch
+          for path in ('evses/ES*ETE*E171/status','evses/ES*IBD*E250257/status','evses/ES*ETE*E171'):
+              try:
+                  info,_=fetch(path)
+                  if isinstance(info,dict):
+                      print('::notice::EVSE fields '+str(list(info.keys()))[:480])
+                      print('::notice::Matched '+str(info.get('evse_id')==path.split('/')[1]))
+              except OSError as err:
+                  if isinstance(err,PermissionError):break
+          PY
