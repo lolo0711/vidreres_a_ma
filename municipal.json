@@ -2,12 +2,13 @@
   "updated": "2026-12-18",
   "agenda": [
     {
-      "date": "2026-12-19",
-      "title": "Gran Tió i Fira de Nadal",
-      "es": "Gran Tió y feria navideña",
-      "time": "",
-      "place": "Vidreres",
-      "url": "https://vidreres.cat/agenda/gran-tio-i-fira-de-nadal-2/"
+      "date": "2026-12-21",
+      "time": "18:00",
+      "endTime": "19:30",
+      "place": "Espai Jove",
+      "title": "Xocolatada jove",
+      "es": "Chocolatada joven",
+      "url": "https://vidreres.cat/agenda/xocolatada-jove-2/"
     },
     {
       "date": "2026-12-25",
@@ -60,6 +61,12 @@
   ],
   "news": [
     {
+      "date": "2026-12-18",
+      "title": "Canvis de recollida durant Nadal i Reis",
+      "es": "Cambios de recogida durante Navidad y Reyes",
+      "url": "https://vidreres.cat/servei-de-recollida-porta-a-porta-durant-les-festes-de-nadal/"
+    },
+    {
       "date": "2026-11-28",
       "title": "Programa de Nadal i Reis 2026–2027",
       "es": "Programa de Navidad y Reyes 2026–2027",
@@ -67,5 +74,29 @@
     }
   ],
   "agendaUpdated": "2026-12-18",
-  "newsUpdated": "2026-12-18"
+  "newsUpdated": "2026-12-18",
+  "guards": {
+    "2026-12-05": [
+      3
+    ],
+    "2026-12-06": [
+      1
+    ],
+    "2026-12-12": [
+      0
+    ],
+    "2026-12-13": [
+      2
+    ],
+    "2026-12-19": [
+      1
+    ],
+    "2026-12-25": [
+      2
+    ],
+    "2026-12-27": [
+      3
+    ]
+  },
+  "guardsUpdated": "2026-12-21"
 }
