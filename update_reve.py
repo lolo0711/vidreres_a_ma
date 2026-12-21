@@ -2,14 +2,11 @@
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import quote, urlencode
-import csv
 import http.client
 import json
 import math
 import os
-import re
 import sys
-import unicodedata
 
 DATA = Path('charging.json')
 HOST = 'www.mapareve.es'
@@ -120,8 +117,24 @@ def status(point, getter):
         raise ValueError('Invalid EVSE report')
     point.update(status=info['status'],checkedAt=STAMP,reportedAt=value(info.get('last_status_updated')))
 
-# These installation identifiers are hints only. Verify municipality against REVE.
-SEEDS = ('NU8KIBIOZSVUCTGBAHVA','2024007447')
+# Public OCPI identifiers used only for discovery. Verify each on the REVE
+# EVSE endpoint and require coordinates close to the matching local directory.
+CANDIDATES = [
+    ('ETE',('ES*ETE*E171','ES*ETE*E172'),41.7900398,2.7803513,'eTecnic','Carrer Costa Brava, 144'),
+    ('IBD',('ES*IBD*E250257','ES*IBD*E250258'),41.7911349,2.7777697,'Iberdrola','Carrer Costa Brava, 53')
+]
+
+
+def candidate(lookup, eid, group, lat, lon, name, address):
+    evse,_=lookup('evses/'+quote(eid,safe='*'))
+    if not isinstance(evse,dict) or evse.get('evse_id')!=eid:
+        raise ValueError('EVSE mismatch')
+    coords=evse.get('coordinates') or {}
+    y,x=number(coords.get('latitude')),number(coords.get('longitude'))
+    if not x or not y or math.hypot((y-lat)*111000,(x-lon)*83000)>160:
+        raise ValueError('Location not verified')
+    return dict(city='Vidreres',id='local-'+group,coordinates=coords,name=name,
+                address=address,cpo_name=name,evses=[evse])
 
 
 def integrate(points, rows):
@@ -142,19 +155,22 @@ def refresh(previous, getter=fetch):
             raise
         except Exception as error:
             print(f'::warning::{label} · {type(error).__name__} · preserving last data')
-    if not cursor.get('seeded'):
-        for code in SEEDS:
-            row=attempt('location',lambda: getter('locations/'+code))
-            if row:
-                obj=row[0]
-                integrate(points, obj if isinstance(obj,list) else [obj])
-        cursor['seeded']=True
+    first = 'evseSeedAt' not in cursor
+    if first:
+        for group,ids,lat,lon,name,address in CANDIDATES:
+            for eid in ids:
+                row=attempt('EVSE inventory',lambda: candidate(getter,eid,group,lat,lon,name,address))
+                if row:
+                    integrate(points,[row])
+        cursor['evseSeedAt']=STAMP
+    if not first and NOW-datetime.fromisoformat(cursor['evseSeedAt'])>=timedelta(days=1):
+        cursor.pop('evseSeedAt')
     rows=attempt('inventory',lambda: page_of('locations',cursor,getter))
     if rows:
         integrate(points, rows)
     # Use one query per slot for the EVSE status endpoint, oldest check first.
     ordered=sorted(points.values(),key=lambda p:p.get('attemptAt',''))
-    for point in ordered[:1]:
+    for point in ordered[:3 if first else 1]:
         point['attemptAt']=STAMP
         attempt('EVSE',lambda:status(point,getter))
     tariffs=attempt('tariffs',lambda:page_of('connectors/tariffs',cursor,getter))
@@ -175,7 +191,7 @@ def refresh(previous, getter=fetch):
 
 def main():
     old=json.loads(DATA.read_text()) if DATA.exists() else {}
-    if old and NOW-datetime.fromisoformat(old['queriedAt'])<timedelta(minutes=14):
+    if old and 'evseSeedAt' in old.get('cursor',{}) and NOW-datetime.fromisoformat(old['queriedAt'])<timedelta(minutes=14):
         print('Recent refresh. No requests.')
         return
     if not os.getenv('REVE_API_KEY'):
