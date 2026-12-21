@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "queriedAt": "2026-12-21T17:10:50+00:00",
+  "queriedAt": "2026-12-21T18:56:05+00:00",
   "cursor": {
-    "locations": 7,
-    "connectors/tariffs": 7,
+    "locations": 8,
+    "connectors/tariffs": 8,
     "evseSeedAt": "2026-12-21T12:20:46+00:00",
-    "statusHour": "2026-12-21T17",
+    "statusHour": "2026-12-21T18",
     "statusCalls": 2
   },
   "points": [
@@ -26,10 +26,10 @@
         }
       ],
       "inventoryAt": "2026-12-21T12:20:46+00:00",
-      "attemptAt": "2026-12-21T17:10:50+00:00",
-      "status": "AVAILABLE",
-      "checkedAt": "2026-12-21T17:10:50+00:00",
-      "reportedAt": "2026-12-21T16:03:09.980Z"
+      "attemptAt": "2026-12-21T18:56:05+00:00",
+      "status": "CHARGING",
+      "checkedAt": "2026-12-21T18:56:05+00:00",
+      "reportedAt": "2026-12-21T17:40:59.408Z"
     },
     {
       "id": "ES*ETE*E172",
@@ -48,9 +48,9 @@
         }
       ],
       "inventoryAt": "2026-12-21T12:20:46+00:00",
-      "attemptAt": "2026-12-21T17:10:50+00:00",
+      "attemptAt": "2026-12-21T18:56:05+00:00",
       "status": "AVAILABLE",
-      "checkedAt": "2026-12-21T17:10:50+00:00",
+      "checkedAt": "2026-12-21T18:56:05+00:00",
       "reportedAt": "2026-12-21T15:44:32.348Z"
     }
   ]
