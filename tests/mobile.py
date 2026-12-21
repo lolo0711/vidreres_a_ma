@@ -68,7 +68,7 @@ with sync_playwright() as pw:
     assert 'vidreres-v078' in page.evaluate('caches.keys()')
     App.legacy = False
     page.evaluate('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
-    page.wait_for_function("caches.keys().then(a=>a.includes('vidreres-v07810')&&!a.includes('vidreres-v078'))")
+    page.wait_for_function("caches.keys().then(a=>a.includes('vidreres-v079')&&!a.includes('vidreres-v078'))")
     assert page.evaluate('validJobData65(jobsData65)&&valid63(data63)')
     assert page.evaluate("""() => {
         const team=all63().find(x=>x.id==='juvenil-f')
@@ -139,7 +139,7 @@ with sync_playwright() as pw:
     assert page.locator('#routeitems').inner_text().strip()
     page.evaluate("go('history')")
     page.wait_for_function("document.querySelector('main img')?.naturalWidth>0")
-    assert page.evaluate("VERSION==='0.78.1' && !document.getElementById('releaseNotice')")
+    assert page.evaluate("VERSION==='0.79' && !document.getElementById('releaseNotice')")
     page.evaluate("()=>{prefs.lang='es';save()}")
     page.unroute_all()
     context.set_offline(True)

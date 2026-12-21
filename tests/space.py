@@ -1,0 +1,28 @@
+from playwright.sync_api import sync_playwright
+import shutil
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=shutil.which("chromium"))
+ p=b.new_page(viewport=dict(width=360,height=800))
+ p.set_default_timeout(4000)
+ p.on('pageerror',lambda e: print(e))
+ p.goto('http://127.0.0.1:18779/')
+ p.evaluate("()=>{prefs.lang='es';save()}")
+ p.locator('.club79').click()
+ p.locator('#space79 input[name=alias]').fill('Prueba')
+ p.locator('#space79 form button').click()
+ p.locator('#space79 button[data-id=profile]').click()
+ p.locator('#space79 summary').click()
+ p.locator('#space79 input[name=code]').fill('only-for-local-tests')
+ p.locator('#space79 form[data-act=activate] button').click()
+ p.locator('#space79 button[data-id=admin]').wait_for()
+ p.locator('#space79 button[data-id=shop]').click()
+ p.locator('#space79 summary').click()
+ p.locator('#space79 input[name=title]').fill('Ejemplo local')
+ p.locator('#space79 textarea').fill('<b>Texto de prueba</b>')
+ p.locator('#space79 form button').click()
+ p.locator('#space79 article').wait_for()
+ assert p.locator('#space79 article b').count()==0
+ assert p.evaluate("document.querySelector('#space79').scrollWidth<=document.querySelector('#space79').clientWidth")
+ p.screenshot(path='/tmp/space.png')
+ print('Community profile, activation, shop, plain text and layout OK')
+ b.close()

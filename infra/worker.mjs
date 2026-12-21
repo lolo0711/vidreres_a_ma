@@ -1,0 +1,16 @@
+export default {
+ async fetch(request,env){
+  const path=new URL(request.url).pathname
+  if(path==='/api/community'){
+   try{return await api(request,env.DB,activation)}
+   catch{return fail(503)}
+  }
+  const key=path==='/'?'index.html':path.slice(1)
+  if(!Object.hasOwn(files,key))return new Response('404',{status:404})
+  const [type,payload]=files[key]
+  return new Response(Uint8Array.from(atob(payload),c=>c.charCodeAt(0)),{headers:{
+   'Content-Type':type,'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff',
+   'Referrer-Policy':'no-referrer'
+  }})
+ }
+}
