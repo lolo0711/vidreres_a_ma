@@ -1,4 +1,9 @@
 const contacts79={
+ "Garatge Aluart":{"phone":"972850208","category":"garage,repair","address":"Sils, 8","email":"info@garatgealuart.com","web":"https://garatgealuart.com/es/"},
+ "Tallers Artau":{"phone":"972850323","category":"garage,repair","address":"Pla de la Font","email":"tallersartau@gmail.com",
+  "hours":["08–13 · 15–19","08–13 · 15–19","08–13 · 15–19","08–13 · 15–19","08–13 · 15–17","Tancat","Tancat"],
+  "source":"https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/tallersartau",
+  "web":"https://www.moeve.es/es/cerca-de-ti/talleres-moeve-pro/girona/vidreres-tallers-artau-sl"},
   "Òptica Milent": {
     "hours": [
       "9:30-13:30 | 16-20h",
@@ -627,6 +632,10 @@ function contact79(name,address,phone,restaurantIndex){
  const hours=c.hours?.map((h,i)=>`<div><b>${day[i]}</b> ${esc(prefs.lang==='es'?h.replace('Tancat','Cerrado').replace('Cita prèvia','Cita previa').replace('Hores concertades','Horas concertadas').replace('grups','grupos'):h)}</div>`).join('')
  return `<div class="contact79">
  ${name==='Casino La Unió'?photo35(5):''}
+ ${phone==='972191867'?`<details><summary>${t('Carta i vals regal','Carta y vales regalo')}</summary>
+ <p>${t('Val de migdia, de dilluns a divendres','Vale de mediodía, de lunes a viernes')} · 16,50 € / 1</p>
+ <p>${t('Val de menú d’arròs per a dos, sense begudes','Vale de menú de arroz para dos, sin bebidas')} · 64 € / 2</p>
+ ${external('https://themain.cat/regala/',t('Confirma els preus dels vals','Confirma los precios de los vales'))} · ${external('https://themain.cat/menu-cartes/','Carta')}</details>`:''}
  ${hours?`<details><summary>${t('Horari habitual','Horario habitual')}</summary>${hours}<small>${t('Confirma els festius','Confirma los festivos')}</small></details>`:''}
  ${!call?`<small>${t('Telèfon sense confirmar','Teléfono sin confirmar')}</small>`:''}
  <div class="links79">${call}

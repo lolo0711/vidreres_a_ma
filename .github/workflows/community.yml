@@ -43,6 +43,7 @@ jobs:
         run: |
           node tests/rules791.mjs
           ACTIVATION_HASH=$(printf only-for-local-tests | sha256sum | cut -d' ' -f1) python infra/build.py /tmp/local79
+          node tests/charge791.mjs
           node tests/community.mjs --serve &
           pid=$!
           trap 'kill "$pid"' EXIT

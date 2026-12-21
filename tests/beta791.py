@@ -15,7 +15,7 @@ with sync_playwright() as pw:
   p.set_default_timeout(6000)
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.route("**/*",lambda r:r.continue_() if r.request.url.startswith(URL) else r.abort())
-  p.goto(URL)
+  p.goto(URL,wait_until='domcontentloaded',timeout=20000)
   p.evaluate("()=>{prefs.lang='es';prefs.zone='La Goba';save()}")
   return p
  p=session('ana',320)
@@ -54,7 +54,7 @@ with sync_playwright() as pw:
    i=s['fixed'].index(0)
    cell(i)
    p.locator('.digits791 button').nth(s['solution'][i]).click()
-   p.reload();go('daily');click('.game2')
+   p.reload(wait_until='domcontentloaded',timeout=20000);go('daily');click('.game2')
    assert stored(2)['cells'][i]==s['solution'][i]
    for j,v in enumerate(s['fixed']):
     if not v and j!=i:
@@ -92,7 +92,7 @@ with sync_playwright() as pw:
  p.locator('#space79 input[name=alias]').fill('Ana')
  click('#space79 form button')
  p.locator('#space79 button[data-id=profile]').wait_for()
- p.reload()
+ p.reload(wait_until='domcontentloaded',timeout=20000)
  def api(page,data=None):return page.evaluate('d=>request79(d)',data)
  assert api(p)['me']['alias']=='Ana'
  api(p,dict(action='profile',alias='Anna',zone='La Goba',alerts=True))
