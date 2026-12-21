@@ -7,11 +7,11 @@ permissions: {}
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 8
     steps:
       - name: Comprobar inventario abierto complementario de MITECO
         run: |
-          curl -fsS --max-time 120 -H "Content-Type: application/json" -d '{"model":null,"soloConsolidado":true}' -o /tmp/ripree.csv https://energia.serviciosmin.gob.es/Ripree/ExportarInstalaciones/GenerarExcel
+          curl -fsS --connect-timeout 35 --max-time 410 -A "VidreresAMa (https://github.com/lolo0711/vidreres_a_ma)" -w "::notice::RIPREE HTTP %{http_code} bytes %{size_download}\n" -H "Content-Type: application/json" -d '{"model":null,"soloConsolidado":true}' -o /tmp/ripree.csv https://energia.serviciosmin.gob.es/Ripree/ExportarInstalaciones/GenerarExcel
           python - <<'PY'
           import csv
           raw=open('/tmp/ripree.csv','rb').read()
