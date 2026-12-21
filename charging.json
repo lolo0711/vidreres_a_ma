@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "queriedAt": "2026-12-21T12:18:52+00:00",
+  "cursor": {
+    "seeded": true,
+    "locations": 2,
+    "connectors/tariffs": 2
+  },
+  "points": []
+}
