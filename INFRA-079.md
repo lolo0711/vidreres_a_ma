@@ -33,3 +33,9 @@ La revisión de la beta cubre las fichas de shops52, restData53 y farmacias. dir
 La imagen de Casino La Unió (2012, Karsten Ratzke, CC0) ilustra el edificio en esa fecha. Los créditos están en media/credits.json. No se deben importar fotos de establecimientos por el mero hecho de estar publicadas.
 
 El sistema operativo decide escala, fondo y duración de su pantalla nativa según el dispositivo y el manifiesto. El icono maskable tiene margen de seguridad. La pantalla HTML se retira al primer render, sin espera mínima. Con la caché caliente puede ser imperceptible. Para las capturas, tests/directory.py pausa la descarga de un script solo en el navegador de prueba. Ejecutar python tests/directory.py desde la raíz con Chromium y Playwright.
+
+## Uso desde GitHub Pages
+
+Pages muestra el tablón local y ofrece un enlace al sitio privado con ?espai=1. Abrir ese enlace requiere autorización de Sites. El sitio privado abre el espacio vecinal y devuelve al usuario a la portada pública al cerrar el diálogo. No se transfieren credenciales ni preferencias entre orígenes. El servicio sigue siendo de acceso restringido. Ejecutar python tests/pages79.py para simular la navegación con dos orígenes locales.
+
+Para revertir la publicación, revertir el commit de fusión de la 0.79 con git revert -m 1 en una rama desde main y revisar la diferencia frente a backup-0.78.1-3bef93f. Mantener los JSON recientes y comprobar la caché de la PWA. El despliegue de Pages no borra D1.

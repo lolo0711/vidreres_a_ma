@@ -14,8 +14,17 @@ function badge79(){
  const badge=document.querySelector('#badge79')
  if(badge)badge.textContent=state79.notices?.filter(n=>!n.seen).length||''
 }
+const pages79=location.hostname==='lolo0711.github.io'
+const fromPages79=!pages79&&new URLSearchParams(location.search).get('espai')==='1'
 async function open79(){
  if(!panel79.open)panel79.showModal()
+ if(pages79){
+  panel79.innerHTML=`<div class="top79"><strong>${tr79('Espai veïnal','Espacio vecinal')}</strong><button data-act="close">✕ ${tr79('Tanca','Cerrar')}</button></div>
+  <p>${tr79('En proves amb accés privat. Cal iniciar sessió amb un compte autoritzat.','En pruebas con acceso privado. Inicia sesión con una cuenta autorizada.')}</p>
+  <a class="club79" href="https://vidreres-a-ma-beta-078.singledeck32.chatgpt.site/?espai=1" rel="noreferrer">${tr79('Entra a l’espai privat','Entrar al espacio privado')} →</a>
+  <button data-act="local">${tr79('Tauler local','Tablón local')}</button>`
+  return
+ }
  panel79.innerHTML='<p role="status">…</p>'
  try{
   state79=await request79()
@@ -96,6 +105,7 @@ panel79.onclick=event=>{
  const target=event.target.closest('button[data-act]')
  if(!target)return
  const {act,id}=target.dataset
+ if(act==='local'){panel79.close();go('community');return}
  if(act==='close')return panel79.close()
  if(act==='refresh')return open79()
  if(act==='tab'){tab79=id;return draw79()}
@@ -109,3 +119,8 @@ async function poll79(){
 }
 poll79()
 setInterval(poll79,60000)
+
+if(fromPages79){
+ panel79.addEventListener('close',()=>location.replace('https://lolo0711.github.io/vidreres_a_ma/'),{once:true})
+ open79()
+}
