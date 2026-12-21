@@ -50,14 +50,14 @@ function draw79(){
  else if(tab79==='profile'){
   html+=`<h2>${me?labels.profile:t('Crea el teu perfil','Crea tu perfil')}</h2>
   <p>${t('Àlies i zona visibles per als membres. No publiquis dades privades.','Alias y zona visibles para los miembros. Evita publicar datos privados.')}</p>
-  <form data-act="profile"><label>Alias<input name="alias" maxlength="40" required value="${e(me?.alias||'')}"></label>
-  <label>Zona<select name="zone"><option value="">—</option>${zones.slice(1).map(z=>`<option ${me?.zone===z?'selected':''}>${e(z)}</option>`).join('')}</select></label>
-  <label><input name="alerts" type="checkbox" ${me?.alerts===0?'':'checked'}> ${t('Avisos dins de l’aplicació','Avisos dentro de la aplicación')}</label>
+  <form data-act="profile"><label>${t("Àlies","Alias")}<input name="alias" maxlength="40" required value="${e(me?.alias||'')}"></label>
+  <label>Zona<select name="zone"><option value="">—</option>${zones.slice(1).map(z=>`<option ${(me?.zone??prefs.zone)===z?'selected':''}>${e(z)}</option>`).join('')}</select></label>
+  <label class="switch791"><input role="switch" name="alerts" type="checkbox" ${me?.alerts===0?'':'checked'}> ${t('Avisos dins de l’aplicació','Avisos dentro de la aplicación')}</label>
   <button class="primary">${t('Desa el perfil','Guardar perfil')}</button></form>`
   if(me&&!me.admin)html+=`<details><summary>${t('Administració','Administración')}</summary><form data-act="activate"><label>${t('Codi únic','Código único')}<input type="password" autocomplete="off" name="code" required></label><button>Activar</button></form></details>${erase}`
  }else{
   const card=(p,admin=false)=>`<article><small>${e(p.alias)} · ${e(p.zone||labels[p.kind])} · ${date(p.created)}</small>
-   <h3>${e(p.title)}</h3><p style="white-space:pre-wrap">${e(p.body)}</p>
+   <h3>${p.parent?'↳ ':''}${e(p.title)}</h3><p style="white-space:pre-wrap">${e(p.body)}</p>
    ${admin?(p.flags?'⚑ '+p.flags:'')+button('approve',t('Aprova','Aprobar'),p.id)+button('hide',t('Amaga','Ocultar'),p.id):
     (p.state==='pending'?t('En revisió','En revisión'):p.state==='hidden'?t('Ocult','Oculto'):'')+
     (p.mine?button('delete',t('Elimina','Eliminar'),p.id):button('report',t('Denuncia','Denunciar'),p.id))+
@@ -74,8 +74,10 @@ function draw79(){
     <form data-act="create"><label>${tab79==='shop'?t('Nom comercial','Nombre comercial'):t('Títol','Título')}<input name="title" maxlength="90" required></label>
     <label>${tab79==='shop'?t('Adreça, horari i contacte públic','Dirección, horario y contacto público'):t('Missatge','Mensaje')}<textarea name="body" rows="5" maxlength="1000" required></textarea></label>
     <button class="primary">${me.admin?'Publicar':t('Envia a revisió','Enviar a revisión')}</button></form></details>`
-   const entries=posts.filter(p=>p.kind===tab79)
-   html+=button('refresh','↻ '+t('Actualitza','Actualizar'))+(entries.map(p=>card(p)).join('')||'<p>'+t('Encara no hi ha publicacions.','Todavía no hay publicaciones.')+'</p>')
+   const entries=posts.filter(p=>p.kind===tab79&&!p.parent)
+   const thread=p=>card(p)+(p.state==='live'?`<div class="replies791">${posts.filter(x=>x.parent===p.id).reverse().map(x=>card(x)).join('')}
+    <details><summary>${t('Comenta','Comentar')}</summary><form data-act="create" data-parent="${p.id}"><label>${t('Comentari','Comentario')}<textarea name="body" maxlength="500" required></textarea></label><button>${t('Envia','Enviar')}</button></form></details></div>`:'')
+   html+=button('refresh','↻ '+t('Actualitza','Actualizar'))+(entries.map(thread).join('')||'<p>'+t('Encara no hi ha publicacions.','Todavía no hay publicaciones.')+'</p>')
   }
  }
  panel79.innerHTML=html
@@ -86,6 +88,7 @@ async function send79(data){
  loading79=true
  try{
   await request79(data)
+  if(data.action==='erase')save63('sync791',false)
   if(data.action==='profile')tab79='neighbor'
   if(data.action==='activate')tab79='admin'
   await open79()
@@ -99,7 +102,7 @@ async function send79(data){
 panel79.onsubmit=event=>{
  event.preventDefault()
  const form=event.target
- send79({...Object.fromEntries(new FormData(form)),kind:tab79,action:form.dataset.act})
+ send79({...Object.fromEntries(new FormData(form)),kind:tab79,parent:Number(form.dataset.parent)||null,action:form.dataset.act})
 }
 panel79.onclick=event=>{
  const target=event.target.closest('button[data-act]')
@@ -115,7 +118,7 @@ panel79.onclick=event=>{
 }
 async function poll79(){
  if(document.hidden||panel79.open||!location.host.endsWith('.chatgpt.site'))return
- try{state79=await request79();badge79()}catch{}
+ try{const r=await fetch('./api/community?badge=1',{cache:'no-store'});if(r.ok){const data=await r.json();const badge=document.querySelector('#badge79');if(badge)badge.textContent=data.unread||''}}catch{}
 }
 poll79()
 setInterval(poll79,60000)

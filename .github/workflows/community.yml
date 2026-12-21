@@ -21,3 +21,31 @@ jobs:
           python infra/build.py /tmp/worker79
           node --check /tmp/worker79/server/index.js
           python -B -m unittest
+  mobile:
+    container: mcr.microsoft.com/playwright/python:v1.56.0-noble
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: |
+          python -m pip install --break-system-packages playwright==1.56.0
+      - env:
+          ENGINE: ${{ matrix.browser }}
+        run: |
+          node tests/rules791.mjs
+          ACTIVATION_HASH=$(printf only-for-local-tests | sha256sum | cut -d' ' -f1) python infra/build.py /tmp/local79
+          node tests/charge791.mjs
+          node tests/community.mjs --serve &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          sleep 1
+          python tests/beta791.py

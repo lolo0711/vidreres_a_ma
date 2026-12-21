@@ -1,3 +1,9 @@
+# Vidreres a mà 0.79.1
+
+GitHub Pages sirve la PWA desde main. El espacio vecinal y las clasificaciones sincronizadas requieren una sesión autorizada en el Worker privado. Los juegos individuales funcionan también desde Pages. Ver [cambios](CHANGELOG.md) y [arquitectura](INFRA-079.md).
+
+## Historial anterior
+
 # Vidreres a mà 0.9
 PWA independiente. Subir archivos a la raíz de main. Conserva vidPrefs y vidPosts.
 Agenda inicial verificada el 18/12/2026, no exhaustiva. Directorio de servicios: información municipal y boletín de noviembre de 2026. Horarios sujetos a cambios. Categorías comerciales sin fichas verificadas muestran el enlace al directorio. Widget nativo, guardias completas y buzón compartido pendientes. RSS opcional: el workflow requiere configuración y no garantiza publicación automática en Pages.
