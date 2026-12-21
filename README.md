@@ -158,3 +158,6 @@ Catálogo común de accesos, iconos y colores claro/oscuro; deduplicación elect
 
 ## Beta 0.71
 Tema neutro amarillo/negro, aviso directo de actualización y comprobación periódica. No elimina almacenamiento local. Resultados deportivos: automatización de fuentes pendiente.
+
+## Beta 0.72
+Paleta dorada suave, selección discreta, iconos temáticos y colores de arranque del manifiesto renovados. Conserva almacenamiento local y datos. Android puede mantener la pantalla de arranque instalada hasta actualizar su WebAPK; no borrar datos.
