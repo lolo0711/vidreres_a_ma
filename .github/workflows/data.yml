@@ -2,7 +2,7 @@ name: Datos de Vidreres
 on:
   workflow_dispatch:
   push:
-    branches: [desarrollo-0.78]
+    branches: [main]
   schedule:
     - cron: '17 5,15 * * *'
 permissions:
@@ -17,16 +17,16 @@ jobs:
       - run: python -B -m unittest && node --check sw.js
   update:
     needs: verify
-    if: github.ref == 'refs/heads/desarrollo-0.78' || github.event_name == 'schedule'
+    if: github.ref == 'refs/heads/main' || github.event_name == 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
       contents: write
-    concurrency: vidreres-data-development
+    concurrency: vidreres-data-main
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: desarrollo-0.78
+          ref: main
       - if: hashFiles('media/*.webp') == ''
         run: sudo apt-get update -qq && sudo apt-get install -y imagemagick
       - run: python -B media/prepare.py
@@ -44,6 +44,6 @@ jobs:
           git add media/
           if test -f forecast.json; then git add forecast.json; fi
           git diff --cached --quiet && exit 0
-          git commit -m "Actualiza datos de desarrollo"
-          git pull --rebase origin desarrollo-0.78
-          git push origin HEAD:refs/heads/desarrollo-0.78
+          git commit -m "Actualiza datos municipales y previsión"
+          git pull --rebase origin main
+          git push origin HEAD:refs/heads/main

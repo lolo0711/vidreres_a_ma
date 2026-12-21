@@ -2,22 +2,22 @@ name: REVE · Vidreres
 on:
   workflow_dispatch:
   push:
-    branches: [desarrollo-0.78]
+    branches: [main]
     paths: ['.github/workflows/reve.yml', 'update_reve.py']
   schedule:
     - cron: '8,23,38,53 * * * *'
 permissions:
   contents: write
-concurrency: reve-vidreres-beta
+concurrency: reve-vidreres-main
 jobs:
   collect:
-    if: github.ref == 'refs/heads/desarrollo-0.78' || github.event_name == 'schedule'
+    if: github.ref == 'refs/heads/main' || github.event_name == 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: desarrollo-0.78
+          ref: main
           persist-credentials: false
       - run: python -I update_reve.py
         env:
@@ -33,5 +33,5 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Actualiza inventario y estados de REVE"
           gh auth setup-git
-          git pull --rebase origin desarrollo-0.78
-          git push origin HEAD:refs/heads/desarrollo-0.78
+          git pull --rebase origin main
+          git push origin HEAD:refs/heads/main

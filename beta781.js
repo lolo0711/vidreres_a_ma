@@ -89,11 +89,11 @@ function zoneNews781(z){
  return [...feedItems('news'),...feedItems('agenda')].filter(x=>norm(x.title+' '+(x.place||'')).includes(term)).slice(0,4).map(agenda781).join('')
 }
 
-// Only the private beta may read data published by the development workflow.
+// Read the validated main snapshot even when Pages skips bot commits.
 async function snapshot781(file,options,validator){
- if(location.hostname==='vidreres-a-ma-beta-078.singledeck32.chatgpt.site'){
+ if(['lolo0711.github.io','vidreres-a-ma-beta-078.singledeck32.chatgpt.site'].includes(location.hostname)){
   try{
-   const response=await fetch('https://raw.githubusercontent.com/lolo0711/vidreres_a_ma/desarrollo-0.78/'+file.slice(2),{
+   const response=await fetch('https://raw.githubusercontent.com/lolo0711/vidreres_a_ma/main/'+file.slice(2),{
     ...options,credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4500)})
    if(response.ok&&validator(await response.clone().json()))return response
   }catch{}
