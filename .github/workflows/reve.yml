@@ -9,36 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - name: Validar acceso al inventario oficial
-        env:
-          REVE_API_KEY: ${{ secrets.REVE_API_KEY }}
-        shell: python
+      - name: Leer especificación publicada por REVE
         run: |
-          import os, http.client, json
-          key = os.environ.get("REVE_API_KEY")
-          if not key:
-              raise SystemExit("::error::REVE_API_KEY no está disponible")
-          try:
-              connection = http.client.HTTPSConnection("www.mapareve.es",timeout=30)
-              connection.request("GET","/api/external/v1/locations?limit=1&page=1",headers={"x-api-key":key,"Accept":"application/json"})
-              r = connection.getresponse()
-              print(f"::notice::REVE HTTP {r.status}")
-              if r.status != 200: raise SystemExit(1)
-              def shape(o,depth=0):
-                  if depth>7:return None
-                  if isinstance(o,list):return [shape(o[0],depth+1)] if o else []
-                  if isinstance(o,dict):return {k:shape(v,depth+1) for k,v in o.items() if k.isidentifier() and len(k)<45}
-                  return type(o).__name__
-              schema=json.dumps(shape(json.loads(r.read(3000000))))
-              if key not in schema:print("::notice::Campos "+schema[:2800])
-          except Exception as exc:
-              raise SystemExit("::error::"+type(exc).__name__)
-      - name: Enlace público de documentación
-        if: always()
-        run: |
-          google-chrome --headless --disable-gpu --virtual-time-budget=12000 --dump-dom https://www.mapareve.es/api-contacto > /tmp/contact.html 2>/dev/null
+          google-chrome --headless --disable-gpu --virtual-time-budget=15000 --dump-dom https://www.mapareve.es/docs/api/external/v1 > /tmp/docs.html 2>/dev/null
           python - <<'PY'
-          import re
-          s=open('/tmp/contact.html').read()
-          print("::notice::Documentación "+str([link for link in re.findall('href="([^"]+)"',s) if any(k in link.lower() for k in ('api','doc','pdf','swagger'))])[:1100])
+          import re,html
+          doc=open('/tmp/docs.html').read()
+          links=re.findall('href="([^"]+)"',doc)
+          print("::notice::Enlaces "+str([x for x in links if len(x)<140 and not x.startswith('#')])[:800])
+          text=' '.join(html.unescape(re.sub('<[^>]+>', ' ',re.sub(r'<(script|style).*?</\1>', '',doc,flags=re.S))).split())
+          print('::notice::Guía '+text[:3300])
+          print('::notice::Referencias '+str(re.findall(r'.{0,70}(?:openapi|swagger)\.json.{0,30}',doc))[:400])
           PY
