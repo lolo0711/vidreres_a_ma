@@ -1,0 +1,28 @@
+name: Verificar versión pública
+on:
+  push:
+    branches: [desarrollo-0.78]
+    paths: ['.github/workflows/check-pages.yml']
+permissions: {}
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          set -eu
+          base=https://lolo0711.github.io/vidreres_a_ma
+          for i in {1..10}; do
+            if curl -fsSL "$base/version.json?t=$GITHUB_RUN_ID-$i" | jq -e '.version=="0.78.1"'; then break; fi
+            sleep 12
+          done
+          curl -fsSL "$base/?check=$GITHUB_RUN_ID" > page
+          grep -q "VERSION='0.78.1'" page
+          grep -q "getItem('vidPrefs')" page
+          curl -fsSL "$base/sw.js?check=$GITHUB_RUN_ID" > sw
+          grep -q vidreres-v07810 sw
+          for f in manifest.json beta781.js beta781.css charging781.js version.json; do
+            curl -fsSL "$base/$f?check=$GITHUB_RUN_ID" -o "$f"
+          done
+          jq -e '.version=="0.78.1"' version.json
+          node --check beta781.js && node --check charging781.js
