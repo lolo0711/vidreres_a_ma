@@ -68,7 +68,7 @@ with sync_playwright() as pw:
     assert 'vidreres-v078' in page.evaluate('caches.keys()')
     App.legacy = False
     page.evaluate('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
-    page.wait_for_function("caches.keys().then(a=>a.includes('vidreres-v079')&&!a.includes('vidreres-v078'))")
+    page.wait_for_function("caches.keys().then(a=>a.includes('vidreres-v07901')&&!a.includes('vidreres-v078'))")
     assert page.evaluate('validJobData65(jobsData65)&&valid63(data63)')
     assert page.evaluate("""() => {
         const team=all63().find(x=>x.id==='juvenil-f')

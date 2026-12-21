@@ -1,0 +1,641 @@
+const contacts79={
+  "Òptica Milent": {
+    "hours": [
+      "9:30-13:30 | 16-20h",
+      "9:30-13:30 | 16-20h",
+      "9:30-13:30 | 16-20h",
+      "9:30-13:30 | 16-20h",
+      "9:30-13:30 | 16-20h",
+      "9:30-13:30h",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/opticamilent"
+  },
+  "Achón - Grup Gamma": {
+    "hours": [
+      "08–13 | 14:30–19",
+      "08–13 | 14:30–19",
+      "08–13 | 14:30–19",
+      "08–13 | 14:30–19",
+      "08–13 | 14:30–19",
+      "08–14",
+      "—"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/gammaachon",
+    "phone": "972851413",
+    "via": "https://www.gamma.es/stores/gamma-achon-118/",
+    "email": "comercial@materialesachon.com",
+    "web": "https://www.gamma.es/stores/gamma-achon-118/",
+    "address": "Carrer Grèvol, 5"
+  },
+  "ACTUA Seguretat": {
+    "hours": [
+      "9-13 | 15-20h",
+      "9-13 | 15-20h",
+      "9-13 | 15-20h",
+      "9-13 | 15-20h",
+      "9-13 | 15-20h",
+      "Tancat",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/actuaseguretat",
+    "phone": "681354240",
+    "via": "https://actuagrup.com/",
+    "email": "info@actuagrup.com",
+    "web": "https://actuagrup.com/"
+  },
+  "ALUVIDRERES": {
+    "hours": [
+      "De 7.00 a 15.00hrs",
+      "De 7.00 a 15.00hrs",
+      "De 7.00 a 15.00hrs",
+      "De 7.00 a 15.00hrs",
+      "De 7.00 a 15.00hrs",
+      "Tancat",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/aluvidreres",
+    "phone": "972851207",
+    "via": "https://vidreres.cat/wp-content/uploads/2021/08/Programa_FMVidreres_2021_D.pdf#page=36",
+    "email": "info@aluvidreres.com",
+    "web": "https://www.aluvidreres.com/"
+  },
+  "Angie Perruqueria": {
+    "phone": "696494393",
+    "via": "https://lapeluqueria.com.es/girona/vidreres/angie-peluqueria",
+    "hours": [
+      "Tancat",
+      "9-13h | 15-19h",
+      "9-13h | 15-19h",
+      "9-13h | 15-19h",
+      "9-19h",
+      "9-15h",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/angie-perruqueria"
+  },
+  "Anna Babot": {
+    "phone": "628082561",
+    "via": "https://agenda.cultura.gencat.cat/content/dam/agenda/ca/activitats/2025/02/21/017/annexos/quadriptic_ranxocarnaval_vidreres_2025%20%281%29.pdf#page=1"
+  },
+  "Assessoria Font": {
+    "hours": [
+      "9:30-13.30 | 17-20h",
+      "9:30-13.30 | 17-20h",
+      "9:30-13.30 | 17-20h",
+      "9:30-13.30 | 17-20h",
+      "9:30-13.30 | 17-20h",
+      "Tancat",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/assessoria-font",
+    "phone": "972850409"
+  },
+  "Bar Frankfurt 196": {
+    "phone": "669405135",
+    "via": "https://restaurantelahuertacasabermeja.es/bar-frankfurt-196/"
+  },
+  "Bar-restaurant El Portal": {
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/elportalvidreres"
+  },
+  "Bosco, Estudi Gràfic": {
+    "phone": "627544482",
+    "via": "https://acesvidreres.cat/wp-content/uploads/Guia-Vidreres_final.pdf#page=11",
+    "email": "estudi@bosco.cat"
+  },
+  "Cafè de la Selis": {
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/producte/cafedelaselismenu/22158/Bar-restaurant-Caf---de-la-Selis"
+  },
+  "Carnisseria Batllosera": {
+    "hours": [
+      "8-13:15|16:30-20:15h",
+      "8-13:15|16:30-20:15h",
+      "8-13:15|16:30-20:15h",
+      "8-13:15|16:30-20:15h",
+      "8-13:15|16:30-20:15h",
+      "8-13:15|16:30-20:15h",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/batllosera",
+    "phone": "972850180"
+  },
+  "Carnisseria Can Colls": {
+    "hours": [
+      "8-13h | 16-20h",
+      "8-13h | 16-20h",
+      "8-13h | 16-20h",
+      "8-13h | 16-20h",
+      "8-13h | 16-20h",
+      "8-13h | 16-20h",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/cancolls",
+    "phone": "972850188",
+    "via": "https://acesvidreres.cat/wp-content/uploads/Guia-Vidreres_final.pdf#page=3"
+  },
+  "Carnisseria Ginesta": {
+    "hours": [
+      "16:30-20:00",
+      "8:30-13:00 | 16:30-20:00",
+      "8:30-13:00 | 16:30-20:00",
+      "8:30-13:00 | 16:30-20:00",
+      "8:30-13:15 | 16:30-20:15",
+      "8:30-13:15 | 16:30-20:15",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/ginesta",
+    "phone": "972850064",
+    "email": "ginesta@ginesta.org"
+  },
+  "Carnisseria Xarcuteria Garriga": {
+    "hours": [
+      "Tancat",
+      "8:30-13:15 | 17-20:15h",
+      "8:30-13:15 | 17-20:15h",
+      "8:30-13:15 | 17-20:15h",
+      "8:30-13:15 | 17-20:15h",
+      "8:30-13:15 | 17-20:15h",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/carnisseriagarriga",
+    "phone": "972850104"
+  },
+  "EL REBOST": {
+    "hours": [
+      "De 9h a 13h | 17h a 20h",
+      "De 9h a 13h | 17h a 20h",
+      "De 9h a 13h | 17h a 20h",
+      "De 9h a 13h | 17h a 20h",
+      "De 9h a 13h | 17h a 20h",
+      "De 9h a 13h | 17h a 20h",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/public/negocis/elrebost",
+    "phone": "972875331",
+    "via": "https://acesvidreres.cat/wp-content/uploads/Guia-Vidreres_final.pdf#page=5"
+  },
+  "Fleca Cafeteria Espígol": {
+    "hours": [
+      "7-13.30 h",
+      "Tancat",
+      "7-13.30 h",
+      "7-13.30 h",
+      "7-13.30 h",
+      "7-13.30 h",
+      "7-13 h"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/flecacafeteriaespigol",
+    "phone": "972875745"
+  },
+  "Forn de pa - pastisseria Can Companyó": {
+    "phone": "972850931",
+    "via": "https://www.forncancompanyo.cat/",
+    "email": "forndepacompanyo@gmail.com",
+    "web": "https://www.forncancompanyo.cat/",
+    "address": "Pau Casals, 7",
+    "hours": [
+      "Tancat",
+      "07:45–13:15",
+      "07:45–13:15",
+      "07:45–13:15",
+      "07:45–13:15",
+      "07:45–13:15",
+      "08–14"
+    ]
+  },
+  "Ile natura gourmet": {
+    "phone": "698607848",
+    "via": "https://agenda.cultura.gencat.cat/content/dam/agenda/ca/activitats/2025/02/21/017/annexos/quadriptic_ranxocarnaval_vidreres_2025%20%281%29.pdf#page=1"
+  },
+  "Peixateria La Selva": {
+    "hours": [
+      "Tancat",
+      "9-13 | 18:30-20:30h",
+      "9-13 | 18:30-20:30h",
+      "8:30-13:30h",
+      "9-13 | 18:30-20:30h",
+      "8:30-13:30h",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/peixaterialaselva",
+    "phone": "972851200",
+    "via": "https://acesvidreres.cat/wp-content/uploads/Guia-Vidreres_final.pdf#page=8",
+    "email": "peixaterialaselva@gmail.com"
+  },
+  "Pinsos, granes i adobs Dalemus": {
+    "hours": [
+      "8:00-13:00 | 15:00-20:00",
+      "8:00-13:00 | 15:00-20:00",
+      "8:00-13:00 | 15:00-20:00",
+      "8:00-13:00 | 15:00-20:00",
+      "8:00-13:00 | 15:00-20:00",
+      "8:00-13:00",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/pinsosdalemus",
+    "phone": "972840114",
+    "email": "jordidalemus@gmail.com"
+  },
+  "Decor & Flors": {
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/decorflors",
+    "phone": "872028908",
+    "via": "https://decorandflors.com/",
+    "email": "info@decorandflors.com",
+    "web": "https://decorandflors.com/"
+  },
+  "Ferreteria Furroy": {
+    "hours": [
+      "9 - 13h | 16h - 20h",
+      "9 - 13h | 16h - 20h",
+      "9 - 13h | 16h - 20h",
+      "9 - 13h | 16h - 20h",
+      "9 - 13h | 16h - 20h",
+      "9 - 13h | 16h - 20h",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/ferreteriafurroy",
+    "phone": "972850088"
+  },
+  "Floristeria L'Heura": {
+    "phone": "972850702",
+    "via": "https://acesvidreres.cat/wp-content/uploads/Guia-Vidreres_final.pdf#page=17",
+    "email": "fina@heura.es"
+  },
+  "Joieria Comas": {
+    "hours": [
+      "17-20h",
+      "10-13 | 17-20h",
+      "10-13 | 17-20h",
+      "10-13 | 17-20h",
+      "10-13 | 17-20h",
+      "10-13h",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/joieria-comas",
+    "phone": "972850923",
+    "email": "comasjoieria@hotmail.com"
+  },
+  "Llibreria l'Avanç": {
+    "hours": [
+      "10:00-20:00",
+      "10:00-20:00",
+      "10:00-20:00",
+      "10:00-20:00",
+      "10:00-20:00",
+      "10:00-13:00",
+      "10:00-13:00"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/llibreriaavanc",
+    "phone": "972875319"
+  },
+  "Ysbel Moda": {},
+  "Remigi Forners": {
+    "phone": "672278969",
+    "via": "https://acesvidreres.cat/wp-content/uploads/Guia-Vidreres_final.pdf#page=8",
+    "email": "remigiforners@gmail.com"
+  },
+  "Supermercat Batallé": {
+    "hours": [
+      "8:15-13:15 | 16:30 -20h",
+      "8:15-13:15 | 16:30 -20h",
+      "8:15-13:15 | 16:30 -20h",
+      "8:15-13:15 | 16:30 -20h",
+      "8:15-13:15 | 16:30 -20h",
+      "8:15-13:15 | 16:30 -20h",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/batalle",
+    "phone": "972850011"
+  },
+  "Deccom Comunicació i Publicitat": {
+    "hours": [
+      "Cita prèvia",
+      "Cita prèvia",
+      "Cita prèvia",
+      "Cita prèvia",
+      "Cita prèvia",
+      "Cita prèvia",
+      "Cita prèvia"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/deccom",
+    "phone": "722114667",
+    "via": "https://www.deccom.cat/",
+    "web": "https://www.deccom.cat/"
+  },
+  "El Compàs": {
+    "hours": [
+      "9-13 | 16:30-21h",
+      "9-13 | 16:30-21h",
+      "9-13 | 16:30-21h",
+      "9-13 | 16:30-21h",
+      "9-13 | 16:30-21h",
+      "9-13h",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/elcompasvidreres",
+    "phone": "640318008",
+    "via": "https://firmania.es/vidreres/el-comp%C3%A0s-vidreres-rep%C3%A0s-psicologia-m%C3%BAsica-2274451"
+  },
+  "El Tinglado d'en Manel": {
+    "phone": "670731722",
+    "via": "https://xn--24hespaa-j3a.es/directorio/girona/empresa/el-tinglado-d-en-manel"
+  },
+  "Espai Aire": {
+    "hours": [
+      "A convenir",
+      "A convenir",
+      "A convenir",
+      "A convenir",
+      "A convenir",
+      "A convenir - grups",
+      "A convenir - grups"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/espaiaire-laurapages"
+  },
+  "Estètica Jampil": {
+    "hours": [
+      "Tancat",
+      "9-13 | 15-20h",
+      "9-13 | 15-20h",
+      "9-13 | 15-20h",
+      "9-13 | 15-20h",
+      "9-13 | 15-20h",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/jampil",
+    "phone": "972851033"
+  },
+  "Estudi Pilates Vidreres": {
+    "hours": [
+      "08:00 - 21:00",
+      "08:00 - 21:00",
+      "08:00 - 21:00",
+      "08:00 - 21:00",
+      "08:00 - 21:00",
+      "Tancat",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/estudipilatesvidreres",
+    "phone": "687531568",
+    "via": "https://agenda.cultura.gencat.cat/content/dam/agenda/ca/activitats/2025/02/21/017/annexos/quadriptic_ranxocarnaval_vidreres_2025%20%281%29.pdf#page=1"
+  },
+  "Centre d'Equitació Vidreres": {
+    "hours": [
+      "16-19:30h",
+      "9-20h",
+      "9-20h",
+      "9-20h",
+      "9-20h",
+      "9-20h",
+      "9-13:30h"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/centreequitacio",
+    "phone": "699968395",
+    "via": "https://vidreres.cat/wp-content/uploads/2021/08/Programa_FMVidreres_2021_D.pdf#page=54",
+    "email": "info@equipvidreres.com",
+    "web": "https://www.equipvidreres.com/"
+  },
+  "Centre fisioterapia Vidreres": {
+    "hours": [
+      "Hores concertades",
+      "Hores concertades",
+      "Hores concertades",
+      "Hores concertades",
+      "Hores concertades",
+      "Tancat",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/fisioterapia-vidreres",
+    "phone": "621143077",
+    "email": "lidiacursa@gmail.com"
+  },
+  "Centre Veterinari Vet&Pet": {
+    "hours": [
+      "9:30-13 I 16:30-20:30h",
+      "9:30-13 I 16:30-20:30h",
+      "9:30-13 I 16:30-20:30h",
+      "9:30-13 I 16:30-20:30h",
+      "9:30-13 I 16:30-20:30h",
+      "9:30-13h",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/vetandpet",
+    "phone": "972875377",
+    "via": "https://www.covgi.cat/ca/ciutadania/cercador-centres-veterinaris-homologats/vet-pet/",
+    "address": "Costa Brava, 112 · Local 2"
+  },
+  "Instamat la Selva": {
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/instamatlaselva",
+    "phone": "972850437",
+    "via": "https://acesvidreres.cat/wp-content/uploads/Guia-Vidreres_final.pdf#page=18",
+    "email": "instamatlaselva@gmail.com"
+  },
+  "Fisioteràpia Esther Gil": {
+    "phone": "603602958",
+    "via": "https://vidreres.cat/wp-content/uploads/2022/08/Programa_FMVidreres_2022_compressed.pdf#page=20",
+    "email": "fisioterapiesthergil@gmail.com"
+  },
+  "Ica's Beauty Salon": {
+    "hours": [
+      "10:00-14:30 | 16:00-19:30",
+      "10:00-14:30 | 16:00-19:30",
+      "10:00-14:30 | 16:00-19:30",
+      "10:00-14:30 | 16:00-19:30",
+      "10:00-14:30 | 16:00-19:30",
+      "Tancat",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/icasbeautysalon",
+    "phone": "606743958",
+    "via": "https://agenda.cultura.gencat.cat/content/dam/agenda/ca/activitats/2025/02/21/017/annexos/quadriptic_ranxocarnaval_vidreres_2025%20%281%29.pdf#page=1"
+  },
+  "Kala Perruqueria Animal I Botiga": {
+    "hours": [
+      "9:00-13:30 - 16:30- 20:00",
+      "9:00-13:30 - 16:30- 20:00",
+      "9:00-13:30 - 16:30- 20:00",
+      "9:00-13:30 - 16:30- 20:00",
+      "9:00-13:30 - 16:30- 20:00",
+      "9:30-13:30h",
+      "Tancat"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/kalaperruqueriaanimalbotiga",
+    "phone": "616792637"
+  },
+  "Carpi Pizza Vidreres": {
+    "phone": "872028010",
+    "via": "https://vidreres.cat/wp-content/uploads/2023/02/triptic_ranxo_carnaval_2023_2-1.pdf#page=1",
+    "email": "carpividreres@hotmail.com"
+  },
+  "Hostal Restaurant Can Pou": {
+    "hours": [
+      "Tancat",
+      "13-16 | 20-23h",
+      "13-16 | 20-23h",
+      "13-16 | 20-23h",
+      "13-16 | 20-23h",
+      "13-16 | 20-23h",
+      "13-16h"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/canpou"
+  },
+  "Restaurant Ca la Paqui": {},
+  "The Main Restaurant": {
+    "source": "https://themain.cat/"
+  },
+  "Can Castells by Bandarra": {
+    "source": "https://www.cancastellsbyb.com/"
+  },
+  "SAÒ Restaurant-Gastrobar": {
+    "source": "https://acesvidreres.cat/associat/sao-restaurant-gastrobar/"
+  },
+  "Can Magí": {
+    "source": "https://marcmadrenys.wordpress.com/"
+  },
+  "Can Pou": {
+    "source": "https://www.canpou.net/",
+    "email": "info@canpou.net"
+  },
+  "El Portal": {
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/elportalvidreres",
+    "email": "portalvidreres@gmail.com",
+    "via": "https://vidreres.cat/wp-content/uploads/2021/08/Programa_FMVidreres_2021_D.pdf#page=60"
+  },
+  "Reptes Taverna": {
+    "source": "https://www.tripadvisor.co.uk/Restaurant_Review-g1591111-d27465271-Reviews-Reptes_Taverna-Vidreres_Province_of_Girona_Catalonia.html"
+  },
+  "Mozzafiato cucina italiana": {
+    "source": "https://www.tripadvisor.it/Restaurant_Review-g1591111-d15713107-Reviews-Mozzafiato_Cucina_Italiana-Vidreres_Province_of_Girona_Catalonia.html"
+  },
+  "La Selecta": {
+    "source": "https://www.latorteriamexicana.es/la-selecta-en-vidreres-provincia-de-girona/"
+  },
+  "Casino La Unió": {
+    "source": "https://teatresdecatalunya.cat/teatre/teatre-casino-la-unio/",
+    "web": "https://www.casinolauniovidreres.com/"
+  },
+  "Verquin": {
+    "source": "https://24hcataluna.es/directorio/girona/empresa/verquin"
+  },
+  "Doner Bon Gust": {
+    "source": "https://restaurantelahuertacasabermeja.es/doner-kebab-bon-gust-vidreres/"
+  },
+  "Mozzica": {
+    "source": "https://www.mozzicaitalia.com/",
+    "web": "https://www.mozzicaitalia.com/",
+    "hours": [
+      "—",
+      "—",
+      "—",
+      "19:30–22:30",
+      "19:30–23:30",
+      "19:30–23:30",
+      "19:30–22:30"
+    ]
+  },
+  "Ca la Paqui": {
+    "source": "https://restaurantguru.com/Bar-Ca-La-Paqui-Vidreres"
+  },
+  "Bar Strada": {
+    "source": "https://www.trompokaraokebar.es/bar-strada-en-vidreres-provincia-de-girona/"
+  },
+  "Bar Manolo": {
+    "source": "https://mymenuweb.com/es/restaurants/417371/"
+  },
+  "Els Forasters": {
+    "hours": [
+      "Tancat",
+      "7-21h",
+      "7-21h",
+      "7-21h",
+      "7-22h",
+      "8-22h",
+      "8.30-14.30h"
+    ],
+    "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/els-forasters",
+    "pending": true
+  },
+  "El Tapeo": {
+    "source": "https://tiempodecoccion.net/directory/el-tapeo/"
+  },
+  "Bar-Restaurante La Piscina": {
+    "source": "https://gastrorank.es/es/restaurante/ver/cocina-variada/vidreres-bar-restaurante-la-piscina"
+  },
+  "A. More": {
+    "wa": "677438635",
+    "web": "https://www.farmaciamore-vidreres.com/contacta",
+    "hours": [
+      "09–20:30",
+      "09–20:30",
+      "09–20:30",
+      "09–20:30",
+      "09–20:30",
+      "09–13:30",
+      "Tancat"
+    ]
+  },
+  "M. Àngels Casanovas Isern": {
+    "email": "info@farmaciavidreres.cat",
+    "source": "https://www.cofgi.org/documents/of-de-la-provincia-de-girona-que-busquen-farmaceutics/detall/vidreres-farmacia-a-casanovas/10186"
+  },
+  "Notaria de Vidreres · Jesús Molina Beltrán": {
+    "category": "professional",
+    "phone": "972875958",
+    "address": "Migdia, 17",
+    "email": "jmolina@correonotarial.org",
+    "web": "https://notaries-directory.eu/es/jesus-molina-beltran-214097"
+  },
+  "Can Jan Vives": {
+    "category": "hotel",
+    "phone": "613773745",
+    "wa": "613773745",
+    "address": "Can Jan Vives, Vidreres",
+    "web": "https://canjanvives.com/contact/"
+  },
+  "Infahund · Educació canina": {
+    "category": "professional",
+    "phone": "619960787",
+    "email": "info@infahund.cat",
+    "address": "Veïnat de les Bòries · polígon 23, parcel·la 99",
+    "web": "https://infahund.cat/contacte/"
+  }
+}
+
+function applyDirectory79(){
+ for(const [name,c] of Object.entries(contacts79)){
+  if(c.category)shops52.push([c.category,name,c.address,c.phone])
+ }
+ for(const row of shops52){
+  const c=contacts79[row[1]]
+  if(c?.phone)row[3]=c.phone
+  if(c?.address)row[2]=c.address
+ }
+ for(const row of restData53){
+  const c=contacts79[row[0]]
+  if(c?.web)row[3]=c.web
+  if(c?.pending)row[2]=''
+ }
+}
+function contact79(name,address,phone,restaurantIndex){
+ const r=restaurantIndex===undefined?restData53.find(x=>x[0]===name||(phone&&x[2]===phone)):restData53[restaurantIndex]
+ const c={...contacts79[name],...contacts79[r?.[0]]}
+ const web=c.web||r?.[3]
+ const source=c.via||c.source
+ const external=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
+ const call=phone&&/^\d{9}$/.test(phone)?`<a href="tel:+34${phone}" aria-label="${t('Trucar','Llamar')} · ${esc(name)} · ${phone}">☎ ${phone.match(/.../g).join(' ')}</a>`:''
+ const day=t(['Dl','Dt','Dc','Dj','Dv','Ds','Dg'],['Lu','Ma','Mi','Ju','Vi','Sá','Do'])
+ const hours=c.hours?.map((h,i)=>`<div><b>${day[i]}</b> ${esc(prefs.lang==='es'?h.replace('Tancat','Cerrado').replace('Cita prèvia','Cita previa').replace('Hores concertades','Horas concertadas').replace('grups','grupos'):h)}</div>`).join('')
+ return `<div class="contact79">
+ ${name==='Casino La Unió'?photo35(5):''}
+ ${hours?`<details><summary>${t('Horari habitual','Horario habitual')}</summary>${hours}<small>${t('Confirma els festius','Confirma los festivos')}</small></details>`:''}
+ ${!call?`<small>${t('Telèfon sense confirmar','Teléfono sin confirmar')}</small>`:''}
+ <div class="links79">${call}
+ ${c.wa?external('https://wa.me/34'+c.wa,'WhatsApp'):''}
+ ${address?external(map40(name+' '+address),'Mapa'):''}
+ ${web?external(web,'Web ↗'):''}
+ ${c.email?`<a href="mailto:${esc(c.email)}" title="${esc(c.email)}">${t('Correu','Correo')}</a>`:''}
+ ${restaurantIndex===undefined?'':`<button onclick="reservation53(${restaurantIndex})">${t('Preparar reserva','Preparar reserva')}</button>`}
+ </div>
+ ${source&&source!==web?external(source,t('Font de contacte','Fuente de contacto')+' ↗'):''}
+ </div>`
+}

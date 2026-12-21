@@ -25,3 +25,11 @@ python tests/space.py
 ```
 
 Para Sites ejecutar python infra/build.py con el directorio de salida dist del proyecto privado y la huella privada. Conservar su .openai/hosting.json con d1 igual a DB, copiar también el manifiesto a dist/.openai y mantener drizzle en la raíz y dist. Las migraciones ya aplicadas son inmutables. Verificar el despliegue y las tablas antes de compartir acceso. No usar datos personales reales hasta revisar privacidad, conservación, copias, moderación, controles de abuso y permisos de usuarios externos.
+
+## Directorio y arranque
+
+La revisión de la beta cubre las fichas de shops52, restData53 y farmacias. directory79.js contiene las ampliaciones y las referencias por nombre. Los teléfonos son datos publicados, sin comprobación telefónica. Las fuentes secundarias y guías históricas pueden quedar obsoletas. Los horarios de la Diputación se muestran como habituales, sin deducir apertura en festivos. El guion indica falta de datos. Se ha priorizado el horario propio de GAMMA y Forn Can Companyó. La notaría procede del Directorio Europeo de Notarios. Las únicas acciones de WhatsApp enlazan a los números publicados específicamente por Farmàcia More y Can Jan Vives. Las propuestas comunitarias no se mezclan automáticamente con estas fichas.
+
+La imagen de Casino La Unió (2012, Karsten Ratzke, CC0) ilustra el edificio en esa fecha. Los créditos están en media/credits.json. No se deben importar fotos de establecimientos por el mero hecho de estar publicadas.
+
+El sistema operativo decide escala, fondo y duración de su pantalla nativa según el dispositivo y el manifiesto. El icono maskable tiene margen de seguridad. La pantalla HTML se retira al primer render, sin espera mínima. Con la caché caliente puede ser imperceptible. Para las capturas, tests/directory.py pausa la descarga de un script solo en el navegador de prueba. Ejecutar python tests/directory.py desde la raíz con Chromium y Playwright.

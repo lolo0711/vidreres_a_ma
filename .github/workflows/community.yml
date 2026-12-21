@@ -16,6 +16,7 @@ jobs:
           node-version: 24
       - run: |
           node --check community79.js
+          node --check directory79.js
           node tests/community.mjs
           python infra/build.py /tmp/worker79
           node --check /tmp/worker79/server/index.js
