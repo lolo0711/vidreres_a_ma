@@ -11,13 +11,13 @@ permissions:
 concurrency: reve-vidreres-main
 jobs:
   collect:
-    if: github.ref == 'refs/heads/main' || github.event_name == 'schedule'
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/desarrollo-0.79')
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           persist-credentials: false
       - run: python -I update_reve.py
         env:
@@ -33,5 +33,5 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Actualiza inventario y estados de REVE"
           gh auth setup-git
-          git pull --rebase origin main
-          git push origin HEAD:refs/heads/main
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
