@@ -155,3 +155,6 @@ Estilos de navegación, accesos y eventos.
 ## 0.69
 Catálogo común de accesos, iconos y colores claro/oscuro; deduplicación electoral y cuadrícula adaptable.
 0.70: tema amarillo/negro, iconos, gráfica solar y estado de consulta deportiva. No incluye capturador federativo automático; sports.json sigue siendo la fuente publicada. Pantalla de arranque nativa depende del navegador y reinstalación PWA.
+
+## Beta 0.71
+Tema neutro amarillo/negro, aviso directo de actualización y comprobación periódica. No elimina almacenamiento local. Resultados deportivos: automatización de fuentes pendiente.
