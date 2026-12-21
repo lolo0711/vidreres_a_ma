@@ -1,0 +1,23 @@
+name: Preparar fotografía autorizada de Vidreres
+on:
+  push:
+    branches: [desarrollo-0.79]
+    paths: ['media/credits.json']
+permissions:
+  contents: write
+jobs:
+  photo:
+    if: github.ref == 'refs/heads/desarrollo-0.79'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          command -v convert || (sudo apt-get update -qq && sudo apt-get install -y imagemagick)
+          python -B media/prepare.py
+          test -s media/casino.webp
+          git add media/casino.webp
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Optimiza el Casino La Unió de Karsten Ratzke (CC0)"
+          git push origin HEAD:refs/heads/desarrollo-0.79
