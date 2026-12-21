@@ -28,5 +28,5 @@ jobs:
           jq -e '.version=="0.79.1"' version.json
           node --check directory79.js && node --check community79.js
           grep -q 'jocs=1' games791.js
-          grep -q 'rules791.js' sw
+          grep -q 'rules791.js' sw.js
           node --check games791.js && node --check rules791.js
