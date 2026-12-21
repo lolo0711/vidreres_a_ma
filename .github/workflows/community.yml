@@ -1,0 +1,23 @@
+name: Pruebas de comunidad
+on:
+  push:
+    branches: [desarrollo-0.79]
+permissions:
+  contents: read
+jobs:
+  community:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: |
+          node --check community79.js
+          node --check directory79.js
+          node tests/community.mjs
+          python infra/build.py /tmp/worker79
+          node --check /tmp/worker79/server/index.js
+          python -B -m unittest

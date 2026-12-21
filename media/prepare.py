@@ -1,4 +1,4 @@
-"""Generate local WebP copies of the five reviewed Commons files, without EXIF."""
+"""Generate local WebP copies of the reviewed Commons files, without EXIF."""
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import quote

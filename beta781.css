@@ -128,3 +128,33 @@ body #main #evMap781 img{position:absolute;width:256px!important;height:256px;ma
 body #main #evMap781 button{position:absolute;transform:translate(-50%,-50%);padding:0!important;width:38px!important;height:38px!important;min-height:0!important;background:#f7d167!important;color:#221e17!important;border:2px solid #514219!important;border-radius:50%!important;font-weight:bold}
 body #main #evMap781 a{position:absolute;bottom:0;right:0;font-size:12px;background:white;color:#183753;display:inline;padding:3px;width:auto;min-height:0}
 #evMap781 small{position:absolute;z-index:1;background:var(--paper781);padding:4px;top:0}
+
+.club79 {display:flex;align-items:center;justify-content:center;gap:.45em;width:100%;margin:10px 0;background:var(--fog781);border:1px solid var(--line781);font-weight:650}
+#space79 {box-sizing:border-box;width:min(94vw,560px);max-height:88dvh;overflow-y:auto;overflow-wrap:anywhere;border:1px solid var(--line781);border-radius:20px;padding:0 16px 16px;color:inherit;background:var(--paper781);font:inherit}
+#space79::backdrop {background:#17150988}
+#space79 .top79,#space79 .tabs79 {display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+#space79 .top79 {position:sticky;top:0;padding:10px 0;background:var(--paper781);border-bottom:1px solid var(--line781)}
+#space79 article {border-top:1px solid var(--line781);padding:12px 0}
+#space79 button {width:auto;min-height:44px;padding:8px 11px;margin:2px;font:inherit}
+#space79 [aria-pressed=true] {background:#f6d875;color:#30260f}
+#space79 label,#space79 summary {display:block;margin:12px 0;cursor:pointer}
+#space79 summary {font-weight:bold;padding:10px 0}
+#space79 input:not([type=checkbox]),#space79 select,#space79 textarea {display:block;width:100%;font:inherit;margin:5px 0;padding:10px;border-radius:10px;box-sizing:border-box;color:inherit;background:var(--fog781);border:1px solid var(--line781)}
+
+#shopresults .shopcard53,#restresults53 .restcard53{padding:13px 15px;border-radius:16px;background:var(--paper781);border:1px solid var(--line781);overflow-wrap:anywhere}
+#main .contact79{margin-top:6px;font-size:.92em}
+.contact79 .links79{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}
+#main .contact79 .links79 :is(a,button){min-height:44px;display:inline-flex;align-items:center;width:auto;margin:0;padding:7px 11px;font:inherit;font-weight:600;background:var(--fog781);border:0;border-radius:12px;color:inherit;text-decoration:none}
+#main .contact79 .links79 a[href^="tel"]{background:var(--cool781);font-variant-numeric:tabular-nums}
+#main .contact79 .links79 a[href*="wa.me"]{background:var(--leaf781)}
+#main .contact79>a{font-size:.88em;color:inherit;text-decoration:underline}
+#main .contact79 summary{cursor:pointer;padding:7px 0}
+#main .contact79 details b{display:inline-block;min-width:2.4em}
+#main .contact79 details div{margin:4px 0;font-variant-numeric:tabular-nums}
+body.simple #main .contact79 .links79 :is(a,button){min-height:58px;font-size:1.15em}
+body #main #content .shopcard53 :is(h3,small:first-of-type){margin-right:48px!important}
+body #main #content .shopcard53>small{display:inline-block;max-width:calc(100% - 85px);vertical-align:middle}
+body #main #content .shopcard53 .contact79 small{margin-right:0!important}
+.contact79 .photo35{margin:8px 0}
+.contact79 .photo35 img{width:100%;height:auto;max-height:200px;object-fit:contain;border-radius:12px}
+.contact79 .photo35 figcaption{font-size:.82em;line-height:1.45}
