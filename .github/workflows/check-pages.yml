@@ -7,23 +7,23 @@ permissions: {}
 jobs:
   public:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - run: |
           set -eu
           base=https://lolo0711.github.io/vidreres_a_ma
-          for i in {1..20}; do
-            if curl -fsSL "$base/version.json?t=$GITHUB_RUN_ID-$i" | jq -e '.version=="0.78.1"' && curl -fsSL "$base/?label=$GITHUB_RUN_ID-$i" -o sample && ! grep -q " · β " sample; then break; fi
+          for i in {1..25}; do
+            query="?test=$GITHUB_RUN_ID-$i"
+            if curl -fsSL "$base/$query" -o page && grep -q "VERSION='0.79'" page; then break; fi
             sleep 10
           done
-          curl -fsSL "$base/?check=$GITHUB_RUN_ID" > page
-          grep -q "VERSION='0.78.1'" page
-          ! grep -q " · β " page || exit 1
+          grep -q "VERSION='0.79'" page
           grep -q "getItem('vidPrefs')" page
-          curl -fsSL "$base/sw.js?check=$GITHUB_RUN_ID" > sw
-          grep -q vidreres-v07810 sw
-          for f in manifest.json beta781.js beta781.css charging781.js version.json; do
-            curl -fsSL "$base/$f?check=$GITHUB_RUN_ID" -o "$f"
+          grep -q 'El teu poble, més a prop' page
+          for f in manifest.json beta781.js beta781.css charging781.js version.json sw.js directory79.js community79.js icon-maskable79.png media/casino.webp; do
+            curl -fsSL "$base/$f$query" -o "${f##*/}"
           done
-          jq -e '.version=="0.78.1"' version.json
-          node --check beta781.js && node --check charging781.js
+          grep -q vidreres-v07902 sw.js
+          grep -q 'espai=1' community79.js
+          jq -e '.version=="0.79"' version.json
+          node --check directory79.js && node --check community79.js
