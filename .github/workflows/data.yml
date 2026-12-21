@@ -1,0 +1,49 @@
+name: Datos de Vidreres
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5,15 * * *'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python -B -m unittest && node --check sw.js
+  update:
+    needs: verify
+    if: github.ref == 'refs/heads/main' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    concurrency: vidreres-data-main
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - if: hashFiles('media/*.webp') == ''
+        run: sudo apt-get update -qq && sudo apt-get install -y imagemagick
+      - run: python -B media/prepare.py
+      - run: python -B forecast.py
+      - run: python -B update_municipal.py
+      - run: python -B sports_import.py
+        env:
+          SPORTS_FEED: ${{ vars.SPORTS_FEED }}
+          SPORTS_REUSE_APPROVED: ${{ vars.SPORTS_REUSE_APPROVED }}
+      - run: python -B -m unittest
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add municipal.json jobs.json sports.json
+          git add media/
+          if test -f forecast.json; then git add forecast.json; fi
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualiza datos municipales y previsión"
+          git pull --rebase origin main
+          git push origin HEAD:refs/heads/main

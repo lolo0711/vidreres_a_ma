@@ -1,0 +1,37 @@
+name: REVE · Vidreres
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/reve.yml', 'update_reve.py']
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+permissions:
+  contents: write
+concurrency: reve-vidreres-main
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python -I update_reve.py
+        env:
+          REVE_API_KEY: ${{ secrets.REVE_API_KEY }}
+      - name: Publicar solo datos de recarga validados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -B -m unittest
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add charging.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualiza inventario y estados de REVE"
+          gh auth setup-git
+          git pull --rebase origin main
+          git push origin HEAD:refs/heads/main

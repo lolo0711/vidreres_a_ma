@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "queriedAt": "2026-12-21T13:54:00+00:00",
+  "cursor": {
+    "locations": 4,
+    "connectors/tariffs": 4,
+    "evseSeedAt": "2026-12-21T12:20:46+00:00",
+    "statusHour": "2026-12-21T13",
+    "statusCalls": 2
+  },
+  "points": [
+    {
+      "id": "ES*ETE*E171",
+      "station": "local-ETE",
+      "name": "eTecnic",
+      "address": "Carrer Costa Brava, 144",
+      "operator": "eTecnic",
+      "lat": 41.790072,
+      "lon": 2.78033,
+      "source": "REVE",
+      "plugs": [
+        {
+          "id": "224708b1-17b9-4a0b-b2cb-2c378a4855d9",
+          "type": "IEC_62196_T2",
+          "kw": 22.0
+        }
+      ],
+      "inventoryAt": "2026-12-21T12:20:46+00:00",
+      "attemptAt": "2026-12-21T13:54:00+00:00",
+      "status": "AVAILABLE",
+      "checkedAt": "2026-12-21T13:54:00+00:00",
+      "reportedAt": "2026-12-21T11:41:16.384Z"
+    },
+    {
+      "id": "ES*ETE*E172",
+      "station": "local-ETE",
+      "name": "eTecnic",
+      "address": "Carrer Costa Brava, 144",
+      "operator": "eTecnic",
+      "lat": 41.790072,
+      "lon": 2.78033,
+      "source": "REVE",
+      "plugs": [
+        {
+          "id": "43fd1c36-dd59-45c4-aa4c-21d70f9fd2c2",
+          "type": "IEC_62196_T2",
+          "kw": 22.0
+        }
+      ],
+      "inventoryAt": "2026-12-21T12:20:46+00:00",
+      "attemptAt": "2026-12-21T13:54:00+00:00",
+      "status": "CHARGING",
+      "checkedAt": "2026-12-21T13:54:00+00:00",
+      "reportedAt": "2026-12-21T12:13:47.870Z"
+    }
+  ]
+}

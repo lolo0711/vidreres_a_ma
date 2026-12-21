@@ -2,13 +2,486 @@
   "updated": "2026-12-18",
   "agenda": [
     {
-      "date": "2026-12-19",
-      "title": "Gran Tió i Fira de Nadal",
-      "es": "Gran Tió y feria navideña",
+      "date": "2026-12-21",
+      "end": "2026-12-21",
+      "title": "Activitats per a gent gran",
+      "url": "https://vidreres.cat/agenda/activitats-per-a-gent-gran-175/",
+      "place": "Casal del Jubilat i Pensionista",
+      "time": "09:30",
+      "endTime": "11:00"
+    },
+    {
+      "date": "2026-12-21",
+      "end": "2026-12-21",
+      "title": "Xocolatada jove",
+      "url": "https://vidreres.cat/agenda/xocolatada-jove-2/",
+      "place": "Espai Jove",
+      "time": "18:00",
+      "endTime": "19:30"
+    },
+    {
+      "date": "2026-12-21",
+      "end": "2026-12-21",
+      "title": "Club de lectura juvenil",
+      "url": "https://vidreres.cat/agenda/club-de-lectura-juvenil-14/",
+      "place": "Biblioteca Joan Rigau i Sala",
+      "time": "18:30",
+      "endTime": "20:00"
+    },
+    {
+      "date": "2026-12-22",
+      "end": "2026-12-22",
+      "title": "Activitats per a gent gran",
+      "url": "https://vidreres.cat/agenda/activitats-per-a-gent-gran-176/",
+      "place": "Casal del Jubilat i Pensionista",
+      "time": "16:00",
+      "endTime": "17:30"
+    },
+    {
+      "date": "2026-12-22",
+      "end": "2026-12-22",
+      "title": "Taller Fem un gran pessebre a la Biblio",
+      "url": "https://vidreres.cat/agenda/taller-fem-un-gran-pessebre-a-la-biblio/",
+      "place": "Biblioteca Joan Rigau i Sala",
+      "time": "16:30",
+      "endTime": "18:30"
+    },
+    {
+      "date": "2026-12-22",
+      "end": "2026-12-22",
+      "title": "Conte i manualitat de Nadal – Cancel·lem el Nadal?",
+      "url": "https://vidreres.cat/agenda/conte-i-manualitat-de-nadal-cancellem-el-nadal/",
+      "place": "Biblioteca Aiguaviva Parc",
+      "time": "17:30",
+      "endTime": "19:00"
+    },
+    {
+      "date": "2026-12-22",
+      "end": "2026-12-22",
+      "title": "Taller d’escriptura creativa",
+      "url": "https://vidreres.cat/agenda/taller-descriptura-creativa/",
+      "place": "Biblioteca Joan Rigau i Sala",
+      "time": "18:30",
+      "endTime": "20:00"
+    },
+    {
+      "date": "2026-12-23",
+      "end": "2026-12-23",
+      "title": "Activitats per a gent gran",
+      "url": "https://vidreres.cat/agenda/activitats-per-a-gent-gran-177/",
+      "place": "Casal del Jubilat i Pensionista",
+      "time": ""
+    },
+    {
+      "date": "2026-12-23",
+      "end": "2026-12-23",
+      "title": "Hora del conte",
+      "url": "https://vidreres.cat/agenda/hora-del-conte-10/",
+      "place": "Biblioteca Joan Rigau i Sala",
+      "time": "17:00",
+      "endTime": "19:00"
+    },
+    {
+      "date": "2026-12-25",
+      "end": "2026-12-25",
+      "title": "Activitats per a gent gran",
+      "url": "https://vidreres.cat/agenda/activitats-per-a-gent-gran-178/",
+      "place": "Casal del Jubilat i Pensionista",
+      "time": "10:00",
+      "endTime": "12:00"
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Missa de Nadal",
+      "es": "Misa de Navidad",
+      "time": "10:30",
+      "place": "Santa Maria",
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "end": "2026-12-26",
+      "title": "Quina de Sant Esteve",
+      "url": "https://vidreres.cat/agenda/quina-de-sant-esteve-4/",
+      "place": "Casino «La Unio»",
+      "time": "18:00",
+      "endTime": "21:00",
+      "es": "Quina de Sant Esteve"
+    },
+    {
+      "date": "2026-12-27",
+      "end": "2027-01-04",
+      "title": "PIV – Parc Infantil de Nadal",
+      "url": "https://vidreres.cat/agenda/piv-parc-infantil-de-nadal/",
+      "place": "Pavello Municipal",
+      "time": ""
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Cursa de Sant Silvestre",
+      "es": "Carrera de San Silvestre",
+      "time": "10:00",
+      "place": "Pavelló",
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    },
+    {
+      "date": "2026-12-27",
+      "end": "2026-12-27",
+      "title": "Obra Els Pastorets",
+      "url": "https://vidreres.cat/agenda/obra-els-pastorets-2/",
+      "place": "Teatre Casino «La Unio»",
+      "time": "17:00 / 19:30",
+      "endTime": "21:00",
+      "es": "Els Pastorets",
+      "programme": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    },
+    {
+      "date": "2026-12-28",
+      "end": "2026-12-28",
+      "title": "Quina musical nadalenca",
+      "url": "https://vidreres.cat/agenda/quina-musical-nadalenca/",
+      "place": "Espai Jove",
+      "time": "18:00",
+      "endTime": "20:00"
+    },
+    {
+      "date": "2026-12-29",
+      "end": "2026-12-29",
+      "title": "Hora del conte i joc de pistes",
+      "url": "https://vidreres.cat/agenda/hora-del-conte-i-joc-de-pistes/",
+      "place": "Biblioteca Joan Rigau i Sala",
+      "time": "17:00",
+      "endTime": "19:00"
+    },
+    {
+      "date": "2026-12-30",
+      "end": "2026-12-30",
+      "title": "Activitats per a gent gran",
+      "url": "https://vidreres.cat/agenda/activitats-per-a-gent-gran-179/",
+      "place": "Casal del Jubilat i Pensionista",
+      "time": "16:30",
+      "endTime": "18:30"
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Concert de Primer d’any",
+      "es": "Concierto de Año Nuevo",
+      "time": "19:00",
+      "place": "Casino la Unió",
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
+    },
+    {
+      "date": "2027-01-05",
+      "title": "Cavalcada de Reis",
+      "es": "Cabalgata de Reyes",
       "time": "",
       "place": "Vidreres",
-      "url": "https://vidreres.cat/agenda/gran-tio-i-fira-de-nadal-2/"
+      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
     },
+    {
+      "date": "2027-01-05",
+      "end": "2027-01-05",
+      "title": "Conte i taller de fanalets «Els Reis Mags i els dolents dels contes»",
+      "url": "https://vidreres.cat/agenda/conte-i-taller-de-fanalets-els-reis-mags-i-els-dolents-dels-contes/",
+      "place": "Biblioteca Joan Rigau i Sala",
+      "time": "11:00",
+      "endTime": "13:00"
+    }
+  ],
+  "news": [
+    {
+      "title": "Servei de recollida porta a porta durant les festes de Nadal",
+      "url": "https://vidreres.cat/servei-de-recollida-porta-a-porta-durant-les-festes-de-nadal/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "El projecte «Cinema en curs» amb la pel·lícula «Oficis per recordar» de l’escola Salvador Espriu, ha estat guardonada internacionalment!",
+      "url": "https://vidreres.cat/el-projecte-de-cinema-en-curs-de-lescola-salvador-espriu-amb-la-pellicula-oficis-per-recordar-ha-estat-guardonada-internacionalment/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Reserves en línia de les entrades per a la salutació a Ses Majestats els Reis d’Orient",
+      "url": "https://vidreres.cat/reserves-en-linia-de-les-entrades-per-a-la-salutacio-a-ses-majestats-els-reis-dorient/",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Viu Nadal i Reis a Vidreres amb activitats per a totes les edats",
+      "url": "https://vidreres.cat/viu-nadal-i-reis-a-vidreres-amb-activitats-per-a-totes-les-edats/",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Informació per a persones interessades a posar parades durant el Ranxo 2027 a Vidreres",
+      "url": "https://vidreres.cat/informacio-per-a-persones-interessades-a-posar-parades-durant-el-ranxo-2027-a-vidreres/",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Vidreres impulsa una mà d’activitats solidàries en suport a La Marató de 3CAT 2026",
+      "url": "https://vidreres.cat/vidreres-impulsa-una-ma-dactivitats-solidaries-en-suport-a-la-marato-de-3cat-2026/",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Nova subvenció de la Diputació de Girona per finançar despeses de les actuacions arxivístiques i de gestió documental",
+      "url": "https://vidreres.cat/nova-subvencio-de-la-diputacio-de-girona-per-financar-despeses-de-les-actuacions-arxivistiques-i-de-gestio-documental/",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Nova subvenció per a despeses d’habitatge concedida a l’Ajuntament de Vidreres per part de la Diputació de Girona",
+      "url": "https://vidreres.cat/nova-subvencio-per-a-despeses-dhabitatge-concedida-a-lajuntament-de-vidreres-per-part-de-la-diputacio-de-girona/",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Vidreres transforma el vidre en art, cultura i participació ciutadana",
+      "url": "https://vidreres.cat/vidreres-transforma-el-vidre-en-art-cultura-i-participacio-ciutadana/",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Vidreres celebra amb èxit la Festa Petita de Sant Iscle i Santa Victòria",
+      "url": "https://vidreres.cat/vidreres-celebra-amb-exit-la-festa-petita-de-sant-iscle-i-santa-victoria/",
+      "date": "2026-11-18"
+    }
+  ],
+  "agendaUpdated": "2026-12-21",
+  "newsUpdated": "2026-12-21",
+  "guards": {
+    "2026-01-03": [
+      3
+    ],
+    "2026-01-04": [
+      3
+    ],
+    "2026-01-10": [
+      0
+    ],
+    "2026-01-17": [
+      1
+    ],
+    "2026-01-18": [
+      0
+    ],
+    "2026-01-24": [
+      2
+    ],
+    "2026-01-25": [
+      1
+    ],
+    "2026-01-31": [
+      3
+    ],
+    "2026-02-07": [
+      0
+    ],
+    "2026-02-08": [
+      2
+    ],
+    "2026-02-14": [
+      1
+    ],
+    "2026-02-21": [
+      2
+    ],
+    "2026-02-22": [
+      2
+    ],
+    "2026-02-28": [
+      3
+    ],
+    "2026-03-07": [
+      0
+    ],
+    "2026-03-08": [
+      0
+    ],
+    "2026-03-14": [
+      1
+    ],
+    "2026-03-15": [
+      1
+    ],
+    "2026-03-21": [
+      2
+    ],
+    "2026-03-28": [
+      3
+    ],
+    "2026-03-29": [
+      3
+    ],
+    "2026-04-04": [
+      0
+    ],
+    "2026-04-11": [
+      1
+    ],
+    "2026-04-12": [
+      3
+    ],
+    "2026-04-18": [
+      2
+    ],
+    "2026-04-25": [
+      3
+    ],
+    "2026-04-26": [
+      0
+    ],
+    "2026-05-02": [
+      0
+    ],
+    "2026-05-03": [
+      1
+    ],
+    "2026-05-09": [
+      1
+    ],
+    "2026-05-16": [
+      2
+    ],
+    "2026-05-17": [
+      2
+    ],
+    "2026-05-23": [
+      3
+    ],
+    "2026-05-30": [
+      0
+    ],
+    "2026-05-31": [
+      3
+    ],
+    "2026-06-06": [
+      1
+    ],
+    "2026-06-14": [
+      2
+    ],
+    "2026-06-20": [
+      3
+    ],
+    "2026-06-21": [
+      1
+    ],
+    "2026-06-27": [
+      0
+    ],
+    "2026-07-04": [
+      1
+    ],
+    "2026-07-05": [
+      1
+    ],
+    "2026-07-11": [
+      2
+    ],
+    "2026-07-18": [
+      3
+    ],
+    "2026-07-19": [
+      3
+    ],
+    "2026-07-25": [
+      0
+    ],
+    "2026-08-01": [
+      1,
+      2
+    ],
+    "2026-08-02": [
+      0,
+      2
+    ],
+    "2026-08-22": [
+      0
+    ],
+    "2026-08-23": [
+      0
+    ],
+    "2026-08-29": [
+      1
+    ],
+    "2026-09-05": [
+      2
+    ],
+    "2026-09-06": [
+      3
+    ],
+    "2026-09-12": [
+      3
+    ],
+    "2026-09-19": [
+      0
+    ],
+    "2026-09-26": [
+      1
+    ],
+    "2026-09-27": [
+      1
+    ],
+    "2026-10-03": [
+      2
+    ],
+    "2026-10-10": [
+      3
+    ],
+    "2026-10-11": [
+      2
+    ],
+    "2026-10-17": [
+      0
+    ],
+    "2026-10-24": [
+      1
+    ],
+    "2026-10-25": [
+      3
+    ],
+    "2026-10-31": [
+      2
+    ],
+    "2026-11-01": [
+      0
+    ],
+    "2026-11-07": [
+      3
+    ],
+    "2026-11-14": [
+      0
+    ],
+    "2026-11-15": [
+      0
+    ],
+    "2026-11-21": [
+      1
+    ],
+    "2026-11-22": [
+      1
+    ],
+    "2026-11-28": [
+      2
+    ],
+    "2026-12-05": [
+      3
+    ],
+    "2026-12-06": [
+      1
+    ],
+    "2026-12-12": [
+      0
+    ],
+    "2026-12-13": [
+      2
+    ],
+    "2026-12-19": [
+      1
+    ],
+    "2026-12-25": [
+      2
+    ],
+    "2026-12-27": [
+      3
+    ]
+  },
+  "guardsUpdated": "2026-12-21",
+  "programme": [
     {
       "date": "2026-12-25",
       "title": "Missa de Nadal",
@@ -57,15 +530,5 @@
       "place": "Vidreres",
       "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
     }
-  ],
-  "news": [
-    {
-      "date": "2026-11-28",
-      "title": "Programa de Nadal i Reis 2026–2027",
-      "es": "Programa de Navidad y Reyes 2026–2027",
-      "url": "https://vidreres.cat/viu-nadal-i-reis-a-vidreres-amb-activitats-per-a-totes-les-edats/"
-    }
-  ],
-  "agendaUpdated": "2026-12-18",
-  "newsUpdated": "2026-12-18"
+  ]
 }

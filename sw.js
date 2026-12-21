@@ -1,4 +1,38 @@
-const C='vidreres-v072';
-self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
-self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('vidreres-')&&k!==C)await caches.delete(k);await self.clients.claim();for(const c of await self.clients.matchAll({type:'window'})) {if(c.url.startsWith(self.registration.scope)) c.postMessage({type:'UPDATE_READY'});}})()));
-self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope)||u.pathname.endsWith('/version.json'))return;if(r.mode==='navigate')e.respondWith((async()=>{try{const res=await fetch(r,{cache:'no-store'});if(!res.ok)return res;const c=await caches.open(C);await c.put(new URL('index.html',self.registration.scope),res.clone());return res}catch{return await (await caches.open(C)).match(new URL('index.html',self.registration.scope))||Response.error()}})());});
+const CACHE = 'vidreres-v07810'
+const scope = self.registration.scope
+const home = new URL('index.html', scope).href
+const shell = ['index.html', 'manifest.json', 'beta781.css', 'beta781.js', 'charging781.js', 'media/castell.webp', 'media/santa-maria.webp', 'media/vidreres.webp', 'media/ajuntament.webp', 'media/cal-pere.webp', 'icon.svg?v=72', 'icon-192-v72.png', 'icon-512-v72.png']
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const cache = await caches.open(CACHE)
+  await cache.addAll(shell.map(file => new Request(new URL(file, scope), {cache:'reload'})))
+  await self.skipWaiting()
+})()))
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  for (const key of await caches.keys()) {
+    if (/^vidreres-v\d+$/.test(key) && key !== CACHE) await caches.delete(key)
+  }
+  await self.clients.claim()
+  for (const client of await self.clients.matchAll({type:'window'})) {
+    if (client.url.startsWith(scope)) client.postMessage({type:'UPDATE_READY'})
+  }
+})()))
+self.addEventListener('fetch', event => {
+  const request = event.request
+  if (request.method !== 'GET' || !request.url.startsWith(scope)) return
+  const path = request.url.slice(scope.length).split(/[?#]/)[0]
+  if (!['', ...shell.map(k => k.split(/[?#]/)[0])].includes(path)) return
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE)
+    const key = !path || path === 'index.html' ? home : request.url
+    try {
+      const response = await fetch(request, {cache:'no-store'})
+      if (response.ok) {
+        await cache.put(key, response.clone()).catch(() => {})
+        return response
+      }
+      return await cache.match(key) || response
+    } catch {
+      return await cache.match(key) || Response.error()
+    }
+  })())
+})
