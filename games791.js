@@ -67,6 +67,11 @@ const play791=(()=>{
   }
  }
  async function board(mode){
+  if(location.hostname==='lolo0711.github.io'){
+   push()
+   paint(`<h2>${tr('Classificacions|Clasificaciones')}</h2><p>${tr('Entra amb el perfil veïnal per jugar les rondes sincronitzades i consultar les classificacions. Les partides locals es queden en aquest dispositiu.|Entra con el perfil vecinal para jugar las rondas sincronizadas y consultar las clasificaciones. Las partidas locales se quedan en este dispositivo.')}</p><a class="club79" href="https://vidreres-a-ma-beta-078.singledeck32.chatgpt.site/?jocs=1" rel="noreferrer">${tr('Entrar als jocs compartits|Entrar a los juegos compartidos')} →</a>`)
+   return
+  }
   push()
   paint('<p role="status">…</p>')
   try{
@@ -207,3 +212,10 @@ const play791=(()=>{
   digit(j){if(selected<0){notice=tr('Tria una casella|Elige una casilla');draw()}else move([selected,j])},
   guess(f){const val=f.elements.guess.value.trim().toUpperCase();if(/^[A-ZÇÑ]{5}$/.test(val))move(val);else document.getElementById('note791').textContent=tr('Escriu cinc lletres|Escribe cinco letras');return false}}
 })()
+
+addEventListener('DOMContentLoaded',()=>{
+ if(location.hostname==='vidreres-a-ma-beta-078.singledeck32.chatgpt.site'&&new URLSearchParams(location.search).get('jocs')==='1'){
+  go('daily')
+  play791.board()
+ }
+})

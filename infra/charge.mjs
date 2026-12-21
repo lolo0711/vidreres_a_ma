@@ -5,7 +5,8 @@ async function charge791(request,env){
  if(request.method!=='GET')return fail(405)
  const data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(files['charging.json'][1]),c=>c.charCodeAt(0))))
  const base='https://raw.githubusercontent.com/lolo0711/vidreres_a_ma/'
- const remote=await Promise.all(['main','desarrollo-0.79'].map(async branch=>{
+ const branches=new URL(request.url).hostname==='vidreres-a-ma-beta-078.singledeck32.chatgpt.site'?['main']:['main','desarrollo-0.79']
+ const remote=await Promise.all(branches.map(async branch=>{
   try{
    const r=await fetch(base+branch+'/charging.json?ts='+Date.now(),{redirect:'error',signal:AbortSignal.timeout(5500)})
    if(!r.ok)return null

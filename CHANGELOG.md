@@ -1,0 +1,10 @@
+# 0.79.1
+
+- Inicio compacto, iconos PWA con margen, formularios de reserva y perfil adaptados a móvil.
+- Seis zonas con evolución 2023–2025 de [Idescat](https://www.idescat.cat/codis/?c=172137&id=50&n=9&t=01-01-2025), calendario por zona y [Mas Flassià](https://commons.wikimedia.org/wiki/File:Mas_Flassià_(Vidreres).jpg) de Soniettte, CC BY-SA 4.0, adaptada a WebP. Sin cifras de vivienda no verificadas.
+- Directorio de 70 fichas con 67 números de contacto, talleres y vales de The Main diferenciados de su carta.
+- Juegos locales, reto del día y estadísticas. Los usuarios autorizados pueden activar en el sitio privado la sincronización de rondas diarias y la clasificación semanal o mensual. El servidor reconstruye jugadas y acepta un resultado por día y juego. No impide la resolución asistida.
+- Comentarios sujetos a moderación, límites por perfil, baja voluntaria y eliminación de datos de juego. Migraciones 0001 y 0002 sobre la base D1 existente.
+- REVE mediante GitHub Actions. Se conserva la última consulta válida por punto y se diferencia del cambio comunicado. El botón consulta los datos publicados. Los estados de más de 20 minutos pasan a desconocido. La llave del repositorio no se copia al navegador ni al Worker. El acceso directo opcional del Worker requiere una cuota independiente.
+- Ensayos locales y en CI con Chromium y WebKit. Los navegadores de escritorio emulados no certifican la interfaz nativa de Android ni iOS.
+- Para revertir Pages, revertir la fusión de esta versión preservando los datos posteriores y comprobar la etiqueta backup-0.79-edd71ce. No eliminar las tablas D1.
