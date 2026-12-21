@@ -27,6 +27,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: desarrollo-0.78
+      - run: python -B media/prepare.py
       - run: python -B update_municipal.py
       - run: python -B sports_import.py
         env:
@@ -37,6 +38,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add municipal.json jobs.json sports.json
+          git add media/
           git diff --cached --quiet && exit 0
           git commit -m "Actualiza datos de desarrollo"
           git push origin HEAD:refs/heads/desarrollo-0.78
