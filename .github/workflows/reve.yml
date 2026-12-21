@@ -9,15 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - name: Leer especificación publicada por REVE
+      - name: Validar campos y filtros oficiales
+        shell: python
         run: |
-          google-chrome --headless --disable-gpu --virtual-time-budget=15000 --dump-dom https://www.mapareve.es/docs/api/external/v1 > /tmp/docs.html 2>/dev/null
-          python - <<'PY'
-          import re,html
-          doc=open('/tmp/docs.html').read()
-          links=re.findall('href="([^"]+)"',doc)
-          print("::notice::Enlaces "+str([x for x in links if len(x)<140 and not x.startswith('#')])[:800])
-          text=' '.join(html.unescape(re.sub('<[^>]+>', ' ',re.sub(r'<(script|style).*?</\1>', '',doc,flags=re.S))).split())
-          print('::notice::Guía '+text[:3300])
-          print('::notice::Referencias '+str(re.findall(r'.{0,70}(?:openapi|swagger)\.json.{0,30}',doc))[:400])
-          PY
+          import urllib.request as u,json
+          spec=json.load(u.urlopen('https://www.mapareve.es/api/external/v1/docs/api-docs.json'))
+          for k,v in spec['paths'].items():
+              if k.startswith(('/locations','/evses','/connectors')):
+                  p=v['get']
+                  print('::notice::'+k+' '+str([(x.get('name'),x.get('type'),x.get('description','')[:140]) for x in p.get('parameters',[])])[:1800]+str(p.get('description',''))[:300])
+          for k,v in spec['definitions'].items():
+              if k not in ('CPO','DisplayText','Hour','RegularHour','GeoLocation'):
+                  print('::notice::'+k+' '+str({n:(x.get('enum') or x.get('description','')[:80]) for n,x in v.get('properties',{}).items()})[:1600])
