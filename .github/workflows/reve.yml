@@ -14,10 +14,27 @@ jobs:
         run: |
           import urllib.request as u,json
           spec=json.load(u.urlopen('https://www.mapareve.es/api/external/v1/docs/api-docs.json'))
-          for k,v in spec['paths'].items():
-              if k.startswith(('/locations','/evses','/connectors')):
-                  p=v['get']
-                  print('::notice::'+k+' '+str([(x.get('name'),x.get('type'),x.get('description','')[:140]) for x in p.get('parameters',[])])[:1800]+str(p.get('description',''))[:300])
-          for k,v in spec['definitions'].items():
-              if k not in ('CPO','DisplayText','Hour','RegularHour','GeoLocation'):
-                  print('::notice::'+k+' '+str({n:(x.get('enum') or x.get('description','')[:80]) for n,x in v.get('properties',{}).items()})[:1600])
+          for k in ('EvseStatus','ConnectorTariff','Tariff','TariffElement','PriceComponent','TariffRestriction'):
+              p=spec['definitions'][k]['properties']
+              print('::notice::'+k+' '+str({n:(x.get('enum') or x.get('description','')[:65]) for n,x in p.items()})[:1350])
+      - name: Conexión a tarifas y estados · solo tipos de campos
+        shell: python
+        env:
+          REVE_API_KEY: ${{ secrets.REVE_API_KEY }}
+        run: |
+          import os,http.client,json
+          key=os.environ['REVE_API_KEY']
+          def shape(o,depth=0):
+              if depth>7:return None
+              if isinstance(o,list):return [shape(o[0],depth+1)] if o else []
+              if isinstance(o,dict):return {k:shape(v,depth+1) for k,v in o.items() if k.isidentifier() and len(k)<45}
+              return type(o).__name__
+          for path in ('evses/operational_status','connectors/tariffs'):
+              try:
+                  c=http.client.HTTPSConnection('www.mapareve.es',timeout=30)
+                  c.request('GET','/api/external/v1/'+path+'?limit=1&page=1',headers={'x-api-key':key})
+                  r=c.getresponse()
+                  print(f'::notice::{path} HTTP {r.status} '+(str(shape(json.loads(r.read(1000000)))) if r.status==200 else ''))
+                  if r.status==429:break
+              except Exception as exc:
+                  raise SystemExit(type(exc).__name__)
