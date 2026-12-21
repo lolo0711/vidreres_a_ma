@@ -30,6 +30,7 @@ jobs:
       - if: hashFiles('media/*.webp') == ''
         run: sudo apt-get update -qq && sudo apt-get install -y imagemagick
       - run: python -B media/prepare.py
+      - run: python -B forecast.py
       - run: python -B update_municipal.py
       - run: python -B sports_import.py
         env:
@@ -41,6 +42,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add municipal.json jobs.json sports.json
           git add media/
+          if test -f forecast.json; then git add forecast.json; fi
           git diff --cached --quiet && exit 0
           git commit -m "Actualiza datos de desarrollo"
+          git pull --rebase origin desarrollo-0.78
           git push origin HEAD:refs/heads/desarrollo-0.78
