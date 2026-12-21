@@ -19,7 +19,7 @@ class App(SimpleHTTPRequestHandler):
             self.send_response(200)
             self.send_header('Content-Type', 'text/javascript')
             self.end_headers()
-            self.wfile.write(b"""self.addEventListener('install', e=>e.waitUntil(caches.open('vidreres-v072')))""")
+            self.wfile.write(b"""self.addEventListener('install', e=>e.waitUntil(caches.open('vidreres-v078')))""")
         else:
             super().do_GET()
 
@@ -32,7 +32,7 @@ days = [str((now+timedelta(days=i)).date()) for i in range(7)]
 hours = [(now+timedelta(hours=i)).strftime('%Y-%m-%dT%H:%M') for i in range(168)]
 fixture = dict(
     current=dict(temperature_2m=8, apparent_temperature=6, weather_code=1,
-                 relative_humidity_2m=80, wind_speed_10m=9, time=hours[12]),
+                 relative_humidity_2m=80, wind_speed_10m=9, wind_gusts_10m=16, time=hours[12]),
     daily=dict(time=days, sunrise=[d+'T08:00' for d in days], sunset=[d+'T17:00' for d in days],
                temperature_2m_min=[2]*7, temperature_2m_max=[14]*7,
                precipitation_probability_max=[10]*7, weather_code=[1]*7),
@@ -65,10 +65,10 @@ with sync_playwright() as pw:
     page.goto(url)
     page.wait_for_function('!!municipal && !!meteo')
     page.evaluate('navigator.serviceWorker.ready.then(()=>true)')
-    assert 'vidreres-v072' in page.evaluate('caches.keys()')
+    assert 'vidreres-v078' in page.evaluate('caches.keys()')
     App.legacy = False
     page.evaluate('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
-    page.wait_for_function("caches.keys().then(a=>a.includes('vidreres-v078')&&!a.includes('vidreres-v072'))")
+    page.wait_for_function("caches.keys().then(a=>a.includes('vidreres-v0781')&&!a.includes('vidreres-v078'))")
     assert page.evaluate('validJobData65(jobsData65)&&valid63(data63)')
     assert page.evaluate("""() => {
         const team=all63().find(x=>x.id==='juvenil-f')
@@ -79,11 +79,12 @@ with sync_playwright() as pw:
     for lang, theme, width in [('ca', 'dark', 360), ('es', 'light', 320), ('oc', 'dark', 390)]:
         page.set_viewport_size(dict(width=width, height=800))
         page.evaluate("opts=>Object.assign(prefs,opts)", dict(lang=lang, theme=theme, zone='La Goba'))
-        for key in ['home', 'weather', 'news', 'agenda', 'health', 'waste', 'jobs', 'sports',
-                    'restaurants', 'shops', 'neighbors', 'settings']:
+        for key in page.evaluate("['home','discover','more','settings','quicksettings','community',...sections.map(x=>x[0])]"):
             page.evaluate('k=>go(k)', key)
             page.wait_for_timeout(80)
-            assert page.evaluate('document.body.scrollWidth') <= width, (key, width)
+            assert page.evaluate('document.documentElement.scrollWidth') <= width, (key, width)
+            assert page.evaluate('window.scrollY===0'), key
+            assert page.locator('main').inner_text().strip(), key
             assert page.evaluate("document.body.classList.contains('dark')") == (theme == 'dark')
             if key == 'weather':
                 assert page.locator('.hours78>div').count() == 24
@@ -92,6 +93,53 @@ with sync_playwright() as pw:
                 assert page.locator('#hist15 svg').count() == 2
             if key == 'neighbors':
                 assert '615' in page.locator('main').inner_text()
+    page.set_default_timeout(5000)
+    page.evaluate("()=>{prefs.lang='es';prefs.font='21';go('home')}")
+    page.locator('.picker781 select').select_option('Mas Flassià')
+    assert page.evaluate("JSON.parse(localStorage.vidPrefs).zone==='Mas Flassià'")
+    assert page.evaluate("wasteDay('2026-12-24')==='Sin servicio' && wasteDay('2027-01-06').includes('papel')")
+    assert page.evaluate("!eventDay781({date:'2026-12-27',end:'2027-01-04',url:'https://vidreres.cat/agenda/piv-parc-infantil-de-nadal/'},'2027-01-01')")
+    page.evaluate("()=>{prefs.simple=true;save()}")
+    assert page.locator('a[href="tel:112"]').first.is_visible()
+    page.locator('.simple781 button').click()
+    assert not page.evaluate('prefs.simple')
+    page.evaluate("go('shops')")
+    page.locator('#shopq').fill("Milent")
+    page.locator('.star781').click()
+    page.locator('#shopcat').select_option('fav')
+    assert page.locator('.shopcard53').count()==1
+    page.evaluate("go('jobs')")
+    page.wait_for_function('!J65.loading')
+    page.evaluate("jobChoose65('contract','permanent')")
+    assert page.evaluate("jobsRows65().every(x=>x.contract==='permanent')")
+    if page.locator('.j66open').count():
+        page.locator('.j66open').first.click()
+        page.locator('#back').click()
+        page.wait_for_function('!J65.detail')
+    page.evaluate("go('sports')")
+    page.wait_for_function('!ST63.loading')
+    page.evaluate("open63(token63(all63().find(x=>x.id==='juvenil-f')))")
+    assert page.evaluate("ST63.detail!==null")
+    page.evaluate("change63('mode','standings')")
+    assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
+    page.locator('#back').click()
+    page.wait_for_function('!ST63.detail')
+    page.evaluate("go('charging')")
+    page.wait_for_function('!evBusy781')
+    assert page.evaluate("""() => {
+        const sample={status:'AVAILABLE',checkedAt:new Date().toISOString()}
+        return state781(sample)[0]==='free' && state781({...sample,status:'CHARGING'})[0]==='busy'
+         && state781({...sample,checkedAt:new Date(Date.now()-1210000).toISOString()})[0]==='unknown'
+         && state781({operational_status:true})[0]==='unknown'
+    }""")
+    page.locator('#mapDetails781 summary').click()
+    page.wait_for_function('document.querySelectorAll("#evMap781 button").length===stations781.length')
+    page.evaluate("go('routes')")
+    page.locator('#routefilter').select_option('bike')
+    assert page.locator('#routeitems').inner_text().strip()
+    page.evaluate("go('history')")
+    page.wait_for_function("document.querySelector('main img')?.naturalWidth>0")
+    assert page.evaluate("VERSION==='0.78.1' && !document.getElementById('releaseNotice')")
     page.evaluate("()=>{prefs.lang='es';save()}")
     page.unroute_all()
     context.set_offline(True)

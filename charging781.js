@@ -1,0 +1,138 @@
+// Map tiles load only after a user requests the map. No GPS permission required.
+function showMap781(points){
+ const container=document.getElementById('evMap781')
+ if(!container||!points.length||container.clientWidth<100)return
+ const size=256,w=container.clientWidth,h=254
+ function xy({lat,lon},z){
+  const scale=size*2**z
+  return [(lon+180)/360*scale,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*scale]
+ }
+ let pixels,left,top
+ for(let zoom=16;zoom>=6;zoom--){
+  pixels=points.map(p=>xy(p,zoom))
+  const xs=pixels.map(a=>a[0]),ys=pixels.map(a=>a[1])
+  if(Math.max(...xs)-Math.min(...xs)>w-70||Math.max(...ys)-Math.min(...ys)>h-80)continue
+  left=(Math.max(...xs)+Math.min(...xs)-w)/2
+  top=(Math.max(...ys)+Math.min(...ys)-h)/2
+  let tiles=''
+  for(let i=Math.floor(left/size);i<(left+w)/size;i++){
+   for(let j=Math.floor(top/size);j<(top+h)/size;j++){
+    tiles+=`<img loading="lazy" alt="" width="256" height="256" style="left:${Math.round(i*size-left)}px;top:${Math.round(j*size-top)}px" src="https://tile.openstreetmap.org/${zoom}/${i}/${j}.png" onerror="this.hidden=true;this.parentElement.querySelector('small').hidden=false">`
+   }
+  }
+  container.innerHTML=tiles+`<small hidden>${t('Mapa no disponible','Mapa no disponible')}</small>`+pixels.map(([x,y],i)=>`<button aria-label="${esc(points[i].name)}" style="left:${Math.round(x-left)}px;top:${Math.round(y-top)}px" onclick="document.getElementById('station781-${i}').scrollIntoView({block:'start'})">${i+1}</button>`).join('')+`<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>`
+  return
+ }
+}
+let stations781=[],evBusy781=false,evExpiry781
+function state781(point){
+ const age=Date.now()-Date.parse(point.checkedAt)
+ if(!(age>=0&&age<20*60000))return ['unknown',t('Sense dades recents','Sin datos recientes')]
+ const states={
+  AVAILABLE:['free',t('Lliure','Libre')],
+  CHARGING:['busy',t('En càrrega','Ocupado')],
+  RESERVED:['busy',t('Reservat','Reservado')],
+  BLOCKED:['busy',t('Bloquejat','Bloqueado')],
+  INOPERATIVE:['unknown',t('Inoperatiu','Inoperativo')],
+  OUTOFORDER:['unknown',t('Fora de servei','Fuera de servicio')],
+  PLANNED:['unknown',t('Previst','Previsto')],
+  REMOVED:['unknown',t('Retirat','Retirado')]
+ }
+ return states[point.status]||['unknown',t('Desconegut','Desconocido')]
+}
+function prices781(plug){
+ const units={ENERGY:'€/kWh',TIME:'€/h',FLAT:'€',PARKING_TIME:'€/h · P',CONGESTION_TIME:'€/h · '+t('congestió','congestión')}
+ if(!plug.priceAt||Date.now()-Date.parse(plug.priceAt)>24*3600000)return ''
+ const current=(plug.rates||[]).filter(r=>(!r.start||Date.parse(r.start)<=Date.now())&&(!r.end||Date.parse(r.end)>Date.now())&&Number.isFinite(r.price)&&units[r.unit])
+ if(!current.length)return ''
+ return `<details><summary>${t('Tarifes REVE','Tarifas REVE')} · ${stamp781(plug.priceAt)}</summary>${current.map(r=>`<p>${r.price} ${units[r.unit]} · ${r.vat==null?t('sense IVA','sin IVA'):'+ '+r.vat+'% IVA'} ${r.restricted?t('· Amb condicions','· Con condiciones'):''}</p>`).join('')}<small>${t('Components de preu. Confirma la tarifa amb l’operador.','Componentes de precio. Confirma la tarifa con el operador.')}</small></details>`
+}
+function stamp781(value){
+ return Number.isFinite(Date.parse(value))?new Intl.DateTimeFormat(prefs.lang==='es'?'es':'ca',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'}).format(new Date(value)):'—'
+}
+function evRow781(point){
+ const [color,label]=state781(point)
+ const plugs=point.plugs.map(plug=>{
+  const type=({IEC_62196_T2:t('Tipus 2','Tipo 2'),IEC_62196_T2_COMBO:'CCS2',IEC_62196_T1:t('Tipus 1','Tipo 1'),IEC_62196_T1_COMBO:'CCS1'})[plug.type]||plug.type
+  return `<div>${esc(type||t('Connector','Conector'))} · ${plug.kw?esc(plug.kw)+' kW':'—'}${prices781(plug)}</div>`
+ }).join('')
+ return `<section class="evRow781"><strong class="status781 ${color}">${label}</strong>${plugs}
+ <small>${esc(point.id)} · ${esc(point.source)}</small>
+ ${point.checkedAt?`<small>REVE · ${t('Consulta','Consulta')} ${stamp781(point.checkedAt)} · ${t('Canvi','Cambio')} ${stamp781(point.reportedAt)}</small>`:''}</section>`
+}
+function validCharging781(data){
+ return data?.schema===1&&Number.isFinite(Date.parse(data.queriedAt))&&Array.isArray(data.points)&&data.points.length>0&&data.points.length<=500&&data.points.every(p=>
+  typeof p.id==='string'&&typeof p.station==='string'&&Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&p.lat>41.70&&p.lat<41.87&&p.lon>2.64&&p.lon<2.91&&
+  Array.isArray(p.plugs)&&p.plugs.length&&p.plugs.every(c=>c&&typeof c.id==='string'&&(!c.rates||Array.isArray(c.rates)&&c.rates.every(r=>r&&Number.isFinite(r.price)))))
+}
+function evPanel781(data){
+ clearTimeout(evExpiry781)
+ const expires=(data?.points||[]).map(x=>Date.parse(x.checkedAt)+1200000-Date.now()).filter(v=>v>0)
+ if(expires.length)evExpiry781=setTimeout(()=>{
+  if(page==='charging')document.getElementById('content').innerHTML=evPanel781(cachedCharging781())
+ },Math.min(...expires)+100)
+ const sites=new Map()
+ for(const point of data?.points||[]){
+  if(!sites.has(point.station))sites.set(point.station,{...point,points:[]})
+  sites.get(point.station).points.push(point)
+ }
+ stations781=[...sites.values()]
+ const known=chargingDirectory781()
+ for(const station of known){
+  const [lat,lon]=station.coords.split(',').map(Number)
+  const match=stations781.find(x=>Math.hypot((lat-x.lat)*111000,(lon-x.lon)*83000)<75)
+  if(match)match.extra=station
+  else stations781.push({...station,lat,lon,points:[],extra:station})
+ }
+ const openMap=document.querySelector('#mapDetails781')?.open
+ const count=data?.points.filter(x=>state781(x)[0]==='free').length||0
+ const info=data?`${t('Consulta REVE','Consulta REVE')} · ${stamp781(data.queriedAt)}` : t('Sense dades locals confirmades de REVE','Sin datos locales confirmados de REVE')
+ return `<div class="ev781">
+ <div class="block781"><strong>${stations781.length} ${t('ubicacions','ubicaciones')}</strong> · ${count===1?t('1 lliure confirmat','1 libre confirmado'):count+' '+t('lliures confirmats','libres confirmados')}
+ <p>${info}</p><small>${t('Cobertura parcial. Estat del punt compartit pels seus connectors.','Cobertura parcial. Los conectores comparten el estado del punto.')}</small>
+ <button onclick="loadCharging781()" ${evBusy781?'disabled':''}>${t('Consultar dades publicades','Consultar datos publicados')} ↻</button>
+ <details id="mapDetails781" ${openMap?'open':''} ontoggle="if(this.open)showMap781(stations781)"><summary>${t('Mapa de punts','Mapa de puntos')}</summary><div id="evMap781"></div></details></div>
+ ${stations781.map((x,i)=>`<article id="station781-${i}" class="block781">
+ <h3><span class="badge781">${i+1}</span> ${esc(x.name||x.operator||x.address)}</h3>
+ <small>${esc(x.address)}${x.operator&&x.operator!==x.name?' · '+esc(x.operator):''}</small>
+ ${x.points.length?x.points.map(evRow781).join(''):`<p>${esc(x.power)}</p><span class="status781 unknown">${t('Sense confirmació · directori local','Sin confirmar · directorio local')}</span>`}
+ ${!x.points.some(p=>p.plugs.some(c=>prices781(c)))?`<small>${t('Tarifa per confirmar','Tarifa por confirmar')}</small>`:''}
+ <div class="actions56"><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}">${t('Com arribar','Cómo llegar')} ↗</a>
+ ${x.extra?`<a href="${x.extra.url}">Electromaps</a><a href="https://openchargemap.org/poi/details/${x.extra.ocm}">Open Charge Map · CC BY 4.0</a>`:''}</div></article>`).join('')}
+ <small>${t('Font','Fuente')} · <a href="https://www.mapareve.es/">REVE · Red Eléctrica de España</a>. ${t('El gris indica estat desconegut o fora de servei. Consulta l’operador abans de sortir.','Gris indica estado desconocido o fuera de servicio. Consulta al operador antes de salir.')}</small></div>`
+}
+let evCopy781
+function cachedCharging781(){
+ const data=evCopy781||read63('evData781',null)
+ return validCharging781(data)?data:null
+}
+async function loadCharging781(){
+ if(evBusy781)return
+ evBusy781=true
+ const el=document.getElementById('content')
+ const btn=el?.querySelector('.ev781 button')
+ if(btn)btn.disabled=true
+ let failed=false
+ try{
+  const response=await snapshot781('./charging.json?ts='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(9000)},validCharging781)
+  const data=await response.json()
+  if(!response.ok||!validCharging781(data))throw Error()
+  if(!cachedCharging781()||Date.parse(data.queriedAt)>=Date.parse(cachedCharging781().queriedAt)){
+   evCopy781=data;save63('evData781',data)
+  }
+ }catch{failed=true}
+ finally{
+  evBusy781=false
+  if(page==='charging'){
+   const content=document.getElementById('content')
+   content.innerHTML=evPanel781(cachedCharging781())+(failed?`<small>${t('No s’ha pogut renovar la còpia.','No se ha podido renovar la copia.')}</small>`:'')
+  }
+ }
+}
+setInterval(()=>{if(!document.hidden&&typeof page!=='undefined'&&page==='charging')loadCharging781()},300000)
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden&&page==='charging'){
+  document.getElementById('content').innerHTML=evPanel781(cachedCharging781())
+  loadCharging781()
+ }
+})

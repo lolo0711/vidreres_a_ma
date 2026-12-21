@@ -147,6 +147,7 @@ def integrate(points, rows):
 
 def refresh(previous, getter=fetch):
     cursor = dict(previous.get('cursor',{}))
+    cursor.pop('seeded',None)
     points = {p['id']:p.copy() for p in previous.get('points',[])}
     def attempt(label, func):
         try:
@@ -156,21 +157,28 @@ def refresh(previous, getter=fetch):
         except Exception as error:
             print(f'::warning::{label} · {type(error).__name__} · preserving last data')
     first = 'evseSeedAt' not in cursor
-    if first:
+    if first or NOW-datetime.fromisoformat(cursor['evseSeedAt'])>=timedelta(days=1):
         for group,ids,lat,lon,name,address in CANDIDATES:
             for eid in ids:
+                if eid in points and not points[eid]['station'].startswith('local-'):
+                    continue
                 row=attempt('EVSE inventory',lambda: candidate(getter,eid,group,lat,lon,name,address))
                 if row:
                     integrate(points,[row])
         cursor['evseSeedAt']=STAMP
-    if not first and NOW-datetime.fromisoformat(cursor['evseSeedAt'])>=timedelta(days=1):
-        cursor.pop('evseSeedAt')
+
     rows=attempt('inventory',lambda: page_of('locations',cursor,getter))
     if rows:
         integrate(points, rows)
     # Use one query per slot for the EVSE status endpoint, oldest check first.
     ordered=sorted(points.values(),key=lambda p:p.get('attemptAt',''))
-    for point in ordered[:3 if first else 1]:
+    # Up to five status calls per UTC hour, including manual refreshes.
+    hour = STAMP[:13]
+    used = cursor.get('statusCalls',0) if cursor.get('statusHour')==hour else 0
+    cursor.update(statusHour=hour,statusCalls=used)
+    quota = 2 if not used else 1
+    for point in ordered[:min(quota, max(0,5-used))]:
+        cursor['statusCalls']+=1
         point['attemptAt']=STAMP
         attempt('EVSE',lambda:status(point,getter))
     tariffs=attempt('tariffs',lambda:page_of('connectors/tariffs',cursor,getter))
@@ -191,7 +199,7 @@ def refresh(previous, getter=fetch):
 
 def main():
     old=json.loads(DATA.read_text()) if DATA.exists() else {}
-    if old and 'evseSeedAt' in old.get('cursor',{}) and NOW-datetime.fromisoformat(old['queriedAt'])<timedelta(minutes=14):
+    if old and NOW-datetime.fromisoformat(old['queriedAt'])<timedelta(minutes=14):
         print('Recent refresh. No requests.')
         return
     if not os.getenv('REVE_API_KEY'):

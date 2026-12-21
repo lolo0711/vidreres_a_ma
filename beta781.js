@@ -1,0 +1,142 @@
+// Presentation helpers for the single-page shell. No network or storage on import.
+function zonePicker781(){
+ return `<label class="picker781">${t('Zona','Zona')}<select onchange="prefs.zone=this.value;viewedZone13=null;save()">${zones.map(z=>`<option value="${esc(z)}" ${prefs.zone===z?'selected':''}>${esc(zoneName(z))}</option>`).join('')}</select></label>`
+}
+function waste781(){
+ return `<div class="block781">${zonePicker781()}${[0,1].map(n=>`<div class="day781"><strong>${n?t('Demà','Mañana'):t('Avui','Hoy')}</strong><div>${wasteChips(wasteDay(dateOffset(n)))}</div></div>`).join('')}<small>${esc(nextWaste78())}</small></div>`
+}
+function shiftRows781(){
+ return Object.entries(shifts78()).flatMap(([day,ids])=>ids.map(id=>[day,pharmacies[id]]))
+ .filter(([day,p])=>p&&(day>localDate()||day===localDate()&&clock78()<'21:00')).sort(([a],[b])=>a.localeCompare(b))
+}
+function guard781(home=false){
+ const rows=shiftRows781(),active=active78()!==undefined
+ const heading=active?t('De guàrdia ara','De guardia ahora'):t('Propera guàrdia local','Próxima guardia local')
+ const list=rows.slice(0,home?1:6).map(([day,[name,phone,address]])=>`
+ <div class="shift781"><small>${esc(prettyDate19(day))} · 09–21 h</small><strong>${esc(name)}</strong>
+ <a href="${map40(address)}" target="_blank" rel="noopener">${esc(address)}</a>
+ <a class="phone781" href="tel:${phone}">☎ ${phone}</a></div>`).join('')
+ return `<section class="block781 guard781"><strong>${ico('health')} ${rows.length?heading:t('Farmàcies','Farmacias')}</strong>
+ ${!active?`<small>${t('Sense guàrdia local confirmada ara','Sin guardia local confirmada ahora')}</small>`:''}
+ ${list}${home&&rows.length?`<button onclick="go('health')">${t('Calendari','Calendario')} →</button>`:`<a href="https://vidreres.cat/farmacies-de-guardia/">${t('Consulta oficial','Consulta oficial')} ↗</a>`}
+ ${home?'':`<small>${t('Calendari municipal','Calendario municipal')} · ${esc(municipal?.guardsUpdated||'2026-12-18')}</small>`}</section>`
+}
+function market781(){
+ const offset=(4-new Date(localDate()+'T12:00Z').getUTCDay()+7)%7
+ const day=dateOffset(!offset&&clock78()>='14:00'?7:offset)
+ const streets=['Carrer Pau Casals','Plaça Lluís Companys','Plaça de l’Església','Passatge Casino','Carrer Catalunya']
+ return `<section class="block781 market781"><small>${t('Previsió segons l’horari habitual','Previsión según el horario habitual')}</small>
+ <h3>${day===localDate()?t('Avui','Hoy'):t('Dijous','Jueves')} · ${prettyDate19(day)}</h3>
+ <strong>08:00 – 14:00</strong><p>${t('Centre de Vidreres','Centro de Vidreres')}</p></section>
+ <div class="block781"><h3>${t('Parades','Puestos')}</h3><div class="products781">
+ ${[['🍐','Alimentació','Alimentación'],['🧵','Tèxtil','Textil'],['👞','Calçat','Calzado'],['🧺','Artesania','Artesanía']].map(([symbol,a,b])=>`<span><i aria-hidden="true">${symbol}</i>${t(a,b)}</span>`).join('')}</div>
+ <h3>${t('Carrers i places','Calles y plazas')}</h3>${streets.map(x=>`<a class="street781" href="${map40(x)}">${x} ↗</a>`).join('')}
+ <p>${t('Confirma els canvis per festius abans de sortir.','Confirma los cambios por festivos antes de salir.')}</p>
+ ${link('https://vidreres.cat/wp-content/uploads/2024/04/Ordenanca-reguladora-de-la-venda-no-sedentaria.pdf','Ordenança municipal','Ordenanza municipal')}</div>
+ <button onclick="go('shops')">${t('Comerç local','Comercio local')} →</button>`
+}
+function weekend781(teams){
+ const day=new Date(localDate()+'T12:00Z').getUTCDay()
+ const sat=dateOffset(-((day+1)%7)),sun=dateOffset(1-((day+1)%7))
+ const rows=teams.flatMap(x=>['results','pending'].flatMap(k=>(k==='results'?matches63(x,k):pending63(x)).filter(r=>r.date===sat||r.date===sun).map(r=>[x,r,k])))
+ return `<details class="week781"><summary>${t('Cap de setmana','Fin de semana')} · ${prettyDate19(sat)} · ${rows.length}</summary>
+ ${rows.map(([x,r,k])=>`<button onclick="open63('${token63(x)}')">${esc(name63(x))} · ${esc(short63(x.club))}</button>${match63(x,r,k)}`).join('')||t('Sense partits confirmats','Sin partidos confirmados')}</details>`
+}
+function libraryHours781(){
+ for(let n=0;n<8;n++){
+  const date=dateOffset(n),day=new Date(date+'T12:00Z').getUTCDay(),summer=['07','08'].includes(date.slice(5,7))
+  const slots=summer?(day===1?['15:00–20:00']:day>=2&&day<=5?['09:30–13:30']:[]):[...(day>=2?['10:00–13:00']:[]),...(day>=1&&day<=5?['16:00–20:00']:[])]
+  for(const slot of slots){
+   const [start,end]=slot.split('–')
+   if(!n&&end<=clock78())continue
+   const open=!n&&start<=clock78()
+   return `<p class="hours781">${open?t('Tanca a les','Cierra a las'):t('Propera obertura','Próxima apertura')} · <strong>${open?end:(n?prettyDate19(date):t('Avui','Hoy'))+' · '+start}</strong></p><small>${t('Horari habitual, excepte festius i canvis puntuals.','Horario habitual, salvo festivos y cambios puntuales.')}</small>`
+  }
+ }
+}
+function agenda781(x){
+ const when=[prettyDate19(x.date)+(x.end&&x.end!==x.date?' – '+prettyDate19(x.end):''),x.time,x.place].filter(Boolean).join(' · ')
+ return `<details class="block781 story781"><summary><small>${esc(when)}</small><strong>${esc(prefs.lang==='es'&&x.es?x.es:x.title)}</strong></summary>
+ ${note781(x)?`<p>${esc(note781(x))}</p>`:''}
+ ${x.endTime?`<p>${t('Final','Fin')} · ${esc(x.endTime)}</p>`:''}
+ ${x.place?`<a href="${map40(x.place)}">${t('Mapa','Mapa')}</a> · `:''}
+ <a href="${esc(x.url)}" target="_blank" rel="noopener">${t('Fitxa municipal','Ficha municipal')} ↗</a></details>`
+}
+function libraryEvents781(){
+ return feedItems('agenda').filter(x=>/biblioteca|biblio|club de lectura/i.test(x.place+' '+x.title)).slice(0,6).map(agenda781).join('')||`<p>${t('Sense activitats confirmades','Sin actividades confirmadas')}</p>`
+}
+function shopStar781(index,name){
+ const selected=read63('shopStars781',[]).includes(name)
+ return `<button class="star781" aria-label="${t('Preferit','Favorito')} · ${esc(name)}" aria-pressed="${selected}" onclick="toggleShop781(${index})">${selected?'★':'☆'}</button>`
+}
+let shopNames781=[]
+function toggleShop781(i){
+ const name=shopNames781[i],items=new Set(read63('shopStars781',[]))
+ if(items.has(name))items.delete(name);else items.add(name)
+ save63('shopStars781',[...items]);drawShops()
+}
+function opening781(phone){
+ const time=clock78(),day=new Date(localDate()+'T12:00Z').getUTCDay()
+ let open
+ if(phone==='611425515')open=(day===0||day>=3)&&time>='12:00'&&time<'16:00'||[5,6].includes(day)&&time>='19:00'&&time<'23:30'
+ if(phone==='972851182')open=time>='06:00'||time<'01:00'
+ if(open===undefined)return ''
+ const holiday=['12-24','12-25','12-26','12-31','01-01','01-05','01-06'].includes(localDate().slice(5))
+ return `<small class="hours781">${holiday?t('Confirma l’horari especial','Confirma el horario especial'):open?t('Obert segons horari habitual','Abierto según horario habitual'):t('Tancat segons horari habitual','Cerrado según horario habitual')}</small>`
+}
+function zoneNews781(z){
+ const term=norm(z).replace(/^(la |el )/,'').replace(/ park$/,'')
+ return [...feedItems('news'),...feedItems('agenda')].filter(x=>norm(x.title+' '+(x.place||'')).includes(term)).slice(0,4).map(agenda781).join('')
+}
+
+// Only the private beta may read data published by the development workflow.
+async function snapshot781(file,options,validator){
+ if(location.hostname==='vidreres-a-ma-beta-078.singledeck32.chatgpt.site'){
+  try{
+   const response=await fetch('https://raw.githubusercontent.com/lolo0711/vidreres_a_ma/desarrollo-0.78/'+file.slice(2),{
+    ...options,credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4500)})
+   if(response.ok&&validator(await response.clone().json()))return response
+  }catch{}
+ }
+ return fetch(file,options)
+}
+function eventDay781(x,day){
+ return day>=localDate()&&x.date<=day&&(x.end||x.date)>=day&&!(day==='2027-01-01'&&x.url.endsWith('/piv-parc-infantil-de-nadal/'))
+}
+function note781(x){
+ const slug=x.url.split('/').filter(Boolean).pop()
+ const facts={
+  'club-de-lectura-juvenil-14':['Lectura · Noceà, de Ricard Efa.','Lectura · Noceà, de Ricard Efa.'],
+  'taller-fem-un-gran-pessebre-a-la-biblio':['A partir de 6 anys. Cal inscripció prèvia.','A partir de 6 años. Requiere inscripción previa.'],
+  'taller-descriptura-creativa':['Amb Marta Masó, de l’Hivernacle.','Con Marta Masó, de L’Hivernacle.'],
+  'obra-els-pastorets-2':['Dues funcions, a les 17 h i a les 19.30 h.','Dos funciones, a las 17 h y a las 19.30 h.'],
+  'piv-parc-infantil-de-nadal':['Tancat l’1 de gener.','Cerrado el 1 de enero.'],
+  'hora-del-conte-i-joc-de-pistes':['A partir de 5 anys. Cal inscripció prèvia.','A partir de 5 años. Requiere inscripción previa.'],
+  'servei-de-recollida-porta-a-porta-durant-les-festes-de-nadal':['Sense servei domèstic el 24 i el 31 de desembre i el 5 de gener.','Sin servicio doméstico el 24 y 31 de diciembre y el 5 de enero.']
+ }
+ return facts[slug]&&x.date<'2027-01-07'?t(...facts[slug]):''
+}
+function place781(z){
+ const water=['Aiguaviva Park','Puigventós','Terrafortuna','La Goba'].includes(z)
+ const facts={
+  'Mas Flassià':t('El mas, documentat al segle XIII com a Bellveí, dona nom a la urbanització. La casa actual és del segle XVI.','La masía, documentada en el siglo XIII como Bellveí, da nombre a la urbanización. La casa actual es del siglo XVI.'),
+  'Aiguaviva Park':t('El local social és un punt de trobada veïnal. La biblioteca també acull activitats infantils.','El local social es un punto de encuentro vecinal. La biblioteca también acoge actividades infantiles.'),
+  'La Goba':t('La piscina ha acollit activitats veïnals com la visita del patge reial el desembre de 2025.','La piscina ha acogido actividades vecinales como la visita del paje real en diciembre de 2025.')
+ }
+ return `<div class="block781">${facts[z]?`<p>${facts[z]}</p>`:''}
+ ${z==='Mas Flassià'?link('https://vidreres.cat/mas-flassia/','Història municipal','Historia municipal'):''}
+ ${z==='Aiguaviva Park'?'<a href="mailto:aiguavivaparc@gmail.com">AAVV · Aiguaviva Parc</a>':''}
+ ${water?`<p>${t('Servei municipal d’aigua des de l’agost de 2024.','Servicio municipal de agua desde agosto de 2024.')}</p>${link('https://vidreres.cat/wp-content/uploads/2024/11/FAQS_Aigua-def.pdf','Gestió de l’aigua','Gestión del agua')}`:''}
+ ${z==='Nucli urbà'?market781():''}</div>`
+}
+function alerts781(pattern){
+ const notices=feedItems('news').filter(x=>pattern.test(norm(x.title))&&x.date>=dateOffset(-45))
+ return notices.length?'<h3>'+t('Avisos municipals','Avisos municipales')+'</h3>'+notices.map(agenda781).join(''):''
+}
+function schoolLinks781(name,phone,email,url){
+ return '<div class="schoolLinks781">'+[[phone?'tel:'+phone:'',t('Trucar','Llamar'),'☎'],[email?'mailto:'+email:'',t('Correu','Correo'),'✉'],[map40(name),'Mapa','⌖'],[url,'Web','↗']].filter(v=>v[0]).map(([href,label,icon])=>`<a href="${esc(href)}" aria-label="${esc(label+' · '+name)}" ${href.startsWith('http')?'target="_blank" rel="noopener"':''}><b aria-hidden="true">${icon}</b>${label}</a>`).join('')+'</div>'
+}
+function localFest781(){
+ const dates=[['2027-02-09','Dimarts del Ranxo','Martes del Ranxo'],['2027-09-06','Dilluns de Festa Major','Lunes de Fiesta Mayor']].filter(d=>d[0]>=localDate())
+ return dates.length?`<div class="block781 fest781"><strong>${t('Festius locals','Festivos locales')} · 2027</strong>${dates.map(([date,a,b])=>`<p>${prettyDate19(date)} · ${t(a,b)}</p>`).join('')}${link('https://vidreres.cat/vidreres-fixa-els-dos-dies-festius-locals-per-a-lany-2027/','Acord del Ple','Acuerdo del Pleno')}</div>`:''
+}

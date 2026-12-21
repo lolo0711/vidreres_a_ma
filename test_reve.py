@@ -1,0 +1,58 @@
+import json
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+import update_reve as api
+
+
+class Charging(unittest.TestCase):
+    def test_inventory(self):
+        record = dict(id='sample', city='Vidreres', region='17', city_code='213',
+                      coordinates=dict(latitude='41.79',longitude='2.78'),
+                      evses=[dict(evse_id='sample',connectors=[dict(id='plug',standard='IEC_62196_T2',max_electric_power=22000)])])
+        points={}
+        api.integrate(points,[record,record])
+        self.assertEqual(len(points),1)
+        self.assertEqual(points['sample']['plugs'][0]['kw'],22)
+        self.assertFalse(api.local(dict(record,city_code='999')))
+        self.assertFalse(api.local(dict(city='Girona',region='17')))
+        self.assertFalse(list(api.inventory([dict(record,coordinates={})])))
+
+    def test_status(self):
+        point=dict(id='test')
+        with self.assertRaises(ValueError):
+            api.status(point,lambda _: ({'evse_id':'test','operational_status':True},1))
+        self.assertNotIn('status',point)
+        api.status(point,lambda _: ({'evse_id':'test','status':'CHARGING'},1))
+        self.assertEqual(point['status'],'CHARGING')
+        self.assertRaises(ValueError,api.status,point,lambda _: ({'evse_id':'other','status':'AVAILABLE'},1))
+        self.assertEqual(point['status'],'CHARGING')
+
+    def test_prices(self):
+        row={'tariffs':[dict(currency='EUR',elements=[dict(restrictions=dict(min_kwh=5),
+             price_components=[dict(type='ENERGY',price=0.25,vat=21,step_size=1)])])]}
+        price=api.rates(row)[0]
+        self.assertTrue(price['restricted'])
+        self.assertEqual(price['vat'],21)
+        row['tariffs'][0]['currency']='USD'
+        self.assertFalse(api.rates(row))
+
+    @patch('builtins.print')
+    def test_pagination_and_failure(self, _):
+        cursor={}
+        api.page_of('locations',cursor,lambda path,q:([{'id':'sample'}],2))
+        self.assertEqual(cursor['locations'],2)
+        self.assertRaises(ValueError,api.page_of,'locations',cursor,lambda path,q:([],2))
+        self.assertEqual(cursor['locations'],2)
+        api.page_of('locations',cursor,lambda path,q:([{'id':'sample'}],2))
+        self.assertEqual(cursor['locations'],1)
+
+    def test_snapshot(self):
+        data=json.loads(Path('charging.json').read_text())
+        self.assertEqual(data['schema'],1)
+        self.assertEqual(len(data['points']),len({p['id'] for p in data['points']}))
+        for p in data['points']:
+            self.assertTrue(p['plugs'])
+            self.assertTrue(41.70<p['lat']<41.87 and 2.64<p['lon']<2.91)
+            self.assertIn(p.get('status','UNKNOWN'),api.STATE)
