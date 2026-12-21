@@ -9,32 +9,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - name: Validar campos y filtros oficiales
-        shell: python
+      - name: Comprobar inventario abierto complementario de MITECO
         run: |
-          import urllib.request as u,json
-          spec=json.load(u.urlopen('https://www.mapareve.es/api/external/v1/docs/api-docs.json'))
-          for k in ('EvseStatus','ConnectorTariff','Tariff','TariffElement','PriceComponent','TariffRestriction'):
-              p=spec['definitions'][k]['properties']
-              print('::notice::'+k+' '+str({n:(x.get('enum') or x.get('description','')[:65]) for n,x in p.items()})[:1350])
-      - name: Conexión a tarifas y estados · solo tipos de campos
-        shell: python
-        env:
-          REVE_API_KEY: ${{ secrets.REVE_API_KEY }}
-        run: |
-          import os,http.client,json
-          key=os.environ['REVE_API_KEY']
-          def shape(o,depth=0):
-              if depth>7:return None
-              if isinstance(o,list):return [shape(o[0],depth+1)] if o else []
-              if isinstance(o,dict):return {k:shape(v,depth+1) for k,v in o.items() if k.isidentifier() and len(k)<45}
-              return type(o).__name__
-          for path in ('evses/operational_status','connectors/tariffs'):
-              try:
-                  c=http.client.HTTPSConnection('www.mapareve.es',timeout=30)
-                  c.request('GET','/api/external/v1/'+path+'?limit=1&page=1',headers={'x-api-key':key})
-                  r=c.getresponse()
-                  print(f'::notice::{path} HTTP {r.status} '+(str(shape(json.loads(r.read(1000000)))) if r.status==200 else ''))
-                  if r.status==429:break
-              except Exception as exc:
-                  raise SystemExit(type(exc).__name__)
+          curl -fsS --max-time 120 -H "Content-Type: application/json" -d '{"model":null,"soloConsolidado":true}' -o /tmp/ripree.csv https://energia.serviciosmin.gob.es/Ripree/ExportarInstalaciones/GenerarExcel
+          python - <<'PY'
+          import csv
+          raw=open('/tmp/ripree.csv','rb').read()
+          try:s=raw.decode('utf-8-sig')
+          except UnicodeDecodeError:s=raw.decode('cp1252')
+          rows=csv.reader(s.splitlines(),delimiter=';')
+          print('::notice::Esquema '+str(next(rows))[:1500])
+          local=[row for row in rows if any(v.strip().lower()=='vidreres' for v in row)]
+          print('::notice::Filas locales '+str(len(local)))
+          for row in local[:3]:print('::notice::Fila '+str(row)[:1050])
+          PY
