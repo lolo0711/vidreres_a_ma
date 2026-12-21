@@ -1,25 +1,37 @@
-name: REVE · verificación de integración
+name: REVE · Vidreres
 on:
+  workflow_dispatch:
   push:
     branches: [desarrollo-0.78]
-    paths: ['.github/workflows/reve.yml']
-permissions: {}
+    paths: ['.github/workflows/reve.yml', 'update_reve.py']
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+permissions:
+  contents: write
+concurrency: reve-vidreres-beta
 jobs:
-  verify:
+  collect:
+    if: github.ref == 'refs/heads/desarrollo-0.78' || github.event_name == 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 6
     steps:
-      - name: Comprobar inventario abierto complementario de MITECO
+      - uses: actions/checkout@v5
+        with:
+          ref: desarrollo-0.78
+          persist-credentials: false
+      - run: python -I update_reve.py
+        env:
+          REVE_API_KEY: ${{ secrets.REVE_API_KEY }}
+      - name: Publicar solo datos de recarga validados
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          curl -fsS --connect-timeout 35 --max-time 410 -A "VidreresAMa (https://github.com/lolo0711/vidreres_a_ma)" -w "::notice::RIPREE HTTP %{http_code} bytes %{size_download}\n" -H "Content-Type: application/json" -d '{"model":null,"soloConsolidado":true}' -o /tmp/ripree.csv https://energia.serviciosmin.gob.es/Ripree/ExportarInstalaciones/GenerarExcel
-          python - <<'PY'
-          import csv
-          raw=open('/tmp/ripree.csv','rb').read()
-          try:s=raw.decode('utf-8-sig')
-          except UnicodeDecodeError:s=raw.decode('cp1252')
-          rows=csv.reader(s.splitlines(),delimiter=';')
-          print('::notice::Esquema '+str(next(rows))[:1500])
-          local=[row for row in rows if any(v.strip().lower()=='vidreres' for v in row)]
-          print('::notice::Filas locales '+str(len(local)))
-          for row in local[:3]:print('::notice::Fila '+str(row)[:1050])
-          PY
+          python -B -m unittest
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add charging.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualiza inventario y estados de REVE"
+          gh auth setup-git
+          git pull --rebase origin desarrollo-0.78
+          git push origin HEAD:refs/heads/desarrollo-0.78
