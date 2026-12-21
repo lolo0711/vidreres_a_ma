@@ -151,3 +151,6 @@ Inicio visual, accesos temáticos, calendario mensual y ajustes de espaciado. Se
 
 ## 0.68
 Estilos de navegación, accesos y eventos.
+
+## 0.69
+Catálogo común de accesos, iconos y colores claro/oscuro; deduplicación electoral y cuadrícula adaptable.
