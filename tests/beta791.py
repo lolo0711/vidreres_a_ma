@@ -11,6 +11,8 @@ with sync_playwright() as pw:
  def session(name,width=360):
   ctx=b.new_context(viewport=dict(width=width,height=820),timezone_id='Europe/Madrid',has_touch=True,is_mobile=True,service_workers='block')
   ctx.add_cookies([dict(name='test',value=name,url=URL)])
+  return open_tab(ctx)
+ def open_tab(ctx):
   p=ctx.new_page()
   p.set_default_timeout(6000)
   p.on('pageerror',lambda e:errors.append(str(e)))
@@ -54,7 +56,7 @@ with sync_playwright() as pw:
    i=s['fixed'].index(0)
    cell(i)
    p.locator('.digits791 button').nth(s['solution'][i]).click()
-   p.reload(wait_until='domcontentloaded',timeout=20000);go('daily');click('.game2')
+   ctx=p.context;p.close();p=open_tab(ctx);go('daily');click('.game2')
    assert stored(2)['cells'][i]==s['solution'][i]
    for j,v in enumerate(s['fixed']):
     if not v and j!=i:
@@ -92,7 +94,7 @@ with sync_playwright() as pw:
  p.locator('#space79 input[name=alias]').fill('Ana')
  click('#space79 form button')
  p.locator('#space79 button[data-id=profile]').wait_for()
- p.reload(wait_until='domcontentloaded',timeout=20000)
+ ctx=p.context;p.close();p=open_tab(ctx)
  def api(page,data=None):return page.evaluate('d=>request79(d)',data)
  assert api(p)['me']['alias']=='Ana'
  api(p,dict(action='profile',alias='Anna',zone='La Goba',alerts=True))

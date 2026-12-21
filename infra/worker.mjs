@@ -11,7 +11,7 @@ export default {
   const [type,payload]=files[key]
   return new Response(Uint8Array.from(atob(payload),c=>c.charCodeAt(0)),{headers:{
    'Content-Type':type,'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff',
-   'Referrer-Policy':'no-referrer'
+   'Referrer-Policy':'strict-origin-when-cross-origin'
   }})
  }
 }
