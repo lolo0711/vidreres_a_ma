@@ -7,7 +7,7 @@ with sync_playwright() as pw:
  p.on('pageerror',lambda e: print(e))
  p.goto('http://127.0.0.1:18779/')
  p.evaluate("()=>{prefs.lang='es';save()}")
- p.locator('.club79').click()
+ p.locator('button.club79').first.click()
  p.locator('#space79 input[name=alias]').fill('Prueba')
  p.locator('#space79 form button').click()
  p.locator('#space79 button[data-id=profile]').click()

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import {api} from '../infra/api.mjs'
 const sqlite=new DatabaseSync(':memory:')
 sqlite.exec(readFileSync('drizzle/0000_community.sql','utf8'))
+sqlite.exec(readFileSync('drizzle/0001_participation.sql','utf8'))
 const db={prepare(q){
  const stmt=sqlite.prepare(q)
  let args=[]
@@ -46,6 +47,11 @@ if(process.argv.includes('--serve')){
  await call('a',{action:'approve',id})
  assert.equal((await call('c')).posts.length,1)
  assert.equal((await call('c')).notices.length,1)
+ await call('c',{action:'create',parent:id,body:'Reply'})
+ const comment=(await call('a')).review[0].id
+ await call('a',{action:'approve',id:comment})
+ assert.equal((await call('b')).posts.find(p=>p.parent===id).body,'Reply')
+ await call('c',{action:'delete',id:comment})
  await call('c',{action:'delete',id},403)
  await call('c',{action:'report',id})
  const p=(await call('a')).review[0]
@@ -57,6 +63,17 @@ if(process.argv.includes('--serve')){
  await call('b',{action:'erase'})
  assert.equal(sqlite.prepare('select count(*) n from posts').get().n,0)
  await call('a',{action:'create',kind:'news',title:'News',body:'Update'})
- assert.equal((await call('c')).notices.length,2)
+ assert.equal((await call('c')).notices.length,3)
+ const day=Date.parse(new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date()))/86400000
+ const round={seed:day,g:1,level:0,size:0,es:1,moves:[Math.floor(day/7+day%7)%7],score:99999}
+ await call('c',{action:'sync',round},403)
+ await call('c',{action:'join',ranked:true})
+ await call('c',{action:'sync',round:{...round,moves:[-1]}},400)
+ await call('c',{action:'sync',round})
+ await call('c',{action:'sync',round},409)
+ assert.equal((await call('a',{action:'board'})).rows[0].points,100)
+ assert.equal((await call('c',{action:'progress'})).saved[0].g,1)
+ await call('c',{action:'leave'})
+ assert.equal((await call('a',{action:'board',month:true})).rows.length,0)
  console.log('Roles, visibility, moderation, ownership, CSRF, notifications and erasure OK')
 }

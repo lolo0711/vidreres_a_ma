@@ -24,10 +24,11 @@ function showMap781(points){
   return
  }
 }
+let refresh791=''
 let stations781=[],evBusy781=false,evExpiry781
 function state781(point){
  const age=Date.now()-Date.parse(point.checkedAt)
- if(!(age>=0&&age<20*60000))return ['unknown',t('Sense dades recents','Sin datos recientes')]
+ if(!(age>=0&&age<20*60000))return ['unknown',t('Estat desconegut','Estado desconocido')]
  const states={
   AVAILABLE:['free',t('Lliure','Libre')],
   CHARGING:['busy',t('En càrrega','Ocupado')],
@@ -57,8 +58,8 @@ function evRow781(point){
   return `<div>${esc(type||t('Connector','Conector'))} · ${plug.kw?esc(plug.kw)+' kW':'—'}${prices781(plug)}</div>`
  }).join('')
  return `<section class="evRow781"><strong class="status781 ${color}">${label}</strong>${plugs}
- <small>${esc(point.id)} · ${esc(point.source)}</small>
- ${point.checkedAt?`<small>REVE · ${t('Consulta','Consulta')} ${stamp781(point.checkedAt)} · ${t('Canvi','Cambio')} ${stamp781(point.reportedAt)}</small>`:''}</section>`
+
+ ${point.checkedAt?`<small>REVE · ${t('Consulta','Consulta')} ${stamp781(point.checkedAt)} · ${t('Últim canvi','Último cambio')} ${stamp781(point.reportedAt)}</small>`:''}</section>`
 }
 function validCharging781(data){
  return data?.schema===1&&Number.isFinite(Date.parse(data.queriedAt))&&Array.isArray(data.points)&&data.points.length>0&&data.points.length<=500&&data.points.every(p=>
@@ -86,12 +87,12 @@ function evPanel781(data){
  }
  const openMap=document.querySelector('#mapDetails781')?.open
  const count=data?.points.filter(x=>state781(x)[0]==='free').length||0
- const info=data?`${t('Consulta REVE','Consulta REVE')} · ${stamp781(data.queriedAt)}` : t('Sense dades locals confirmades de REVE','Sin datos locales confirmados de REVE')
+ const info=data?`${t('Última consulta REVE','Última consulta REVE')} · ${stamp781(data.queriedAt)}` : t('Sense dades locals confirmades de REVE','Sin datos locales confirmados de REVE')
  return `<div class="ev781">
  <div class="block781"><strong>${stations781.length} ${t('ubicacions','ubicaciones')}</strong> · ${count===1?t('1 lliure confirmat','1 libre confirmado'):count+' '+t('lliures confirmats','libres confirmados')}
  <p>${info}</p><small>${t('Cobertura parcial. Estat del punt compartit pels seus connectors.','Cobertura parcial. Los conectores comparten el estado del punto.')}</small>
- <button onclick="loadCharging781()" ${evBusy781?'disabled':''}>${t('Consultar dades publicades','Consultar datos publicados')} ↻</button>
- <details id="mapDetails781" ${openMap?'open':''} ontoggle="if(this.open)showMap781(stations781)"><summary>${t('Mapa de punts','Mapa de puntos')}</summary><div id="evMap781"></div></details></div>
+ <button onclick="loadCharging781(true)" ${evBusy781?'disabled':''}>${t('Actualitza','Actualizar')} ↻</button>
+ <small role="status">${refresh791}</small><details id="mapDetails781" ${openMap?'open':''} ontoggle="if(this.open)showMap781(stations781)"><summary>${t('Mapa de punts','Mapa de puntos')}</summary><div id="evMap781"></div></details></div>
  ${stations781.map((x,i)=>`<article id="station781-${i}" class="block781">
  <h3><span class="badge781">${i+1}</span> ${esc(x.name||x.operator||x.address)}</h3>
  <small>${esc(x.address)}${x.operator&&x.operator!==x.name?' · '+esc(x.operator):''}</small>
@@ -106,7 +107,7 @@ function cachedCharging781(){
  const data=evCopy781||read63('evData781',null)
  return validCharging781(data)?data:null
 }
-async function loadCharging781(){
+async function loadCharging781(manual=false){
  if(evBusy781)return
  evBusy781=true
  const el=document.getElementById('content')
@@ -114,13 +115,18 @@ async function loadCharging781(){
  if(btn)btn.disabled=true
  let failed=false
  try{
-  const response=await snapshot781('./charging.json?ts='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(9000)},validCharging781)
+  const previous=cachedCharging781()?.queriedAt
+  const response=location.hostname==='vidreres-a-ma-0791.singledeck32.chatgpt.site'?
+   await fetch('./api/charge?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(13000)}):await snapshot781('./charging.json?ts='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(9000)},validCharging781)
   const data=await response.json()
   if(!response.ok||!validCharging781(data))throw Error()
   if(!cachedCharging781()||Date.parse(data.queriedAt)>=Date.parse(cachedCharging781().queriedAt)){
    evCopy781=data;save63('evData781',data)
   }
- }catch{failed=true}
+  if(manual)refresh791=data.channel==='reve'?t('Consulta directa a REVE','Consulta directa a REVE'):
+   data.channel==='backup'||data.channel==='error'?t('Sense connexió amb la font. Última còpia.','Fuente no disponible. Última copia.'):
+   Date.parse(data.queriedAt)>(Date.parse(previous)||0)?t('Nova publicació rebuda','Nueva publicación recibida'):t('Sense noves lectures publicades','Sin nuevas lecturas publicadas')
+ }catch{failed=true;refresh791=''}
  finally{
   evBusy781=false
   if(page==='charging'){

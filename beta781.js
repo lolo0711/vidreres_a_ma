@@ -86,12 +86,12 @@ function opening781(phone){
 }
 function zoneNews781(z){
  const term=norm(z).replace(/^(la |el )/,'').replace(/ park$/,'')
- return [...feedItems('news'),...feedItems('agenda')].filter(x=>norm(x.title+' '+(x.place||'')).includes(term)).slice(0,4).map(agenda781).join('')
+ return [...feedItems('news'),...feedItems('agenda')].filter(x=>!/(mercat setmanal|mercado semanal)/.test(norm(x.title))&&norm(x.title+' '+(x.place||'')).includes(term)).slice(0,4).map(agenda781).join('')
 }
 
 // Read the validated main snapshot even when Pages skips bot commits.
 async function snapshot781(file,options,validator){
- if(['lolo0711.github.io','vidreres-a-ma-beta-078.singledeck32.chatgpt.site'].includes(location.hostname)){
+ if(['lolo0711.github.io','vidreres-a-ma-beta-078.singledeck32.chatgpt.site','vidreres-a-ma-0791.singledeck32.chatgpt.site'].includes(location.hostname)){
   try{
    const response=await fetch('https://raw.githubusercontent.com/lolo0711/vidreres_a_ma/main/'+file.slice(2),{
     ...options,credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4500)})
@@ -127,7 +127,12 @@ function place781(z){
  ${z==='Mas Flassià'?link('https://vidreres.cat/mas-flassia/','Història municipal','Historia municipal'):''}
  ${z==='Aiguaviva Park'?'<a href="mailto:aiguavivaparc@gmail.com">AAVV · Aiguaviva Parc</a>':''}
  ${water?`<p>${t('Servei municipal d’aigua des de l’agost de 2024.','Servicio municipal de agua desde agosto de 2024.')}</p>${link('https://vidreres.cat/wp-content/uploads/2024/11/FAQS_Aigua-def.pdf','Gestió de l’aigua','Gestión del agua')}`:''}
- ${z==='Nucli urbà'?market781():''}</div>`
+ ${z==='Nucli urbà'?photo35(3)+[0,2,4,6].map(i=>serviceCard(services[i])).join(''):''}
+ ${z==='Aiguaviva Park'?serviceCard(services[5]):''}
+ ${z==='Mas Flassià'?photo35(6)+link(map40('Carrer de la Masia, Mas Flassià'),'Carrer de la Masia','Carrer de la Masia'):''}
+ ${z==='La Goba'?link(map40('Piscina La Goba'),'Piscina · Mapa','Piscina · Mapa'):''}
+ ${['Terrafortuna','Puigventós'].includes(z)?`<p>${t('Accés per la C-63','Acceso por la C-63')} · ${esc(z)}</p>${link(map40('C-63 '+z),'Mapa','Mapa')} ${link('https://vidreres.cat/visita-a-les-obres-de-la-carretera-c-63-a-vidreres/','Accessos i obres','Accesos y obras')}`:''}
+ ${link(map40('Can Turronet, Orient 40'),'Oficina de residus · Orient, 40','Oficina de residuos · Orient, 40')}</div>`
 }
 function alerts781(pattern){
  const notices=feedItems('news').filter(x=>pattern.test(norm(x.title))&&x.date>=dateOffset(-45))

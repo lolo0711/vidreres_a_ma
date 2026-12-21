@@ -21,11 +21,11 @@ with sync_playwright() as pw:
  p.route('**/*',serve)
  p.goto(public)
  p.evaluate("()=>{prefs.lang='es';save()}")
- p.locator('button.club79').click()
+ p.locator('button.club79').first.click()
  p.locator('[data-act=local]').click()
  assert p.evaluate("page==='community'")
  p.evaluate("go('home')")
- p.locator('button.club79').click()
+ p.locator('button.club79').first.click()
  p.locator('#space79 a').click()
  p.locator('#space79 input[name=alias]').wait_for()
  assert p.url==private+'?espai=1'

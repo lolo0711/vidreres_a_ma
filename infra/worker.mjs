@@ -1,6 +1,7 @@
 export default {
  async fetch(request,env){
   const path=new URL(request.url).pathname
+  if(path==='/api/charge'){try{return await charge791(request,env)}catch{return fail(503)}}
   if(path==='/api/community'){
    try{return await api(request,env.DB,activation)}
    catch{return fail(503)}
