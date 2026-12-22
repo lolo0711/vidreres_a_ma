@@ -2,33 +2,6 @@
   "updated": "2026-12-18",
   "agenda": [
     {
-      "date": "2026-12-21",
-      "end": "2026-12-21",
-      "title": "Activitats per a gent gran",
-      "url": "https://vidreres.cat/agenda/activitats-per-a-gent-gran-175/",
-      "place": "Casal del Jubilat i Pensionista",
-      "time": "09:30",
-      "endTime": "11:00"
-    },
-    {
-      "date": "2026-12-21",
-      "end": "2026-12-21",
-      "title": "Xocolatada jove",
-      "url": "https://vidreres.cat/agenda/xocolatada-jove-2/",
-      "place": "Espai Jove",
-      "time": "18:00",
-      "endTime": "19:30"
-    },
-    {
-      "date": "2026-12-21",
-      "end": "2026-12-21",
-      "title": "Club de lectura juvenil",
-      "url": "https://vidreres.cat/agenda/club-de-lectura-juvenil-14/",
-      "place": "Biblioteca Joan Rigau i Sala",
-      "time": "18:30",
-      "endTime": "20:00"
-    },
-    {
       "date": "2026-12-22",
       "end": "2026-12-22",
       "title": "Activitats per a gent gran",
@@ -240,8 +213,8 @@
       "date": "2026-11-18"
     }
   ],
-  "agendaUpdated": "2026-12-21",
-  "newsUpdated": "2026-12-21",
+  "agendaUpdated": "2026-12-22",
+  "newsUpdated": "2026-12-22",
   "guards": {
     "2026-01-03": [
       3
@@ -480,7 +453,7 @@
       3
     ]
   },
-  "guardsUpdated": "2026-12-21",
+  "guardsUpdated": "2026-12-22",
   "programme": [
     {
       "date": "2026-12-25",
