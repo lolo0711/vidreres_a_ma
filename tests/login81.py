@@ -25,6 +25,15 @@ with sync_playwright() as pw:
  p.click('#space79 [data-act=close]')
  p.click('#nav button:nth-child(3)')
  p.get_by_text('Mock Google').wait_for()
+ p.evaluate("state79={};draw79()")
+ for w in (320,390,1280):
+  p.set_viewport_size(dict(width=w,height=720))
+  box=p.locator("[name=rules]")
+  assert box.bounding_box()["width"]==22 and box.bounding_box()["height"]==22
+  assert p.evaluate("panel79.scrollWidth<=panel79.clientWidth")
+  box.check()
+  assert box.is_checked()
+  box.uncheck()
  assert not errors,errors
  print('Local Worker, anonymous access, profile and neighbors login routes OK (mock Google SDK)')
  b.close()
