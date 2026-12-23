@@ -1,4 +1,4 @@
-const CACHE = 'vidreres-v0810'
+const CACHE = 'vidreres-v0811'
 const scope = self.registration.scope
 const home = new URL('index.html', scope).href
 const shell = ['index.html', 'manifest.json', 'beta781.css', 'beta781.js', 'charging781.js', 'community79.js','neighbors80.js','welcome80.js', 'directory79.js', 'rules791.js','games791.js','beta791.css','media/mas-flassia.webp', 'icon-maskable791.png', 'media/castell.webp', 'media/santa-maria.webp', 'media/vidreres.webp', 'media/ajuntament.webp', 'media/cal-pere.webp', 'media/casino.webp', 'icon.svg?v=72', 'icon-192-791.png', 'icon-512-791.png']

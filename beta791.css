@@ -134,3 +134,10 @@ body:has(#welcome80[open]){overflow:hidden}
  #welcome80 p{margin:6px 0;line-height:1.32}
  #welcome80 .welcomeNote{padding:7px 9px}
 }
+
+body #space79 .login81{padding:18px 0 0;text-align:center}
+body #space79 .login81 h2{margin:0;line-height:1.25;text-wrap:balance}
+body #space79 .login81 h2::before{content:"";display:block;width:40px;height:4px;margin:0 auto 14px;border-radius:4px;background:#daa934}
+body #space79 .login81 p{margin:10px auto 18px;line-height:1.5;max-width:34ch;text-wrap:pretty}
+#space79 #signin81{display:grid;justify-items:center;grid-template-columns:minmax(0,1fr);min-height:40px}
+body #space79 .login81>button{display:block;width:min(100%,320px);margin:14px auto 0;border-radius:24px;background:transparent;color:inherit;border:1px solid var(--line781)}

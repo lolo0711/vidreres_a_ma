@@ -18,9 +18,9 @@ const google81=(()=>{
  async function login(){
   const t=tr79
   panel79.innerHTML=`<div class="top79"><strong>Perfil</strong><button data-act="close">✕ ${t('Tanca','Cerrar')}</button></div>
-   <h2>${t('Participa a Vidreres a mà','Participa en Vidreres a mà')}</h2>
+   <section class="login81"><h2>${t('Participa a Vidreres a mà','Participa en Vidreres a mà')}</h2>
    <p>${t('Inicia sessió per publicar anuncis i participar en les classificacions. Tria un àlies. El correu no es mostra.','Inicia sesión para publicar anuncios y participar en las clasificaciones. Elige un alias. Tu correo no se muestra.')}</p>
-   <div id="signin81" role="status">…</div><button data-act="close">${t('Continua sense compte','Seguir sin cuenta')}</button>`
+   <div id="signin81" role="status">…</div><button data-act="close">${t('Continua sense compte','Seguir sin cuenta')}</button></section>`
   const host=panel79.querySelector('#signin81')
   const failed=()=>{host.innerHTML=`<p>${t('No s’ha pogut iniciar la sessió. Obre l’app al navegador i torna-ho a provar.','No se pudo iniciar sesión. Abre la app en el navegador y vuelve a intentarlo.')}</p><button data-act="refresh">${t('Torna-ho a provar','Reintentar')}</button>`}
   try{
@@ -36,7 +36,7 @@ const google81=(()=>{
     }catch{failed()}
    }})
    host.textContent=''
-   google.accounts.id.renderButton(host,{type:'standard',text:'continue_with',theme:'outline',size:'large',locale:prefs.lang==='es'?'es':'ca'})
+   google.accounts.id.renderButton(host,{type:'standard',width:Math.min(320,host.clientWidth),shape:'pill',text:'continue_with',theme:'outline',size:'large',locale:prefs.lang==='es'?'es':'ca'})
   }catch{failed()}
  }
  async function logout(){

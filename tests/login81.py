@@ -19,6 +19,9 @@ with sync_playwright() as pw:
  p.click('.actions80 button:last-child')
  p.get_by_text('Mock Google').wait_for()
  assert p.evaluate("window.client==='local-test'")
+ for w in (320,390,1280,360):
+  p.set_viewport_size(dict(width=w,height=760))
+  assert p.evaluate("""()=>{const d=document.querySelector("#space79");return d.scrollWidth<=d.clientWidth+1 && d.querySelector(".login81>button").getBoundingClientRect().top-d.querySelector("#signin81").getBoundingClientRect().bottom>=12}""")
  p.click('#space79 [data-act=close]')
  p.click('#nav button:nth-child(3)')
  p.get_by_text('Mock Google').wait_for()
