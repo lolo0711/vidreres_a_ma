@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "queriedAt": "2026-12-23T16:45:05+00:00",
+  "queriedAt": "2026-12-23T21:39:48+00:00",
   "cursor": {
-    "locations": 17,
-    "connectors/tariffs": 17,
-    "evseSeedAt": "2026-12-22T17:44:10+00:00",
-    "statusHour": "2026-12-23T16",
+    "locations": 18,
+    "connectors/tariffs": 18,
+    "evseSeedAt": "2026-12-23T21:39:48+00:00",
+    "statusHour": "2026-12-23T21",
     "statusCalls": 2
   },
   "points": [
@@ -25,11 +25,11 @@
           "kw": 22.0
         }
       ],
-      "inventoryAt": "2026-12-22T17:44:10+00:00",
-      "attemptAt": "2026-12-23T16:45:05+00:00",
-      "status": "CHARGING",
-      "checkedAt": "2026-12-23T16:45:05+00:00",
-      "reportedAt": "2026-12-23T16:45:08.387Z"
+      "inventoryAt": "2026-12-23T21:39:48+00:00",
+      "attemptAt": "2026-12-23T21:39:48+00:00",
+      "status": "AVAILABLE",
+      "checkedAt": "2026-12-23T21:39:48+00:00",
+      "reportedAt": "2026-12-23T20:27:59.411Z"
     },
     {
       "id": "ES*ETE*E172",
@@ -47,11 +47,11 @@
           "kw": 22.0
         }
       ],
-      "inventoryAt": "2026-12-22T17:44:10+00:00",
-      "attemptAt": "2026-12-23T16:45:05+00:00",
+      "inventoryAt": "2026-12-23T21:39:48+00:00",
+      "attemptAt": "2026-12-23T21:39:48+00:00",
       "status": "AVAILABLE",
-      "checkedAt": "2026-12-23T16:45:05+00:00",
-      "reportedAt": "2026-12-23T14:39:33.255Z"
+      "checkedAt": "2026-12-23T21:39:48+00:00",
+      "reportedAt": "2026-12-23T21:02:35.728Z"
     }
   ]
 }
