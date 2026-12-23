@@ -2,42 +2,6 @@
   "updated": "2026-12-18",
   "agenda": [
     {
-      "date": "2026-12-22",
-      "end": "2026-12-22",
-      "title": "Activitats per a gent gran",
-      "url": "https://vidreres.cat/agenda/activitats-per-a-gent-gran-176/",
-      "place": "Casal del Jubilat i Pensionista",
-      "time": "16:00",
-      "endTime": "17:30"
-    },
-    {
-      "date": "2026-12-22",
-      "end": "2026-12-22",
-      "title": "Taller Fem un gran pessebre a la Biblio",
-      "url": "https://vidreres.cat/agenda/taller-fem-un-gran-pessebre-a-la-biblio/",
-      "place": "Biblioteca Joan Rigau i Sala",
-      "time": "16:30",
-      "endTime": "18:30"
-    },
-    {
-      "date": "2026-12-22",
-      "end": "2026-12-22",
-      "title": "Conte i manualitat de Nadal – Cancel·lem el Nadal?",
-      "url": "https://vidreres.cat/agenda/conte-i-manualitat-de-nadal-cancellem-el-nadal/",
-      "place": "Biblioteca Aiguaviva Parc",
-      "time": "17:30",
-      "endTime": "19:00"
-    },
-    {
-      "date": "2026-12-22",
-      "end": "2026-12-22",
-      "title": "Taller d’escriptura creativa",
-      "url": "https://vidreres.cat/agenda/taller-descriptura-creativa/",
-      "place": "Biblioteca Joan Rigau i Sala",
-      "time": "18:30",
-      "endTime": "20:00"
-    },
-    {
       "date": "2026-12-23",
       "end": "2026-12-23",
       "title": "Activitats per a gent gran",
@@ -213,8 +177,8 @@
       "date": "2026-11-18"
     }
   ],
-  "agendaUpdated": "2026-12-22",
-  "newsUpdated": "2026-12-22",
+  "agendaUpdated": "2026-12-23",
+  "newsUpdated": "2026-12-23",
   "guards": {
     "2026-01-03": [
       3
@@ -453,7 +417,7 @@
       3
     ]
   },
-  "guardsUpdated": "2026-12-22",
+  "guardsUpdated": "2026-12-23",
   "programme": [
     {
       "date": "2026-12-25",
