@@ -48,5 +48,6 @@ jobs:
           pid=$!
           trap 'kill "$pid"' EXIT
           sleep 1
+          python tests/welcome80.py
           python tests/beta791.py
           if [ "$ENGINE" = chromium ]; then python tests/pilot80.py; fi

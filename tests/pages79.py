@@ -20,6 +20,7 @@ with sync_playwright() as pw:
   r.abort()
  p.route('**/*',serve)
  p.goto(public)
+ if p.locator('#welcome80[open]').count(): p.click('#welcome80 [data-w=skip]')
  p.evaluate("()=>{prefs.lang='es';save()}")
  p.locator('button.club79').first.click()
  p.locator('[data-act=local]').click()

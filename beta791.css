@@ -106,3 +106,31 @@ body.large #space79 .tabs79,body.simple #space79 .tabs79{grid-template-columns:1
 @media(max-width:365px){body #space79 .tabs79{grid-template-columns:1fr 1fr}}
 #play791 .period80{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 #play791 .period80 button{padding:8px 2px;font-size:.92em;min-width:0}
+body:has(#welcome80[open]){overflow:hidden}
+#welcome80{background:#fffdf8;color:#29271f;width:min(92vw,410px);max-width:96vw;max-height:92dvh;border:0;border-radius:24px;padding:16px;box-sizing:border-box;font:inherit;box-shadow:0 20px 70px #17110440;overflow:auto}
+#welcome80[open]{display:flex;flex-direction:column;gap:12px}
+#welcome80::backdrop{background:#1b1810a8}
+.dark #welcome80{background:#23231f;color:#faf6ed}
+#welcome80 :is(.welcomeBar,.welcomeNav){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0;flex-wrap:wrap}
+#welcome80 :is(select,button){min-width:0;width:auto;max-width:100%;margin:0;min-height:44px;background:transparent;color:inherit;font:inherit;border:0;padding:7px 10px;border-radius:14px}
+#welcome80 select{border:1px solid #87847466;background:var(--paper781);font-size:.92em}
+#welcome80 button{font-weight:600}
+#welcome80 [data-w=next]{background:#f4cd65;color:#392909;flex:1;padding:12px}
+#welcome80 [hidden]{display:none}
+.welcomePage{min-height:0;overflow:auto;touch-action:pan-y pinch-zoom;overscroll-behavior:contain}
+.welcomePage svg{display:block;width:100%;max-height:23dvh;border-radius:16px;margin-bottom:16px}
+.welcomePage small{font-weight:bold;letter-spacing:.1em;color:#82620e}
+.dark .welcomePage small{color:#f4cd65}
+#welcome80 h2{margin:6px 0;font-size:1.42em;line-height:1.15;overflow-wrap:anywhere}
+#welcome80 p{margin:9px 0;line-height:1.42}
+#welcome80 .welcomeNote{background:#eeb82b26;border-radius:12px;padding:10px 12px;font-size:.92em}
+.welcomeSteps{display:flex;gap:6px;justify-content:center}
+.welcomeSteps i{height:7px;width:7px;border-radius:9px;background:#91887577}
+.welcomeSteps .current{width:24px;background:#bf8b16}
+@media(max-height:480px){.welcomePage svg{display:none}#welcome80[open]{padding:10px;gap:6px}}
+@media(min-height:481px) and (max-height:650px){
+ #welcome80[open]{padding:12px;gap:7px;max-height:96dvh}
+ .welcomePage svg{max-height:14dvh;margin-bottom:6px}
+ #welcome80 p{margin:6px 0;line-height:1.32}
+ #welcome80 .welcomeNote{padding:7px 9px}
+}

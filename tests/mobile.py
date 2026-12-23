@@ -63,12 +63,13 @@ with sync_playwright() as pw:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.route('**/*', route)
     page.goto(url)
+    if page.locator('#welcome80[open]').count(): page.click('#welcome80 [data-w=skip]')
     page.wait_for_function('!!municipal && !!meteo')
     page.evaluate('navigator.serviceWorker.ready.then(()=>true)')
     assert 'vidreres-v078' in page.evaluate('caches.keys()')
     App.legacy = False
     page.evaluate('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
-    page.wait_for_function("caches.keys().then(a=>a.includes('vidreres-v0802')&&!a.includes('vidreres-v078'))")
+    page.wait_for_function("caches.keys().then(a=>a.includes('vidreres-v0803')&&!a.includes('vidreres-v078'))")
     assert page.evaluate('validJobData65(jobsData65)&&valid63(data63)')
     assert page.evaluate("""() => {
         const team=all63().find(x=>x.id==='juvenil-f')

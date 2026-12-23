@@ -6,6 +6,7 @@ with sync_playwright() as pw:
  p.set_default_timeout(4000)
  p.on('pageerror',lambda e: print(e))
  p.goto('http://127.0.0.1:18779/')
+ if p.locator('#welcome80[open]').count(): p.click('#welcome80 [data-w=skip]')
  p.evaluate("()=>{prefs.lang='es';save()}")
  p.locator('button.club79').first.click()
  p.locator('#space79 input[name=alias]').fill('Prueba')

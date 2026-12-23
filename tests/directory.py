@@ -24,6 +24,7 @@ with sync_playwright() as pw:
   p.screenshot(path=out/f'inicio-{theme}.png')
   held.pop().continue_()
   p.wait_for_load_state('domcontentloaded')
+  if p.locator('#welcome80[open]').count(): p.click('#welcome80 [data-w=skip]')
   p.locator('#launch79').wait_for(state='detached')
   p.evaluate("()=>{prefs.lang='es';go('shops')}")
   cards=p.locator('#shopresults article')

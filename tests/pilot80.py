@@ -18,6 +18,7 @@ with sync_playwright() as pw:
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.route("**/*",lambda r:r.continue_() if r.request.url.startswith(URL) else r.abort())
   p.goto(URL,wait_until='domcontentloaded',timeout=20000)
+  if p.locator('#welcome80[open]').count(): p.click('#welcome80 [data-w=skip]')
   p.evaluate("()=>{prefs.lang='es';prefs.zone='La Goba';save()}")
   return p
  p=session('ana',320)
