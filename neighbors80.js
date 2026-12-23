@@ -4,18 +4,26 @@ const categories80={
  incident:['🚧 Incidències','🚧 Incidencias'],ride:['🚗 Cotxe compartit','🚗 Coche compartido'],general:['💬 General','💬 General']
 }
 const category80=k=>tr79(...(categories80[k]||categories80.general))
-function picker80(){
+function picker80(category){
  const t=tr79
- return `<label>Categoria<select name="category">${Object.keys(categories80).map(k=>`<option value="${k}" ${k==='general'?'selected':''}>${category80(k)}</option>`).join('')}</select></label>
- <label>📷 ${t('Fins a 3 fotos','Hasta 3 fotos')}<input type="file" name="images" multiple accept="image/*" onchange="images80(this)"></label>
+ return `${category?`<label>${t("Categoria","Categoría")}<select name="category">${Object.keys(categories80).map(k=>`<option value="${k}" ${k==='general'?'selected':''}>${category80(k)}</option>`).join('')}</select></label>`:''}
+ <div class="photo80"><strong> ${t('Fins a 3 fotos','Hasta 3 fotos')}</strong><div>
+ <label>📷 ${t('Càmera','Cámara')}<input type="file" name="camera" capture="environment" accept="image/*" onchange="images80(this)"></label>
+ <label>▧ ${t('Galeria','Galería')}<input type="file" name="images" multiple accept="image/*" onchange="images80(this)"></label>
+ </div></div>
  <div role="status" class="preview80"></div><small>${t('Visible per als membres durant 30 dies. Evita cares, matrícules i dades personals.','Visible para los miembros durante 30 días. Evita caras, matrículas y datos personales.')}</small>`
 }
 async function images80(input){
  const f=input.form,preview=f.querySelector('.preview80')
- f.photos=[];f.busy=true;input.disabled=true;preview.textContent='…'
+ if(!input.files.length)return
+ const files=[...input.files], previous=f.photos||[]
+ f.photos=previous.slice();f.busy=true;f.photoError=false
+ const controls=f.querySelectorAll('input[type=file],button.primary')
+ controls.forEach(b=>b.disabled=true)
+ preview.textContent='…'
  try{
-  if(input.files.length>3)throw Error()
-  for(const file of input.files){
+  if(files.length+previous.length>3)throw Error()
+  for(const file of files){
    if(file.size>12582912||!/^image\/(png|jpeg|webp)$/.test(file.type))throw Error()
    const img=await createImageBitmap(file)
    const canvas=document.createElement('canvas')
@@ -32,15 +40,24 @@ async function images80(input){
    if(encoded.length>=175000||!encoded.startsWith('data:image/webp;base64,'))throw Error()
    f.photos.push(frame80(encoded.split(',')[1]))
   }
+ }catch{
+  f.photos=previous;f.photoError=true
+ }finally{
+  input.value='';controls.forEach(b=>b.disabled=false);f.busy=false
+ }
   function show(){
    preview.innerHTML=f.photos.map((v,i)=>`<button type="button" class="pic80"><img alt="${i+1}" src="data:image/webp;base64,${v}">✕ ${tr79('Treu','Quitar')}</button>`).join('')
-   preview.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{f.photos.splice(i,1);show()})
+   preview.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{f.photos.splice(i,1);f.photoError=false;show()})
   }
-  show()
- }catch{
-  f.photos=[]
-  preview.textContent=tr79('No s’han afegit fotos. Prova fins a 3 JPG, PNG o WebP de 12 MB amb un navegador compatible amb WebP.','Sin fotos adjuntas. Prueba hasta 3 JPG, PNG o WebP de 12 MB con un navegador compatible con WebP.')
- }finally{input.value='';input.disabled=false;f.busy=false}
+ show()
+ if(f.photoError){
+  const msg=document.createElement('p')
+  msg.innerText=tr79('No s’han afegit les fotos noves. Màxim 3 JPG, PNG o WebP de 12 MB.','No se añadieron las fotos nuevas. Máximo 3 JPG, PNG o WebP de 12 MB.')
+  const dismiss=document.createElement('button')
+  dismiss.type='button';dismiss.textContent=tr79('Continua','Continuar')
+  dismiss.onclick=()=>{f.photoError=false;show()}
+  preview.append(msg,dismiss)
+ }
 }
 function topic80(){
  return {neighbor:tr79('Nou anunci','Nuevo anuncio'),animal:category80('animal'),reply:tr79('Resposta al teu anunci','Respuesta a tu anuncio'),news:tr79('Avís destacat','Aviso destacado'),shop:tr79('Comerç aprovat','Comercio aprobado')}

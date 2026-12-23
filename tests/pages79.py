@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 from pathlib import Path
 import shutil
 public='https://lolo0711.github.io/vidreres_a_ma/'
-private='https://vidreres-a-ma-beta-078.singledeck32.chatgpt.site/'
+private='https://vidreres-a-ma-080.singledeck32.chatgpt.site/'
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which("chromium"))
  p=b.new_page(viewport=dict(width=320,height=720),service_workers='block')

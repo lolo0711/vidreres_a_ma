@@ -79,3 +79,30 @@ body #main{padding-bottom:calc(7rem + env(safe-area-inset-bottom))!important}
 #space79 .zoom80{width:100%}
 #space79 .zoom80 img{aspect-ratio:auto;object-fit:contain}
 .tag80{display:block;width:fit-content;background:#ffedb6;color:#4b3612;border-radius:10px;padding:4px 9px;margin:8px 0;font-size:.85em}
+/* Espai veïnal · shared entry points */
+body #space79{padding:0 14px 14px;background:var(--paper781);max-height:90dvh;overscroll-behavior:contain}
+body #space79 .top79{z-index:3;gap:6px;padding:8px 0;border:0}
+body #space79 .top79 button{border:0;background:transparent;color:inherit;font-size:.88em}
+body #space79 .tabs79{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#8881;padding:3px;border-radius:15px;margin-bottom:14px}
+body #space79 .tabs79 button{border:0;box-shadow:none;background:transparent;font-size:.82em;min-width:0;margin:0;padding:5px 1px;border-radius:12px;color:inherit}
+body #space79 .tabs79 [aria-pressed=true]{background:#f8da82;color:#30260f;font-weight:700}
+body #space79 .composer80>summary,body #space79 button[data-id=admin]{display:block;background:#f8da82;color:#392e15;line-height:1.35;text-align:center;padding:13px 10px;border-radius:15px;margin:10px 0;font-weight:650;list-style:none}
+#space79 .composer80:not([open])>summary:before{content:'＋ '}
+body #space79 .composer80[open]>summary{background:transparent;color:inherit;text-align:left;padding:4px 0}
+#space79 .feed80,#space79 .extra80,#space79 .photo80>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+body #space79 .feed80 button,body #space79 .extra80 button{font-size:.86em;border:none;background:transparent;color:inherit;margin:0;padding:5px}
+#space79 .extra80{border-top:1px solid var(--line781);margin-top:12px}
+#space79 .hint80,#space79 .empty80{font-size:.94em;line-height:1.45;margin:6px 0 14px}
+#space79 .empty80{background:#9881470d;padding:15px;border-radius:15px}
+body #space79 form[data-act=create] :is(select,input:not([type=file]),textarea){background:var(--paper781);color:inherit;border:1px solid var(--line781);padding:10px;min-height:44px}
+body #space79 .photo80 label{position:relative;overflow:hidden;flex:1 1 98px;text-align:center;border:1px solid #b59041;border-radius:12px;padding:12px 3px;margin:6px 0;font-size:.95em;font-weight:600;background:#d8aa2c12}
+body #space79 .photo80 input[type=file]{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+#space79 .photo80 label:focus-within{outline:3px solid #ad7910}
+#space79 .photo80 strong,#space79 form[data-act=create]>label{font-size:.94em;font-weight:600}
+#space79 .preview80 img{pointer-events:none}
+#space79 .preview80+small{display:block;line-height:1.35;margin-top:5px}
+#space79 .composer80[open]~.feed80{margin-top:16px}
+body.large #space79 .tabs79,body.simple #space79 .tabs79{grid-template-columns:1fr 1fr}
+@media(max-width:365px){body #space79 .tabs79{grid-template-columns:1fr 1fr}}
+#play791 .period80{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#play791 .period80 button{padding:8px 2px;font-size:.92em;min-width:0}

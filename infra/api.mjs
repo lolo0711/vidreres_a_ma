@@ -95,11 +95,12 @@ export async function api(request,db,activation,env={},ctx){
   const day=Math.floor(Date.parse(date)/86400000)
   const player=await sql('SELECT ranked FROM players WHERE owner=?',uid).first()
   if(action==='board'){
-   const start=data.month?Math.floor(Date.parse(date.slice(0,8)+'01')/86400000):day-(day+3)%7
+   const record=data.record===true
+   const start=record?0:data.month?Math.floor(Date.parse(date.slice(0,8)+'01')/86400000):day-(day+3)%7
    const game=Number.isInteger(data.game)?data.game:-1
-   const rows=await list(`SELECT u.alias,sum(r.score) AS points,count(*) AS games FROM rounds r JOIN players p ON p.owner=r.owner
+   const rows=await list(`SELECT u.alias,${record?"max":"sum"}(r.score) AS points,count(*) AS games, r.owner=? AS mine FROM rounds r JOIN players p ON p.owner=r.owner
     JOIN profiles u ON u.id=p.owner WHERE p.ranked=1 AND u.blocked=0 AND r.day BETWEEN ? AND ? AND r.score>0 AND (?=-1 OR r.game=?)
-    GROUP BY r.owner ORDER BY points DESC,u.alias LIMIT 50`,start,day,game,game)
+    GROUP BY r.owner ORDER BY points DESC,u.alias,r.owner LIMIT 50`,uid,start,day,game,game)
    return reply({player,rows})
   }
   if(!player)return fail(403)

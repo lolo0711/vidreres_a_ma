@@ -1,8 +1,8 @@
-# Piloto privado 0.80
+# Piloto vecinal 0.80
 
 [Abre la beta](https://vidreres-a-ma-080.singledeck32.chatgpt.site/) con la cuenta propietaria. Pulsa Perfil, elige alias y zona, guarda y entra en Gestió. El servidor reconoce al propietario por la identidad que acredita Sites. La beta no pide código. No confíes en esas cabeceras fuera de Sites. El alias es público entre participantes y no acredita identidad.
 
-La base de datos de pruebas está aislada. No hay migración automática desde el sitio anterior. GitHub Pages continúa en 0.79.1. No fusionar hasta adaptar los enlaces públicos y aprobar el cambio de audiencia. Para probar con vecinos, invitar cuentas como visitantes del sitio privado, nunca como editores. No se ha abierto el acceso público.
+La base de datos de pruebas está aislada. No hay migración automática desde el sitio anterior. GitHub Pages continúa en 0.79.1. La beta admite visitantes sin cuenta para las secciones generales. Al abrir Veïns se requiere iniciar sesión con ChatGPT y guardar un perfil para leer o publicar. No se comprueba la residencia. Los anuncios son visibles para todos los perfiles activos. Las propuestas comerciales solo las ven su autor y el administrador hasta la aprobación. La gestión está en Perfil. El tablón antiguo queda como archivo de borradores locales.
 
 ## Prueba con dos cuentas
 
@@ -21,3 +21,5 @@ Los avisos push vecinales son genéricos, hasta tres dispositivos por usuario y 
 El límite de publicación es de diez entradas por hora y perfil. Faltan controles contra abuso masivo para apertura pública. Sin contratación de servicios. El consumo de almacenamiento, operaciones de base de datos y envíos crece con el uso.
 
 Fuentes de las fichas nuevas [Llagostera](https://www.autoescolallagostera.com/) y [C-35](https://www.paginasamarillas.es/f/vidreres/autoescola-c-35_220905574_000000001.html). Reconfirmar la vigencia de C-35 antes de producción.
+
+La clasificación muestra los puntos de las rondas diarias por semana, mes y mejor marca histórica por participante, con filtro por juego. Solo se incluye a quienes aceptan participar.

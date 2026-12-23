@@ -1,5 +1,6 @@
 const panel79=document.createElement('dialog')
 panel79.id='space79'
+panel79.setAttribute('aria-label','Espai veïnal')
 document.body.append(panel79)
 let state79={},tab79='neighbor',loading79=false
 const tr79=(ca,es)=>prefs.lang==='es'?es:ca
@@ -20,8 +21,8 @@ async function open79(){
  if(!panel79.open)panel79.showModal()
  if(pages79){
   panel79.innerHTML=`<div class="top79"><strong>${tr79('Espai veïnal','Espacio vecinal')}</strong><button data-act="close">✕ ${tr79('Tanca','Cerrar')}</button></div>
-  <p>${tr79('En proves amb accés privat. Cal iniciar sessió amb un compte autoritzat.','En pruebas con acceso privado. Inicia sesión con una cuenta autorizada.')}</p>
-  <a class="club79" href="https://vidreres-a-ma-beta-078.singledeck32.chatgpt.site/?espai=1" rel="noreferrer">${tr79('Entra a l’espai privat','Entrar al espacio privado')} →</a>
+  <p>${tr79('Inicia sessió per compartir anuncis amb el veïnat.','Inicia sesión para compartir anuncios con tus vecinos.')}</p>
+  <a class="club79" href="https://vidreres-a-ma-080.singledeck32.chatgpt.site/?espai=1" rel="noreferrer">${tr79('Entra a l’espai veïnal','Entrar al espacio vecinal')} →</a>
   <button data-act="local">${tr79('Tauler local','Tablón local')}</button>`
   return
  }
@@ -30,21 +31,25 @@ async function open79(){
   state79=await request79()
   badge79()
   draw79()
- }catch{
+ }catch(err){
+  if(err.message==='401'){
+   panel79.innerHTML=`<div class="top79"><strong>Espai veïnal</strong><button data-act="close">✕</button></div><p>${tr79('Inicia sessió i crea un perfil per veure els anuncis, publicar fotos i comentar.','Inicia sesión y crea un perfil para ver los anuncios, publicar fotos y comentar.')}</p><a class="club79" href="/signin-with-chatgpt" target="_top">${tr79('Inicia sessió amb ChatGPT','Iniciar sesión con ChatGPT')} →</a>`
+   return
+  }
   panel79.innerHTML='<button data-act="close">✕ '+tr79('Tanca','Cerrar')+'</button><p>'+tr79('Cal connexió i una sessió al lloc de proves.','Se necesita conexión y una sesión en el sitio de pruebas.')+'</p><button data-act="refresh">'+tr79('Torna-ho a provar','Reintentar')+'</button>'
  }
 }
 function draw79(){
  const {me,posts,notices,people,review}=state79
  const t=tr79,e=safe79
- const labels={neighbor:t('Veïnat','Vecinos'),shop:t('Comerços','Comercios'),news:t('Avisos','Avisos'),profile:t('Perfil','Perfil'),admin:t('Gestió','Gestión')}
+ const labels={neighbor:t('Anuncis','Anuncios'),shop:t('Comerços','Comercios'),news:t('Avisos','Avisos'),profile:t('Perfil','Perfil'),admin:t('Gestió','Gestión')}
  const button=(act,label,id='')=>`<button type="button" data-act="${act}" data-id="${e(id)}">${label}</button>`
  const tabs=['neighbor','shop','news','profile',...(me?.admin?['admin']:[])]
  if(!me||!tabs.includes(tab79))tab79='profile'
  const date=n=>new Date(n).toLocaleString(prefs.lang==='es'?'es-ES':'ca-ES',{dateStyle:'short',timeStyle:'short'})
  let html=`<div class="top79"><strong>✦ ${t('Espai veïnal','Espacio vecinal')}</strong>${button('close','✕ '+t('Tanca','Cerrar'))}</div>
  <p role="status" id="feedback79"></p>`
- if(me&&!me.blocked)html+=`<div class="tabs79">${tabs.map(k=>`<button aria-pressed="${tab79===k}" data-act="tab" data-id="${k}">${labels[k]}${k==='news'&&notices.some(n=>!n.seen)?' ●':''}</button>`).join('')}</div>`
+ if(me&&!me.blocked)html+=`<div class="tabs79">${tabs.filter(k=>k!=='admin').map(k=>`<button aria-pressed="${(tab79==='admin'?'profile':tab79)===k}" data-act="tab" data-id="${k}">${labels[k]}${k==='news'&&notices.some(n=>!n.seen)?' ●':''}</button>`).join('')}</div>`
  const erase=button('erase',t('Elimina el perfil i les publicacions','Eliminar perfil y publicaciones'))
  if(me?.blocked)html+=t('Perfil suspès','Perfil suspendido')+erase
  else if(tab79==='profile'){
@@ -54,7 +59,7 @@ function draw79(){
   <label>Zona<select name="zone"><option value="">—</option>${zones.slice(1).map(z=>`<option ${(me?.zone??prefs.zone)===z?'selected':''}>${e(z)}</option>`).join('')}</select></label>
   <label class="switch791"><input role="switch" name="alerts" type="checkbox" ${me?.alerts===0?'':'checked'}> ${t('Avisos dins de l’aplicació','Avisos dentro de la aplicación')}</label>
   <button class="primary">${t('Desa el perfil','Guardar perfil')}</button></form>`
-  if(me?.admin)html+=button('tab','⚙ '+labels.admin,'admin')
+  if(me?.admin)html=html.replace('<h2>',button('tab','⚙ '+labels.admin+' · '+review.length,'admin')+'<h2>')
   if(me)html+=topics80(me)+pushPanel80(me)
   if(me&&!me.admin&&state79.activation)html+=`<details><summary>${t('Administració','Administración')}</summary><form data-act="activate"><label>${t('Codi únic','Código único')}<input type="password" autocomplete="off" name="code" required></label><button>Activar</button></form></details>${erase}`
  }else{
@@ -68,24 +73,31 @@ function draw79(){
     (p.mine?button('delete',t('Elimina','Eliminar'),p.id):button('report',t('Denuncia','Denunciar'),p.id))+
     (me.admin&&p.state==='live'?button('hide',t('Amaga','Ocultar'),p.id):'')}</article>`
   if(tab79==='admin'){
+   html+='<h2>⚙ '+labels.admin+'</h2>'
    html+='<p>'+t('Membres actius','Miembros activos')+' · '+people.filter(u=>!u.blocked).length+' · '+t('Denúncies','Denuncias')+' · '+review.reduce((n,p)=>n+p.flags,0)+'</p>'
-   html+='<h2>'+t('Moderació','Moderación')+' · '+review.length+'</h2>'+review.map(p=>card(p,true)).join('')+'<h3>'+t('Membres','Miembros')+'</h3>'+
+   html+='<h2>'+t('Moderació','Moderación')+' · '+review.length+'</h2>'+['shop','other'].map(k=>{
+    const group=review.filter(p=>(p.kind==='shop'&&!p.parent&&!p.flags)===(k==='shop'))
+    return '<h3>'+(k==='shop'?t('Comerços pendents','Comercios pendientes'):t('Denúncies i altres revisions','Denuncias y otras revisiones'))+' · '+group.length+'</h3>'+group.map(p=>card(p,true)).join('')
+   }).join('')+'<h3>'+t('Membres','Miembros')+'</h3>'+
     people.map(u=>`<article>${e(u.alias)} · ${e(u.id.slice(0,6))} ${button(u.blocked?'allow':'block',u.blocked?t('Reactiva','Reactivar'):t('Suspèn','Suspender'),u.id)}</article>`).join('')
   }else{
    if(tab79==='news'){
     if(notices.length)html+=button('read',t('Marca com a llegits','Marcar como leídos'),notices[0].id)
     html+=notices.map(n=>`<p>${n.seen?'':'● '}${topic80()[n.message]|| (n.message==='review'?t('Publicació pendent de revisió','Publicación pendiente de revisión'):n.message==='live'?t('Nova publicació aprovada','Nueva publicación aprobada'):t('Publicació retirada','Publicación retirada'))} · ${date(n.created)}</p>`).join('')
    }
-   if(tab79!=='news'||me.admin)html+=`<details><summary>＋ ${tab79==='shop'?t('Proposa un comerç','Proponer comercio'):t('Nova publicació','Nueva publicación')}</summary>
-    <form data-act="create">${tab79==='neighbor'?picker80():''}<label>${tab79==='shop'?t('Nom comercial','Nombre comercial'):t('Títol','Título')}<input name="title" maxlength="90" required></label>
-    <label>${tab79==='shop'?t('Adreça, horari i contacte públic','Dirección, horario y contacto público'):t('Missatge','Mensaje')}<textarea name="body" rows="5" maxlength="1000" required></textarea></label>
+   if(tab79==='shop')html+='<p class="hint80">'+t('Proposa un negoci que falta al directori. Les propostes es revisen abans de publicar-se.','Propón un negocio que falte en el directorio. Las propuestas se revisan antes de publicarse.')+'</p>'
+   if(tab79!=='news'||me.admin)html+=`<details class="composer80"><summary>${tab79==='shop'?t('Proposa un comerç','Proponer comercio'):tab79==='news'?t('Publica un avís','Publicar aviso'):t('Publica un anunci','Publicar anuncio')}</summary>
+    <form data-act="create">${picker80(tab79==='neighbor')}<label>${tab79==='shop'?t('Nom comercial','Nombre comercial'):t('Títol','Título')}<input name="title" maxlength="90" required></label>
+    <label>${tab79==='shop'?t('Adreça, horari i contacte públic','Dirección, horario y contacto público'):t('Missatge','Mensaje')}<textarea name="body" rows="3" maxlength="1000" required></textarea></label>
     <button class="primary">${me.admin||tab79!=='shop'?'Publicar':t('Envia a revisió','Enviar a revisión')}</button></form></details>`
    const entries=posts.filter(p=>p.kind===tab79&&!p.parent)
    const thread=p=>card(p)+(p.state==='live'?`<div class="replies791">${posts.filter(x=>x.parent===p.id).reverse().map(x=>card(x)).join('')}
     <details ${p.solved?'hidden':''}><summary>${t('Comenta','Comentar')}</summary><form data-act="create" data-parent="${p.id}"><label>${t('Comentari','Comentario')}<textarea name="body" maxlength="500" required></textarea></label><button>${t('Envia','Enviar')}</button></form></details></div>`:'')
-   html+=button('refresh','↻ '+t('Actualitza','Actualizar'))+(entries.map(thread).join('')||'<p>'+t('Encara no hi ha publicacions.','Todavía no hay publicaciones.')+'</p>')
+   html+='<div class="feed80"><strong>'+labels[tab79]+' · '+entries.length+'</strong>'+button('refresh','↻ '+t('Actualitza','Actualizar'))+'</div>'+entries.map(thread).join('')
+   if(!entries.length)html+='<p class="empty80">'+(tab79==='neighbor'?t('Encara no hi ha anuncis. Comparteix una troballa, demana ajuda o busca un animal perdut.','Aún no hay anuncios. Comparte un hallazgo, pide ayuda o busca una mascota perdida.'):tab79==='shop'?t('Encara no hi ha propostes.','Todavía no hay propuestas.'):t('Cap avís publicat.','Sin avisos publicados.'))+'</p>'
   }
  }
+ if(tab79==='neighbor'||tab79==='profile')html+='<footer class="extra80">'+button('youth','Espai Jove')+button('local',t('Esborranys locals','Borradores locales'))+'</footer>'
  panel79.innerHTML=html
  panel79.scrollTop=0
 }
@@ -110,8 +122,8 @@ panel79.onsubmit=async event=>{
  const form=event.target
  const fields=new FormData(form)
  if(form.dataset.act==='topics')return send79({action:'topics',topics:fields.getAll('topic')})
- fields.delete('images')
- if(form.busy)return
+ fields.delete('images');fields.delete('camera')
+ if(form.busy||form.photoError)return
  send79({...Object.fromEntries(fields),photos:form.photos||[],kind:tab79,parent:Number(form.dataset.parent)||null,action:form.dataset.act})
 }
 panel79.onclick=event=>{
@@ -125,7 +137,8 @@ panel79.onclick=event=>{
   if(body?.trim())return send79({action:'edit',id:Number(id),body})
   return
  }
- if(act==='local'){panel79.close();go('community');return}
+ if(act==='youth'){panel79.close();go('youth');return}
+ if(act==='local'){panel79.close();go('community',true);return}
  if(act==='close')return panel79.close()
  if(act==='refresh')return open79()
  if(act==='tab'){tab79=id;return draw79()}

@@ -1,5 +1,7 @@
 # 0.80 beta
 
+- Acceso unificado desde Inicio y Vecinos. Cámara y galería en anuncios, propuestas y avisos. Gestión de comercios y denuncias en Perfil. Récords individuales por juego.
+
 - Anuncios inmediatos, categorías, tres fotos, edición del texto, resolución y caducidad de 30 días. Propuestas de comercio moderadas.
 - Gestión para la cuenta propietaria, avisos por temas y Web Push vecinal opcional. Resumen local en la campana.
 - Filtro de autoescuelas y dos fichas con contacto. Consulta de recarga a través del Worker en la beta.
