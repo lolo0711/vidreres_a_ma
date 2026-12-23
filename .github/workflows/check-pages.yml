@@ -1,0 +1,38 @@
+name: Verificar versión pública
+on:
+  push:
+    branches: [verificar-pages-080]
+    paths: ['.github/workflows/check-pages.yml']
+permissions: {}
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: |
+          set -eu
+          base=https://lolo0711.github.io/vidreres_a_ma
+          for i in {1..30}; do
+            query="?test=$GITHUB_RUN_ID-$i"
+            if curl -fsSL "$base/$query" -o page && grep -q "VERSION='0.80'" page; then break; fi
+            sleep 10
+          done
+          grep -q "VERSION='0.80'" page
+          grep -q "getItem('vidPrefs')" page
+          grep -q 'El teu poble, més a prop' page
+          for f in manifest.json welcome80.js neighbors80.js beta781.js beta781.css charging781.js version.json sw.js directory79.js community79.js icon-maskable791.png rules791.js games791.js beta791.css media/mas-flassia.webp media/casino.webp; do
+            curl -fsSL "$base/$f$query" -o "${f##*/}"
+          done
+          grep -q vidreres-v0803 sw.js
+          grep -q 'espai=1' community79.js
+          jq -e '.version=="0.80"' version.json
+          node --check directory79.js && node --check community79.js
+          grep -q 'jocs=1' games791.js
+          grep -q 'rules791.js' sw.js
+          node --check games791.js && node --check rules791.js
+          grep -q welcome80.js page
+          grep -q welcome80.js sw.js
+          grep -q vidWelcome80 welcome80.js
+          node --check welcome80.js
+          node --check neighbors80.js
+          curl -fsSL "$base/version.json" | jq -e '.version=="0.80"'
