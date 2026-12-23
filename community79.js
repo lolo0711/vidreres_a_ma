@@ -54,29 +54,35 @@ function draw79(){
   <label>Zona<select name="zone"><option value="">—</option>${zones.slice(1).map(z=>`<option ${(me?.zone??prefs.zone)===z?'selected':''}>${e(z)}</option>`).join('')}</select></label>
   <label class="switch791"><input role="switch" name="alerts" type="checkbox" ${me?.alerts===0?'':'checked'}> ${t('Avisos dins de l’aplicació','Avisos dentro de la aplicación')}</label>
   <button class="primary">${t('Desa el perfil','Guardar perfil')}</button></form>`
-  if(me&&!me.admin)html+=`<details><summary>${t('Administració','Administración')}</summary><form data-act="activate"><label>${t('Codi únic','Código único')}<input type="password" autocomplete="off" name="code" required></label><button>Activar</button></form></details>${erase}`
+  if(me?.admin)html+=button('tab','⚙ '+labels.admin,'admin')
+  if(me)html+=topics80(me)+pushPanel80(me)
+  if(me&&!me.admin&&state79.activation)html+=`<details><summary>${t('Administració','Administración')}</summary><form data-act="activate"><label>${t('Codi únic','Código único')}<input type="password" autocomplete="off" name="code" required></label><button>Activar</button></form></details>${erase}`
  }else{
   const card=(p,admin=false)=>`<article><small>${e(p.alias)} · ${e(p.zone||labels[p.kind])} · ${date(p.created)}</small>
+   ${p.kind==='neighbor'&&!p.parent?'<strong class="tag80">'+(p.solved?t('Resolt','Resuelto'):category80(p.category))+'</strong>':''}
    <h3>${p.parent?'↳ ':''}${e(p.title)}</h3><p style="white-space:pre-wrap">${e(p.body)}</p>
+   ${Array.from({length:p.pictures||0},(_,i)=>'<button class="pic80" data-act="zoom"><img loading="lazy" alt="'+e(p.title)+' '+(i+1)+'" src="./api/community?photo='+p.id+'&slot='+i+'"></button>').join('')}
+   ${p.mine&&p.kind==='neighbor'&&p.state==='live'&&!p.solved?button('edit',t('Edita','Editar'),p.id)+(!p.parent?button('solve',t('Resol','Resolver'),p.id):''):''}
    ${admin?(p.flags?'⚑ '+p.flags:'')+button('approve',t('Aprova','Aprobar'),p.id)+button('hide',t('Amaga','Ocultar'),p.id):
     (p.state==='pending'?t('En revisió','En revisión'):p.state==='hidden'?t('Ocult','Oculto'):'')+
     (p.mine?button('delete',t('Elimina','Eliminar'),p.id):button('report',t('Denuncia','Denunciar'),p.id))+
     (me.admin&&p.state==='live'?button('hide',t('Amaga','Ocultar'),p.id):'')}</article>`
   if(tab79==='admin'){
+   html+='<p>'+t('Membres actius','Miembros activos')+' · '+people.filter(u=>!u.blocked).length+' · '+t('Denúncies','Denuncias')+' · '+review.reduce((n,p)=>n+p.flags,0)+'</p>'
    html+='<h2>'+t('Moderació','Moderación')+' · '+review.length+'</h2>'+review.map(p=>card(p,true)).join('')+'<h3>'+t('Membres','Miembros')+'</h3>'+
     people.map(u=>`<article>${e(u.alias)} · ${e(u.id.slice(0,6))} ${button(u.blocked?'allow':'block',u.blocked?t('Reactiva','Reactivar'):t('Suspèn','Suspender'),u.id)}</article>`).join('')
   }else{
    if(tab79==='news'){
     if(notices.length)html+=button('read',t('Marca com a llegits','Marcar como leídos'),notices[0].id)
-    html+=notices.map(n=>`<p>${n.seen?'':'● '}${n.message==='review'?t('Publicació pendent de revisió','Publicación pendiente de revisión'):n.message==='live'?t('Nova publicació aprovada','Nueva publicación aprobada'):t('Publicació retirada','Publicación retirada')} · ${date(n.created)}</p>`).join('')
+    html+=notices.map(n=>`<p>${n.seen?'':'● '}${topic80()[n.message]|| (n.message==='review'?t('Publicació pendent de revisió','Publicación pendiente de revisión'):n.message==='live'?t('Nova publicació aprovada','Nueva publicación aprobada'):t('Publicació retirada','Publicación retirada'))} · ${date(n.created)}</p>`).join('')
    }
    if(tab79!=='news'||me.admin)html+=`<details><summary>＋ ${tab79==='shop'?t('Proposa un comerç','Proponer comercio'):t('Nova publicació','Nueva publicación')}</summary>
-    <form data-act="create"><label>${tab79==='shop'?t('Nom comercial','Nombre comercial'):t('Títol','Título')}<input name="title" maxlength="90" required></label>
+    <form data-act="create">${tab79==='neighbor'?picker80():''}<label>${tab79==='shop'?t('Nom comercial','Nombre comercial'):t('Títol','Título')}<input name="title" maxlength="90" required></label>
     <label>${tab79==='shop'?t('Adreça, horari i contacte públic','Dirección, horario y contacto público'):t('Missatge','Mensaje')}<textarea name="body" rows="5" maxlength="1000" required></textarea></label>
-    <button class="primary">${me.admin?'Publicar':t('Envia a revisió','Enviar a revisión')}</button></form></details>`
+    <button class="primary">${me.admin||tab79!=='shop'?'Publicar':t('Envia a revisió','Enviar a revisión')}</button></form></details>`
    const entries=posts.filter(p=>p.kind===tab79&&!p.parent)
    const thread=p=>card(p)+(p.state==='live'?`<div class="replies791">${posts.filter(x=>x.parent===p.id).reverse().map(x=>card(x)).join('')}
-    <details><summary>${t('Comenta','Comentar')}</summary><form data-act="create" data-parent="${p.id}"><label>${t('Comentari','Comentario')}<textarea name="body" maxlength="500" required></textarea></label><button>${t('Envia','Enviar')}</button></form></details></div>`:'')
+    <details ${p.solved?'hidden':''}><summary>${t('Comenta','Comentar')}</summary><form data-act="create" data-parent="${p.id}"><label>${t('Comentari','Comentario')}<textarea name="body" maxlength="500" required></textarea></label><button>${t('Envia','Enviar')}</button></form></details></div>`:'')
    html+=button('refresh','↻ '+t('Actualitza','Actualizar'))+(entries.map(thread).join('')||'<p>'+t('Encara no hi ha publicacions.','Todavía no hay publicaciones.')+'</p>')
   }
  }
@@ -99,20 +105,31 @@ async function send79(data){
   if(msg)msg.textContent=err.message==='429'?tr79('Límit de publicacions assolit','Límite de publicaciones alcanzado'):tr79('No s’ha pogut completar l’acció.','No se ha podido completar la acción.')
  }finally{loading79=false}
 }
-panel79.onsubmit=event=>{
+panel79.onsubmit=async event=>{
  event.preventDefault()
  const form=event.target
- send79({...Object.fromEntries(new FormData(form)),kind:tab79,parent:Number(form.dataset.parent)||null,action:form.dataset.act})
+ const fields=new FormData(form)
+ if(form.dataset.act==='topics')return send79({action:'topics',topics:fields.getAll('topic')})
+ fields.delete('images')
+ if(form.busy)return
+ send79({...Object.fromEntries(fields),photos:form.photos||[],kind:tab79,parent:Number(form.dataset.parent)||null,action:form.dataset.act})
 }
 panel79.onclick=event=>{
  const target=event.target.closest('button[data-act]')
  if(!target)return
  const {act,id}=target.dataset
+ if(act==="push")return toggle80(target)
+ if(act==='zoom'){target.classList.toggle('zoom80');return}
+ if(act==='edit'){
+  const body=prompt(tr79('Edita el text','Editar texto'),state79.posts.find(p=>p.id===Number(id)).body)
+  if(body?.trim())return send79({action:'edit',id:Number(id),body})
+  return
+ }
  if(act==='local'){panel79.close();go('community');return}
  if(act==='close')return panel79.close()
  if(act==='refresh')return open79()
  if(act==='tab'){tab79=id;return draw79()}
- if(['erase','delete','block','report','hide'].includes(act)&&!confirm(tr79('Confirmes aquesta acció?','¿Confirmas esta acción?')))return
+ if(['erase','delete','block','report','hide','solve'].includes(act)&&!confirm(tr79('Confirmes aquesta acció?','¿Confirmas esta acción?')))return
  if(['allow','block'].includes(act))return send79({action:'block',blocked:act==='block',id})
  send79({action:act,id:Number(id)})
 }
@@ -125,5 +142,9 @@ setInterval(poll79,60000)
 
 if(fromPages79){
  panel79.addEventListener('close',()=>location.replace('https://lolo0711.github.io/vidreres_a_ma/'),{once:true})
+ open79()
+}
+if(new URLSearchParams(location.search).has('avisos')){
+ tab79='news'
  open79()
 }

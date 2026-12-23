@@ -102,7 +102,7 @@ with sync_playwright() as pw:
  api(q,dict(action='profile',alias='Mod',alerts=True))
  api(q,dict(action='activate',code='only-for-local-tests'))
  api(p,dict(action='create',title='Test',body='Hola',kind='neighbor'))
- root=api(q)['review'][0]['id']
+ root=api(q)['posts'][0]['id']
  api(q,dict(action='approve',id=root))
  api(q,dict(action='create',parent=root,body='Resposta'))
  assert api(p)['posts'][0]['body']=='Resposta'

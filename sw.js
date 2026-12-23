@@ -1,7 +1,7 @@
-const CACHE = 'vidreres-v0791'
+const CACHE = 'vidreres-v080'
 const scope = self.registration.scope
 const home = new URL('index.html', scope).href
-const shell = ['index.html', 'manifest.json', 'beta781.css', 'beta781.js', 'charging781.js', 'community79.js', 'directory79.js', 'rules791.js','games791.js','beta791.css','media/mas-flassia.webp', 'icon-maskable791.png', 'media/castell.webp', 'media/santa-maria.webp', 'media/vidreres.webp', 'media/ajuntament.webp', 'media/cal-pere.webp', 'media/casino.webp', 'icon.svg?v=72', 'icon-192-791.png', 'icon-512-791.png']
+const shell = ['index.html', 'manifest.json', 'beta781.css', 'beta781.js', 'charging781.js', 'community79.js','neighbors80.js', 'directory79.js', 'rules791.js','games791.js','beta791.css','media/mas-flassia.webp', 'icon-maskable791.png', 'media/castell.webp', 'media/santa-maria.webp', 'media/vidreres.webp', 'media/ajuntament.webp', 'media/cal-pere.webp', 'media/casino.webp', 'icon.svg?v=72', 'icon-192-791.png', 'icon-512-791.png']
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(CACHE)
   await cache.addAll(shell.map(file => new Request(new URL(file, scope), {cache:'reload'})))
@@ -35,4 +35,12 @@ self.addEventListener('fetch', event => {
       return await cache.match(key) || Response.error()
     }
   })())
+})
+self.addEventListener('push',event=>event.waitUntil(self.registration.showNotification('Vidreres a mà',{
+ body:self.navigator.language.startsWith('es')?'Novedades en el espacio vecinal':'Novetats a l’espai veïnal',
+ icon:'./icon-192-791.png',tag:'community80'
+})))
+self.addEventListener('notificationclick',event=>{
+ event.notification.close()
+ event.waitUntil(self.clients.openWindow(new URL('?avisos=1',scope).href))
 })

@@ -1,7 +1,7 @@
 name: Pruebas de comunidad
 on:
   push:
-    branches: [desarrollo-0.79]
+    branches: [desarrollo-0.80]
 permissions:
   contents: read
 jobs:
@@ -49,3 +49,4 @@ jobs:
           trap 'kill "$pid"' EXIT
           sleep 1
           python tests/beta791.py
+          if [ "$ENGINE" = chromium ]; then python tests/pilot80.py; fi

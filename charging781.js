@@ -116,7 +116,7 @@ async function loadCharging781(manual=false){
  let failed=false
  try{
   const previous=cachedCharging781()?.queriedAt
-  const response=location.hostname==='vidreres-a-ma-0791.singledeck32.chatgpt.site'?
+  const response=location.hostname.endsWith('.chatgpt.site')?
    await fetch('./api/charge?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(13000)}):await snapshot781('./charging.json?ts='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(9000)},validCharging781)
   const data=await response.json()
   if(!response.ok||!validCharging781(data))throw Error()

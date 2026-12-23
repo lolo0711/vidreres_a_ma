@@ -91,7 +91,7 @@ function zoneNews781(z){
 
 // Read the validated main snapshot even when Pages skips bot commits.
 async function snapshot781(file,options,validator){
- if(['lolo0711.github.io','vidreres-a-ma-beta-078.singledeck32.chatgpt.site','vidreres-a-ma-0791.singledeck32.chatgpt.site'].includes(location.hostname)){
+ if(['lolo0711.github.io','vidreres-a-ma-beta-078.singledeck32.chatgpt.site','vidreres-a-ma-0791.singledeck32.chatgpt.site','vidreres-a-ma-080.singledeck32.chatgpt.site'].includes(location.hostname)){
   try{
    const response=await fetch('https://raw.githubusercontent.com/lolo0711/vidreres_a_ma/main/'+file.slice(2),{
     ...options,credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4500)})
