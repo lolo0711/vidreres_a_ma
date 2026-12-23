@@ -33,6 +33,7 @@ async function open79(){
   draw79()
  }catch(err){
   if(err.message==='401'){
+   if(typeof google81!=='undefined')return google81.login()
    panel79.innerHTML=`<div class="top79"><strong>Espai veïnal</strong><button data-act="close">✕</button></div><p>${tr79('Inicia sessió i crea un perfil per veure els anuncis, publicar fotos i comentar.','Inicia sesión y crea un perfil para ver los anuncios, publicar fotos y comentar.')}</p><a class="club79" href="/signin-with-chatgpt" target="_top">${tr79('Inicia sessió amb ChatGPT','Iniciar sesión con ChatGPT')} →</a>`
    return
   }
@@ -58,6 +59,7 @@ function draw79(){
   <form data-act="profile"><label>${t("Àlies","Alias")}<input name="alias" maxlength="40" required value="${e(me?.alias||'')}"></label>
   <label>Zona<select name="zone"><option value="">—</option>${zones.slice(1).map(z=>`<option ${(me?.zone??prefs.zone)===z?'selected':''}>${e(z)}</option>`).join('')}</select></label>
   <label class="switch791"><input role="switch" name="alerts" type="checkbox" ${me?.alerts===0?'':'checked'}> ${t('Avisos dins de l’aplicació','Avisos dentro de la aplicación')}</label>
+  ${typeof google81!=='undefined'&&!me?`<label class="switch791"><input type="checkbox" required name="rules">${t('Accepto no publicar contingut ofensiu, dades personals de tercers ni fotos sense permís. Els membres veuran el meu àlies, zona i anuncis.','Acepto no publicar contenido ofensivo, datos personales de terceros ni fotos sin permiso. Los miembros verán mi alias, zona y anuncios.')}</label>`:''}
   <button class="primary">${t('Desa el perfil','Guardar perfil')}</button></form>`
   if(me?.admin)html=html.replace('<h2>',button('tab','⚙ '+labels.admin+' · '+review.length,'admin')+'<h2>')
   if(me)html+=topics80(me)+pushPanel80(me)
@@ -98,6 +100,7 @@ function draw79(){
   }
  }
  if(tab79==='neighbor'||tab79==='profile')html+='<footer class="extra80">'+button('youth','Espai Jove')+button('local',t('Esborranys locals','Borradores locales'))+'</footer>'
+ if(typeof google81!=='undefined'&&(tab79==='profile'||me?.blocked))html+=button('logout',t('Tanca la sessió','Cerrar sesión'))
  panel79.innerHTML=html
  panel79.scrollTop=0
 }
@@ -130,6 +133,7 @@ panel79.onclick=event=>{
  const target=event.target.closest('button[data-act]')
  if(!target)return
  const {act,id}=target.dataset
+ if(act==='logout'&&typeof google81!=='undefined')return google81.logout()
  if(act==="push")return toggle80(target)
  if(act==='zoom'){target.classList.toggle('zoom80');return}
  if(act==='edit'){
@@ -147,7 +151,7 @@ panel79.onclick=event=>{
  send79({action:act,id:Number(id)})
 }
 async function poll79(){
- if(document.hidden||panel79.open||!location.host.endsWith('.chatgpt.site'))return
+ if(document.hidden||panel79.open||(!location.host.endsWith('.chatgpt.site')&&typeof google81==='undefined'))return
  try{const r=await fetch('./api/community?badge=1',{cache:'no-store'});if(r.ok){const data=await r.json();const badge=document.querySelector('#badge79');if(badge)badge.textContent=data.unread||''}}catch{}
 }
 poll79()

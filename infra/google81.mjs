@@ -1,0 +1,75 @@
+import {createRemoteJWKSet,jwtVerify} from 'jose'
+import {api} from './api.mjs'
+
+const keys=createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'))
+const session='__Host-vid81',challenge='__Host-vidChallenge'
+const cookie=(name,v,age)=>name+'='+v+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age='+age
+const random=()=>crypto.randomUUID()+crypto.randomUUID()
+const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),v=>v.toString(16).padStart(2,'0')).join('')
+function response(data,status=200,cookies=[]){
+ const headers=new Headers({'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'})
+ for(const c of cookies)headers.append('Set-Cookie',c)
+ return Response.json(data,{status,headers})
+}
+export async function handle81(request,env,ctx,verifyKeys=keys){
+ const url=new URL(request.url),path=url.pathname
+ if(!path.startsWith('/api/'))return env.ASSETS.fetch(request)
+ const reject=status=>response({error:status},status)
+ if(!env.GOOGLE_CLIENT_ID||!env.DB)return reject(503)
+ const post=request.method==='POST'
+ if(!post&&request.method!=='GET')return reject(405)
+ if(post&&(request.headers.get('Origin')!==url.origin||request.headers.get('content-type')!=='application/json'))return reject(403)
+ if(request.headers.get('sec-fetch-site')==='cross-site')return reject(403)
+ const read=name=>request.headers.get('Cookie')?.split(/;\s*/).find(v=>v.startsWith(name+'='))?.slice(name.length+1)
+ const token=read(session),id=token?await hash(token):null
+ const stmt=(sql,...args)=>env.DB.prepare(sql).bind(...args)
+ const now=Date.now()
+ if(path==='/api/auth/start'&&post){
+  const nonce=random()
+  return response({client:env.GOOGLE_CLIENT_ID,nonce},200,[cookie(challenge,nonce,300)])
+ }
+ if(path==='/api/auth/login'&&post){
+  const nonce=read(challenge)
+  if(!nonce||nonce.length!==72)return reject(401)
+  if(Number(request.headers.get('content-length'))>10000)return reject(413)
+  let claims
+  try{
+   const {credential}=await request.json()
+   if(typeof credential!=='string'||credential.length>9000)return reject(400)
+   const result=await jwtVerify(credential,verifyKeys,{
+    algorithms:['RS256'],issuer:['https://accounts.google.com','accounts.google.com'],
+    audience:env.GOOGLE_CLIENT_ID,requiredClaims:['sub','exp','iat','nonce'],maxTokenAge:'5m',clockTolerance:5
+   })
+   claims=result.payload
+   if(claims.nonce!==nonce||claims.email_verified!==true||typeof claims.sub!=='string'||!claims.sub||
+     (claims.azp&&claims.azp!==env.GOOGLE_CLIENT_ID))return reject(401)
+  }catch{return reject(401)}
+  const identity=await hash('google/'+claims.sub),value=random(),age=7*86400
+  await env.DB.batch([
+   stmt('DELETE FROM sessions81 WHERE expires<=? OR token=?',now,id||''),
+   stmt('INSERT INTO sessions81 VALUES(?,?,?)',await hash(value),identity,now+age*1000)
+  ])
+  return response({ok:true},200,[cookie(session,value,age),cookie(challenge,'',0)])
+ }
+ if(path==='/api/auth/logout'&&post){
+  if(id)await stmt('DELETE FROM sessions81 WHERE token=?',id).run()
+  return response({ok:true},200,[cookie(session,'',0),cookie(challenge,'',0)])
+ }
+ const row=id&&await stmt('SELECT identity FROM sessions81 WHERE token=? AND expires>?',id,now).first()
+ if(!row)return reject(401)
+ if(path==='/api/auth/me'&&!post)return response({account:row.identity})
+ if(path!=='/api/community')return reject(404)
+ // Only server-derived identifiers enter the community module. No forwarded auth headers.
+ const headers=new Headers()
+ for(const k of ['content-type','origin','content-length'])if(request.headers.has(k))headers.set(k,request.headers.get(k))
+ headers.set('oai-authenticated-user-id','google/'+row.identity)
+ const owner=env.ADMIN_ACCOUNT===row.identity
+ if(owner)headers.set('oai-authenticated-user-email','owner@local.invalid')
+ const req=new Request(request,{headers})
+ const authEnv={OWNER80:'owner@local.invalid',PUSH80:env.PUSH80,PUBLIC80:env.PUBLIC80,googleIdentity:row.identity}
+ return api(req,env.DB,'',authEnv,ctx)
+}
+export default {async fetch(request,env,ctx){
+ try{return await handle81(request,env,ctx)}
+ catch{return response({error:503},503)}
+}}

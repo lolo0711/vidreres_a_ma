@@ -1,0 +1,27 @@
+"""Use the local Worker with a placeholder Google client. Never submit credentials."""
+import shutil
+from playwright.sync_api import sync_playwright
+base='http://127.0.0.1:18881/'
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=shutil.which("chromium"))
+ p=b.new_page(viewport=dict(width=360,height=800),service_workers='block')
+ p.set_default_timeout(6000)
+ errors=[]
+ p.on('pageerror',lambda e:errors.append(str(e)))
+ def route(r):
+  if r.request.url.startswith(base):return r.continue_()
+  if r.request.url=='https://accounts.google.com/gsi/client':
+   return r.fulfill(content_type='application/javascript',body="""window.google={accounts:{id:{initialize(o){window.client=o.client_id},renderButton(el){el.textContent='Mock Google'}}}}""")
+  r.abort()
+ p.route('**/*',route)
+ p.goto(base,wait_until='domcontentloaded')
+ p.click('[data-w=skip]')
+ p.click('.actions80 button:last-child')
+ p.get_by_text('Mock Google').wait_for()
+ assert p.evaluate("window.client==='local-test'")
+ p.click('#space79 [data-act=close]')
+ p.click('#nav button:nth-child(3)')
+ p.get_by_text('Mock Google').wait_for()
+ assert not errors,errors
+ print('Local Worker, anonymous access, profile and neighbors login routes OK (mock Google SDK)')
+ b.close()
