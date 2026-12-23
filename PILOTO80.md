@@ -2,7 +2,7 @@
 
 [Abre la beta](https://vidreres-a-ma-080.singledeck32.chatgpt.site/) con la cuenta propietaria. Pulsa Perfil, elige alias y zona, guarda y entra en Gestió. El servidor reconoce al propietario por la identidad que acredita Sites. La beta no pide código. No confíes en esas cabeceras fuera de Sites. El alias es público entre participantes y no acredita identidad.
 
-La base de datos de pruebas está aislada. No hay migración automática desde el sitio anterior. GitHub Pages continúa en 0.79.1. La beta admite visitantes sin cuenta para las secciones generales. Al abrir Veïns se requiere iniciar sesión con ChatGPT y guardar un perfil para leer o publicar. No se comprueba la residencia. Los anuncios son visibles para todos los perfiles activos. Las propuestas comerciales solo las ven su autor y el administrador hasta la aprobación. La gestión está en Perfil. El tablón antiguo queda como archivo de borradores locales.
+La base de datos de pruebas está aislada. No hay migración automática desde el sitio anterior. GitHub Pages continúa en 0.79.1. El alojamiento de pruebas mantiene acceso restringido por invitación. La interfaz incluye una pantalla de inicio de sesión para una eventual apertura. Al abrir Veïns se requiere iniciar sesión con ChatGPT y guardar un perfil para leer o publicar. No se comprueba la residencia. Los anuncios son visibles para todos los perfiles activos. Las propuestas comerciales solo las ven su autor y el administrador hasta la aprobación. La gestión está en Perfil. El tablón antiguo queda como archivo de borradores locales.
 
 ## Prueba con dos cuentas
 

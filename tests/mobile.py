@@ -86,6 +86,10 @@ with sync_playwright() as pw:
             assert page.evaluate('window.scrollY===0'), key
             assert page.locator('main').inner_text().strip(), key
             assert page.evaluate("document.body.classList.contains('dark')") == (theme == 'dark')
+            if key == 'community':
+                assert page.locator('#space79').is_visible()
+                page.locator('#space79 [data-act=close]').click()
+                assert not page.locator('#space79').is_visible()
             if key == 'weather':
                 assert page.locator('.hours78>div').count() == 24
                 assert page.locator('.forecast>div').count() == 7
