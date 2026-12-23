@@ -1,0 +1,25 @@
+name: Verificar acceso 0.81
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, desarrollo-0.81]
+    paths: ['index.html', '.github/workflows/public81.yml']
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: |
+          set -eu
+          base=https://vidreres-pilot.lolo-claro.workers.dev
+          curl --retry 3 -fsSL "$base/version.json" | jq -e '.version=="0.81"'
+          curl --retry 3 -fsSL "$base/" -o app
+          grep -q google81.js app
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            for i in {1..25}; do
+              if curl -fsSL "https://lolo0711.github.io/vidreres_a_ma/?check=$GITHUB_RUN_ID-$i" -o page && grep -q 'location.replace(destination81.href)' page; then exit 0; fi
+              sleep 10
+            done
+            exit 1
+          fi
