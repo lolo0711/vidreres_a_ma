@@ -63,12 +63,13 @@ with sync_playwright() as pw:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.route('**/*', route)
     page.goto(url)
+    if page.locator('#welcome80[open]').count(): page.click('#welcome80 [data-w=skip]')
     page.wait_for_function('!!municipal && !!meteo')
     page.evaluate('navigator.serviceWorker.ready.then(()=>true)')
     assert 'vidreres-v078' in page.evaluate('caches.keys()')
     App.legacy = False
     page.evaluate('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
-    page.wait_for_function("caches.keys().then(a=>a.includes('vidreres-v0791')&&!a.includes('vidreres-v078'))")
+    page.wait_for_function("caches.keys().then(a=>a.includes('vidreres-v0803')&&!a.includes('vidreres-v078'))")
     assert page.evaluate('validJobData65(jobsData65)&&valid63(data63)')
     assert page.evaluate("""() => {
         const team=all63().find(x=>x.id==='juvenil-f')
@@ -86,6 +87,10 @@ with sync_playwright() as pw:
             assert page.evaluate('window.scrollY===0'), key
             assert page.locator('main').inner_text().strip(), key
             assert page.evaluate("document.body.classList.contains('dark')") == (theme == 'dark')
+            if key == 'community':
+                assert page.locator('#space79').is_visible()
+                page.locator('#space79 [data-act=close]').click()
+                assert not page.locator('#space79').is_visible()
             if key == 'weather':
                 assert page.locator('.hours78>div').count() == 24
                 assert page.locator('.forecast>div').count() == 7
@@ -139,7 +144,7 @@ with sync_playwright() as pw:
     assert page.locator('#routeitems').inner_text().strip()
     page.evaluate("go('history')")
     page.wait_for_function("document.querySelector('main img')?.naturalWidth>0")
-    assert page.evaluate("VERSION==='0.79.1' && !document.getElementById('releaseNotice')")
+    assert page.evaluate("VERSION==='0.80' && !document.getElementById('releaseNotice')")
     page.evaluate("()=>{prefs.lang='es';save()}")
     page.unroute_all()
     context.set_offline(True)

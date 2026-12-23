@@ -1,3 +1,4 @@
+import {notify80,endpoint80} from './push80.mjs'
 import '../rules791.js'
 // Identity headers must come from the trusted Sites gateway only.
 const reply=(data,status=200)=>Response.json(data,{status,headers:{
@@ -9,39 +10,49 @@ async function digest(input){
  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input))
  return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')
 }
-export async function api(request,db,activation){
+export async function api(request,db,activation,env={},ctx){
  const user=request.headers.get('oai-authenticated-user-id')
  if(!user)return fail(401)
  const uid=await digest('vidreres79/'+user)
  const sql=(q,...args)=>args.length?db.prepare(q).bind(...args):db.prepare(q)
  const list=async(...args)=>(await sql(...args).all()).results
- const me=await sql('SELECT alias,zone,alerts,admin,blocked FROM profiles WHERE id=?',uid).first()
- const now=Date.now()
+ const owner=!!env.OWNER80&&request.headers.get('oai-authenticated-user-email')?.trim().toLowerCase()===env.OWNER80
+ const me=await sql('SELECT alias,zone,alerts,topics,admin,blocked FROM profiles WHERE id=?',uid).first()
+ const now=Date.now(), cutoff=now-30*86400000
+ const topicList=['neighbor','animal','reply','news','shop']
+ const url=new URL(request.url)
+ if(me&&!me.blocked&&url.searchParams.has('photo')&&request.method==='GET'){
+  const item=await sql(`SELECT content FROM photos f JOIN posts p ON f.post=p.id JOIN profiles u ON u.id=p.owner
+    WHERE f.post=? AND slot=? AND p.created>? AND (p.owner=? OR ?=1 OR (p.state='live' AND u.blocked=0))`,
+    +url.searchParams.get('photo'),+url.searchParams.get('slot'),cutoff,uid,me.admin).first()
+  if(!item)return fail(404)
+  return new Response(Uint8Array.from(atob(item.content),c=>c.charCodeAt(0)),{headers:{'Content-Type':'image/webp','Cache-Control':'private, no-store','Cross-Origin-Resource-Policy':'same-origin','X-Content-Type-Options':'nosniff'}})
+ }
  if(request.method==='GET'){
   if(!me||me.blocked)return reply({me:me??null})
   if(new URL(request.url).searchParams.has('badge')){
    const unread=await sql('SELECT count(*) AS n FROM notices WHERE recipient=? AND seen=0',uid).first()
    return reply({unread:unread.n})
   }
-  const posts=await list(`SELECT p.parent,p.id,p.title,p.body,p.kind,p.state,p.created,u.alias,u.zone,p.owner=? AS mine
-    FROM posts p JOIN profiles u ON u.id=p.owner WHERE u.blocked=0 AND
+  const posts=await list(`SELECT p.category,p.pictures,p.solved,p.parent,p.id,p.title,p.body,p.kind,p.state,p.created,u.alias,u.zone,p.owner=? AS mine
+    FROM posts p JOIN profiles u ON u.id=p.owner WHERE p.created>? AND u.blocked=0 AND
     (p.state='live' OR p.owner=?) AND (p.parent IS NULL OR EXISTS(
-     SELECT 1 FROM posts root JOIN profiles author ON root.owner=author.id WHERE root.id=p.parent AND root.state='live' AND author.blocked=0)) ORDER BY p.id DESC LIMIT 100`,uid,uid)
+     SELECT 1 FROM posts root JOIN profiles author ON root.owner=author.id WHERE root.id=p.parent AND root.created>? AND root.state='live' AND author.blocked=0)) ORDER BY p.id DESC LIMIT 100`,uid,cutoff,uid,cutoff)
   const notices=await list('SELECT id,message,seen,created FROM notices WHERE recipient=? ORDER BY id DESC LIMIT 50',uid)
   const review=me.admin?await list(`SELECT p.*,u.alias,(SELECT count(*) FROM reports WHERE post=p.id) AS flags
-   FROM posts p JOIN profiles u ON u.id=p.owner WHERE p.state='pending' OR EXISTS(SELECT 1 FROM reports WHERE post=p.id)
-   ORDER BY p.id LIMIT 100`):[]
+   FROM posts p JOIN profiles u ON u.id=p.owner WHERE p.created>? AND (p.state='pending' OR EXISTS(SELECT 1 FROM reports WHERE post=p.id))
+   ORDER BY p.id LIMIT 100`,cutoff):[]
   const people=me.admin?await list('SELECT id,alias,blocked FROM profiles WHERE admin=0 ORDER BY created DESC LIMIT 200'):[]
-  return reply({me,posts,notices,review,people})
+  return reply({me,posts,notices,review,people,pushKey:env.PUBLIC80||null,activation:!!activation})
  }
  if(request.method!=='POST')return fail(405)
  if(request.headers.get('origin')!==new URL(request.url).origin||
     request.headers.get('content-type')!=='application/json')return fail(403)
- if(Number(request.headers.get('content-length'))>8192)return fail(413)
+ if(Number(request.headers.get('content-length'))>540000)return fail(413)
  let data
  try{
   const raw=await request.text()
-  if(raw.length>8192)return fail(413)
+  if(raw.length>540000)return fail(413)
   data=JSON.parse(raw)
  }catch{return fail(400)}
  if(!data||typeof data!=='object')return fail(400)
@@ -55,12 +66,17 @@ export async function api(request,db,activation){
  if(action==='profile'){
   const alias=clean(data.alias,40),zone=clean(data.zone,50)
   if(!alias)return fail(400)
-  await sql(`INSERT INTO profiles(id,alias,zone,alerts,created) VALUES(?,?,?,?,?)
-   ON CONFLICT(id) DO UPDATE SET alias=excluded.alias,zone=excluded.zone,alerts=excluded.alerts`,
-   uid,alias,zone,+!!data.alerts,now).run()
+  await sql(`INSERT INTO profiles(id,alias,zone,alerts,created,admin) VALUES(?,?,?,?,?,?)
+   ON CONFLICT(id) DO UPDATE SET alias=excluded.alias,zone=excluded.zone,alerts=excluded.alerts,admin=max(admin,excluded.admin)`,
+   uid,alias,zone,+!!data.alerts,now,+owner).run()
   return ok()
  }
  if(!me)return fail(403)
+ if(action==='topics'){
+  if(!Array.isArray(data.topics))return fail(400)
+  await sql('UPDATE profiles SET topics=? WHERE id=?',topicList.filter(t=>data.topics.includes(t)).join(','),uid).run()
+  return ok()
+ }
  const minute=Math.floor(now/60000)
  const quota=await sql(`INSERT INTO throttle(owner,minute,calls) VALUES(?,?,1)
   ON CONFLICT(owner) DO UPDATE SET minute=excluded.minute,calls=CASE WHEN minute=excluded.minute THEN calls+1 ELSE 1 END
@@ -79,11 +95,12 @@ export async function api(request,db,activation){
   const day=Math.floor(Date.parse(date)/86400000)
   const player=await sql('SELECT ranked FROM players WHERE owner=?',uid).first()
   if(action==='board'){
-   const start=data.month?Math.floor(Date.parse(date.slice(0,8)+'01')/86400000):day-(day+3)%7
+   const record=data.record===true
+   const start=record?0:data.month?Math.floor(Date.parse(date.slice(0,8)+'01')/86400000):day-(day+3)%7
    const game=Number.isInteger(data.game)?data.game:-1
-   const rows=await list(`SELECT u.alias,sum(r.score) AS points,count(*) AS games FROM rounds r JOIN players p ON p.owner=r.owner
+   const rows=await list(`SELECT u.alias,${record?"max":"sum"}(r.score) AS points,count(*) AS games, r.owner=? AS mine FROM rounds r JOIN players p ON p.owner=r.owner
     JOIN profiles u ON u.id=p.owner WHERE p.ranked=1 AND u.blocked=0 AND r.day BETWEEN ? AND ? AND r.score>0 AND (?=-1 OR r.game=?)
-    GROUP BY r.owner ORDER BY points DESC,u.alias LIMIT 50`,start,day,game,game)
+    GROUP BY r.owner ORDER BY points DESC,u.alias,r.owner LIMIT 50`,uid,start,day,game,game)
    return reply({player,rows})
   }
   if(!player)return fail(403)
@@ -103,6 +120,14 @@ export async function api(request,db,activation){
    uid,d.g,day,round.score??null,saved,now).run()
   return result.meta.changes?ok():fail(409)
  }
+ if(action==='device'){
+  if(!env.PUSH80||!endpoint80(data.endpoint))return fail(400)
+  if(data.enabled===true){
+   const result=await sql('INSERT OR IGNORE INTO devices80(endpoint,owner) SELECT ?,? WHERE (SELECT count(*) FROM devices80 WHERE owner=?)<3',data.endpoint,uid,uid).run()
+   if(!result.meta.changes&&!await sql('SELECT 1 FROM devices80 WHERE endpoint=? AND owner=?',data.endpoint,uid).first())return fail(409)
+  }else await sql('DELETE FROM devices80 WHERE endpoint=? AND owner=?',data.endpoint,uid).run()
+  return ok()
+ }
  if(action==='activate'){
   if(!activation||await digest(clean(data.code,128))!==activation)return fail(403)
   const result=await sql('UPDATE profiles SET admin=1 WHERE id=? AND NOT EXISTS(SELECT 1 FROM profiles WHERE admin=1)',uid).run()
@@ -114,19 +139,29 @@ export async function api(request,db,activation){
  }
  if(action==='create'){
   const parent=data.parent??null
-  const root=parent===null?null:Number.isSafeInteger(parent)&&await sql("SELECT p.kind,p.title,p.owner FROM posts p JOIN profiles u ON u.id=p.owner WHERE p.id=? AND p.state='live' AND p.parent IS NULL AND u.blocked=0",parent).first()
+  const root=parent===null?null:Number.isSafeInteger(parent)&&await sql("SELECT p.kind,p.title,p.owner FROM posts p JOIN profiles u ON u.id=p.owner WHERE p.id=? AND p.state='live' AND p.parent IS NULL AND p.created>? AND p.solved=0 AND u.blocked=0",parent,cutoff).first()
   if(parent!==null&&!root)return fail(400)
   const title=root?.title||clean(data.title,90),body=clean(data.body,1000),kind=root?.kind||data.kind
   if(!title||!body||!['neighbor','shop',...(me.admin||root?['news']:[])].includes(kind))return fail(400)
-  const insert=sql(`INSERT INTO posts(owner,kind,title,body,state,created,parent)
-    SELECT ?,?,?,?,?,?,? WHERE (SELECT count(*) FROM posts WHERE owner=? AND created>?)<10`,
-    uid,kind,title,body,me.admin?'live':'pending',now,parent,uid,now-3600000)
+  const category=['animal','lost','help','gift','sale','incident','ride','general'].includes(data.category)?data.category:'general'
+  const photos=data.photos??[]
+  if(!Array.isArray(photos)||photos.length>(root?0:3)||!photos.every(validPhoto80))return fail(400)
+  const live=me.admin||kind==='neighbor'||!!root
+  const topic=root?'reply':kind==='neighbor'&&category==='animal'?'animal':kind
+  await sql('DELETE FROM posts WHERE created<=?',cutoff).run()
+  const ticket=crypto.randomUUID()
+  const insert=sql(`INSERT INTO posts(owner,kind,title,body,state,created,parent,category,pictures,ticket)
+    SELECT ?,?,?,?,?,?,?,?,?,? WHERE (SELECT count(*) FROM posts WHERE owner=? AND created>?)<10`,
+    uid,kind,title,body,live?'live':'pending',now,parent,category,photos.length,ticket,uid,now-3600000)
   const [result]=await db.batch([
    insert,
+   ...photos.map((content,i)=>sql(`INSERT INTO photos(post,slot,content) SELECT id,?,? FROM posts WHERE ticket=?`,i,content,ticket)),
    sql(`INSERT INTO notices(recipient,message,created)
     SELECT id,?,? FROM profiles WHERE blocked=0 AND alerts=1 AND id<>?
-    AND (admin=1 OR ?=1) AND changes()=1`,me.admin?'live':'review',now,uid,me.admin)
+    AND ((?=0 AND admin=1) OR (?=1 AND instr(topics,?)>0 AND (? IS NULL OR id=?))) AND EXISTS(SELECT 1 FROM posts WHERE ticket=?)`,
+    live?topic:'review',now,uid,+!!live,+!!live,topic,parent,root?.owner??null,ticket)
   ])
+  if(result.meta.changes&&live&&env.PUSH80&&ctx)ctx.waitUntil(notify80(sql,env,ticket).catch(()=>console.warn("Push unavailable")))
   return result.meta.changes?ok():fail(429)
  }
  if(action==='block'&&me.admin&&typeof id==='string'){
@@ -134,6 +169,16 @@ export async function api(request,db,activation){
   return ok()
  }
  if(!Number.isSafeInteger(id))return fail(400)
+ if(action==='solve'){
+  const r=await sql("UPDATE posts SET solved=1 WHERE id=? AND owner=? AND parent IS NULL AND kind='neighbor' AND state='live'",id,uid).run()
+  return r.meta.changes?ok():fail(403)
+ }
+ if(action==='edit'){
+  const body=clean(data.body,1000)
+  if(!body)return fail(400)
+  const r=await sql("UPDATE posts SET body=? WHERE id=? AND owner=? AND state='live' AND kind='neighbor' AND solved=0",body,id,uid).run()
+  return r.meta.changes?ok():fail(403)
+ }
  if(action==='report'){
   await sql("INSERT OR IGNORE INTO reports SELECT id,? FROM posts WHERE id=? AND state='live' AND owner<>?",uid,id,uid).run()
   return ok()
@@ -148,11 +193,20 @@ export async function api(request,db,activation){
    sql(`INSERT INTO notices(recipient,message,created)
     SELECT u.id,?,? FROM profiles u JOIN posts p ON p.id=?
     WHERE u.alerts AND NOT u.blocked AND p.state<>? AND
-    (u.id=p.owner OR (?='live' AND p.state='pending'))`,state,now,id,state,state),
+    (u.id=p.owner OR (?='live' AND p.state='pending' AND instr(u.topics,p.kind)>0))`,state,now,id,state,state),
    sql('UPDATE posts SET state=? WHERE id=?',state,id),
    sql('DELETE FROM reports WHERE post=?',id)
   ])
   return ok()
  }
  return fail(403)
+}
+
+// Accept one lossy WebP frame only. Reject EXIF, XMP, animation and oversized canvases.
+function validPhoto80(v){
+ if(typeof v!=='string'||v.length>175000)return false
+ try{
+  const x=atob(v),u=i=>x.charCodeAt(i)+256*x.charCodeAt(i+1),n=i=>u(i)+65536*u(i+2)
+  return x.length>=30&&x.startsWith('RIFF')&&n(4)===x.length-8&&x.slice(8,16)==='WEBPVP8 '&&n(16)+(n(16)%2)===x.length-20&&x.slice(23,26)==='\x9d\x01\x2a'&&u(26)<=960&&u(28)<=960
+ }catch{return false}
 }

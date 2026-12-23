@@ -1,9 +1,9 @@
 export default {
- async fetch(request,env){
+ async fetch(request,env,ctx){
   const path=new URL(request.url).pathname
   if(path==='/api/charge'){try{return await charge791(request,env)}catch{return fail(503)}}
   if(path==='/api/community'){
-   try{return await api(request,env.DB,activation)}
+   try{return await api(request,env.DB,activation,env,ctx)}
    catch{return fail(503)}
   }
   const key=path==='/'?'index.html':path.slice(1)

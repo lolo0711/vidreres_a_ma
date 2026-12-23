@@ -1,4 +1,6 @@
 const contacts79={
+ "Autoescola Llagostera · Vidreres":{category:"driving,culture",phone:"972850546",address:"Pl. Narcís Monturiol, 30",web:"https://www.autoescolallagostera.com/",hours:[...Array(4).fill("09–13:30 · 15:30–19:30"),"09–13 · 16–18","—","—"]},
+ "Autoescola C-35":{category:"driving,culture",phone:"972875448",address:"Costa Brava, 77, 1r 1a",source:"https://www.paginasamarillas.es/f/vidreres/autoescola-c-35_220905574_000000001.html"},
  "Garatge Aluart":{"phone":"972850208","category":"garage,repair","address":"Sils, 8","email":"info@garatgealuart.com","web":"https://garatgealuart.com/es/"},
  "Tallers Artau":{"phone":"972850323","category":"garage,repair","address":"Pla de la Font","email":"tallersartau@gmail.com",
   "hours":["08–13 · 15–19","08–13 · 15–19","08–13 · 15–19","08–13 · 15–19","08–13 · 15–17","Tancat","Tancat"],

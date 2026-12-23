@@ -1,4 +1,6 @@
-# Vidreres a mà 0.79.1
+# Vidreres a mà 0.80 beta
+
+Piloto vecinal con Worker y D1. Consulta [las instrucciones de prueba](PILOTO80.md).
 
 GitHub Pages sirve la PWA desde main. El espacio vecinal y las clasificaciones sincronizadas requieren una sesión autorizada en el Worker privado. Los juegos individuales funcionan también desde Pages. Ver [cambios](CHANGELOG.md) y [arquitectura](INFRA-079.md).
 

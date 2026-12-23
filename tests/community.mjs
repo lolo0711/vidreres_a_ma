@@ -6,6 +6,7 @@ import {api} from '../infra/api.mjs'
 const sqlite=new DatabaseSync(':memory:')
 sqlite.exec(readFileSync('drizzle/0000_community.sql','utf8'))
 sqlite.exec(readFileSync('drizzle/0001_participation.sql','utf8'))
+sqlite.exec(readFileSync('drizzle/0003_neighbors.sql','utf8'))
 const db={prepare(q){
  const stmt=sqlite.prepare(q)
  let args=[]
@@ -48,8 +49,7 @@ if(process.argv.includes('--serve')){
  assert.equal((await call('c')).posts.length,1)
  assert.equal((await call('c')).notices.length,1)
  await call('c',{action:'create',parent:id,body:'Reply'})
- const comment=(await call('a')).review[0].id
- await call('a',{action:'approve',id:comment})
+ const comment=(await call('a')).posts[0].id
  assert.equal((await call('b')).posts.find(p=>p.parent===id).body,'Reply')
  await call('c',{action:'delete',id:comment})
  await call('c',{action:'delete',id},403)
@@ -63,7 +63,7 @@ if(process.argv.includes('--serve')){
  await call('b',{action:'erase'})
  assert.equal(sqlite.prepare('select count(*) n from posts').get().n,0)
  await call('a',{action:'create',kind:'news',title:'News',body:'Update'})
- assert.equal((await call('c')).notices.length,3)
+ assert.equal((await call('c')).notices.length,2)
  const day=Date.parse(new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date()))/86400000
  const round={seed:day,g:1,level:0,size:0,es:1,moves:[Math.floor(day/7+day%7)%7],score:99999}
  await call('c',{action:'sync',round},403)
@@ -73,7 +73,51 @@ if(process.argv.includes('--serve')){
  await call('c',{action:'sync',round},409)
  assert.equal((await call('a',{action:'board'})).rows[0].points,100)
  assert.equal((await call('c',{action:'progress'})).saved[0].g,1)
+ sqlite.exec("INSERT INTO rounds SELECT owner,game,day-50,110,saved,updated FROM rounds")
+ assert.equal((await call('a',{action:'board',record:true,game:1})).rows[0].points,110)
+ assert.equal((await call('a',{action:'board',month:true})).rows[0].points,100)
+ assert.equal((await call('c',{action:'board',record:true})).rows[0].mine,1)
  await call('c',{action:'leave'})
  assert.equal((await call('a',{action:'board',month:true})).rows.length,0)
  console.log('Roles, visibility, moderation, ownership, CSRF, notifications and erasure OK')
+}
+if(!process.argv.includes('--serve')){
+ const {generateKeyPairSync}=await import('node:crypto')
+ const {privateKey}=generateKeyPairSync('ec',{namedCurve:'prime256v1'})
+ const env={OWNER80:'owner@example.invalid',PUSH80:JSON.stringify(privateKey.export({format:'jwk'})),PUBLIC80:'fixture'}
+ sqlite.exec('delete from profiles')
+ const tasks=[]
+ async function post(name,data,status=200){
+  const res=await api(new Request(origin+'/api/community',{method:'POST',headers:{origin,'content-type':'application/json','oai-authenticated-user-id':name,'oai-authenticated-user-email':name+'@example.invalid'},body:JSON.stringify(data)}),db,'',env,{waitUntil:p=>tasks.push(p)})
+  assert.equal(res.status,status)
+ }
+ for(const name of ['owner','reader'])await post(name,{action:'profile',alias:'owner',alerts:true})
+ assert.equal((await call('reader')).me.admin,0)
+ assert.equal((await call('owner')).me.admin,1)
+ const endpoint='https://fcm.googleapis.com/fcm/send/testingonly'
+ await post('reader',{action:'device',enabled:true,endpoint:'https://example.invalid/testingonly'},400)
+ await post('reader',{action:'device',enabled:true,endpoint})
+ await post('reader',{action:'topics',topics:['animal']})
+ const sends=[]
+ globalThis.fetch=async(url,opt)=>{sends.push([url,opt]);return new Response(null,{status:201})}
+ const note={action:'create',kind:'neighbor',title:'Lost',body:'Test'}
+ await post('owner',{...note,photos:['fake']},400)
+ await post('owner',note)
+ await post('owner',{...note,category:'animal'})
+ await Promise.all(tasks)
+ assert.equal(sends.length,1)
+ assert.equal(sends[0][0],endpoint)
+ assert.match(sends[0][1].headers.Authorization,/^vapid t=/)
+ const latest=await call('reader')
+ assert.equal(latest.notices.length,1)
+ const id=latest.posts[0].id
+ await post('reader',{action:'solve',id},403)
+ await post('reader',{action:'edit',id,body:'bad'},403)
+ await post('owner',{action:'edit',id,body:'new'})
+ assert.equal((await call('reader')).posts[0].body,'new')
+ await post('owner',{action:'solve',id})
+ await post('reader',{action:'create',parent:id,body:'closed'},400)
+ sqlite.exec('UPDATE posts SET created=0')
+ assert.equal((await call('reader')).posts.length,0)
+ console.log('Owner identity, topics, Web Push fixture, edit, resolution and expiry OK')
 }

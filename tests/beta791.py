@@ -18,6 +18,7 @@ with sync_playwright() as pw:
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.route("**/*",lambda r:r.continue_() if r.request.url.startswith(URL) else r.abort())
   p.goto(URL,wait_until='domcontentloaded',timeout=20000)
+  if p.locator('#welcome80[open]').count(): p.click('#welcome80 [data-w=skip]')
   p.evaluate("()=>{prefs.lang='es';prefs.zone='La Goba';save()}")
   return p
  p=session('ana',320)
@@ -102,7 +103,7 @@ with sync_playwright() as pw:
  api(q,dict(action='profile',alias='Mod',alerts=True))
  api(q,dict(action='activate',code='only-for-local-tests'))
  api(p,dict(action='create',title='Test',body='Hola',kind='neighbor'))
- root=api(q)['review'][0]['id']
+ root=api(q)['posts'][0]['id']
  api(q,dict(action='approve',id=root))
  api(q,dict(action='create',parent=root,body='Resposta'))
  assert api(p)['posts'][0]['body']=='Resposta'
