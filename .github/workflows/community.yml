@@ -1,7 +1,7 @@
 name: Pruebas de comunidad
 on:
   push:
-    branches: [desarrollo-0.80]
+    branches: [desarrollo-0.80, desarrollo-0.81]
 permissions:
   contents: read
 jobs:
@@ -15,6 +15,10 @@ jobs:
         with:
           node-version: 24
       - run: |
+          npm ci --ignore-scripts
+          node tests/google81.mjs
+          node --check google81.js
+          npm run assets
           node --check community79.js
           node --check directory79.js
           node tests/community.mjs

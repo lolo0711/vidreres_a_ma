@@ -1,3 +1,7 @@
+# 0.81 · desarrollo
+
+- Piloto independiente con Google Identity Services, sesiones en D1 y despliegue de Worker. Requiere configurar las cuentas de los proveedores.
+
 # 0.80 beta
 
 - Presentación de cinco pantallas en el primer acceso, con aviso de demo, idioma, navegación táctil y repetición desde Configuración.

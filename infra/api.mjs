@@ -18,6 +18,10 @@ export async function api(request,db,activation,env={},ctx){
  const list=async(...args)=>(await sql(...args).all()).results
  const owner=!!env.OWNER80&&request.headers.get('oai-authenticated-user-email')?.trim().toLowerCase()===env.OWNER80
  const me=await sql('SELECT alias,zone,alerts,topics,admin,blocked FROM profiles WHERE id=?',uid).first()
+ if(env.googleIdentity&&me&&!!me.admin!==owner){
+  await sql('UPDATE profiles SET admin=? WHERE id=?',+owner,uid).run()
+  me.admin=+owner
+ }
  const now=Date.now(), cutoff=now-30*86400000
  const topicList=['neighbor','animal','reply','news','shop']
  const url=new URL(request.url)
@@ -59,11 +63,16 @@ export async function api(request,db,activation,env={},ctx){
  const {action,id}=data
  const ok=()=>reply({ok:true})
  if(action==='erase'&&me&&!me.admin){
-  await sql('DELETE FROM profiles WHERE id=?',uid).run()
+  if(env.googleIdentity)await db.batch([
+   sql('DELETE FROM profiles WHERE id=?',uid),
+   sql('DELETE FROM sessions81 WHERE identity=?',env.googleIdentity)
+  ])
+  else await sql('DELETE FROM profiles WHERE id=?',uid).run()
   return ok()
  }
  if(me?.blocked)return fail(403)
  if(action==='profile'){
+  if(env.googleIdentity&&!me&&data.rules!=='on')return fail(400)
   const alias=clean(data.alias,40),zone=clean(data.zone,50)
   if(!alias)return fail(400)
   await sql(`INSERT INTO profiles(id,alias,zone,alerts,created,admin) VALUES(?,?,?,?,?,?)

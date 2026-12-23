@@ -134,3 +134,17 @@ body:has(#welcome80[open]){overflow:hidden}
  #welcome80 p{margin:6px 0;line-height:1.32}
  #welcome80 .welcomeNote{padding:7px 9px}
 }
+
+body #space79 .login81{padding:18px 0 0;text-align:center}
+body #space79 .login81 h2{margin:0;line-height:1.25;text-wrap:balance}
+body #space79 .login81 h2::before{content:"";display:block;width:40px;height:4px;margin:0 auto 14px;border-radius:4px;background:#daa934}
+body #space79 .login81 p{margin:10px auto 18px;line-height:1.5;max-width:34ch;text-wrap:pretty}
+#space79 #signin81{display:grid;justify-items:center;grid-template-columns:minmax(0,1fr);min-height:40px}
+body #space79 .login81>button{display:block;width:min(100%,320px);margin:14px auto 0;border-radius:24px;background:transparent;color:inherit;border:1px solid var(--line781)}
+
+body #space79{scrollbar-width:thin}
+body #space79 form[data-act=profile]{grid-template-columns:minmax(0,1fr);gap:10px}
+body #space79 form[data-act=profile] label.consent81{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:12px 0 4px;border-top:1px solid var(--line781);font-weight:400;line-height:1.45}
+body #space79 .consent81 input[name=rules]{width:22px;height:22px;min-height:0;min-width:0;margin:1px 0;padding:0;accent-color:#886000;cursor:pointer}
+body #space79 form[data-act=profile] button.primary:enabled{background:#f6d875;color:#30260f;font-weight:700;margin:0;opacity:1}
+body #space79 h2+p:has(+form[data-act=profile]){margin:6px 0 14px;line-height:1.4}
