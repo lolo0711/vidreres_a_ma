@@ -2,23 +2,6 @@
   "updated": "2026-12-18",
   "agenda": [
     {
-      "date": "2026-12-23",
-      "end": "2026-12-23",
-      "title": "Activitats per a gent gran",
-      "url": "https://vidreres.cat/agenda/activitats-per-a-gent-gran-177/",
-      "place": "Casal del Jubilat i Pensionista",
-      "time": ""
-    },
-    {
-      "date": "2026-12-23",
-      "end": "2026-12-23",
-      "title": "Hora del conte",
-      "url": "https://vidreres.cat/agenda/hora-del-conte-10/",
-      "place": "Biblioteca Joan Rigau i Sala",
-      "time": "17:00",
-      "endTime": "19:00"
-    },
-    {
       "date": "2026-12-25",
       "end": "2026-12-25",
       "title": "Activitats per a gent gran",
@@ -177,8 +160,8 @@
       "date": "2026-11-18"
     }
   ],
-  "agendaUpdated": "2026-12-23",
-  "newsUpdated": "2026-12-23",
+  "agendaUpdated": "2026-12-24",
+  "newsUpdated": "2026-12-24",
   "guards": {
     "2026-01-03": [
       3
@@ -417,7 +400,7 @@
       3
     ]
   },
-  "guardsUpdated": "2026-12-23",
+  "guardsUpdated": "2026-12-24",
   "programme": [
     {
       "date": "2026-12-25",
