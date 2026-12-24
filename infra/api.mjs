@@ -4,6 +4,7 @@ import '../rules791.js'
 const reply=(data,status=200)=>Response.json(data,{status,headers:{
  'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'
 }})
+const slot82=slot=>/^(town|library|market|ranxo|major|zones[1-6]|facility[0-9]|school[0-9])$/.test(slot)
 const fail=status=>reply({error:status},status)
 const clean=(value,max)=>typeof value==='string'&&value.trim().length<=max?value.trim():''
 async function digest(input){
@@ -17,7 +18,7 @@ export async function api(request,db,activation,env={},ctx){
  const sql=(q,...args)=>args.length?db.prepare(q).bind(...args):db.prepare(q)
  const list=async(...args)=>(await sql(...args).all()).results
  const owner=!!env.OWNER80&&request.headers.get('oai-authenticated-user-email')?.trim().toLowerCase()===env.OWNER80
- const me=await sql('SELECT alias,zone,alerts,topics,admin,blocked FROM profiles WHERE id=?',uid).first()
+ const me=await sql('SELECT alias,zone,alerts,topics,admin,blocked,showPhoto,showZone FROM profiles WHERE id=?',uid).first()
  if(env.googleIdentity&&me&&!!me.admin!==owner){
   await sql('UPDATE profiles SET admin=? WHERE id=?',+owner,uid).run()
   me.admin=+owner
@@ -25,6 +26,12 @@ export async function api(request,db,activation,env={},ctx){
  const now=Date.now(), cutoff=now-30*86400000
  const topicList=['neighbor','animal','reply','news','shop']
  const url=new URL(request.url)
+ if(request.method==='GET'&&url.searchParams.has('submission')){
+  if(!me?.admin||me.blocked)return fail(403)
+  const file=await sql("SELECT photo FROM submissions82 WHERE id=? AND state='pending'",Number(url.searchParams.get('submission'))).first()
+  if(!file?.photo)return fail(404)
+  return new Response(Uint8Array.from(atob(file.photo),c=>c.charCodeAt(0)),{headers:{'Content-Type':'image/webp','Cache-Control':'private, no-store','Cross-Origin-Resource-Policy':'same-origin','X-Content-Type-Options':'nosniff'}})
+ }
  if(me&&!me.blocked&&url.searchParams.has('photo')&&request.method==='GET'){
   const item=await sql(`SELECT content FROM photos f JOIN posts p ON f.post=p.id JOIN profiles u ON u.id=p.owner
     WHERE f.post=? AND slot=? AND p.created>? AND (p.owner=? OR ?=1 OR (p.state='live' AND u.blocked=0))`,
@@ -36,8 +43,9 @@ export async function api(request,db,activation,env={},ctx){
   if(!me||me.blocked)return reply({me:me??null})
   if(new URL(request.url).searchParams.has('badge')){
    const unread=await sql('SELECT count(*) AS n FROM notices WHERE recipient=? AND seen=0',uid).first()
-   return reply({unread:unread.n})
+   return reply({unread:unread.n,...(url.searchParams.has('avatar')?await sql('SELECT avatar FROM profiles WHERE id=?',uid).first():{})})
   }
+  me.avatar=(await sql('SELECT avatar FROM profiles WHERE id=?',uid).first()).avatar
   const posts=await list(`SELECT p.category,p.pictures,p.solved,p.parent,p.id,p.title,p.body,p.kind,p.state,p.created,u.alias,u.zone,p.owner=? AS mine
     FROM posts p JOIN profiles u ON u.id=p.owner WHERE p.created>? AND u.blocked=0 AND
     (p.state='live' OR p.owner=?) AND (p.parent IS NULL OR EXISTS(
@@ -47,7 +55,10 @@ export async function api(request,db,activation,env={},ctx){
    FROM posts p JOIN profiles u ON u.id=p.owner WHERE p.created>? AND (p.state='pending' OR EXISTS(SELECT 1 FROM reports WHERE post=p.id))
    ORDER BY p.id LIMIT 100`,cutoff):[]
   const people=me.admin?await list('SELECT id,alias,blocked FROM profiles WHERE admin=0 ORDER BY created DESC LIMIT 200'):[]
-  return reply({me,posts,notices,review,people,pushKey:env.PUBLIC80||null,activation:!!activation})
+  const suggestions=await list(`SELECT s.id,s.kind,s.body,s.created,s.credit,s.state,s.photo IS NOT NULL AS image,u.alias,s.owner=? AS mine,
+   (SELECT slot FROM local_images82 WHERE submission=s.id) AS destination FROM submissions82 s JOIN profiles u ON u.id=s.owner
+   WHERE s.owner=? OR (?=1 AND s.state='pending' AND u.blocked=0) ORDER BY s.created DESC LIMIT 100`,uid,uid,me.admin)
+  return reply({me,suggestions,posts,notices,review,people,pushKey:env.PUBLIC80||null,activation:!!activation})
  }
  if(request.method!=='POST')return fail(405)
  if(request.headers.get('origin')!==new URL(request.url).origin||
@@ -74,13 +85,25 @@ export async function api(request,db,activation,env={},ctx){
  if(action==='profile'){
   if(env.googleIdentity&&!me&&data.rules!=='on')return fail(400)
   const alias=clean(data.alias,40),zone=clean(data.zone,50)
-  if(!alias)return fail(400)
+  if(!alias||data.showZone&&!['Nucli urbà','Aiguaviva Park','La Goba','Terrafortuna','Puigventós','Mas Flassià','Altres / Otras',''].includes(zone))return fail(400)
+  const avatar=data.photos?.[0]
+  if(avatar!==undefined&&(!validPhoto80(avatar)||avatar.length>18000))return fail(400)
   await sql(`INSERT INTO profiles(id,alias,zone,alerts,created,admin) VALUES(?,?,?,?,?,?)
    ON CONFLICT(id) DO UPDATE SET alias=excluded.alias,zone=excluded.zone,alerts=excluded.alerts,admin=max(admin,excluded.admin)`,
    uid,alias,zone,+!!data.alerts,now,+owner).run()
+  if(data.options82==='1')await sql('UPDATE profiles SET avatar=CASE WHEN ? THEN NULL ELSE coalesce(?,avatar) END, showPhoto=?,showZone=? WHERE id=?',+!!data.removePhoto,avatar||null,+!!data.showPhoto,+!!data.showZone,uid).run()
   return ok()
  }
  if(!me)return fail(403)
+ if(action==='localImage'){
+  if(!me.admin)return fail(403)
+  const slot=clean(data.slot,30),credit=clean(data.credit,96)
+  if(!slot82(slot))return fail(400)
+  if(data.removePhoto){await sql('DELETE FROM local_images82 WHERE slot=?',slot).run();return ok()}
+  if(!credit||!data.rights||!validPhoto80(data.photos?.[0]))return fail(400)
+  await sql('INSERT OR REPLACE INTO local_images82(slot,content,credit,updated) VALUES(?,?,?,?)',slot,data.photos[0],credit,now).run()
+  return ok()
+ }
  if(action==='topics'){
   if(!Array.isArray(data.topics))return fail(400)
   await sql('UPDATE profiles SET topics=? WHERE id=?',topicList.filter(t=>data.topics.includes(t)).join(','),uid).run()
@@ -91,6 +114,38 @@ export async function api(request,db,activation,env={},ctx){
   ON CONFLICT(owner) DO UPDATE SET minute=excluded.minute,calls=CASE WHEN minute=excluded.minute THEN calls+1 ELSE 1 END
   WHERE minute<>excluded.minute OR calls<45`,uid,minute).run()
  if(!quota.meta.changes)return fail(429)
+ if(action==='suggest82'){
+  const body=clean(data.body,700),credit=clean(data.credit,96),picture=data.photos?.[0]
+  if(!['image','shop','hours','missing','other'].includes(data.kind82)||!body)return fail(400)
+  if(data.kind82==='image'&&!picture)return fail(400)
+  if(picture&&(!credit||data.rights!=='on'||!validPhoto80(picture)))return fail(400)
+  const result=await sql(`INSERT INTO submissions82(owner,kind,body,photo,credit,created,rights)
+   SELECT ?,?,?,?,?,?,? WHERE (SELECT count(*) FROM submissions82 WHERE owner=? AND created>?)<5`,
+   uid,data.kind82,body,picture||null,picture?credit:null,now,+!!picture,uid,now-86400000).run()
+  return result.meta.changes?ok():fail(429)
+ }
+ if(action==='moderate82'||action==='withdraw82'){
+  if(!Number.isSafeInteger(id))return fail(400)
+  if(action==='withdraw82'){
+   const r=await sql('DELETE FROM submissions82 WHERE id=? AND owner=?',id,uid).run()
+   return r.meta.changes?ok():fail(403)
+  }
+  if(!me.admin)return fail(403)
+  if(data.decision==='publish'){
+   const slot=clean(data.slot,30)
+   if(!slot82(slot))return fail(400)
+   const result=await db.batch([
+    sql(`INSERT OR REPLACE INTO local_images82(slot,content,credit,updated,submission)
+     SELECT ?,photo,credit,?,id FROM submissions82 WHERE id=? AND rights=1 AND photo IS NOT NULL AND state='pending'
+     AND EXISTS(SELECT 1 FROM profiles WHERE id=submissions82.owner AND blocked=0)`,slot,now,id),
+    sql("UPDATE submissions82 SET state='published',photo=NULL WHERE id=? AND state='pending' AND EXISTS(SELECT 1 FROM local_images82 WHERE submission=?)",id,id)
+   ])
+   return result[0].meta.changes?ok():fail(409)
+  }
+  if(!['resolved','rejected'].includes(data.decision))return fail(400)
+  const r=await sql("UPDATE submissions82 SET state=?,photo=NULL WHERE id=? AND state='pending'",data.decision,id).run()
+  return r.meta.changes?ok():fail(409)
+ }
  if(['join','leave','sync','board','progress'].includes(action)){
   if(action==='leave'){
    await sql('DELETE FROM players WHERE owner=?',uid).run()
@@ -107,10 +162,14 @@ export async function api(request,db,activation,env={},ctx){
    const record=data.record===true
    const start=record?0:data.month?Math.floor(Date.parse(date.slice(0,8)+'01')/86400000):day-(day+3)%7
    const game=Number.isInteger(data.game)?data.game:-1
-   const rows=await list(`SELECT u.alias,${record?"max":"sum"}(r.score) AS points,count(*) AS games, r.owner=? AS mine FROM rounds r JOIN players p ON p.owner=r.owner
-    JOIN profiles u ON u.id=p.owner WHERE p.ranked=1 AND u.blocked=0 AND r.day BETWEEN ? AND ? AND r.score>0 AND (?=-1 OR r.game=?)
-    GROUP BY r.owner ORDER BY points DESC,u.alias,r.owner LIMIT 50`,uid,start,day,game,game)
-   return reply({player,rows})
+   const scores=`SELECT r.owner,${record?"max":"sum"}(r.score) AS points,count(*) AS games FROM rounds r JOIN players p ON p.owner=r.owner
+    JOIN profiles u ON u.id=p.owner WHERE p.ranked=1 AND u.blocked=0 AND r.day BETWEEN ? AND ? AND r.score>0 AND (?=-1 OR r.game=? OR (?=7 AND r.game=8)) GROUP BY r.owner`
+   const args=[start,day,game,game,game]
+   const rows=await list(`WITH scores AS (${scores}) SELECT alias, CASE WHEN showPhoto THEN avatar END AS avatar,
+    CASE WHEN showZone THEN zone END AS zone,points,games,owner=? AS mine FROM scores JOIN profiles ON id=owner ORDER BY points DESC,alias,owner LIMIT 50`,...args,uid)
+   const areas=await list(`WITH scores AS (${scores}) SELECT zone,sum(points) AS total,round(avg(points),1) AS average,count(*) AS members
+     FROM scores JOIN profiles ON id=owner WHERE showZone=1 AND zone<>'' GROUP BY zone ORDER BY total DESC,zone`,...args)
+   return reply({player,rows,areas})
   }
   if(!player)return fail(403)
   if(action==='progress'){
@@ -120,7 +179,7 @@ export async function api(request,db,activation,env={},ctx){
   }
   const d=data.round
   if(!d||d.seed!==day||d.level!==(d.g===0?day%2:0)||d.size!==0)return fail(400)
-  const round=Rules791.replay(d)
+  const round=d.g===7||d.g===8?Rules791.find82(d):Rules791.replay(d)
   if(!round)return fail(400)
   const saved=JSON.stringify({seed:day,g:d.g,level:d.level,size:0,es:d.es,moves:d.moves})
   const result=await sql(`INSERT INTO rounds(owner,game,day,score,saved,updated) VALUES(?,?,?,?,?,?)

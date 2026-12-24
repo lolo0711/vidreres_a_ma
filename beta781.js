@@ -25,7 +25,7 @@ function market781(){
  const offset=(4-new Date(localDate()+'T12:00Z').getUTCDay()+7)%7
  const day=dateOffset(!offset&&clock78()>='14:00'?7:offset)
  const streets=['Carrer Pau Casals','Plaça Lluís Companys','Plaça de l’Església','Passatge Casino','Carrer Catalunya']
- return `<section class="block781 market781"><small>${t('Previsió segons l’horari habitual','Previsión según el horario habitual')}</small>
+ return `${place82('market')}<section class="block781 market781"><small>${t('Previsió segons l’horari habitual','Previsión según el horario habitual')}</small>
  <h3>${day===localDate()?t('Avui','Hoy'):t('Dijous','Jueves')} · ${prettyDate19(day)}</h3>
  <strong>08:00 – 14:00</strong><p>${t('Centre de Vidreres','Centro de Vidreres')}</p></section>
  <div class="block781"><h3>${t('Parades','Puestos')}</h3><div class="products781">

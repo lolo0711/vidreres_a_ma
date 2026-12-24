@@ -16,7 +16,9 @@ function picker80(category){
 async function images80(input){
  const f=input.form,preview=f.querySelector('.preview80')
  if(!input.files.length)return
- const files=[...input.files], previous=f.photos||[]
+ if(f.busy)return
+ const avatar=f.dataset.act==="profile",single=avatar||f.dataset.act==="suggest82"||f.dataset.act==="localImage"
+ const files=[...input.files], previous=single?[]:f.photos||[]
  f.photos=previous.slice();f.busy=true;f.photoError=false
  const controls=f.querySelectorAll('input[type=file],button.primary')
  controls.forEach(b=>b.disabled=true)
@@ -28,16 +30,16 @@ async function images80(input){
    const img=await createImageBitmap(file)
    const canvas=document.createElement('canvas')
    let encoded=''
-   for(const max of [960,720,480]){
+   for(const max of (avatar?[160,112,80]:[960,720,480])){
     const scale=Math.min(1,max/Math.max(img.width,img.height))
     canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale))
     const ctx=canvas.getContext('2d',{alpha:false})
     ctx.drawImage(img,0,0,canvas.width,canvas.height)
     encoded=canvas.toDataURL('image/webp',.74)
-    if(encoded.length<175000)break
+    if(encoded.length<(avatar?18000:175000))break
    }
    img.close()
-   if(encoded.length>=175000||!encoded.startsWith('data:image/webp;base64,'))throw Error()
+   if(encoded.length>=(avatar?18000:175000)||!encoded.startsWith('data:image/webp;base64,'))throw Error()
    f.photos.push(frame80(encoded.split(',')[1]))
   }
  }catch{
@@ -77,7 +79,7 @@ function reminders80(){
   if(options.keys.includes(k))rows.push({id:k+id,title,page})
  }
  if(clock78()>=options.hour){
-  add('waste',day+prefs.zone,prefs.zone+' · '+wasteDay(day),'waste')
+  add('waste',day+prefs.zone,zoneName(prefs.zone)+' · '+wasteDay(day),'waste')
   if(active78()!==undefined)add('health',day,'✚ '+guardText(),'health')
   add('daily',day,tr79('Repte del dia','Reto del día'),'daily')
   if(meteo?.daily.time[0]===day&&meteo.daily.precipitation_probability_max?.[0]!=null)add('weather',day,tr79('Pluja','Lluvia')+' · '+meteo.daily.precipitation_probability_max[0]+'%','weather')
@@ -89,6 +91,7 @@ function reminders80(){
   for(const r of matches63(x,'results').filter(r=>r.date>=dateOffset(-7)))add('sports',x.key+r.date+r.m.join(),r.date+' · '+r.m.join(' '),'sports')
  }
  for(const p of cachedCharging781()?.points||[])if(state781(p)[0]==='free')add('charging',p.id+p.reportedAt,p.address+' · '+p.id+' · '+tr79('Lliure','Libre'),'charging')
+ for(const title of timed82())rows.unshift({id:day+title,title,page:'weather'})
  return rows
 }
 function count80(){
@@ -97,25 +100,38 @@ function count80(){
 }
 function inbox80(){
  const t=tr79, options=read63('choices80',{keys:[],hour:'08:00'}),seen=read63('seen80',[]),rows=reminders80()
- const labels={waste:t('Recollida · ','Recogida · ')+safe79(prefs.zone),health:t('Farmàcia','Farmacia'),weather:t('Pluja','Lluvia'),daily:t('Repte diari','Reto diario'),agenda:t('Agenda · avui i demà','Agenda · hoy y mañana'),sports:t('Resultats · equips preferits','Resultados · equipos favoritos'),jobs:t('Feina','Empleo'),news:t('Notícies','Noticias'),charging:t('Recàrrega · últimes dades','Recarga · últimos datos')}
+ const labels={waste:t('Recollida · ','Recogida · ')+safe79(zoneName(prefs.zone)),health:t('Farmàcia','Farmacia'),weather:t('Pluja','Lluvia'),daily:t('Repte diari','Reto diario'),agenda:t('Agenda · avui i demà','Agenda · hoy y mañana'),sports:t('Resultats · equips preferits','Resultados · equipos favoritos'),jobs:t('Feina','Empleo'),news:t('Notícies','Noticias'),charging:t('Recàrrega · últimes dades','Recarga · últimos datos')}
  alerts80.innerHTML=`<div class="top79"><strong>🔔 ${t('Notificacions','Notificaciones')}</strong><button onclick="alerts80.close()" aria-label="${t('Tanca','Cerrar')}">✕</button></div>
- <p>${t('Resum local en obrir l’app. Per als avisos veïnals amb l’app tancada, activa Web Push a Perfil.','Resumen local al abrir la app. Para recibir avisos vecinales con la app cerrada, activa Web Push en Perfil.')}</p>
+ <div class="scroll81">
  <button onclick="alerts80.close();tab79='news';open79()">${t('Avisos veïnals','Avisos vecinales')} →</button>
  ${rows.map((r,i)=>`<button class="row80" data-row="${i}">${seen.includes(r.id)?'':'● '}${safe79(r.title)}</button>`).join('')}
  ${rows.length?`<button id="seen80">${t('Marca com a llegits','Marcar como leídos')}</button>`:'<p>'+t('Sense avisos locals','Sin avisos locales')+'</p>'}
- <form><h3>${t('En aquest dispositiu','En este dispositivo')}</h3>${switches80(labels,options.keys,'key')}
+ <form id="options81"><h3>${t('En aquest dispositiu','En este dispositivo')}</h3>
+ <p class="hint81">${t('Tria què vols veure quan obris l’app.','Elige qué ver al abrir la app.')}</p>
+ ${switches80(labels,options.keys,'key')}
+ <label class="switch791"><input type="checkbox" role="switch" name="dst82" ${prefs.dst82!==false?'checked':''}>${t('Canvis d’hora','Cambios de hora')}</label>
+ <label class="switch791"><input type="checkbox" role="switch" name="season82" ${prefs.season82!==false?'checked':''}>${t('Canvis d’estació','Cambios de estación')}</label>
  <label>${t('Resum diari a partir de','Resumen diario a partir de')}<input name="hour" type="time" required value="${safe79(options.hour)}"></label>
- <button class="primary">${t('Desa','Guardar')}</button> <button type="button" id="off80">${t('Desactiva els locals','Desactivar locales')}</button></form>`
+ <button type="button" id="off80">${t('Desactiva els avisos locals','Desactivar avisos locales')}</button></form>
+ <p class="hint81">${t('Consulta a Perfil si pots rebre avisos veïnals amb l’app tancada.','Consulta en Perfil si puedes recibir avisos vecinales con la app cerrada.')}</p></div>
+ <div class="save81"><button form="options81" class="primary">${t('Desa les preferències','Guardar preferencias')}</button></div>`
+ alerts80.setAttribute('aria-label',t('Notificacions','Notificaciones'))
  const mark=items=>{save63('seen80',[...new Set([...items.map(r=>r.id),...seen])].slice(0,300));count80()}
  alerts80.querySelectorAll('[data-row]').forEach((b,i)=>b.onclick=()=>{mark([rows[i]]);alerts80.close();go(rows[i].page)})
- if(rows.length)alerts80.querySelector('#seen80').onclick=()=>{mark(rows);inbox80()}
- const save=keys=>{save63('choices80',{keys,hour:alerts80.querySelector('[name=hour]').value||'08:00'});count80();inbox80()}
+ if(rows.length)alerts80.querySelector('#seen80').onclick=()=>{mark(rows);alerts80.querySelectorAll('.row80').forEach(b=>b.textContent=b.textContent.replace(/^● /,''));alerts80.querySelector('#seen80').remove()}
+ const save=keys=>{for(const k of ['dst82','season82'])prefs[k]=keys!==null&&alerts80.querySelector('[name='+k+']').checked
+ save63('vidPrefs',prefs);render();save63('choices80',{keys:keys||[],hour:alerts80.querySelector('[name=hour]').value||'08:00'});count80();inbox80()
+ const btn=alerts80.querySelector('.primary')
+ btn.textContent='✓ '+t('Desat','Guardado')
+ btn.focus({preventScroll:true})
+ alerts80.querySelector('form').oninput=()=>btn.textContent=t('Desa les preferències','Guardar preferencias')
+ }
  alerts80.onsubmit=e=>{e.preventDefault();save(new FormData(e.target).getAll('key'))}
- alerts80.querySelector('#off80').onclick=()=>save([])
+ alerts80.querySelector('#off80').onclick=()=>save(null)
  if(!alerts80.open)alerts80.showModal()
 }
 new MutationObserver(count80).observe(document.querySelector('main'),{childList:true})
-setInterval(()=>{if(!document.hidden){count80();if(alerts80.open&&!alerts80.contains(document.activeElement))inbox80()}},60000)
+setInterval(()=>{if(!document.hidden){count80();}},60000)
 setTimeout(count80,500)
 
 // Keep only the canvas frame, including when Chromium embeds an ICC profile.

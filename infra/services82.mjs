@@ -1,0 +1,59 @@
+// Initialised only on authenticated requests. Existing configured VAPID keys take precedence.
+export async function vapid82(env){
+ if(env.PUBLIC80||env.PUSH80)return {PUBLIC80:env.PUBLIC80,PUSH80:env.PUSH80}
+ const read=()=>env.DB.prepare('SELECT publicKey AS PUBLIC80,privateKey AS PUSH80 FROM push_server82 WHERE id=1').first()
+ const saved=await read()
+ if(saved)return saved
+ const pair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify'])
+ const raw=new Uint8Array(await crypto.subtle.exportKey('raw',pair.publicKey))
+ const publicKey=btoa(String.fromCharCode(...raw)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+ const privateKey=JSON.stringify(await crypto.subtle.exportKey('jwk',pair.privateKey))
+ await env.DB.prepare('INSERT OR IGNORE INTO push_server82 VALUES(1,?,?)').bind(publicKey,privateKey).run()
+ return read()
+}
+// Optional Worker-only status collection. Inventory and tariffs continue on GitHub.
+// Do not set REVE_STATUS_KEY until GitHub's status job has been disabled.
+export async function collect82(env,now=Date.now()){
+ if(!env.REVE_STATUS_KEY)return false
+ const db=env.DB
+ const slot=await db.prepare("INSERT INTO charge_checks(id,attempted) VALUES('refresh82',?) ON CONFLICT(id) DO UPDATE SET attempted=excluded.attempted WHERE attempted<=?").bind(now,now-730000).run()
+ if(!slot.meta.changes)return false
+ const data=await latest82(env)
+ const prev=(await db.prepare('SELECT id,attempted FROM charge_checks').all()).results
+ const times=new Map(prev.map(p=>[p.id,p.attempted]))
+ const point=data.points.filter(x=>/^ES\*[A-Z0-9]{3}\*E[A-Z0-9*]{1,30}$/.test(x.id)).sort((a,b)=>(times.get(a.id)||0)-(times.get(b.id)||0))[0]
+ if(!point)return false
+ const id=point.id
+ await db.prepare('INSERT INTO charge_checks(id,attempted) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET attempted=excluded.attempted').bind(id,now).run()
+ const r=await fetch('https://www.mapareve.es/api/external/v1/evses/'+encodeURIComponent(id)+'/status',{redirect:'error',headers:{'x-api-key':env.REVE_STATUS_KEY,Accept:'application/json'},signal:AbortSignal.timeout(6000)})
+ if(!r.ok){console.warn('REVE status',r.status);return false}
+ let v=await r.json()
+ if(Array.isArray(v)&&v.length===1)v=v[0]
+ if(v?.evse_id!==id||!['AVAILABLE','CHARGING','RESERVED','BLOCKED','INOPERATIVE','OUTOFORDER','UNKNOWN','REMOVED','PLANNED'].includes(v.status))return false
+ await db.prepare('UPDATE charge_checks SET checked=?,status=?,changed=? WHERE id=?').bind(now,v.status,Number.isFinite(Date.parse(v.last_status_updated))?v.last_status_updated:null,id).run()
+ return true
+}
+async function latest82(env){
+ try{
+  const res=await fetch('https://raw.githubusercontent.com/lolo0711/vidreres_a_ma/main/charging.json',{cf:{cacheTtl:90},redirect:'error',signal:AbortSignal.timeout(4500)})
+  if(res.ok){
+   const data=await res.json()
+   if(data?.schema===1&&data.points?.length&&Number.isFinite(Date.parse(data.queriedAt)))return data
+  }
+ }catch{console.warn('REVE inventory fallback')}
+ return (await env.ASSETS.fetch(new Request('https://vidreres-pilot.lolo-claro.workers.dev/charging.json'))).json()
+}
+export async function charge82(env,manual){
+ let updated=false
+ if(manual&&env.REVE_STATUS_KEY)try{updated=await collect82(env)}catch{console.warn('REVE refresh failed')}
+ const data=await latest82(env)
+ for(const row of (await env.DB.prepare('SELECT * FROM charge_checks WHERE checked IS NOT NULL').all()).results){
+  const p=data.points.find(p=>p.id===row.id)
+  if(p&&row.checked>(Date.parse(p.checkedAt)||0)){
+   Object.assign(p,{status:row.status,reportedAt:row.changed,checkedAt:new Date(row.checked).toISOString()})
+   if(row.checked>Date.parse(data.queriedAt))data.queriedAt=p.checkedAt
+  }
+ }
+ if(updated)data.channel='reve'
+ return data
+}

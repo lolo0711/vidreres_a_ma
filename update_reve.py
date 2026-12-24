@@ -176,7 +176,7 @@ def refresh(previous, getter=fetch):
     hour = STAMP[:13]
     used = cursor.get('statusCalls',0) if cursor.get('statusHour')==hour else 0
     cursor.update(statusHour=hour,statusCalls=used)
-    quota = 2 if not used else 1
+    quota = 0 if os.getenv('REVE_STATUS_WORKER')=='1' else (2 if not used else 1)
     for point in ordered[:min(quota, max(0,5-used))]:
         cursor['statusCalls']+=1
         point['attemptAt']=STAMP

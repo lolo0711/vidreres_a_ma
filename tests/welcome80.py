@@ -27,9 +27,9 @@ with sync_playwright() as pw:
     for k,x in [('touchStart',280),('touchMove',110),('touchEnd',0)]:
      cd.send('Input.dispatchTouchEvent',dict(type=k,touchPoints=[dict(x=x,y=350)] if x else []))
    else:p.click('[data-w=next]')
-   p.get_by_text('Avisos vecinales',exact=True).wait_for()
+   p.get_by_text('Participa con Google',exact=True).wait_for()
    p.click('[data-w=prev]')
-   for title in ['Avisos vecinales','Bolsa de trabajo','Deportes locales','Juegos y clasificaciones']:
+   for title in ['Participa con Google','Tu perfil','Avisos vecinales','La campana','Comercio local','Bolsa de trabajo','Deportes locales','Juegos y clasificaciones','Buscando al Ranxer','Descubre Vidreres']:
     p.click('[data-w=next]')
     assert p.inner_text('#welcomeTitle80')==title
    p.wait_for_timeout(250)

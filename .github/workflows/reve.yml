@@ -21,6 +21,7 @@ jobs:
           persist-credentials: false
       - run: python -I update_reve.py
         env:
+          REVE_STATUS_WORKER: ${{ vars.REVE_STATUS_WORKER }}
           REVE_API_KEY: ${{ secrets.REVE_API_KEY }}
       - name: Publicar solo datos de recarga validados
         env:

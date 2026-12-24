@@ -30,7 +30,7 @@ const google81=(()=>{
    google.accounts.id.initialize({client_id:client,nonce,auto_select:false,callback:async ({credential})=>{
     if(!host.isConnected||!panel79.open)return
     try{
-     await post('login',{credential})
+     picture82=(await post('login',{credential})).picture||''
      save63('sync791',false)
      await open79()
     }catch{failed()}

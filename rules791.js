@@ -160,3 +160,12 @@ globalThis.Rules791=(()=>{
  }
  return {create,play,count,replay,questions,seq}
 })()
+
+// Two distinct daily scenes. Recompute target and penalties on the server.
+Rules791.target82=(seed,g)=>((Math.imul(seed+g*97,2654435761)>>>12)%48)
+Rules791.find82=({moves,seed,g})=>{
+ if(!Array.isArray(moves)||!moves.length||moves.length>50||![7,8].includes(g))return null
+ const [elapsed,hint,...clicks]=moves
+ if(!Number.isInteger(elapsed)||elapsed<1||elapsed>86400||![0,1].includes(hint)||!clicks.length||clicks.some(i=>!Number.isInteger(i)||i<0||i>47)||new Set(clicks).size!==clicks.length||clicks.at(-1)!==Rules791.target82(seed,g))return null
+ return {score:Math.max(1,101-elapsed-5*(clicks.length-1)-20*hint)}
+}

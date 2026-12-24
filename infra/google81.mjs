@@ -1,3 +1,4 @@
+import {vapid82,charge82,collect82} from './services82.mjs'
 import {createRemoteJWKSet,jwtVerify} from 'jose'
 import {api} from './api.mjs'
 
@@ -16,6 +17,16 @@ export async function handle81(request,env,ctx,verifyKeys=keys){
  if(!path.startsWith('/api/'))return env.ASSETS.fetch(request)
  const reject=status=>response({error:status},status)
  if(!env.GOOGLE_CLIENT_ID||!env.DB)return reject(503)
+ if(path==='/api/charge'&&request.method==='GET'){
+  return response(await charge82(env,url.searchParams.get('manual')==='1'&&request.headers.get('sec-fetch-site')==='same-origin'))
+ }
+ if(path==='/api/place'&&request.method==='GET'){
+  const slot=url.searchParams.get('slot')
+  const pic=await env.DB.prepare('SELECT content FROM local_images82 WHERE slot=?').bind(slot).first()
+  if(!pic)return reject(404)
+  return new Response(Uint8Array.from(atob(pic.content),c=>c.charCodeAt(0)),{headers:{'Content-Type':'image/webp','Cache-Control':'public,max-age=120','X-Content-Type-Options':'nosniff'}})
+ }
+ if(path==='/api/places'&&request.method==='GET')return Response.json((await env.DB.prepare('SELECT slot,credit,updated FROM local_images82').all()).results,{headers:{'Cache-Control':'public,max-age=120'}})
  const post=request.method==='POST'
  if(!post&&request.method!=='GET')return reject(405)
  if(post&&(request.headers.get('Origin')!==url.origin||request.headers.get('content-type')!=='application/json'))return reject(403)
@@ -49,7 +60,8 @@ export async function handle81(request,env,ctx,verifyKeys=keys){
    stmt('DELETE FROM sessions81 WHERE expires<=? OR token=?',now,id||''),
    stmt('INSERT INTO sessions81 VALUES(?,?,?)',await hash(value),identity,now+age*1000)
   ])
-  return response({ok:true},200,[cookie(session,value,age),cookie(challenge,'',0)])
+  const picture=typeof claims.picture==='string'&&/^https:\/\/lh[0-9]+\.googleusercontent\.com\//.test(claims.picture)?claims.picture:''
+  return response({ok:true,picture},200,[cookie(session,value,age),cookie(challenge,'',0)])
  }
  if(path==='/api/auth/logout'&&post){
   if(id)await stmt('DELETE FROM sessions81 WHERE token=?',id).run()
@@ -67,9 +79,12 @@ export async function handle81(request,env,ctx,verifyKeys=keys){
  if(owner)headers.set('oai-authenticated-user-email','owner@local.invalid')
  const req=new Request(request,{headers})
  const authEnv={OWNER80:'owner@local.invalid',PUSH80:env.PUSH80,PUBLIC80:env.PUBLIC80,googleIdentity:row.identity}
+ if(!url.searchParams.has('badge')&&!url.searchParams.has('photo')){
+  try{Object.assign(authEnv,await vapid82(env))}catch{console.warn('Push unavailable')}
+ }
  return api(req,env.DB,'',authEnv,ctx)
 }
-export default {async fetch(request,env,ctx){
+export default {async scheduled(event,env){if(env.REVE_STATUS_KEY)await collect82(env)},async fetch(request,env,ctx){
  try{return await handle81(request,env,ctx)}
  catch{return response({error:503},503)}
 }}

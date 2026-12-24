@@ -1,0 +1,191 @@
+// Equinoxes and solstices, UTC minutes, 2023–2051. Astronomy Engine 2.1.19 (Don Cross).
+const terms82=[27989124,28122657,28257530,28386928,28515066,28648611,28783484,28912880,29041021,29174562,29309420,29438823,29566966,29700505,29835366,29964770,30092905,30226451,30361321,30490722,30618857,30752402,30887265,31016660,31144802,31278348,31413218,31542614,31670752,31804291,31939167,32068570,32196701,32330237,32465115,32594516,32722642,32856189,32991071,33120476,33248603,33382141,33517012,33646425,33774557,33908084,34042960,34172374,34300503,34434033,34568919,34698331,34826463,34959992,35094864,35224273,35352410,35485942,35620813,35750228,35878360,36011889,36146762,36276182,36404312,36537837,36672710,36802121,36930251,37063786,37198665,37328073,37456207,37589736,37724607,37854018,37982153,38115676,38250552,38379964,38508088,38641618,38776507,38905921,39034040,39167571,39302448,39431864,39559987,39693514,39828393,39957815,40085938,40219455,40354342,40483768,40611893,40745403,40880288,41009708,41137834,41271354,41406241,41535662,41663789,41797307,41932183,42061612,42189739,42323253,42458128,42587558,42715679,42849198,42984087,43113514]
+const madrid82=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'})
+const hour82=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+const stamp82=x=>madrid82.format(x)
+const days82=(a,b)=>(Date.parse(b)-Date.parse(a))/86400000
+function calendar82(now=Date.now()){
+ const day=stamp82(now),y=+day.slice(0,4)
+ const offset=x=>(+hour82.format(x).slice(0,2)-new Date(x).getUTCHours()+24)%24
+ let change=null,today=null
+ for(let d=Date.UTC(y,0,1);d<Date.UTC(y+2,0,1);d+=86400000){
+  if(d<now-2*86400000||offset(d)===offset(d+86400000))continue
+  let at=d
+  while(offset(at)===offset(d))at+=3600000
+  const info={at,date:stamp82(at),ahead:offset(at)>offset(d),before:String(+hour82.format(at-1).slice(0,2)+1).padStart(2,'0')+':00',after:hour82.format(at)}
+  if(info.date===day)today=info
+  if(at>now){change=info;break}
+ }
+ const i=terms82.findIndex(x=>x*60000>now)
+ const names=[t('primavera','primavera'),t('estiu','verano'),t('tardor','otoño'),t('hivern','invierno')]
+ const season=i>0?{name:names[(i-1)%4],next:names[i%4],icon:['🌱','☀️','🍂','❄️'][(i-1)%4],start:stamp82(terms82[i-1]*60000),end:stamp82(terms82[i]*60000),time:hour82.format(terms82[i]*60000)}:null
+ const c=today||change,days=c?days82(day,c.date):null
+ let message=''
+ if(c&&[0,1,7].includes(days)){
+  const when=days===7?t('D’aquí a una setmana','En una semana'):days===1?(+hour82.format(now).slice(0,2)>=18?t('Aquesta nit','Esta noche'):t('Demà','Mañana')):now<c.at?t('Avui','Hoy'):t('Canvi fet','Cambio realizado')
+  message=when+' · '+c.before+' → '+c.after+' · '+(c.ahead?t('una hora menys','una hora menos'):t('una hora més','una hora más'))
+ }
+ return {day,season,change,message}
+}
+let time82
+function clock82(){
+ const k=Math.floor(Date.now()/60000)
+ if(time82?.key!==k)time82={...calendar82(),key:k}
+ return time82
+}
+function theme82(){
+ if(prefs.classic82)return ''
+ const day=localDate(),d=day.slice(5)
+ if(day==='2027-02-09')return '🥣 El Ranxo'
+ if(d>='12-08')return '🎄 '+t('Bones festes','Felices fiestas')
+ if(d==='01-01')return '✨ '+t('Bon any','Feliz año')
+ if(d<='01-06')return '👑 '+t('Reis','Reyes')
+ return {'04-23':'🌹 Sant Jordi','06-23':'🔥 Sant Joan','06-24':'🔥 Sant Joan','10-31':'🎃 Castanyada · Halloween','11-01':'🌰 Castanyada'}[d]||({'2027-09-06':'🎉 Festa Major','2027-02-06':'🎭 Carnaval'}[day]||'')
+}
+function timed82(){
+ const {message,season:s,day}=clock82(),out=[]
+ if(message&&prefs.dst82!==false)out.push('🕒 '+message)
+ if(s?.start===day&&prefs.season82!==false)out.push(s.icon+' '+t('Avui comença','Hoy empieza')+' · '+s.name)
+ return out
+}
+function banner82(){
+ const title=theme82(),items=timed82()
+ return (title?'<button class="fest82" onclick="go(\'agenda\')">'+title+' <span>'+t('Agenda','Agenda')+' ›</span></button>':'')+items.map(x=>'<button class="clock82" onclick="go(\'weather\')">'+x+' ›</button>').join('')
+}
+function season82(){
+ const {season:s,change:c,day}=clock82()
+ const short=x=>x.slice(8)+'/'+x.slice(5,7)
+ const d=meteo?.daily
+ const forecast=(d?.time||[]).map((v,i)=>[v,d.temperature_2m_min?.[i],d.temperature_2m_max?.[i],d.precipitation_probability_max?.[i]]).filter(([v,a,b])=>v>=day&&v<=new Date(Date.parse(day)+2*86400000).toISOString().slice(0,10)&&Number.isFinite(a)&&Number.isFinite(b))
+ return `<section class="season82">${s?`<strong>${s.icon} ${s.name.toUpperCase()} · ${short(s.start)} – ${short(s.end)}</strong>
+ <progress value="${days82(s.start,day)}" max="${days82(s.start,s.end)}" aria-label="${t('Dies transcorreguts','Días transcurridos')}"></progress>
+ ${days82(s.start,day)} ${t('dies','días')} · ${t('Falten','Faltan')} ${days82(day,s.end)} → ${s.next} (${s.time})
+ ${s.start===day?forecast.map(([v,a,b,r])=>`<p>${short(v)} · ${Math.round(a)}° / ${Math.round(b)}° ${Number.isFinite(r)?'🌧 '+r+'%':''}</p>`).join(''):''}`:''}
+ ${c?`<p>🕒 ${t('Canvi d’hora','Cambio de hora')} · ${short(c.date)} · ${days82(day,c.date)} ${t('dies','días')}<br>${c.before} → ${c.after} · Europe/Madrid</p><button onclick="exportTime82()">${t('Afegeix al calendari','Añadir al calendario')} (.ics)</button>`:''}</section>`
+}
+function pref82(key,label,enabled){
+ return `<label class="simple32"><span>${label}</span><input type="checkbox" role="switch" ${enabled?'checked':''} onchange="prefs.${key}=this.checked;save()"></label>`
+}
+function style82(){
+ return pref82('classic82',t('Disseny clàssic sense festes','Diseño clásico sin fiestas'),prefs.classic82)+pref82('still82',t('Redueix el moviment','Reducir movimiento'),prefs.still82)
+}
+function pubilla82(){
+ return `<article class="feature"><h3>♛ Hereus i Pubilles · 2026–2027</h3><strong>Raül Carrión · Júlia Valldosera</strong><p>${t('Escollits per votació popular a la Festa Major de 2026. El pubillatge representa Vidreres al Ranxo, la Festa de les Flors i la benvinguda als Reis, entre altres actes.','Elegidos por votación popular en la Festa Major de 2026. Representan a Vidreres en el Ranxo, la Festa de les Flors y la bienvenida a los Reyes, entre otros actos.')}</p>${link('https://vidreres.cat/raul-carrion-i-julia-valldosera-nou-hereu-i-pubilla-de-vidreres/','Proclamació municipal','Proclamación municipal')}</article>`
+}
+function slots82(){
+ return Object.fromEntries([['town','Ajuntament'],['library','Biblioteca'],['market','Mercat'],['ranxo','El Ranxo'],['major','Festa Major'],
+ ...zones.slice(1,7).map((z,i)=>['zones'+(i+1),z]),...facilitiesData26.map((v,i)=>['facility'+i,t(v[0],v[1])]),...schools40.map((v,i)=>['school'+i,v[0]])])
+}
+function place82(slot,fallback=''){
+ return `<div data-place82="${slot}">${fallback}</div>`
+}
+let places82=null,fetching82=false
+async function imagesFor82(){
+ if(typeof google81==='undefined'||fetching82||!document.querySelector('[data-place82]'))return
+ if(!places82){
+  fetching82=true
+  try{
+   const r=await fetch('./api/places',{cache:'no-cache'})
+   if(!r.ok)return
+   places82=await r.json()
+  }catch{return}finally{fetching82=false}
+ }
+ for(const box of document.querySelectorAll('[data-place82]:not([data-loaded])')){
+  const slot=box.dataset.place82,x=places82.find(v=>v.slot===slot)
+  if(!x)continue
+  box.dataset.loaded='1'
+  box.innerHTML=`<figure class="photo35"><img loading="lazy" decoding="async" alt="${esc(slots82()[slot])}" src="./api/place?slot=${slot}&v=${x.updated}"><figcaption>${esc(slots82()[slot])} · © ${esc(x.credit)}</figcaption></figure>`
+ }
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ new MutationObserver(imagesFor82).observe(document.querySelector('main'),{childList:true,subtree:true})
+ imagesFor82()
+})
+function upload82(admin=false){
+ return `<label class="upload82">📷 ${admin?t('Fotografia del lloc','Fotografía del lugar'):t('Foto de perfil opcional','Foto de perfil opcional')}
+ <input type="file" name="images" accept="image/jpeg,image/png,image/webp" onchange="images80(this)"></label>
+ <div role="status" class="preview80"></div>`
+}
+function admin82(){
+ return `<details class="admin82"><summary>📷 ${t('Fotografies del poble','Fotografías del pueblo')}</summary>
+ <form data-act="localImage"><label>${t('Lloc','Lugar')}<select name="slot" onchange="this.form.querySelector('.preview80').replaceChildren();this.form.photos=[];this.form.rights.checked=false;this.form.removePhoto.checked=false">${Object.entries(slots82()).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
+ ${upload82(true)}<label>${t('Crèdit públic','Crédito público')}<input name="credit" maxlength="96"></label>
+ <label class="consent81"><input name="rights" type="checkbox">${t('Foto pròpia o autoritzada per a ús públic, sense menors identificables.','Foto propia o autorizada para uso público, sin menores identificables.')}</label>
+ <label class="consent81"><input name="removePhoto" type="checkbox">${t('Retira la foto publicada','Retirar la foto publicada')}</label>
+ <button class="primary">${t('Aplica els canvis','Aplicar cambios')}</button></form></details>`
+}
+function avatarForm82(me){
+ return upload82()+(picture82?`<button type="button" onclick="googlePhoto82(this)">${t('Utilitza la meva foto de Google','Usar mi foto de Google')}</button>`:'')+`<input type="hidden" name="options82" value="1">
+ ${me?.avatar?`<label class="consent81"><input type="checkbox" name="removePhoto">${t('Elimina la foto','Eliminar foto')}</label>`:''}
+ <small>${t('Visible només per a tu, llevat que la comparteixis.','Visible solo para ti, salvo que la compartas.')}</small>
+ <label class="switch791"><input type="checkbox" role="switch" name="showPhoto" ${me?.showPhoto?'checked':''}>${t('Foto a la classificació','Foto en la clasificación')}</label>
+ <label class="switch791"><input type="checkbox" role="switch" name="showZone" ${me?.showZone?'checked':''}>${t('Mostrar la zona i sumar-hi punts','Mostrar la zona y sumar puntos en ella')}</label>`
+}
+
+// Local calendar alarms remain useful when the browser is closed.
+function exportTime82(){
+ const {change}=clock82()
+ if(!change)return
+ const utc=x=>new Date(x).toISOString().replaceAll('-','').replaceAll(':','').split('.')[0]+'Z'
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Vidreres a ma//Calendar//CA','BEGIN:VEVENT','UID:dst-'+change.date+'@vidreres-a-ma','DTSTAMP:'+utc(Date.now()),'DTSTART:'+utc(change.at),'DTEND:'+utc(change.at+600000),'SUMMARY:'+t('Canvi d’hora','Cambio de hora')+' '+change.before+' → '+change.after]
+ for(const early of ['-P7D','-P1D','-PT6H','PT0S'])lines.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Vidreres a mà','TRIGGER:'+early,'END:VALARM')
+ lines.push('END:VEVENT','END:VCALENDAR','')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}))
+ a.download='Vidreres-'+change.date+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function avatar82(photo){
+ const b=document.querySelector('.actions80 button:last-child')
+ if(!b)return
+ if(!photo){b.querySelector('img')?.remove();b.querySelector('svg').style.display='';return}
+ b.querySelector('svg').style.display='none'
+ const img=b.querySelector('img')||new Image()
+ img.alt='';img.className='avatar82';img.src='data:image/webp;base64,'+photo;b.append(img)
+}
+async function googlePhoto82(button){
+ const f=button.form
+ try{
+  button.disabled=true
+  const r=await fetch(picture82,{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(6000)})
+  if(!r.ok)throw Error()
+  await images80({form:f,files:[await r.blob()]})
+ }catch{f.querySelector('.preview80').textContent=t('Tria una foto del dispositiu','Elige una foto del dispositivo')}
+ finally{button.disabled=false}
+}
+let picture82=''
+function contribute82(admin=false){
+ const labels={image:t('Fotografia','Fotografía'),shop:t('Comerç o servei nou','Nuevo comercio o servicio'),hours:t('Horari incorrecte','Horario incorrecto'),missing:t('Informació que falta','Información que falta'),other:t('Altres millores','Otras mejoras')}
+ const state={pending:t('En revisió','En revisión'),resolved:t('Revisat','Revisado'),rejected:t('Descartat','Descartado'),published:t('Foto publicada','Foto publicada')}
+ const entries=(state79.suggestions||[]).filter(x=>admin?x.state==='pending':x.mine)
+ const options=Object.entries(slots82()).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')
+ const cards=entries.map(x=>`<article><strong>${labels[x.kind]}</strong>
+ <small>${admin?esc(x.alias)+' · ':''}${new Date(x.created).toLocaleDateString('es-ES')} · ${x.state==='published'&&!x.destination?state.resolved:state[x.state]}</small>
+ <p>${esc(x.body)}</p>
+ ${admin?`<form data-act="moderate82" data-entry="${x.id}">
+ ${x.image?`<img loading="lazy" src="./api/community?submission=${x.id}" alt="${t('Proposta','Propuesta')}"><small>© ${esc(x.credit)} · ${t('Autorització declarada','Autorización declarada')}</small>
+ <label>${t('On es publicarà?','¿Dónde se publicará?')}<select name="slot"><option value="">—</option>${options}</select></label>
+ <button class="primary" value="publish">${t('Publica només la foto','Publicar solo la foto')}</button>`:''}
+ <button value="resolved">${t('Marca com a revisat','Marcar como revisado')}</button>
+ <button value="rejected">${t('Descarta','Descartar')}</button></form>`:
+ `<button data-act="withdraw82" data-id="${x.id}">${t('Retira la proposta i la foto','Retirar propuesta y foto')}</button>`}</article>`).join('')
+ if(admin)return `<details class="contrib82"><summary>✉ ${t('Propostes veïnals','Propuestas vecinales')} · ${entries.length}</summary><small>${t('Verifica les dades abans de modificar el directori. Publicar substitueix la foto del lloc.','Verifica los datos antes de modificar el directorio. Publicar sustituye la foto del lugar.')}</small>${cards}</details>`
+ return `<details class="contrib82" id="participa82"><summary>✉ ${t('Participa amb','Participa con')} Vidreres a mà</summary>
+ <p>${t('Envia fotos, nous comerços o correccions a l’administrador. El missatge és privat.','Envía fotos, nuevos comercios o correcciones al administrador. El mensaje es privado.')}</p>
+ <form data-act="suggest82">
+ <label>${t('Tipus','Tipo')}<select name="kind82">${Object.entries(labels).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
+ <label>${t('Lloc, dades correctes i font, si en tens','Lugar, datos correctos y fuente, si la tienes')}<textarea required name="body" maxlength="700" rows="3"></textarea></label>
+ ${upload82(true)}
+ <label>${t('Autor de la foto o àlies públic','Autor de la foto o alias público')}<input name="credit" maxlength="96"></label>
+ <label class="consent81"><input name="rights" type="checkbox">${t('Si adjunto una foto, en tinc els drets i autoritzo publicar-la amb el crèdit indicat a Vidreres a mà. Sense menors identificables ni dades privades.','Si adjunto una foto, tengo los derechos y autorizo publicarla con el crédito indicado en Vidreres a mà. Sin menores identificables ni datos privados.')}</label>
+ <button class="primary">${t('Envia a revisió','Enviar a revisión')}</button></form>
+ <h3>${t('Les meves propostes','Mis propuestas')} · ${entries.length}</h3>${cards}</details>`
+}
+async function participate82(){
+ tab79='profile'
+ await open79()
+ const el=panel79.querySelector('#participa82')
+ if(el){
+  el.open=true
+  el.scrollIntoView({block:'start'})
+ }
+}

@@ -44,6 +44,37 @@ assert.equal((await (await community(a)).json()).me.admin,1)
 assert.equal((await (await community(b)).json()).me.admin,0)
 assert.equal((await community(b,{action:'create',title:'Aviso',body:'Llaves',kind:'neighbor'})).status,200)
 assert.equal((await (await community(a)).json()).posts[0].body,'Llaves')
+// extra82
+const photo='UklGRjoAAABXRUJQVlA4IC4AAADQAQCdASoMAAwAAgA0JaACdLoB+AADsAD+9Q5f/wZ34M78Gd/3R/+B/WK0qAAA'
+const sub={action:'suggest82',kind82:'image',credit:'Author',body:'Escuela',photos:[photo]}
+assert.equal((await community(b,sub)).status,400)
+assert.equal((await community(b,{...sub,rights:'on'})).status,200)
+const inbox=await (await community(a)).json()
+assert.ok(inbox.pushKey)
+assert.equal(inbox.suggestions.length,1)
+const id=inbox.suggestions[0].id
+const publish={action:'moderate82',decision:'publish',id,slot:'school3'}
+assert.equal((await community(b,publish)).status,403)
+assert.equal((await send('community?submission='+id,b)).status,403)
+assert.equal((await send('community?submission='+id,a)).status,200)
+assert.equal((await community(a,publish)).status,200)
+assert.equal((await send('place?slot=school3','')).status,200)
+assert.equal((await community(b,{action:'withdraw82',id})).status,200)
+assert.equal((await send('place?slot=school3','')).status,404)
+const day=Date.parse(new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date()))/86400000
+for(const c of [a,b]){
+ await community(c,{action:'join',ranked:true})
+ const round={seed:day,g:7,size:0,level:0,moves:[4,0,Rules791.target82(day,7)]}
+ assert.equal((await community(c,{action:'sync',round})).status,200)
+ assert.equal((await community(c,{action:'sync',round})).status,409)
+}
+assert.equal((await (await community(b,{action:'board'})).json()).areas.length,0)
+assert.equal((await community(b,{...profile,zone:'La Goba',options82:'1',showZone:'on'})).status,200)
+const result82=await (await community(a,{action:'board',game:7})).json()
+assert.equal(result82.areas[0].total,97)
+assert.equal(result82.rows.length,2)
+assert.equal(result82.rows.find(r=>r.mine).zone,null)
+console.log('Photo consent, moderation, removal, zone opt-in and daily rounds OK')
 const b2=await login('b')
 assert.equal((await community(b2,{action:'erase'})).status,200)
 assert.equal((await community(b)).status,401)

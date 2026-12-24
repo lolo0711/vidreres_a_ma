@@ -7,6 +7,7 @@ const sqlite=new DatabaseSync(':memory:')
 sqlite.exec(readFileSync('drizzle/0000_community.sql','utf8'))
 sqlite.exec(readFileSync('drizzle/0001_participation.sql','utf8'))
 sqlite.exec(readFileSync('drizzle/0003_neighbors.sql','utf8'))
+sqlite.exec(readFileSync('drizzle/0005_pilot82.sql','utf8'))
 const db={prepare(q){
  const stmt=sqlite.prepare(q)
  let args=[]

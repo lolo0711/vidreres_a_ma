@@ -3,7 +3,7 @@ const play791=(()=>{
  const names=['Trivial de Vidreres','On és?|¿Dónde está?','Sudoku','Sopa de lletres|Sopa de letras','Memòria|Memoria','Trencaclosques|Puzle','Paraula del dia|Palabra del día']
  const icons=['?','⌖','▦','Aa','◫','◩','✎']
  const tr=x=>x.split('|')[prefs.lang==='es'?1:0]||x.split('|')[0]
- const title=g=>tr(names[g])
+ const title=g=>g>=7?'Buscant el Ranxer':tr(names[g])
  const key=(g,d)=>'j791-'+g+'-'+(d?'day':'free')
  const dateLabel=x=>new Date(x*86400000).toISOString().slice(0,10)
  const load=(g,d)=>read63(key(g,d),null)
@@ -18,6 +18,57 @@ const play791=(()=>{
   while(dates.has(end--))n++
   return n
  }
+  async function ranxer(){
+  push()
+  if(read63('sync791',false)){
+   paint('<p>…</p>')
+   try{await restore()}catch{}
+   if(page!=='daily'||!history.state?.playing)return
+  }
+  clearInterval(timer)
+  const seed=day(),played=g=>stats().find(x=>x.g===g&&x.day===seed)
+  const g=played(7)?8:7
+  if(played(g))return paint(`<h2>✓ Buscant el Ranxer</h2><p>${played(7).score} + ${played(8).score} pts · ${tr('Torna demà|Vuelve mañana')}</p>${btn('board()',tr('Classificacions|Clasificaciones'))}`)
+  const target=R.target82(seed,g),pic=[0,1,2,4,5,6][(seed+g)%6]
+  const person=(n,win)=>`<svg viewBox="0 0 42 48" aria-hidden="true" stroke="#38231d" stroke-width="1.3">
+   <path fill="${['#277569','#c45c31','#60538c','#8d583a'][n%4]}" d="M5 45V31Q20 16 35 31V45Z"/>
+   <path fill="${win||n%2?'#fff5d5':'#e7b145'}" d="M13 44V29H27V44Z"/>
+   <circle cx="20" cy="18" r="11" fill="${['#f5bc83','#c58960','#ffdbb0'][n%3]}"/>
+   <path d="M16 17v2m8-2v2m-7 4q3 3 6 0" fill="none" stroke-width="2"/>
+   <path fill="${win||n%3===0?'#d82d23':['#145859','#edac43'][n%2]}" d="M8 14Q6 1 19 3L34 7Q38 11 31 13Z"/>
+   <path d="M8 14H32" stroke-width="3"/>
+   ${win||n%3!==0?'<path d="M31 41L36 18" stroke="#42240d" stroke-width="3"/><ellipse cx="36" cy="16" rx="4" ry="6" fill="#c38a46"/>':''}</svg>`
+  const key='hunt82-'+g
+  let round=read63(key,{})
+  if(round.seed!==seed)round={seed,start:Date.now(),miss:[],hint:0}
+  save63(key,round)
+  paint(`<h2>Buscant el Ranxer · ${g-6}/2</h2>
+   <div class="guide82">${person(1,true)}<strong>${tr('Barretina vermella, davantal blanc i cullera|Barretina roja, delantal blanco y cuchara')}</strong><b id="timer82"></b></div>
+   <div class="view82"><div class="hunt82" style="background-image:url('${photos35[pic][1]}')">${Array.from({length:48},(_,i)=>`<button aria-label="${i+1}" data-pick="${i}" style="--tilt:${(i*seed%15)-7}deg" ${round.miss.includes(i)?'disabled':''}>${person((i*17+seed)%29,i===target)}</button>`).join('')}</div></div>
+   ${photo(pic)}<div class="tools791"><button id="zoom82">＋ / −</button><button id="hint82">Pista −20</button></div><p role="status" id="answer82"></p>`)
+  const grid=document.querySelector('.hunt82'),clock=document.querySelector('#timer82'),result=document.querySelector('#answer82')
+  const elapsed=()=>Math.min(86400,Math.max(1,Math.ceil((Date.now()-round.start)/1000)))
+  function tick(){if(!clock.isConnected){clearInterval(ownTimer);return}clock.textContent=elapsed()+' s'}
+  const ownTimer=setInterval(tick,1000);timer=ownTimer;tick()
+  document.querySelector('#zoom82').onclick=()=>grid.classList.toggle('zoom82')
+  const hint=document.querySelector('#hint82')
+  hint.onclick=()=>{round.hint=1;hint.disabled=true;save63(key,round);for(const b of grid.children)if(Math.floor(+b.dataset.pick/12)!==Math.floor(target/12))b.classList.add('dim82')}
+  if(round.hint)hint.click()
+  grid.onclick=async e=>{
+   const b=e.target.closest('button')
+   if(!b||b.disabled||played(g))return
+   if(day()!==seed)return ranxer()
+   const i=+b.dataset.pick
+   if(i!==target){round.miss.push(i);b.disabled=true;save63(key,round);result.textContent='−5 pts · '+round.miss.length+' '+tr('errors|errores');return}
+   clearInterval(timer);grid.onclick=null;hint.disabled=true;b.classList.add('found82')
+   const d={seed,g,size:0,level:0,es:0,moves:[elapsed(),round.hint,...round.miss,i]}
+   const {score}=R.find82(d)
+   save63('j791-history',[...stats(),{day:seed,g,daily:true,win:true,score}].slice(-1000))
+   result.innerHTML='✓ '+score+' pts '+btn('ranxer()',g===7?tr('Segona ronda|Segunda ronda'):tr('Resultats|Resultados'),'primary')
+   result.scrollIntoView({block:'nearest'})
+   if(read63('sync791',false))try{await request79({action:'sync',round:d})}catch{result.append(' · '+tr('Resultat local|Resultado local'))}
+  }
+ }
  function menu(){
   const today=day(),g=today%7,done=load(g,true)
   const played=done?.seed===today&&done.done
@@ -25,7 +76,7 @@ const play791=(()=>{
    <h2>${title(g)}</h2><p>${tr('Ratxa|Racha')} · ${streak()} ${tr('dies|días')}</p>
    ${btn('start('+g+',true)',played?(done.win?'✓ '+tr('Superat|Superado'):tr('Veure resultat|Ver resultado')):tr('Juga ara|Jugar ahora'),'primary')}</section>
    <div class="tools791">${btn('history()',tr('Estadístiques|Estadísticas'))}${btn('board()',tr('Classificació|Clasificación'))}</div>
-   <div class="tiles791">${names.map((n,i)=>btn('start('+i+')','<span aria-hidden="true">'+icons[i]+'</span>'+title(i)+(load(i,false)&&!load(i,false).done?'<small>'+tr('Continua|Continuar')+'</small>':''),'game'+i)).join('')}</div>
+   <button class="launch82" onclick="play791.ranxer()">🥄 Buscant el Ranxer · ${tr('2 rondes al dia|2 rondas al día')} ›</button><div class="tiles791">${names.map((n,i)=>btn('start('+i+')','<span aria-hidden="true">'+icons[i]+'</span>'+title(i)+(load(i,false)&&!load(i,false).done?'<small>'+tr('Continua|Continuar')+'</small>':''),'game'+i)).join('')}</div>
    <p>${tr('Juga al teu ritme. Només compta la primera ronda diària de cada joc per al rànquing.|Juega a tu ritmo. Solo cuenta la primera ronda diaria de cada juego para la clasificación.')}</p>
    <details><summary>${tr('Sabies que…?|¿Sabías que…?')}</summary>${t(culture[0][2],culture[0][3])} ${link(culture[0][4],'Més informació','Más información')}<p>${tr('Encerts anteriors|Aciertos anteriores')}: ${Object.values(read63('vidQuiz',{})).filter(Boolean).length}</p></details></div>`
  }
@@ -39,8 +90,8 @@ const play791=(()=>{
  function historyView(){
   push()
   const a=stats()
-  paint('<h2>'+tr('Les meves partides|Mis partidas')+'</h2>'+names.map((n,i)=>{
-   const list=a.filter(x=>x.g===i)
+  paint('<h2>'+tr('Les meves partides|Mis partidas')+'</h2>'+[...names,'Ranxer'].map((n,i)=>{
+   const list=a.filter(x=>x.g===i||(i===7&&x.g===8))
    return `<p class="score791"><b>${title(i)}</b> ${list.filter(x=>x.win).length} / ${list.length} · ★ ${Math.max(0,...list.map(x=>x.score))}</p>`
   }).join('')+'<small>'+tr('Victòries / partides · rècord|Victorias / partidas · récord')+'</small><h3>'+tr('Historial|Historial')+'</h3>'+a.slice(-30).reverse().map(x=>`<p>${dateLabel(x.day)} · ${title(x.g)} · ${x.score} ${x.daily?'☀':''}</p>`).join(''))
  }
@@ -62,6 +113,7 @@ const play791=(()=>{
   }
   save63('j791-history',a.sort((x,y)=>x.day-y.day).slice(-1000))
   for(const x of data.saved){
+   if(x.g>=7)continue
    const local=load(x.g,true),remote=R.replay(x)
    if(remote&&(remote.done||local?.seed!==day()||local.moves.length<=x.moves.length))save63(key(x.g,true),remote)
   }
@@ -84,9 +136,11 @@ const play791=(()=>{
    paint(`<h2>${tr('Classificacions|Clasificaciones')}</h2>
    <div class="period80">${[1,0,2].map((k,i)=>btn('period('+k+')',tr(['Setmana|Semana','Mes|Mes','Rècords|Récords'][i]),week===k?'primary':'')).join('')}</div>
    <p>${week===2?tr('Millor puntuació individual de cada participant en una ronda diària.|Mejor puntuación individual de cada participante en una ronda diaria.'):tr('Suma de punts de les rondes diàries del període actual.|Suma de puntos de las rondas diarias del periodo actual.')}</p>
-   <select aria-label="${tr('Joc|Juego')}" onchange="play791.filter(+this.value)"><option value="-1">${tr('Tots|Todos')}</option>${names.map((n,i)=>`<option value="${i}" ${category===i?'selected':''}>${title(i)}</option>`).join('')}</select>
-   ${result.rows.map((v,i)=>`<p class="score791"><b>${i+1} · ${esc(v.alias)}${v.mine?tr(' (tu)| (tú)'):''}</b> ${v.points} pts</p>`).join('')||'<p>'+tr('Encara sense puntuacions|Todavía sin puntuaciones')+'</p>'}
-   <p>${tr('Sincronitza les rondes diàries. Participar mostra només el teu àlies i els punts.|Sincroniza las rondas diarias. Participar muestra solo tu alias y los puntos.')}</p>
+   <select aria-label="${tr('Joc|Juego')}" onchange="play791.filter(+this.value)"><option value="-1">${tr('Tots|Todos')}</option>${[...names,"Ranxer"].map((n,i)=>`<option value="${i}" ${category===i?'selected':''}>${title(i)}</option>`).join('')}</select>
+   ${result.rows.map((v,i)=>`<p class="score791"><b>${v.avatar?`<img class="avatar82" src="data:image/webp;base64,${v.avatar}" alt="">`:''}${['🥇','🥈','🥉'][i]||i+1} · ${esc(v.alias)}${v.zone?' · '+esc(v.zone):''}${v.mine?tr(' (tu)| (tú)'):''}</b> ${v.points} pts</p>`).join('')||'<p>'+tr('Encara sense puntuacions|Todavía sin puntuaciones')+'</p>'}
+   <details class="areas82"><summary>${tr('Classificació per zones|Clasificación por zonas')}</summary>
+   ${(result.areas||[]).map(x=>`<p><b>${esc(x.zone)} · ${x.total} pts</b><br>${x.members} · ${tr('Mitjana|Media')} ${x.average} pts</p>`).join('')||tr('Sense participants amb zona visible|Sin participantes con zona visible')}</details>
+   <p>${tr('Es mostren àlies i punts. La foto i la zona són opcionals a Perfil.|Se muestran alias y puntos. Foto y zona son opcionales en Perfil.')}</p>
    ${result.player?.ranked?'✓ '+tr('Participant|Participando'):btn("board('rank')",tr('Participa|Participar'),'primary')}
    ${result.player&&!result.player.ranked?'✓ '+tr('Sincronització privada|Sincronización privada'):btn("board('private')",tr('Només sincronitzar|Solo sincronizar'))}
    ${result.player?btn("board('leave')",tr('Sortir i esborrar dades del servidor|Salir y borrar datos del servidor')):''}`)
@@ -206,7 +260,7 @@ const play791=(()=>{
   ${s.done?'<h3>'+(s.win?tr('Ben fet!|¡Bien hecho!'):tr('Ronda acabada|Ronda terminada'))+' · '+s.score+' pts</h3>':''}
   <div class="tools791">${btn('again()',tr('Joc lliure|Juego libre')+' ↻')}${!ranked?btn('start('+g+',true)',tr('Ronda diària|Ronda diaria')):''}</div>`)
  }
- return {menu,start,move,cell,board,history:historyView,filter(v){category=v;board()},period(v){week=v;board()},
+ return {ranxer,menu,start,move,cell,board,history:historyView,filter(v){category=v;board()},period(v){week=v;board()},
   again(){start(s.g,false,true,s.level,s.size,s.es)},
   change(k,v){const opts={...s,[k]:v};start(s.g,false,s.g!==6,opts.level,opts.size,opts.es)},
   check(){check=true;notice=s.cells.some((v,i)=>v&&v!==s.solution[i])?tr('Revisa les caselles marcades|Revisa las casillas marcadas'):tr('Tot correcte fins ara|Todo correcto hasta ahora');draw()},

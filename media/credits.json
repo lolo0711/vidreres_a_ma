@@ -1,9 +1,93 @@
 [
-  ["Castell de Sant Iscle", "castell", "Castell_de_sant_Iscle_de_Vidreres_(3).jpg", "Josep Maria Viñolas Esteva", "CC BY-SA 4.0"],
-  ["Santa Maria de Vidreres", "santa-maria", "Vidreres,_Kirche,_Front.jpg", "Karsten Ratzke", "CC0"],
-  ["Vidreres · 2008", "vidreres", "Vidreres.jpg", "Bosco Anton", "CC BY-SA 3.0"],
-  ["Ajuntament de Vidreres", "ajuntament", "Vidreres,_Rathaus.jpg", "Karsten Ratzke", "CC0"],
-  ["Cal Pere · Vidreres", "cal-pere", "Vidreres,_Cal_Pere.jpg", "Karsten Ratzke", "CC0"],
-  ["Casino La Unió · 2012", "casino", "Vidreres,_Casino_la_Unio.JPG", "Karsten Ratzke", "CC0"],
-  ["Mas Flassià · 2016", "mas-flassia", "Mas_Flassià_(Vidreres).jpg", "Soniettte", "CC BY-SA 4.0"]
+ [
+  "Castell de Sant Iscle",
+  "castell",
+  "Castell_de_sant_Iscle_de_Vidreres_(3).jpg",
+  "Josep Maria Viñolas Esteva",
+  "CC BY-SA 4.0"
+ ],
+ [
+  "Santa Maria de Vidreres",
+  "santa-maria",
+  "Vidreres,_Kirche,_Front.jpg",
+  "Karsten Ratzke",
+  "CC0"
+ ],
+ [
+  "Vidreres · 2008",
+  "vidreres",
+  "Vidreres.jpg",
+  "Bosco Anton",
+  "CC BY-SA 3.0"
+ ],
+ [
+  "Ajuntament de Vidreres",
+  "ajuntament",
+  "Vidreres,_Rathaus.jpg",
+  "Karsten Ratzke",
+  "CC0"
+ ],
+ [
+  "Cal Pere · Vidreres",
+  "cal-pere",
+  "Vidreres,_Cal_Pere.jpg",
+  "Karsten Ratzke",
+  "CC0"
+ ],
+ [
+  "Casino La Unió · 2012",
+  "casino",
+  "Vidreres,_Casino_la_Unio.JPG",
+  "Karsten Ratzke",
+  "CC0"
+ ],
+ [
+  "Mas Flassià · 2016",
+  "mas-flassia",
+  "Mas_Flassià_(Vidreres).jpg",
+  "Soniettte",
+  "CC BY-SA 4.0"
+ ],
+ [
+  "Homenatge als ranxers",
+  "ranxers",
+  "Homenatge_als_ranxers_-_Vidreres_-_P1140289.jpg",
+  "Pere López Brosa",
+  "CC BY-SA 4.0"
+ ],
+ [
+  "Molí de vent al Mas Flassià",
+  "moli",
+  "Molí_de_vent_al_Mas_Flassià_-_Vidreres_-_20260403_183913.jpg",
+  "Pere López Brosa",
+  "CC BY-SA 4.0"
+ ],
+ [
+  "Escola Salvador Espriu",
+  "espriu",
+  "Escola_Salvador_Espriu_-_Vidreres_-_20260403_183318.jpg",
+  "Pere López Brosa",
+  "CC BY-SA 4.0"
+ ],
+ [
+  "Institut Vidreres",
+  "institut",
+  "Institut_Vidreres_-_20260403_183256.jpg",
+  "Pere López Brosa",
+  "CC BY-SA 4.0"
+ ],
+ [
+  "Can Casanova",
+  "casanova",
+  "Can_Casanova_-_Vidreres_-_20260403_181841.jpg",
+  "Pere López Brosa",
+  "CC BY-SA 4.0"
+ ],
+ [
+  "Can Pla de la Vila",
+  "pla",
+  "Can_Pla_de_la_Vila_-_Vidreres_-_20260403_185049.jpg",
+  "Pere López Brosa",
+  "CC BY-SA 4.0"
+ ]
 ]

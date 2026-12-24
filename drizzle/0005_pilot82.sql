@@ -1,0 +1,13 @@
+ALTER TABLE profiles ADD COLUMN avatar TEXT;
+ALTER TABLE profiles ADD COLUMN showPhoto INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE profiles ADD COLUMN showZone INTEGER NOT NULL DEFAULT 0;
+CREATE TABLE local_images82(slot TEXT PRIMARY KEY, content TEXT NOT NULL, credit TEXT NOT NULL, updated INTEGER NOT NULL);
+CREATE TABLE push_server82(id INTEGER PRIMARY KEY CHECK(id=1), publicKey TEXT NOT NULL, privateKey TEXT NOT NULL);
+CREATE TABLE submissions82(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, owner TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+ kind TEXT NOT NULL, body TEXT NOT NULL, photo TEXT, credit TEXT, created INTEGER NOT NULL,
+ state TEXT NOT NULL DEFAULT 'pending', rights INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX submissions_owner82 ON submissions82(owner,created);
+CREATE INDEX submissions_state82 ON submissions82(state,created);
+ALTER TABLE local_images82 ADD COLUMN submission INTEGER REFERENCES submissions82(id) ON DELETE CASCADE;

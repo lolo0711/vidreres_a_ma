@@ -34,8 +34,8 @@ function state781(point){
   CHARGING:['busy',t('En càrrega','Ocupado')],
   RESERVED:['busy',t('Reservat','Reservado')],
   BLOCKED:['busy',t('Bloquejat','Bloqueado')],
-  INOPERATIVE:['unknown',t('Inoperatiu','Inoperativo')],
-  OUTOFORDER:['unknown',t('Fora de servei','Fuera de servicio')],
+  INOPERATIVE:['out82',t('Inoperatiu','Inoperativo')],
+  OUTOFORDER:['out82',t('Fora de servei','Fuera de servicio')],
   PLANNED:['unknown',t('Previst','Previsto')],
   REMOVED:['unknown',t('Retirat','Retirado')]
  }
@@ -53,11 +53,12 @@ function stamp781(value){
 }
 function evRow781(point){
  const [color,label]=state781(point)
+ const prior=Date.now()-Date.parse(point.checkedAt)>=1200000?state781({...point,checkedAt:new Date().toISOString()})[1]:''
  const plugs=point.plugs.map(plug=>{
   const type=({IEC_62196_T2:t('Tipus 2','Tipo 2'),IEC_62196_T2_COMBO:'CCS2',IEC_62196_T1:t('Tipus 1','Tipo 1'),IEC_62196_T1_COMBO:'CCS1'})[plug.type]||plug.type
   return `<div>${esc(type||t('Connector','Conector'))} · ${plug.kw?esc(plug.kw)+' kW':'—'}${prices781(plug)}</div>`
  }).join('')
- return `<section class="evRow781"><strong class="status781 ${color}">${label}</strong>${plugs}
+ return `<section class="evRow781"><strong class="status781 ${color}">${label}</strong>${prior?`<small>${t('Lectura anterior, sense confirmar','Lectura anterior, sin confirmar')} · ${prior}</small>`:''}${plugs}
 
  ${point.checkedAt?`<small>REVE · ${t('Consulta','Consulta')} ${stamp781(point.checkedAt)} · ${t('Últim canvi','Último cambio')} ${stamp781(point.reportedAt)}</small>`:''}</section>`
 }
@@ -116,11 +117,18 @@ async function loadCharging781(manual=false){
  let failed=false
  try{
   const previous=cachedCharging781()?.queriedAt
-  const response=location.hostname.endsWith('.chatgpt.site')?
+  const response=typeof google81!=='undefined'?await fetch('./api/charge?manual='+(manual?1:0),{cache:'no-store',signal:AbortSignal.timeout(16000)}).then(async r=>{
+    if(!r.ok||!validCharging781(await r.clone().json()))throw Error()
+    return r
+   }).catch(()=>snapshot781('./charging.json?ts='+Date.now(),{cache:'no-store'},validCharging781)):location.hostname.endsWith('.chatgpt.site')?
    await fetch('./api/charge?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(13000)}):await snapshot781('./charging.json?ts='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(9000)},validCharging781)
   const data=await response.json()
   if(!response.ok||!validCharging781(data))throw Error()
   if(!cachedCharging781()||Date.parse(data.queriedAt)>=Date.parse(cachedCharging781().queriedAt)){
+   for(const p of data.points){
+    const old=cachedCharging781()?.points.find(x=>x.id===p.id)
+    if(old&&Date.parse(old.checkedAt)>(Date.parse(p.checkedAt)||0))Object.assign(p,{status:old.status,checkedAt:old.checkedAt,reportedAt:old.reportedAt})
+   }
    evCopy781=data;save63('evData781',data)
   }
   if(manual)refresh791=data.channel==='reve'?t('Consulta directa a REVE','Consulta directa a REVE'):

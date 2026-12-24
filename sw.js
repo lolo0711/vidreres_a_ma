@@ -1,7 +1,7 @@
-const CACHE = 'vidreres-v0813'
+const CACHE = 'vidreres-v0820'
 const scope = self.registration.scope
 const home = new URL('index.html', scope).href
-const shell = ['index.html', 'manifest.json', 'beta781.css', 'beta781.js', 'charging781.js', 'community79.js','neighbors80.js','welcome80.js', 'directory79.js', 'rules791.js','games791.js','beta791.css','media/mas-flassia.webp', 'icon-maskable791.png', 'media/castell.webp', 'media/santa-maria.webp', 'media/vidreres.webp', 'media/ajuntament.webp', 'media/cal-pere.webp', 'media/casino.webp', 'icon.svg?v=72', 'icon-192-791.png', 'icon-512-791.png']
+const shell = ['vida82.js','media/ranxers.webp','media/moli.webp','media/espriu.webp','media/institut.webp','media/casanova.webp','media/pla.webp','index.html', 'manifest.json', 'beta781.css', 'beta781.js', 'charging781.js', 'community79.js','neighbors80.js','welcome80.js', 'directory79.js', 'rules791.js','games791.js','beta791.css','media/mas-flassia.webp', 'icon-maskable791.png', 'media/castell.webp', 'media/santa-maria.webp', 'media/vidreres.webp', 'media/ajuntament.webp', 'media/cal-pere.webp', 'media/casino.webp', 'icon.svg?v=72', 'icon-192-791.png', 'icon-512-791.png']
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(CACHE)
   await cache.addAll(shell.map(file => new Request(new URL(file, scope), {cache:'reload'})))

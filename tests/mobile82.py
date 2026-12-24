@@ -1,0 +1,71 @@
+"""Isolated test server on port 18779. No production writes."""
+from playwright.sync_api import sync_playwright
+import shutil,os
+with sync_playwright() as pw:
+ engine=os.getenv('ENGINE','chromium')
+ b=getattr(pw,engine).launch(**({'executable_path':shutil.which("chromium")} if engine=='chromium' and shutil.which("chromium") and not os.getenv('CI') else {}))
+ errors=[]
+ base='http://127.0.0.1:18779/'
+ for w,h in [(390,780),(320,568),(640,360)]:
+  p=b.new_page(viewport=dict(width=w,height=h),is_mobile=True,has_touch=True,service_workers='block',color_scheme='dark' if w==320 else 'light')
+  p.set_default_timeout(5000)
+  p.on('pageerror',lambda e:errors.append(str(e)))
+  p.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+  p.add_init_script("localStorage.setItem('vidWelcome80','true')")
+  p.goto(base,wait_until='domcontentloaded')
+  p.click('[data-w=skip]');p.reload(wait_until='domcontentloaded');assert not p.locator('#welcome80').count()
+  if w==320:p.evaluate("prefs.font='25';prefs.theme='dark';save()")
+  def snap(k):
+   assert not errors,errors
+   assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),(w,k)
+   if w==390:p.screenshot(path='/tmp/v82-'+k+'.png')
+  snap('inicio')
+  p.click('.actions80 button:first-child')
+  snap('notificaciones')
+  p.click('#inbox80 [value=charging]');p.fill('#inbox80 [name=hour]','12:34');p.click('#inbox80 .primary')
+  assert p.evaluate("read63('choices80').keys.includes('charging') && read63('choices80').hour==='12:34'")
+  assert p.evaluate("alerts80.scrollWidth<=alerts80.clientWidth && alerts80.querySelector('.primary').getBoundingClientRect().bottom<=innerHeight")
+  p.click('#inbox80 .top79 button')
+  if w==390:
+   p.context.add_cookies([dict(name='test',value='contrib82',url=base)])
+   p.click('.actions80 button:last-child')
+   p.fill('input[name=alias]','Prova')
+   p.set_input_files('form[data-act=profile] input[type=file]','media/ranxers.webp')
+   p.wait_for_selector('.preview80 img')
+   p.click('form[data-act=profile] button.primary')
+   p.wait_for_selector('#space79 [data-id=profile]')
+   p.click('#space79 [data-act=close]')
+   p.click('.invite82')
+   p.wait_for_selector('#participa82[open]')
+   p.fill('#participa82 textarea','Vista del monument')
+   p.fill('#participa82 input[name=credit]','Fixture')
+   p.set_input_files('#participa82 input[type=file]','media/ranxers.webp')
+   p.wait_for_selector('#participa82 .preview80 img')
+   p.check('#participa82 input[name=rights]')
+   p.screenshot(path='/tmp/v82-participa.png')
+   p.click('#participa82 button.primary')
+   p.wait_for_selector('#participa82 article')
+   assert p.evaluate("!!state79.me.avatar && state79.suggestions.length===1")
+   p.click('#space79 [data-act=close]')
+  p.evaluate("panel79.showModal();state79={me:{alias:'Prova',topics:'',zone:'La Goba',admin:true},notices:[],review:[],people:[]};tab79='profile';draw79()")
+  snap('perfil')
+  assert p.evaluate("panel79.scrollWidth<=panel79.clientWidth")
+  p.click('[data-id=admin]')
+  p.click('.admin82 summary')
+  snap('admin')
+  p.click('#space79 [data-act=close]')
+  for k in ['schools','sports','weather','neighbors','festes','history','settings','daily']:
+   p.evaluate('k=>go(k)',k)
+   snap(k)
+  p.click('.launch82')
+  snap('ranxer')
+  for g in [7,8]:
+   p.click('#hint82')
+   target=p.evaluate('g=>Rules791.target82(Date.parse(localDate())/86400000,g)',g)
+   p.click('[data-pick="%s"]'%target)
+   p.click('#answer82 button')
+  assert not p.locator('.hunt82').count()
+  assert not errors,errors
+  print(engine,w,'OK',flush=True)
+  p.close()
+ b.close()
