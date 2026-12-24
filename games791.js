@@ -38,6 +38,15 @@ const play791=(()=>{
   return out
  }
  function ranxerBoard(){category=7;week=1;return board()}
+  const person=(n,win)=>`<svg viewBox="0 0 42 48" aria-hidden="true" stroke="#38231d" stroke-width="1.3">
+   <path fill="${['#277569','#c45c31','#60538c','#8d583a'][n%4]}" d="M5 45V31Q20 16 35 31V45Z"/>
+   <path fill="${win||n%2?'#fff5d5':'#e7b145'}" d="M13 44V29H27V44Z"/>
+   <circle cx="20" cy="18" r="11" fill="${['#f5bc83','#c58960','#ffdbb0'][n%3]}"/>
+   <path d="M16 17v2m8-2v2m-7 4q3 3 6 0" fill="none" stroke-width="2"/>
+   <path fill="${win||n%3===0?'#d82d23':['#145859','#edac43'][n%2]}" d="M8 14Q6 1 19 3L34 7Q38 11 31 13Z"/>
+   <path d="M8 14H32" stroke-width="3"/>
+   ${win||n%3!==0?'<path d="M31 41L36 18" stroke="#42240d" stroke-width="3"/><ellipse cx="36" cy="16" rx="4" ry="6" fill="#c38a46"/>':''}</svg>`
+  const model83=person(1,true)
  async function ranxer(){
   push()
   paint(loading87())
@@ -50,15 +59,6 @@ const play791=(()=>{
   const g=played(7)?8:7
   if(played(g))return paint(`<h2>✓ Buscant el Ranxer</h2><p>${played(7).score} + ${played(8).score} pts · ${tr('Torna demà|Vuelve mañana')}</p>${btn('ranxerBoard()',tr('Classificacions|Clasificaciones'))}`)
   const target=R.target82(seed,g),pic=[0,1,2,4,5,6][(seed+g)%6]
-  const person=(n,win)=>`<svg viewBox="0 0 42 48" aria-hidden="true" stroke="#38231d" stroke-width="1.3">
-   <path fill="${['#277569','#c45c31','#60538c','#8d583a'][n%4]}" d="M5 45V31Q20 16 35 31V45Z"/>
-   <path fill="${win||n%2?'#fff5d5':'#e7b145'}" d="M13 44V29H27V44Z"/>
-   <circle cx="20" cy="18" r="11" fill="${['#f5bc83','#c58960','#ffdbb0'][n%3]}"/>
-   <path d="M16 17v2m8-2v2m-7 4q3 3 6 0" fill="none" stroke-width="2"/>
-   <path fill="${win||n%3===0?'#d82d23':['#145859','#edac43'][n%2]}" d="M8 14Q6 1 19 3L34 7Q38 11 31 13Z"/>
-   <path d="M8 14H32" stroke-width="3"/>
-   ${win||n%3!==0?'<path d="M31 41L36 18" stroke="#42240d" stroke-width="3"/><ellipse cx="36" cy="16" rx="4" ry="6" fill="#c38a46"/>':''}</svg>`
-  const model83=person(1,true)
   const decoy87=i=>{
    const n=(i*17+seed+g*11)%29
    const variant=(Math.imul(i+1,2654435761)^(seed*97+g))>>>0
@@ -115,7 +115,12 @@ const play791=(()=>{
    ${btn('start('+g+',true)',played?(done.win?'✓ '+tr('Superat|Superado'):tr('Veure resultat|Ver resultado')):tr('Juga ara|Jugar ahora'),'primary')}</section>
    <div class="tools791">${btn('history()',tr('Estadístiques|Estadísticas'))}${btn('board()',tr('Classificació|Clasificación'))}</div>
    <small>${tr('Amb perfil, els punts diaris es publiquen amb el teu àlies. Sense sessió, jugues en local.|Con perfil, los puntos diarios se publican con tu alias. Sin sesión, juegas en local.')}</small>
-   <button class="launch82"  onclick="play791.ranxer()">🥄 Buscant el Ranxer · ${tr('2 rondes al dia|2 rondas al día')} ›</button><div class="tiles791">${names.map((n,i)=>btn('start('+i+')','<span aria-hidden="true">'+icons[i]+'</span>'+title(i)+(load(i,false)&&!load(i,false).done?'<small>'+tr('Continua|Continuar')+'</small>':''),'game'+i)).join('')}</div>
+   <button class="launch82" onclick="play791.ranxer()">
+    <span class="portrait83">${model83}</span>
+    <span><strong>${tr('Buscant el Ranxer|Buscando al Ranxer')}</strong><small>${tr('2 rondes al dia|2 rondas al día')}</small></span>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path fill="#ffe395" d="M6 4Q6 2 8 3L21 11Q23 12 21 13L8 21Q6 22 6 20Z"/></svg>
+   </button>
+   <div class="tiles791">${names.map((n,i)=>btn('start('+i+')','<span aria-hidden="true">'+icons[i]+'</span>'+title(i)+(load(i,false)&&!load(i,false).done?'<small>'+tr('Continua|Continuar')+'</small>':''),'game'+i)).join('')}</div>
    <p>${tr('Juga al teu ritme. Compta una ronda diària per joc i dues del Ranxer.|Juega a tu ritmo. Cuenta una ronda diaria por juego y dos del Ranxer.')}</p>
    <details><summary>${tr('Sabies que…?|¿Sabías que…?')}</summary>${t(culture[0][2],culture[0][3])} ${link(culture[0][4],'Més informació','Más información')}<p>${tr('Encerts anteriors|Aciertos anteriores')}: ${Object.values(read63('vidQuiz',{})).filter(Boolean).length}</p></details></div>`
  }

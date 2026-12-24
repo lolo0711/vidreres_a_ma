@@ -228,7 +228,11 @@ body #space79 label.upload82{padding:10px;background:var(--fog781);border-radius
 body #space79 label.upload82 input{min-width:0;width:100%;max-width:100%;padding:5px;font-size:.86em}
 body #space79 .admin82 form{display:grid;grid-template-columns:minmax(0,1fr)}
 .areas82 summary,.admin82 summary{padding:12px 0;font-weight:700}
-body #main .launch82{background:#215548;color:#fff4d1;text-align:center;min-height:54px}
+body #main #play791 button.launch82{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(10px,3vw,16px);margin:18px 0;padding:16px;border:0;border-radius:18px;background:linear-gradient(115deg,#10433e,#226558);color:white;text-align:left}
+.launch82 .portrait83{display:grid;place-items:center;width:clamp(52px,16vw,70px);aspect-ratio:1;border-radius:50%;background:#ffe395}
+.launch82 .portrait83 svg{width:76%;height:auto}
+body #main #play791 .launch82 strong{display:block;font-size:1.13em;line-height:1.2;color:white}
+body #main #play791 .launch82 small{display:block;margin-top:6px;color:#ffe395;font-size:.9em}
 .guide82{display:flex;gap:10px;align-items:center;font-size:.88em;margin:10px 0}
 .guide82 svg{flex:none;width:46px}
 .view82{max-height:62dvh;overflow:auto;overscroll-behavior:contain;border-radius:18px}
