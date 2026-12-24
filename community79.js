@@ -102,7 +102,7 @@ function draw79(){
     (p.mine?button('delete',t('Elimina','Eliminar'),p.id):button('report',t('Denuncia','Denunciar'),p.id))+
     (me.admin&&p.state==='live'?button('hide',t('Amaga','Ocultar'),p.id):'')}</article>`
   if(tab79==='admin'){
-   html+='<h2>⚙ '+labels.admin+'</h2>'+button('tab',t('Publica un avís destacat','Publicar aviso destacado'),'news')+contribute82(true)+admin82()
+   html+='<h2>⚙ '+labels.admin+'</h2>'+button('stats84',t('Estadístiques de l’aplicació','Estadísticas de la aplicación'))+button('tab',t('Publica un avís destacat','Publicar aviso destacado'),'news')+contribute82(true)+admin82()
    html+='<p>'+t('Membres actius','Miembros activos')+' · '+people.filter(u=>!u.blocked).length+' · '+t('Denúncies','Denuncias')+' · '+review.reduce((n,p)=>n+p.flags,0)+'</p>'
    html+='<h2>'+t('Moderació','Moderación')+' · '+review.length+'</h2>'+['shop','other'].map(k=>{
     const group=review.filter(p=>(p.kind==='shop'&&!p.parent&&!p.flags)===(k==='shop'))
@@ -186,6 +186,7 @@ panel79.onclick=event=>{
  const target=event.target.closest('button[data-act]')
  if(!target)return
  const {act,id}=target.dataset
+ if(act==='stats84')return dashboard84()
  if(act==='thread'){panel79.close();return viewThread83(Number(id))}
  if(act==='participa'){panel79.close();return go('participa')}
  if(act==='withdraw82')return confirm(tr79('Vols retirar la proposta?','¿Retirar la propuesta?'))&&send79({action:act,id:Number(id)})
@@ -355,3 +356,83 @@ function feed83(main){
 }
 panel79.addEventListener('close',()=>{if(page==='community'&&!panel79.open)render()})
 if(threadId83())go('community')
+
+// Optional, per device. No screen names outside the fixed list accepted by the API.
+const statsSections84='home news agenda waste shops phones neighbors weather health transport groups elections politics festes routes figures restaurants daily community participa discover settings more senior schools jobs sports charging mobility market library history youth meetups carpool'.split(' ')
+function track84(){
+ let last='',start=0,active=Date.now(),view=0
+ const enabled=()=>prefs.measure84===true&&document.querySelector('#session83')?.textContent
+ function emit(section,views,seconds){
+  if(!enabled()||(!views&&!seconds))return
+  fetch('./api/community',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'usage84',section,views,seconds})}).catch(()=>{})
+ }
+ function tick(force=false){
+  const now=Date.now()
+  const next=enabled()&&!document.hidden&&!document.querySelector('dialog[open]')&&now-active<90000&&statsSections84.includes(page)?page:''
+  if(last&&(force||next!==last||now-start>=30000)){
+   emit(last,view,Math.max(0,Math.min(60,Math.round((Math.min(now,active+90000)-start)/1000))))
+   start=now;view=0
+  }
+  if(last!==next){last=next;start=now;view=1}
+ }
+ for(const name of ['pointerdown','keydown','scroll'])document.addEventListener(name,()=>{active=Date.now()},{passive:true,capture:true})
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)active=Date.now();tick(true)})
+ window.addEventListener('pagehide',()=>tick(true))
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('.contact79 .links79 a')
+  if(a)emit(a.protocol==='tel:'?'shopCall':a.hostname==='wa.me'?'shopWA':a.textContent==='Mapa'?'shopMap':'shopWeb',1,0)
+ })
+ new MutationObserver(()=>tick()).observe(document.body,{attributes:true,subtree:true,attributeFilter:['data-page','open']})
+ setInterval(()=>tick(),2000)
+ return ()=>{if(!prefs.measure84)request79({action:'usage84',optOut:true}).catch(()=>{});tick()}
+}
+const toggleStats84=track84()
+async function dashboard84(range={days:7}){
+ if(!state79.me?.admin)return
+ const t=tr79,e=safe79
+ panel79.innerHTML=`<div class="top79"><strong>${t('Estadístiques','Estadísticas')}</strong><button data-act="close">× ${t('Tanca','Cerrar')}</button></div><button data-act="tab" data-id="admin">← ${t('Gestió','Gestión')}</button><div class="dash84">${loading87()}</div>`
+ panel79.scrollTop=0
+ const host=panel79.querySelector('.dash84')
+ try{
+  const {summary:s,votes:v,usage,zones,games,trend,from,to,today}=await request79({action:'stats84',...range})
+  if(!host.isConnected||!panel79.open)return
+  const empty=`<p>${t('Sense dades en aquest període','Sin datos en este periodo')}</p>`
+  const metric=(label,value)=>`<div><b>${value}</b>${label}</div>`
+  const row=(label,value,fraction)=>`<div class="line84"><span>${e(label)}</span><strong>${e(value)}</strong></div>${fraction===undefined?'':`<div class="bar84"><div style="width:${fraction*100}%"></div></div>`}`
+  const labels={home:t('Inici','Inicio'),community:t('Tauler veïnal','Tablón vecinal'),discover:t('Explora','Explorar'),settings:t('Configuració','Configuración'),daily:t('Entreteniment','Entretenimiento'),participa:'Participa',shopCall:t('Telèfon','Teléfono'),shopWA:'WhatsApp',shopWeb:t('Web i correu','Web y correo'),shopMap:'Mapa'}
+  const screens=usage.filter(x=>!/^shop[A-Z]/.test(x.section)),links=usage.filter(x=>!screens.includes(x))
+  const time=n=>Math.floor(n/60)+' min '+n%60+' s'
+  const names=['Trivial',t('On és?','¿Dónde está?'),'Sudoku',t('Sopa de lletres','Sopa de letras'),t('Memòria','Memoria'),t('Trencaclosques','Puzle'),t('Paraula del dia','Palabra del día'),'Ranxer']
+  const peak=Math.max(1,...trend.map(x=>x.views))
+  host.innerHTML=`
+  <h3>${t('Ara mateix','Ahora mismo')}</h3>
+  <div class="metrics84">${metric(t('Perfils','Perfiles'),s.registered)+metric(t('Comptes amb sessió','Cuentas con sesión'),s.sessions)+metric(t('Actius · 5 min','Activos · 5 min'),s.recent)}</div>
+  <small>${t('Una sessió dura fins a 7 dies. Activitat recent només amb mesura opcional.','Una sesión dura hasta 7 días. Actividad reciente solo con medición opcional.')}</small>
+  <div class="period84">${[1,7,30,365].map(d=>`<button data-period="${d}" aria-pressed="${range.days===d}">${d===1?t('Avui','Hoy'):d+' d'}</button>`).join('')}</div>
+  <details><summary>${from} — ${to}</summary><form><label>${t('Des de','Desde')}<input type="date" name="from" required value="${from}" max="${today}"></label><label>${t('Fins a','Hasta')}<input type="date" name="to" required value="${to}" max="${today}"></label><button>${t('Aplica','Aplicar')}</button></form></details>
+  <h3>${t('Com valores la beta?','¿Cómo valoras la beta?')} · ${v.n}</h3>
+  ${v.n?Object.entries(categories84()).sort(([a],[b])=>v[a]-v[b]).map(([k,label])=>row(label,v[k]+' / 5',v[k]/5)+`<small>${t('Amb 1 o 2 estrelles','Con 1 o 2 estrellas')} · ${v[k+'Low']}</small>`).join(''):empty}
+  <h3>${t('Participació','Participación')}</h3>
+  <div class="metrics84">${metric(t('Altes','Altas'),s.joined)+metric(t('Anuncis','Anuncios'),s.posts)+metric(t('Respostes','Respuestas'),s.replies)}</div>
+  <h3>${t('Ús per pantalla','Uso por pantalla')}</h3>
+  <small>${t('Visites i temps visible estimat amb consentiment. Pausa després de 90 s sense interacció.','Visitas y tiempo visible estimado con consentimiento. Pausa tras 90 s sin interacción.')}</small>
+  ${screens.map(x=>row(labels[x.section]||sections.find(y=>y[0]===x.section)?.[prefs.lang==='es'?3:2]||x.section,x.views+' · '+time(x.seconds),x.seconds/Math.max(1,screens[0].seconds))+`<small>${x.views?'Ø '+time(Math.round(x.seconds/x.views)):''}</small>`).join('')||empty}
+  ${trend.length?'<h4>'+t('Visites per dia amb activitat','Visitas por día con actividad')+'</h4><div class="trend84">'+trend.map(x=>row(x.day,x.views,x.views/peak)).join('')+'</div>':''}
+  <h3>${t('Clics de contacte','Clics de contacto')}</h3>${links.map(x=>row(labels[x.section],x.views)).join('')||empty}
+  <h3>${t('Jugadors','Jugadores')} · ${s.players}</h3><small>${t('Rondes acabades / iniciades al servidor','Rondas terminadas / iniciadas en el servidor')}</small>
+  ${games.map(x=>row(names[x.g],x.finished+' / '+x.started,x.finished/x.started)).join('')||empty}
+  <h3>${t('Perfils per zona · actual','Perfiles por zona · actual')}</h3><small>${t('Només zones compartides','Solo zonas compartidas')}</small>
+  ${zones.map(x=>row(x.zone,x.members)).join('')||empty}
+  <button data-period-refresh>↻ ${t('Actualitza','Actualizar')}</button>`
+  host.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>dashboard84({days:Number(b.dataset.period)}))
+  host.querySelector('[data-period-refresh]').onclick=()=>dashboard84(range)
+  host.querySelector('form').onsubmit=event=>{
+   event.preventDefault()
+   event.stopPropagation()
+   const {from,to}=event.target.elements
+   if(from.value>to.value||to.valueAsNumber-from.valueAsNumber>=366*86400000)return alert(t('Tria un interval de fins a 366 dies','Elige un intervalo de hasta 366 días'))
+   dashboard84({from:from.value,to:to.value})
+  }
+ }catch(err){host.textContent=err.message==='403'?t('Accés restringit','Acceso restringido'):t('No s’han pogut carregar les dades','No se pudieron cargar los datos')}
+}
+panel79.addEventListener('close',()=>panel79.querySelector('.dash84')?.remove())

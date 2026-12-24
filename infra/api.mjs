@@ -115,6 +115,48 @@ export async function api(request,db,activation,env={},ctx){
   ON CONFLICT(owner) DO UPDATE SET minute=excluded.minute,calls=CASE WHEN minute=excluded.minute THEN calls+1 ELSE 1 END
   WHERE minute<>excluded.minute OR calls<45`,uid,minute).run()
  if(!quota.meta.changes)return fail(429)
+ if(action==='usage84'||action==='stats84'){
+  const fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'})
+  const today=fmt.format(now),ms=86400000
+  if(action==='usage84'){
+   const {section,views,seconds}=data
+   if(data.optOut===true){
+    await sql('DELETE FROM presence84 WHERE owner=?',uid).run()
+    return ok()
+   }
+   const allowed='home news agenda waste shops phones neighbors weather health transport groups elections politics festes routes figures restaurants daily community participa discover settings more senior schools jobs sports charging mobility market library history youth meetups carpool shopCall shopMap shopWeb shopWA'
+   if(!allowed.split(' ').includes(section)||![0,1].includes(views)||!Number.isInteger(seconds)||seconds<0||seconds>65||(!seconds&&!views))return fail(400)
+   await db.batch([
+    sql('INSERT INTO usage84 VALUES(?,?,?,?) ON CONFLICT(day,section) DO UPDATE SET views=views+excluded.views, seconds=seconds+excluded.seconds',today,section,views,seconds),
+    sql('INSERT INTO presence84 VALUES(?,?) ON CONFLICT(owner) DO UPDATE SET seen=excluded.seen',uid,now),
+    sql('DELETE FROM presence84 WHERE seen<?',now-300000)
+   ])
+   return ok()
+  }
+  if(!me.admin||(env.googleIdentity&&!owner))return fail(403)
+  const {days=7}=data
+  if(![1,7,30,365].includes(days))return fail(400)
+  const start=new Date(Date.parse(today)-(days-1)*ms).toISOString().slice(0,10)
+  const from=data.from??start,to=data.to??today
+  const valid=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().startsWith(d)
+  if(!valid(from)||!valid(to)||to>today||from>to||Date.parse(to)-Date.parse(from)>=366*ms)return fail(400)
+  // Convert local Madrid midnights, including both daylight-saving transitions.
+  const midnight=d=>d-(fmt.format(d-3600001)===fmt.format(d)?2:1)*3600000
+  const lo=midnight(Date.parse(from)),hi=midnight(Date.parse(to)+ms)
+  const summary=await sql(`SELECT count(*) registered, count(CASE WHEN created>=? AND created<? THEN 1 END) joined,
+   (SELECT count(*) FROM presence84 WHERE seen>=?) recent,
+   (SELECT count(DISTINCT identity) FROM sessions81 WHERE expires>?) sessions,
+   (SELECT count(*) FROM posts WHERE kind='neighbor' AND parent IS NULL AND created>=? AND created<?) posts,
+   (SELECT count(*) FROM posts WHERE parent IS NOT NULL AND created>=? AND created<?) replies,
+   (SELECT count(DISTINCT owner) FROM rounds WHERE day BETWEEN ? AND ? AND score IS NOT NULL) players FROM profiles`,
+   lo,hi,now-300000,now,lo,hi,lo,hi,Date.parse(from)/ms,Date.parse(to)/ms).first()
+  const zones=await list(`SELECT zone,count(*) members FROM profiles WHERE showZone=1 GROUP BY zone ORDER BY members DESC`)
+  const games=await list(`SELECT min(game,7) g,count(*) started,count(score) finished,count(DISTINCT owner) players FROM rounds WHERE day BETWEEN ? AND ? GROUP BY min(game,7) ORDER BY finished DESC`,Date.parse(from)/ms,Date.parse(to)/ms)
+  const usage=await list('SELECT section,sum(views) views,sum(seconds) seconds FROM usage84 WHERE day BETWEEN ? AND ? GROUP BY section ORDER BY seconds DESC,views DESC',from,to)
+  const trend=await list("SELECT day,sum(views) views FROM usage84 WHERE day BETWEEN ? AND ? AND section NOT IN ('shopCall','shopMap','shopWeb','shopWA') GROUP BY day ORDER BY day",from,to)
+  const votes=await sql('SELECT count(*) n,'+['menus','features','quality','usefulness'].map(k=>`round(avg(${k}),1) ${k},sum(${k}<=2) ${k}Low`).join(',')+' FROM poll84 WHERE day BETWEEN ? AND ?',from,to).first()
+  return reply({summary,zones,games,usage,trend,votes,from,to,today})
+ }
  if(action==='suggest82'){
   const body=clean(data.body,700),credit=clean(data.credit,96),picture=data.photos?.[0]
   if(!['image','shop','hours','missing','other'].includes(data.kind82)||!body)return fail(400)

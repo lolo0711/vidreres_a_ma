@@ -35,6 +35,14 @@ export async function handle81(request,env,ctx,verifyKeys=keys){
  const token=read(session),id=token?await hash(token):null
  const stmt=(sql,...args)=>env.DB.prepare(sql).bind(...args)
  const now=Date.now()
+ if(post&&path==='/api/beta84'){
+  if(Number(request.headers.get('content-length'))>200)return reject(413)
+  const vote=await request.json().catch(()=>null)
+  if(!Array.isArray(vote?.stars)||vote.stars.length!==4||!vote.stars.every(n=>Number.isInteger(n)&&n>=1&&n<=5)||typeof vote.ballot!=='string'||!/^([a-f0-9-]{36})$/.test(vote.ballot))return reject(400)
+  const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(now)
+  await stmt('INSERT OR IGNORE INTO poll84 VALUES(?,?,?,?,?,?)',await hash(vote.ballot),day,...vote.stars).run()
+  return response({ok:true})
+ }
  if(path==='/api/auth/start'&&post){
   const nonce=random()
   return response({client:env.GOOGLE_CLIENT_ID,nonce},200,[cookie(challenge,nonce,300)])
@@ -84,7 +92,7 @@ export async function handle81(request,env,ctx,verifyKeys=keys){
  }
  return api(req,env.DB,'',authEnv,ctx)
 }
-export default {async scheduled(event,env){if(env.REVE_STATUS_KEY)await collect82(env)},async fetch(request,env,ctx){
+export default {async scheduled(event,env){await env.DB.prepare('DELETE FROM presence84 WHERE seen<?').bind(Date.now()-300000).run();if(env.REVE_STATUS_KEY)await collect82(env)},async fetch(request,env,ctx){
  try{return await handle81(request,env,ctx)}
  catch{return response({error:503},503)}
 }}

@@ -67,7 +67,7 @@ function pref82(key,label,enabled){
  return `<label class="simple32"><span>${label}</span><input type="checkbox" role="switch" ${enabled?'checked':''} onchange="prefs.${key}=this.checked;save()"></label>`
 }
 function style82(){
- return pref82('classic82',t('Disseny clàssic sense festes','Diseño clásico sin fiestas'),prefs.classic82)+pref82('still82',t('Redueix el moviment','Reducir movimiento'),prefs.still82)
+ return `<label class="simple32"><span><strong>${t('Estadístiques d’ús opcionals','Estadísticas de uso opcionales')}</strong><br><small>${t('Amb sessió, comparteix visites, temps en pantalla i clics comercials agrupats per millorar l’app. Última activitat per perfil per comptar els actius dels darrers 5 minuts. Pots desactivar-ho aquí.','Con sesión, comparte visitas, tiempo en pantalla y clics comerciales agrupados para mejorar la app. Última actividad por perfil para contar los activos de los últimos 5 minutos. Puedes desactivarlo aquí.')}</small></span><input type="checkbox" role="switch" ${prefs.measure84?'checked':''} onchange="prefs.measure84=this.checked;save();toggleStats84()"></label>`+pref82('classic82' ,t('Disseny clàssic sense festes','Diseño clásico sin fiestas'),prefs.classic82)+pref82('still82',t('Redueix el moviment','Reducir movimiento'),prefs.still82)
 }
 function pubilla82(){
  return `<article class="feature"><h3>♛ Hereus i Pubilles · 2026–2027</h3><strong>Raül Carrión · Júlia Valldosera</strong><p>${t('Escollits per votació popular a la Festa Major de 2026. El pubillatge representa Vidreres al Ranxo, la Festa de les Flors i la benvinguda als Reis, entre altres actes.','Elegidos por votación popular en la Festa Major de 2026. Representan a Vidreres en el Ranxo, la Festa de les Flors y la bienvenida a los Reyes, entre otros actos.')}</p>${link('https://vidreres.cat/raul-carrion-i-julia-valldosera-nou-hereu-i-pubilla-de-vidreres/','Proclamació municipal','Proclamación municipal')}</article>`
@@ -274,4 +274,43 @@ function venue87(i){
  const field='M2 5h20v14H2ZM12 5v14M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0'
  const court='M4 3h16v18H4ZM4 12h16M8 3v18M16 3v18M8 7h8M8 17h8'
  return badge87([field,'M2 20V9l10-6 10 6v11ZM7 20v-8h10v8','M3 14q3-3 6 0t6 0t6 0M3 19q3-3 6 0t6 0t6 0M7 12V5a2 2 0 0 1 4 0M14 12V5a2 2 0 0 1 4 0M7 9h7',court,court,court,field][i]||field,i===2?'blue':'green')
+}
+
+// One invitation per browser, after returning to the app.
+let opened84=false
+function categories84(){
+ return {menus:t('Menús','Menús'),features:t('Funcionalitats','Funcionalidades'),quality:t('Qualitat de les dades','Calidad de los datos'),usefulness:t('Utilitat','Utilidad')}
+}
+function survey84(){
+ if(!opened84){opened84=true;save63('opens84',read63('opens84',0)+1)}
+ if(read63('opens84',0)<3||read63('done84',false))return ''
+ return `<section class="poll84"><strong>${t('Com valores Vidreres a mà?','¿Cómo valoras Vidreres a mà?')}</strong>
+ <p>${t('Ajuda’ns a millorar la beta en un minut.','Ayúdanos a mejorar la beta en un minuto.')}</p>
+ <details><summary>${t('Valora amb estrelles','Valorar con estrellas')}</summary>
+ <form onsubmit="submit84(event)">
+ <small>${t('1 estrella · Molt malament — 5 · Molt bé','1 estrella · Muy mal — 5 · Muy bien')}</small>
+ ${Object.entries(categories84()).map(([key,label])=>`<fieldset><legend>${label}</legend><div>
+ ${[1,2,3,4,5].map(n=>`<label><input required type="radio" name="${key}" value="${n}" aria-label="${n} / 5"><span aria-hidden="true">★</span></label>`).join('')}</div></fieldset>`).join('')}
+ <small>${t('Sense nom ni perfil. Només s’envien les quatre notes i un codi aleatori per evitar duplicats.','Sin nombre ni perfil. Solo se envían las cuatro notas y un código aleatorio para evitar duplicados.')}</small>
+ <button class="primary">${t('Envia la valoració','Enviar valoración')}</button><div role="status"></div></form></details>
+ <button class="skip84" onclick="save63('done84',true);this.closest('section').remove()">${t('No vull respondre','No quiero contestar')}</button></section>`
+}
+async function submit84(event){
+ event.preventDefault()
+ const form=event.target,button=form.querySelector('button')
+ if(button.disabled||read63('done84',false))return
+ button.disabled=true
+ const ballot=read63('ballot84',null)||crypto.randomUUID()
+ save63('ballot84',ballot)
+ const stars=Object.keys(categories84()).map(k=>Number(form.elements[k].value))
+ try{
+  const res=await fetch('./api/beta84',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({ballot,stars})})
+  if(!res.ok||!(await res.json()).ok)throw Error()
+  save63('done84',true)
+  const box=form.closest('.poll84')
+  if(box)box.textContent=t('Gràcies per ajudar-nos a millorar!','¡Gracias por ayudarnos a mejorar!')
+ }catch{
+  button.disabled=false
+  form.querySelector('[role=status]').textContent=t('No s’ha enviat. Torna-ho a provar.','No se ha enviado. Vuelve a intentarlo.')
+ }
 }

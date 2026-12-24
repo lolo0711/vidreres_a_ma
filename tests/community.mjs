@@ -9,6 +9,8 @@ sqlite.exec(readFileSync('drizzle/0001_participation.sql','utf8'))
 sqlite.exec(readFileSync('drizzle/0003_neighbors.sql','utf8'))
 sqlite.exec(readFileSync('drizzle/0005_pilot82.sql','utf8'))
 sqlite.exec(readFileSync('drizzle/0006_feed83.sql','utf8'))
+sqlite.exec(readFileSync('drizzle/0004_sessions.sql','utf8'))
+sqlite.exec(readFileSync('drizzle/0007_stats84.sql','utf8'))
 const db={prepare(q){
  const stmt=sqlite.prepare(q)
  let args=[]
