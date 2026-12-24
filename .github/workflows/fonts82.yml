@@ -1,0 +1,20 @@
+name: Inventario de licencias de Vidreres
+on:
+  push:
+    branches: [fonts-imatges-082]
+permissions: {}
+jobs:
+  commons:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request as u,urllib.parse as p,json,time,re
+          for cat in ['Vidreres','Casa de la vila de Vidreres','Buildings in Vidreres','Sports venues in Vidreres','Masies in Vidreres','Streets in Vidreres','Castell de Sant Iscle (Vidreres)']:
+           try:
+            url='https://commons.wikimedia.org/w/api.php?'+p.urlencode(dict(action='query',format='json',list='categorymembers',cmtitle='Category:'+cat,cmlimit=200))
+            data=json.load(u.urlopen(u.Request(url,headers={'User-Agent':'VidreresAMa/0.82 (https://github.com/lolo0711/vidreres_a_ma)'}),timeout=10))
+            for x in data['query']['categorymembers']:print('item',x['title'])
+           except Exception as e: print('error',e)
+           time.sleep(2)
+          PY
