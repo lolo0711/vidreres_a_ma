@@ -120,6 +120,7 @@ with sync_playwright() as pw:
    p.click('button[onclick*="ranxerBoard"]')
    p.wait_for_selector('.mine86')
    snap('ranking')
+   assert not p.locator('#play791 [onclick*="leave"]').count()
    assert p.locator('.ranks87').last.locator('.badge87').count()==1
    assert p.evaluate("""async()=>{const r=await request79({action:'board',game:7});return r.rows.some(v=>v.mine&&v.games===2&&v.points===read63(Object.keys(localStorage).find(k=>k.startsWith('j791-history:')&&!k.endsWith(':guest')),[]).filter(x=>x.g>=7).reduce((a,x)=>a+x.score,0))}""")
    p.evaluate("save63('sync791',false);play791.ranxer()")

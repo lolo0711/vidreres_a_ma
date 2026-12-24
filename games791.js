@@ -176,7 +176,6 @@ const play791=(()=>{
   push()
   paint(loading87())
   try{
-   if(mode==='leave'&&!confirm(tr('Esborrar les dades de joc del servidor?|¿Borrar los datos de juego del servidor?')))mode=''
    let warning=''
    if(mode==='recover'){
     const current=await restore()
@@ -187,7 +186,6 @@ const play791=(()=>{
     }
     mode=''
    }
-   if(mode==='leave')await request79({action:'leave'})
    const current=await restore()
    const result=await request79({action:'board',month:week===0,record:week===2,game:category})
    const pending=pending86(current?.saved)
@@ -210,8 +208,7 @@ const play791=(()=>{
    <div class="ranks87">${(result.areas||[]).map((x,i)=>`<div class="row87"><b class="position87">${i+1}</b>${zone87(x.zone)}
    <div><strong>${esc(x.zone)}</strong><small>${x.members} ${x.members===1?tr('veí|vecino'):tr('veïns|vecinos')} · ${tr('Mitjana|Media')} ${x.average}</small></div>
    <b>${x.total} pts</b></div>`).join('')||tr('Sense participants amb zona visible|Sin participantes con zona visible')}</div>
-   <p>${tr('Es mostren àlies i punts. La foto i la zona són opcionals a Perfil.|Se muestran alias y puntos. Foto y zona son opcionales en Perfil.')}</p>
-   ${btn("board('leave')",tr('Esborra les puntuacions del servidor|Borrar mis puntuaciones del servidor'))}`)
+   <p>${tr('Es mostren àlies i punts. La foto i la zona són opcionals a Perfil.|Se muestran alias y puntos. Foto y zona son opcionales en Perfil.')}</p>`)
   }catch{paint('<p>'+tr('Cal un perfil i connexió per veure el rànquing.|Necesitas un perfil y conexión para ver la clasificación.')+'</p><button onclick="tab79=&quot;profile&quot;;open79()">'+tr('Obre el perfil|Abrir perfil')+'</button>')}
  }
  async function start(g,d=false,fresh=false,level=0,size=0,es=Number(prefs.lang==='es')){
