@@ -30,6 +30,7 @@ jobs:
       - if: hashFiles('media/*.webp') == ''
         run: sudo apt-get update -qq && sudo apt-get install -y imagemagick
       - run: python -B media/prepare.py
+      - run: python -B media/ortho85.py
       - run: python -B forecast.py
       - run: python -B update_municipal.py
       - run: python -B sports_import.py
