@@ -233,7 +233,7 @@ function feed83(main){
  host.id='veins83'
  main.replaceChildren(host)
  const btn=(act,text,n='')=>`<button type="button" data-act="${act}" data-id="${n}">${text}</button>`
- const heading=`<div class="top83"><h2>${t('Veïns','Vecinos')}</h2>${btn('refresh','↻ '+t('Actualitza','Actualizar'))}</div>`
+ const heading=`<div class="top83"><h2>${t('Tauler veïnal','Tablón vecinal')}</h2>${btn('refresh','↻ '+t('Actualitza','Actualizar'))}</div>`
  let posts=[],me,busy=false
  const feedback=text=>{const el=host.querySelector('[role=status]');if(el){el.textContent=text;el.scrollIntoView({block:'nearest'})}}
  async function load(focus=0){
