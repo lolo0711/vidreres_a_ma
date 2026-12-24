@@ -25,10 +25,12 @@ with sync_playwright() as pw:
  if p.locator('#welcome80[open]').count(): p.click('#welcome80 [data-w=skip]')
  p.evaluate("()=>{prefs.lang='es';save()}")
  p.locator('button.club79').first.click()
+ p.click('#veins83 [data-act=login]')
  p.locator('[data-act=local]').click()
- assert p.evaluate("page==='community'")
+ assert p.evaluate("page==='drafts83'")
  p.evaluate("go('home')")
  p.locator('button.club79').first.click()
+ p.click('#veins83 [data-act=login]')
  p.locator('#space79 a').click()
  p.locator('#space79 input[name=alias]').wait_for()
  assert p.url==private+'?espai=1'

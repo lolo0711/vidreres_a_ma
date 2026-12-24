@@ -96,7 +96,7 @@ function reminders80(){
 }
 function count80(){
  const el=document.querySelector('#count80')
- if(el)el.textContent=reminders80().filter(x=>!read63('seen80',[]).includes(x.id)).length||''
+ if(el)el.textContent=(window.unread83Count||0)+reminders80().filter(x=>!read63('seen80',[]).includes(x.id)).length||''
 }
 function inbox80(){
  const t=tr79, options=read63('choices80',{keys:[],hour:'08:00'}),seen=read63('seen80',[]),rows=reminders80()

@@ -118,6 +118,7 @@ function avatarForm82(me){
  return upload82()+(picture82?`<button type="button" onclick="googlePhoto82(this)">${t('Utilitza la meva foto de Google','Usar mi foto de Google')}</button>`:'')+`<input type="hidden" name="options82" value="1">
  ${me?.avatar?`<label class="consent81"><input type="checkbox" name="removePhoto">${t('Elimina la foto','Eliminar foto')}</label>`:''}
  <small>${t('Visible només per a tu, llevat que la comparteixis.','Visible solo para ti, salvo que la compartas.')}</small>
+ <label class="switch791"><input type="checkbox" role="switch" name="feedPhoto" ${me?.feedPhoto?'checked':''}>${t('Foto als anuncis i respostes','Foto en anuncios y respuestas')}</label>
  <label class="switch791"><input type="checkbox" role="switch" name="showPhoto" ${me?.showPhoto?'checked':''}>${t('Foto a la classificació','Foto en la clasificación')}</label>
  <label class="switch791"><input type="checkbox" role="switch" name="showZone" ${(!me||me.showZone)?'checked':''}>${t('Mostrar la zona i sumar-hi punts','Mostrar la zona y sumar puntos en ella')}</label>`
 }
@@ -251,7 +252,7 @@ function participation85(){
 }
 
 function loading87(){
- return `<span class="loading87" role="status"><img src="icon.svg?v=87" alt="">${t('Carregant…','Cargando…')}</span>`
+ return `<span class="loading87" role="status"><img src="icon.svg?v=83" alt="">${t('Carregant…','Cargando…')}</span>`
 }
 function badge87(path,tone){
  return `<svg class="icon69 badge87" data-tone="${tone}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>`

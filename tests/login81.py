@@ -23,7 +23,7 @@ with sync_playwright() as pw:
   p.set_viewport_size(dict(width=w,height=760))
   assert p.evaluate("""()=>{const d=document.querySelector("#space79");return d.scrollWidth<=d.clientWidth+1 && d.querySelector(".login81>button").getBoundingClientRect().top-d.querySelector("#signin81").getBoundingClientRect().bottom>=12}""")
  p.click('#space79 [data-act=close]')
- p.click('#nav button:nth-child(3)')
+ p.click('#nav button:nth-child(3)');p.click('#veins83 [data-act=login]')
  p.get_by_text('Mock Google').wait_for()
  p.evaluate("state79={};draw79()")
  for w in (320,390,1280):

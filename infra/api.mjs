@@ -18,7 +18,7 @@ export async function api(request,db,activation,env={},ctx){
  const sql=(q,...args)=>args.length?db.prepare(q).bind(...args):db.prepare(q)
  const list=async(...args)=>(await sql(...args).all()).results
  const owner=!!env.OWNER80&&request.headers.get('oai-authenticated-user-email')?.trim().toLowerCase()===env.OWNER80
- const me=await sql('SELECT alias,zone,alerts,topics,admin,blocked,showPhoto,showZone FROM profiles WHERE id=?',uid).first()
+ const me=await sql('SELECT alias,zone,alerts,topics,admin,blocked,feedPhoto,showPhoto,showZone FROM profiles WHERE id=?',uid).first()
  if(env.googleIdentity&&me&&!!me.admin!==owner){
   await sql('UPDATE profiles SET admin=? WHERE id=?',+owner,uid).run()
   me.admin=+owner
@@ -46,11 +46,12 @@ export async function api(request,db,activation,env={},ctx){
    return reply({alias:me.alias,unread:unread.n,...(url.searchParams.has('avatar')?await sql('SELECT avatar FROM profiles WHERE id=?',uid).first():{})})
   }
   me.avatar=(await sql('SELECT avatar FROM profiles WHERE id=?',uid).first()).avatar
-  const posts=await list(`SELECT p.category,p.pictures,p.solved,p.parent,p.id,p.title,p.body,p.kind,p.state,p.created,u.alias,u.zone,p.owner=? AS mine
-    FROM posts p JOIN profiles u ON u.id=p.owner WHERE p.created>? AND u.blocked=0 AND
+  const thread=Number(url.searchParams.get('anunci'))||0
+  const posts=await list(`SELECT CASE WHEN u.feedPhoto THEN u.avatar END AS face,p.category,p.pictures,p.solved,p.parent,p.id,p.title,p.body,p.kind,p.state,p.created,u.alias,u.zone,p.owner=? AS mine
+    FROM posts p JOIN profiles u ON u.id=p.owner WHERE p.created>? AND u.blocked=0 AND (?=0 OR p.id=? OR p.parent=?) AND
     (p.state='live' OR p.owner=?) AND (p.parent IS NULL OR EXISTS(
-     SELECT 1 FROM posts root JOIN profiles author ON root.owner=author.id WHERE root.id=p.parent AND root.created>? AND root.state='live' AND author.blocked=0)) ORDER BY p.id DESC LIMIT 100`,uid,cutoff,uid,cutoff)
-  const notices=await list('SELECT id,message,seen,created FROM notices WHERE recipient=? ORDER BY id DESC LIMIT 50',uid)
+     SELECT 1 FROM posts root JOIN profiles author ON root.owner=author.id WHERE root.id=p.parent AND root.created>? AND root.state='live' AND author.blocked=0)) ORDER BY p.id DESC LIMIT 240`,uid,cutoff,thread,thread,thread,uid,cutoff)
+  const notices=await list('SELECT id,message,seen,created,thread83 FROM notices WHERE recipient=? ORDER BY id DESC LIMIT 50',uid)
   const review=me.admin?await list(`SELECT p.*,u.alias,(SELECT count(*) FROM reports WHERE post=p.id) AS flags
    FROM posts p JOIN profiles u ON u.id=p.owner WHERE p.created>? AND (p.state='pending' OR EXISTS(SELECT 1 FROM reports WHERE post=p.id))
    ORDER BY p.id LIMIT 100`,cutoff):[]
@@ -91,7 +92,7 @@ export async function api(request,db,activation,env={},ctx){
   await sql(`INSERT INTO profiles(id,alias,zone,alerts,created,admin) VALUES(?,?,?,?,?,?)
    ON CONFLICT(id) DO UPDATE SET alias=excluded.alias,zone=excluded.zone,alerts=excluded.alerts,admin=max(admin,excluded.admin)`,
    uid,alias,zone,+!!data.alerts,now,+owner).run()
-  if(data.options82==='1')await sql('UPDATE profiles SET avatar=CASE WHEN ? THEN NULL ELSE coalesce(?,avatar) END, showPhoto=?,showZone=? WHERE id=?',+!!data.removePhoto,avatar||null,+!!data.showPhoto,+!!data.showZone,uid).run()
+  if(data.options82==='1')await sql('UPDATE profiles SET avatar=CASE WHEN ? THEN NULL ELSE coalesce(?,avatar) END, showPhoto=?,showZone=?,feedPhoto=? WHERE id=?',+!!data.removePhoto,avatar||null,+!!data.showPhoto,+!!data.showZone,+!!data.feedPhoto,uid).run()
   return ok()
  }
  if(!me)return fail(403)
@@ -227,10 +228,10 @@ export async function api(request,db,activation,env={},ctx){
   const [result]=await db.batch([
    insert,
    ...photos.map((content,i)=>sql(`INSERT INTO photos(post,slot,content) SELECT id,?,? FROM posts WHERE ticket=?`,i,content,ticket)),
-   sql(`INSERT INTO notices(recipient,message,created)
-    SELECT id,?,? FROM profiles WHERE blocked=0 AND alerts=1 AND id<>?
+   sql(`INSERT INTO notices(recipient,message,created,thread83)
+    SELECT id,?,?,? FROM profiles WHERE blocked=0 AND alerts=1 AND id<>?
     AND ((?=0 AND admin=1) OR (?=1 AND instr(topics,?)>0 AND (? IS NULL OR id=?))) AND EXISTS(SELECT 1 FROM posts WHERE ticket=?)`,
-    live?topic:'review',now,uid,+!!live,+!!live,topic,parent,root?.owner??null,ticket)
+    live?topic:'review',now,root?.kind==='neighbor'?parent:null,uid,+!!live,+!!live,topic,parent,root?.owner??null,ticket)
   ])
   if(result.meta.changes&&live&&env.PUSH80&&ctx)ctx.waitUntil(notify80(sql,env,ticket).catch(()=>console.warn("Push unavailable")))
   return result.meta.changes?ok():fail(429)

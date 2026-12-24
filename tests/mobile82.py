@@ -51,7 +51,7 @@ with sync_playwright() as pw:
    p.set_input_files('form[data-act=profile] input[type=file]','media/ranxers.webp')
    p.wait_for_selector('.preview80 img')
    p.click('form[data-act=profile] button.primary')
-   p.wait_for_selector('#space79 [data-id=profile]')
+   p.wait_for_selector('#space79 .edit87')
    p.click('#space79 [data-act=close]')
    assert p.locator('#session83').inner_text()=='Prova'
    snap('signed')

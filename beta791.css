@@ -358,3 +358,44 @@ body #main #content .venues87 .links79 a{display:flex;align-items:center;justify
 body #space79 details.edit87:not([open]){padding:0!important}
 body #main .row87 .badge87{color:var(--icon-fg)!important}
 body #main .row87>.avatar82{width:38px;height:38px}
+
+#veins83{overflow-wrap:anywhere;line-height:1.42}
+#veins83 .top83,#veins83 .author83,#veins83 .photo80>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+body #main #veins83 button,#veins83 .top83 a{width:auto;margin:0;padding:9px 12px;min-height:42px;font-size:.88em;border-radius:13px;text-decoration:none}
+body #main #veins83 .top83 :is(button,a){border:0;background:transparent;color:inherit;font-weight:600;padding:8px 0}
+#veins83 .composer80{margin:10px 0 16px}
+#veins83 summary{list-style:none;cursor:pointer}
+#veins83 summary::-webkit-details-marker{display:none}
+#veins83 .composer80>summary,#veins83 .photo80 label{display:block;text-align:center;padding:13px;background:#f7d475;color:#302410;border-radius:16px;font-weight:700}
+#veins83 .composer80 form,#veins83 .post83{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px;margin:12px 0}
+#veins83 .composer80 form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#veins83 .photo80 label{position:relative;overflow:hidden;flex:1;background:var(--fog781);color:inherit;font-size:.88em}
+#veins83 .photo80 input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#veins83 .preview80 img{width:64px;height:64px;object-fit:cover}
+#veins83 .filters83{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:center}
+body #main #veins83 .filters83 :is(select,label){font-size:.84em;min-width:0;width:100%;padding:8px;margin:0}
+#veins83 .filters83 label{display:flex;align-items:center;gap:6px}
+body #main #veins83 input[type=checkbox]{flex:none;width:19px;height:19px;min-height:0;accent-color:#196453}
+#veins83 .author83{flex-wrap:nowrap;position:relative;justify-content:flex-start}
+#veins83 .author83>div{min-width:0}
+#veins83 .author83 img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+#veins83 .author83 small{display:block;opacity:.8;font-size:.78em}
+#veins83 .more83{margin:0 0 0 auto;flex:none;border:none;background:none;padding:0}
+#veins83 .more83 summary{padding:10px}
+#veins83 .more83>div{position:absolute;z-index:2;right:0;display:grid;gap:4px;padding:6px;background:var(--card);border-radius:16px;box-shadow:0 4px 24px #0003}
+#veins83 .tag83,#veins83 .solved83{display:inline-block;font-size:.8em;margin:10px 6px 0 0;padding:5px 10px;background:var(--fog781);border-radius:16px}
+#veins83 .solved83{background:#d7f0df;color:#16573f}
+#veins83 .featured83{border:2px solid #dcb04a}
+#veins83 .post83 p{white-space:pre-wrap;margin:6px 0 12px}
+#veins83 .post83 h3{margin:12px 0 6px}
+#veins83 .photos83{display:flex;flex-wrap:wrap;gap:6px}
+body #main #veins83 .photos83 button{padding:0;flex:1;min-width:0;overflow:hidden;border:0}
+#veins83 .photos83 img{display:block;width:100%;object-fit:cover;max-height:230px}
+body #main #veins83 .photos83 button.zoom80{flex-basis:100%}
+#veins83 .zoom80 img{max-height:none;object-fit:contain}
+#veins83 .replies791{padding:0;border:0;margin:0}
+#veins83 .replies791 article{font-size:.92em;margin:6px 0;padding:10px;background:var(--bg);border-radius:14px}
+#veins83 .replies791 form{display:flex;align-items:center;gap:6px}
+body #main #veins83 .replies791 textarea{min-width:0;flex:1;margin:0;min-height:50px;padding:10px;font-size:16px}
+body #main #veins83 .replies791 form button{background:#175548;color:white}
+body.large #veins83 .filters83{grid-template-columns:1fr}

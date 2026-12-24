@@ -88,13 +88,13 @@ with sync_playwright() as pw:
  go('daily');snap('juegos-oscuro')
  click('.challenge791 button');p.locator('#play791 h2').wait_for()
  go('home')
- click('button.club79')
+ click('button.club79');click('#veins83 [data-act=login]')
  p.locator('#space79 input[name=alias]').wait_for()
  assert p.locator('#space79 select').input_value()=='La Goba'
  snap('perfil')
  p.locator('#space79 input[name=alias]').fill('Ana')
  click('#space79 form button')
- p.locator('#space79 button[data-id=profile]').wait_for()
+ p.locator('#space79 .edit87').wait_for()
  ctx=p.context;p.close();p=open_tab(ctx)
  def api(page,data=None):return page.evaluate('d=>request79(d)',data)
  assert api(p)['me']['alias']=='Ana'
