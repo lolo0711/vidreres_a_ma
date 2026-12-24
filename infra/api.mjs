@@ -155,7 +155,8 @@ export async function api(request,db,activation,env={},ctx){
   const usage=await list('SELECT section,sum(views) views,sum(seconds) seconds FROM usage84 WHERE day BETWEEN ? AND ? GROUP BY section ORDER BY seconds DESC,views DESC',from,to)
   const trend=await list("SELECT day,sum(views) views FROM usage84 WHERE day BETWEEN ? AND ? AND section NOT IN ('shopCall','shopMap','shopWeb','shopWA') GROUP BY day ORDER BY day",from,to)
   const votes=await sql('SELECT count(*) n,'+['menus','features','quality','usefulness'].map(k=>`round(avg(${k}),1) ${k},sum(${k}<=2) ${k}Low`).join(',')+' FROM poll84 WHERE day BETWEEN ? AND ?',from,to).first()
-  return reply({summary,zones,games,usage,trend,votes,from,to,today})
+  const comments=await list("SELECT feedback FROM poll84 WHERE day BETWEEN ? AND ? AND feedback<>'' ORDER BY rowid DESC LIMIT 50",from,to)
+  return reply({summary,zones,games,usage,trend,votes,comments,from,to,today})
  }
  if(action==='suggest82'){
   const body=clean(data.body,700),credit=clean(data.credit,96),picture=data.photos?.[0]

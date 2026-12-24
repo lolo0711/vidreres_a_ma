@@ -1,4 +1,4 @@
-name: Verificar acceso 0.84
+name: Verificar acceso 0.85
 on:
   workflow_dispatch:
   push:
@@ -14,14 +14,21 @@ jobs:
           set -eu
           base=https://vidreres-pilot.lolo-claro.workers.dev
           for i in {1..30}; do
-            if curl -fsSL "$base/version.json?check=$i" | jq -e '.version=="0.84"'; then break; fi
+            if curl -fsSL "$base/version.json?check=$i" | jq -e '.version=="0.85"'; then break; fi
             sleep 5
           done
-          curl -fsSL "$base/version.json" | jq -e '.version=="0.84"'
+          curl -fsSL "$base/version.json" | jq -e '.version=="0.85"'
           curl --retry 3 -fsSL "$base/" -o app
           grep -q google81.js app
           curl -fsSL "$base/vida82.js" -o vida
           grep -q participate82 vida
+          grep -q prompt85 vida
+          curl -fsSL "$base/directory79.js" -o directory
+          grep -q "Joan Vila" directory
+          for zone in aiguaviva goba puigventos terrafortuna; do
+            curl -fsSL "$base/media/$zone.jpg" -o zone.jpg
+            file zone.jpg | grep -q JPEG
+          done
           if [ "$GITHUB_REF_NAME" = main ]; then
             for i in {1..25}; do
               if curl -fsSL "https://lolo0711.github.io/vidreres_a_ma/?check=$GITHUB_RUN_ID-$i" -o page && grep -q 'location.replace(destination81.href)' page; then exit 0; fi

@@ -85,13 +85,15 @@ const stats84={action:'stats84',days:7}
 assert.equal((await community('',stats84)).status,401)
 assert.equal((await community(b,{...stats84,admin:true})).status,403)
 assert.equal((await community(a,{...stats84,from:'invalid'})).status,400)
-const vote84={ballot:crypto.randomUUID(),stars:[2,3,4,5]}
+const vote84={ballot:crypto.randomUUID(),stars:[2,3,4,5],feedback:"Millorar els menús"}
 assert.equal((await send('beta84','',{...vote84,stars:[0,1,1,1]})).status,400)
 for(let i=0;i<2;i++)assert.equal((await send('beta84','',vote84)).status,200)
 const usage84={action:'usage84',section:'home',seconds:10,views:1}
 assert.equal((await community(b,{...usage84,section:'private'})).status,400)
 assert.equal((await community(b,usage84)).status,200)
 const report84=await (await community(a,stats84)).json()
+assert.equal(report84.comments[0].feedback,'Millorar els menús')
+assert.equal((await send('beta84','',{...vote84,feedback:'a'.repeat(301)})).status,400)
 assert.equal(report84.votes.n,1)
 assert.equal(report84.votes.menusLow,1)
 assert.equal(report84.summary.recent,1)

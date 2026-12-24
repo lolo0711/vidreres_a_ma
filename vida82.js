@@ -282,18 +282,45 @@ function categories84(){
  return {menus:t('Menús','Menús'),features:t('Funcionalitats','Funcionalidades'),quality:t('Qualitat de les dades','Calidad de los datos'),usefulness:t('Utilitat','Utilidad')}
 }
 function survey84(){
- if(!opened84){opened84=true;save63('opens84',read63('opens84',0)+1)}
+ if(opened84)return ''
+ opened84=true
+ save63('opens84',read63('opens84',0)+1)
  if(read63('opens84',0)<3||read63('done84',false))return ''
- return `<section class="poll84"><strong>${t('Com valores Vidreres a mà?','¿Cómo valoras Vidreres a mà?')}</strong>
- <p>${t('Ajuda’ns a millorar la beta en un minut.','Ayúdanos a mejorar la beta en un minuto.')}</p>
- <details><summary>${t('Valora amb estrelles','Valorar con estrellas')}</summary>
+ let seconds=0
+ const timer=setInterval(()=>{
+  if(read63('done84',false)){clearInterval(timer);return}
+  if(document.hidden||Date.now()<read63('later85',0))return
+  seconds++
+  if(seconds<30||page!=='home'||document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select,[contenteditable=true]'))return
+  clearInterval(timer)
+  prompt85()
+ },1000)
+ return ''
+}
+function prompt85(){
+ if(document.querySelector('#poll85')||read63('done84',false)||Date.now()<read63('later85',0))return
+ const dialog=document.createElement('dialog')
+ dialog.id='poll85'
+ dialog.className='poll84'
+ dialog.setAttribute('aria-labelledby','title85')
+ dialog.innerHTML=`<div class="pollHead85"><img src="icon.svg" width="38" height="38" alt=""><strong id="title85">${t('Ens ajudes a millorar?','¿Nos ayudas a mejorar?')}</strong><button aria-label="${t('Més tard','Más tarde')}" onclick="this.closest('dialog').close()">×</button></div>
+ <p>${t('Valora la beta de Vidreres a mà en un minut.','Valora la beta de Vidreres a mà en un minuto.')}</p>
  <form onsubmit="submit84(event)">
  <small>${t('1 estrella · Molt malament — 5 · Molt bé','1 estrella · Muy mal — 5 · Muy bien')}</small>
  ${Object.entries(categories84()).map(([key,label])=>`<fieldset><legend>${label}</legend><div>
  ${[1,2,3,4,5].map(n=>`<label><input required type="radio" name="${key}" value="${n}" aria-label="${n} / 5"><span aria-hidden="true">★</span></label>`).join('')}</div></fieldset>`).join('')}
- <small>${t('Sense nom ni perfil. Només s’envien les quatre notes i un codi aleatori per evitar duplicats.','Sin nombre ni perfil. Solo se envían las cuatro notas y un código aleatorio para evitar duplicados.')}</small>
- <button class="primary">${t('Envia la valoració','Enviar valoración')}</button><div role="status"></div></form></details>
- <button class="skip84" onclick="save63('done84',true);this.closest('section').remove()">${t('No vull respondre','No quiero contestar')}</button></section>`
+ <label>${t('Què milloraries?','¿Qué mejorarías?')} <small>(${t('opcional','opcional')})</small>
+ <textarea rows="2" name="feedback" maxlength="300" placeholder="${t('No hi incloguis dades personals','No incluyas datos personales')}"></textarea></label>
+ <small>${t('Sense nom ni perfil. El comentari només el veu l’administrador.','Sin nombre ni perfil. Solo el administrador ve el comentario.')}</small>
+ <button class="primary">${t('Envia la valoració','Enviar valoración')}</button><div role="status"></div></form>
+ <button class="later85" onclick="this.closest('dialog').close()">${t('Recorda-m’ho més tard','Recordármelo más tarde')}</button>
+ <button class="skip84" onclick="save63('done84',true);this.closest('dialog').close()">${t('No vull respondre','No quiero contestar')}</button>`
+ document.body.append(dialog)
+ dialog.onclose=()=>{
+  if(!read63('done84',false))save63('later85',Date.now()+3*86400000)
+  dialog.remove()
+ }
+ dialog.showModal()
 }
 async function submit84(event){
  event.preventDefault()
@@ -304,13 +331,28 @@ async function submit84(event){
  save63('ballot84',ballot)
  const stars=Object.keys(categories84()).map(k=>Number(form.elements[k].value))
  try{
-  const res=await fetch('./api/beta84',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({ballot,stars})})
+  const res=await fetch('./api/beta84',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({ballot,stars,feedback:form.elements.feedback.value.trim()})})
   if(!res.ok||!(await res.json()).ok)throw Error()
   save63('done84',true)
   const box=form.closest('.poll84')
+  if(box)setTimeout(()=>box.close(),1500)
   if(box)box.textContent=t('Gràcies per ajudar-nos a millorar!','¡Gracias por ayudarnos a mejorar!')
  }catch{
   button.disabled=false
   form.querySelector('[role=status]').textContent=t('No s’ha enviat. Torna-ho a provar.','No se ha enviado. Vuelve a intentarlo.')
  }
+}
+function familyPhoto85(tone,label){
+ const id={blue:1,green:0,purple:7,orange:5,red:11,teal:8,berry:6}[tone]
+ if(id===undefined||prefs.simple)return '<h3>'+label+'</h3>'
+ const [name,url,source,author,license,lic]=photos35[id]
+ return `<div class="cover85"><img loading="lazy" decoding="async" src="${url}" alt=""><h3>${label}</h3>
+ <details><summary aria-label="${t('Crèdits de la fotografia','Créditos de la fotografía')}">ⓘ</summary>
+ <small><a href="${source}" target="_blank" rel="noopener">${name}</a> · ${author} · <a href="${license}">${lic==='CC0'?lic:'CC BY-SA '+lic}</a></small></details></div>`
+}
+function aerial85(z){
+ const file=['','','aiguaviva','goba','terrafortuna','puigventos'][zones.indexOf(z)]
+ if(!file)return ''
+ return `<figure class="photo35 aerial85"><a href="media/${file}.jpg" target="_blank" rel="noopener"><img src="media/${file}.jpg" alt="${t('Vista aèria de','Vista aérea de')} ${esc(z)}" onerror="this.closest('figure').hidden=true"></a>
+ <figcaption>${esc(z)} · ${t('Ortofoto de','Ortofoto de')} <a href="https://www.icgc.cat/" target="_blank" rel="noopener">l’ICGC</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>`
 }

@@ -394,7 +394,7 @@ async function dashboard84(range={days:7}){
  panel79.scrollTop=0
  const host=panel79.querySelector('.dash84')
  try{
-  const {summary:s,votes:v,usage,zones,games,trend,from,to,today}=await request79({action:'stats84',...range})
+  const {summary:s,votes:v,usage,zones,games,trend,comments=[],from,to,today}=await request79({action:'stats84',...range})
   if(!host.isConnected||!panel79.open)return
   const empty=`<p>${t('Sense dades en aquest període','Sin datos en este periodo')}</p>`
   const metric=(label,value)=>`<div><b>${value}</b>${label}</div>`
@@ -412,6 +412,7 @@ async function dashboard84(range={days:7}){
   <details><summary>${from} — ${to}</summary><form><label>${t('Des de','Desde')}<input type="date" name="from" required value="${from}" max="${today}"></label><label>${t('Fins a','Hasta')}<input type="date" name="to" required value="${to}" max="${today}"></label><button>${t('Aplica','Aplicar')}</button></form></details>
   <h3>${t('Com valores la beta?','¿Cómo valoras la beta?')} · ${v.n}</h3>
   ${v.n?Object.entries(categories84()).sort(([a],[b])=>v[a]-v[b]).map(([k,label])=>row(label,v[k]+' / 5',v[k]/5)+`<small>${t('Amb 1 o 2 estrelles','Con 1 o 2 estrellas')} · ${v[k+'Low']}</small>`).join(''):empty}
+  ${comments.length?`<details class="feedback85"><summary>${t('Últims comentaris','Últimos comentarios')} · ${comments.length}</summary>${comments.map(x=>'<p>'+e(x.feedback)+'</p>').join('')}</details>`:''}
   <h3>${t('Participació','Participación')}</h3>
   <div class="metrics84">${metric(t('Altes','Altas'),s.joined)+metric(t('Anuncis','Anuncios'),s.posts)+metric(t('Respostes','Respuestas'),s.replies)}</div>
   <h3>${t('Ús per pantalla','Uso por pantalla')}</h3>

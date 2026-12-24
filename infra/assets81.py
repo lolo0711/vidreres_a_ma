@@ -3,7 +3,7 @@ import shutil
 out=Path('public81')
 out.mkdir(exist_ok=True)
 if out.is_symlink():raise RuntimeError('Invalid output')
-for name in 'index.html manifest.json sw.js vida82.js version.json forecast.json sports.json charging.json municipal.json jobs.json beta781.css beta781.js charging781.js community79.js neighbors80.js welcome80.js directory79.js rules791.js games791.js beta791.css icon-maskable83.png icon.svg icon-192-83.png icon-512-83.png media/credits.json google81.js'.split()+[str(p) for p in Path('media').glob('*.webp')]:
+for name in 'index.html manifest.json sw.js vida82.js version.json forecast.json sports.json charging.json municipal.json jobs.json beta781.css beta781.js charging781.js community79.js neighbors80.js welcome80.js directory79.js rules791.js games791.js beta791.css icon-maskable83.png icon.svg icon-192-83.png icon-512-83.png media/credits.json google81.js'.split()+[str(p) for p in Path('media').glob('*.webp')]+[str(p) for p in Path('media').glob('*.jpg')]:
     target=out/name
     target.parent.mkdir(exist_ok=True)
     shutil.copyfile(name,target)

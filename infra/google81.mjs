@@ -36,11 +36,13 @@ export async function handle81(request,env,ctx,verifyKeys=keys){
  const stmt=(sql,...args)=>env.DB.prepare(sql).bind(...args)
  const now=Date.now()
  if(post&&path==='/api/beta84'){
-  if(Number(request.headers.get('content-length'))>200)return reject(413)
+  if(Number(request.headers.get('content-length'))>2500)return reject(413)
   const vote=await request.json().catch(()=>null)
   if(!Array.isArray(vote?.stars)||vote.stars.length!==4||!vote.stars.every(n=>Number.isInteger(n)&&n>=1&&n<=5)||typeof vote.ballot!=='string'||!/^([a-f0-9-]{36})$/.test(vote.ballot))return reject(400)
+  const feedback=vote.feedback??''
+  if(typeof feedback!=='string'||feedback.length>300)return reject(400)
   const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(now)
-  await stmt('INSERT OR IGNORE INTO poll84 VALUES(?,?,?,?,?,?)',await hash(vote.ballot),day,...vote.stars).run()
+  await stmt('INSERT OR IGNORE INTO poll84 VALUES(?,?,?,?,?,?,?)',await hash(vote.ballot),day,...vote.stars,feedback.trim()).run()
   return response({ok:true})
  }
  if(path==='/api/auth/start'&&post){
