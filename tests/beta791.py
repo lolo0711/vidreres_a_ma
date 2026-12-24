@@ -110,11 +110,12 @@ with sync_playwright() as pw:
  assert len(api(p)['notices'])>0
  api(p,dict(action='report',id=api(p)['posts'][0]['id']))
  assert api(q)['review'][0]['flags']==1
- api(p,dict(action='join',ranked=True))
+
  go('daily');click('.tools791 button:last-child')
  p.locator('#play791 select').wait_for()
  p.evaluate('play791.start(1,true)')
- s=stored(1,'day')
+ p.wait_for_selector('.answer791')
+ s=p.evaluate("""()=>read63(Object.keys(localStorage).find(k=>k.startsWith('j791-1-day:')&&!k.endsWith(':guest')),null)""")
  click(f'.answer791[onclick="play791.move({s["answer"]})"]')
  q.wait_for_function("async()=> (await request79({action:'board'})).rows.length===1")
  other=session('ana',360)

@@ -93,15 +93,42 @@ with sync_playwright() as pw:
    p.evaluate('k=>go(k)',k)
    snap(k)
   p.click('.launch82')
+  p.wait_for_selector('.hunt82')
   snap('ranxer')
   for g in [7,8]:
+   p.wait_for_selector('.hunt82')
    target=p.evaluate('g=>Rules791.target82(Date.parse(localDate())/86400000,g)',g)
    matches=p.evaluate("""()=>[...document.querySelectorAll('.hunt82 button')].filter(b=>b.querySelector('svg').isEqualNode(document.querySelector('.guide82 svg'))).map(b=>Number(b.dataset.pick))""")
    assert matches==[target],matches
    p.click('#hint82')
    p.click('[data-pick="%s"]'%target)
    p.click('#answer82 button')
+  p.wait_for_selector('button[onclick*="ranxerBoard"]')
   assert not p.locator('.hunt82').count()
+  if w==390:
+   p.click('button[onclick*="ranxerBoard"]')
+   p.wait_for_selector('.mine86')
+   snap('ranking')
+   assert p.evaluate("""async()=>{const r=await request79({action:'board',game:7});return r.rows.some(v=>v.mine&&v.games===2&&v.points===read63(Object.keys(localStorage).find(k=>k.startsWith('j791-history:')&&!k.endsWith(':guest')),[]).filter(x=>x.g>=7).reduce((a,x)=>a+x.score,0))}""")
+   p.evaluate("save63('sync791',false);play791.ranxer()")
+   p.wait_for_selector('button[onclick*="ranxerBoard"]')
+   assert p.evaluate("read63('sync791',false)")
+   p.evaluate("request79({action:'leave'})")
+   # Simulate the previous version, which saved only the score, errors and hint.
+   p.evaluate("""()=>{
+    const seed=Date.parse(localDate())/86400000
+    save63('j791-history',[{day:seed,g:7,daily:true,win:true,score:61}])
+    save63('hunt82-7',{seed,hint:1,miss:[]})
+    for(const k of Object.keys(localStorage))if(k.startsWith('j791-history:')||k.startsWith('hunt82-')){if(k.includes(':'))localStorage.removeItem(k)}
+    return play791.ranxerBoard()
+   }""")
+   p.click('.recover86')
+   p.wait_for_selector('.mine86')
+   assert '61 pts' in p.locator('.mine86').inner_text()
+   p.evaluate("request79({action:'leave'})")
+  else:
+   assert p.evaluate("read63('j791-history:guest',[]).length===2")
+   assert p.evaluate("request79({action:'board'}).then(()=>false,e=>e.message==='403')")
   assert not errors,errors
   print(engine,w,'OK',flush=True)
   p.close()

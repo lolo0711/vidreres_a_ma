@@ -315,3 +315,10 @@ body #main :is(.quick85,.share85) svg.icon69,body #space79 .profile85 svg.icon69
 body #main button.context85{background:var(--fog781);color:inherit;border:0;padding:12px;text-align:left;white-space:normal;border-radius:12px;margin:10px 0;line-height:1.35}
 @media(max-width:350px){body #main .quick85 .club79{font-size:.79em}}
 body.large #main .quick85{grid-template-columns:1fr}
+body #main .family83{margin:16px 0}
+body #main .family83 .menu69{display:flex;flex-wrap:wrap;gap:8px}
+body #main .family83 .menu69 .tile69{flex:1 1 calc((100% - 16px)/3);min-height:78px;padding:8px 4px;box-sizing:border-box}
+body #main .family83 .menu69:has(>:nth-child(4):last-child) .tile69,body:is(.large,.simple) #main .family83 .menu69 .tile69{flex-basis:calc(50% - 4px)}
+@media(max-width:350px){body #main .family83 .menu69 .tile69{flex-basis:calc(50% - 4px)}}
+#play791 .rank86,#play791 .mine86{padding:12px;background:var(--fog781);border-radius:14px;margin:12px 0}
+#play791 .rank86 p{margin:6px 0;font-size:.92em}

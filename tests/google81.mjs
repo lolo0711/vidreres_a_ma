@@ -63,10 +63,14 @@ assert.equal((await send('place?slot=school3','')).status,200)
 assert.equal((await community(b,{action:'withdraw82',id})).status,200)
 assert.equal((await send('place?slot=school3','')).status,404)
 const day=Date.parse(new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date()))/86400000
+const firstPlayer=await (await community(a,{action:'progress',auto:true})).json()
+assert.equal(firstPlayer.player.ranked,1)
+await community(b,{action:'join',ranked:false})
 for(const c of [a,b]){
- await community(c,{action:'join',ranked:true})
+ const {scope}=await (await community(c,{action:'progress',auto:true})).json()
  const round={seed:day,g:7,size:0,level:0,moves:[4,0,Rules791.target82(day,7)]}
- assert.equal((await community(c,{action:'sync',round})).status,200)
+ if(c===b)assert.equal((await community(c,{action:'sync',round,scope:firstPlayer.scope})).status,403)
+ assert.equal((await community(c,{action:'sync',round,scope})).status,200)
  assert.equal((await community(c,{action:'sync',round})).status,409)
 }
 assert.equal((await (await community(b,{action:'board'})).json()).areas.length,0)

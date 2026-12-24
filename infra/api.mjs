@@ -157,16 +157,19 @@ export async function api(request,db,activation,env={},ctx){
   }
   const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date(now))
   const day=Math.floor(Date.parse(date)/86400000)
+  const scope=await digest('games86/'+uid)
+  if(action==='sync'&&data.scope!==undefined&&data.scope!==scope)return fail(403)
+  if(action==='progress'&&data.auto===true)await sql('INSERT OR IGNORE INTO players(owner,ranked) VALUES(?,1)',uid).run()
   const player=await sql('SELECT ranked FROM players WHERE owner=?',uid).first()
   if(action==='board'){
    const record=data.record===true
    const start=record?0:data.month?Math.floor(Date.parse(date.slice(0,8)+'01')/86400000):day-(day+3)%7
    const game=Number.isInteger(data.game)?data.game:-1
    const scores=`SELECT r.owner,${record?"max":"sum"}(r.score) AS points,count(*) AS games FROM rounds r JOIN players p ON p.owner=r.owner
-    JOIN profiles u ON u.id=p.owner WHERE p.ranked=1 AND u.blocked=0 AND r.day BETWEEN ? AND ? AND r.score>0 AND (?=-1 OR r.game=? OR (?=7 AND r.game=8)) GROUP BY r.owner`
+    JOIN profiles u ON u.id=p.owner WHERE (p.ranked=1 OR json_extract(r.saved,'$.public86')=1) AND u.blocked=0 AND r.day BETWEEN ? AND ? AND r.score>0 AND (?=-1 OR r.game=? OR (?=7 AND r.game=8)) GROUP BY r.owner`
    const args=[start,day,game,game,game]
-   const rows=await list(`WITH scores AS (${scores}) SELECT alias, CASE WHEN showPhoto THEN avatar END AS avatar,
-    CASE WHEN showZone THEN zone END AS zone,points,games,owner=? AS mine FROM scores JOIN profiles ON id=owner ORDER BY points DESC,alias,owner LIMIT 50`,...args,uid)
+   const rows=await list(`WITH scores AS (${scores}), positions AS (SELECT row_number() OVER (ORDER BY points DESC,alias,owner) AS position,alias, CASE WHEN showPhoto THEN avatar END AS avatar,
+    CASE WHEN showZone THEN zone END AS zone,points,games,owner=? AS mine FROM scores JOIN profiles ON id=owner) SELECT * FROM positions WHERE position<=50 OR mine=1 ORDER BY position`,...args,uid)
    const areas=await list(`WITH scores AS (${scores}) SELECT zone,sum(points) AS total,round(avg(points),1) AS average,count(*) AS members
      FROM scores JOIN profiles ON id=owner WHERE showZone=1 AND zone<>'' GROUP BY zone ORDER BY total DESC,zone`,...args)
    return reply({player,rows,areas})
@@ -175,13 +178,13 @@ export async function api(request,db,activation,env={},ctx){
   if(action==='progress'){
    const history=await list('SELECT game,day,score FROM rounds WHERE owner=? AND score IS NOT NULL ORDER BY day DESC LIMIT 730',uid)
    const saved=await list('SELECT saved FROM rounds WHERE owner=? AND day=?',uid,day)
-   return reply({history,saved:saved.map(x=>JSON.parse(x.saved))})
+   return reply({scope,player,history,saved:saved.map(x=>JSON.parse(x.saved))})
   }
   const d=data.round
   if(!d||d.seed!==day||d.level!==(d.g===0?day%2:0)||d.size!==0)return fail(400)
   const round=d.g===7||d.g===8?Rules791.find82(d):Rules791.replay(d)
   if(!round)return fail(400)
-  const saved=JSON.stringify({seed:day,g:d.g,level:d.level,size:0,es:d.es,moves:d.moves})
+  const saved=JSON.stringify({public86:data.scope===scope,seed:day,g:d.g,level:d.level,size:0,es:d.es,moves:d.moves})
   const result=await sql(`INSERT INTO rounds(owner,game,day,score,saved,updated) VALUES(?,?,?,?,?,?)
    ON CONFLICT(owner,game,day) DO UPDATE SET saved=excluded.saved,score=excluded.score,updated=excluded.updated
    WHERE rounds.score IS NULL AND json_array_length(excluded.saved,'$.moves')>=json_array_length(rounds.saved,'$.moves')`,
