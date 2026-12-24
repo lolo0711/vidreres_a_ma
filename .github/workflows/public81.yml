@@ -1,4 +1,4 @@
-name: Verificar acceso 0.82.2
+name: Verificar acceso 0.82.3
 on:
   workflow_dispatch:
   push:
@@ -14,10 +14,10 @@ jobs:
           set -eu
           base=https://vidreres-pilot.lolo-claro.workers.dev
           for i in {1..30}; do
-            if curl -fsSL "$base/version.json?check=$i" | jq -e '.version=="0.82.2"'; then break; fi
+            if curl -fsSL "$base/version.json?check=$i" | jq -e '.version=="0.82.3"'; then break; fi
             sleep 5
           done
-          curl -fsSL "$base/version.json" | jq -e '.version=="0.82.2"'
+          curl -fsSL "$base/version.json" | jq -e '.version=="0.82.3"'
           curl --retry 3 -fsSL "$base/" -o app
           grep -q google81.js app
           curl -fsSL "$base/vida82.js" -o vida

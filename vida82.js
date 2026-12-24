@@ -181,25 +181,23 @@ function contribute82(admin=false){
  <button value="rejected">${t('Descarta','Descartar')}</button></form>`:
  `<button data-act="withdraw82" data-id="${x.id}">${t('Retira la proposta i la foto','Retirar propuesta y foto')}</button>`}</article>`).join('')
  if(admin)return `<details class="contrib82"><summary>✉ ${t('Propostes veïnals','Propuestas vecinales')} · ${entries.length}</summary><small>${t('Verifica les dades abans de modificar el directori. Publicar substitueix la foto del lloc.','Verifica los datos antes de modificar el directorio. Publicar sustituye la foto del lugar.')}</small>${cards}</details>`
- return `<details class="contrib82" id="participa82"><summary>✉ ${t('Participa amb','Participa con')} Vidreres a mà</summary>
+ if(choice85.kind==='mine')return `<section class="contrib82" id="participa82"><h3>${t('Les meves aportacions','Mis aportaciones')} · ${entries.length}</h3>${cards||t('Encara no has enviat cap proposta.','Todavía no has enviado propuestas.')}</section>`
+ return `<section class="contrib82" id="participa82">
  <p>${t('Envia fotos, nous comerços o correccions a l’administrador. El missatge és privat.','Envía fotos, nuevos comercios o correcciones al administrador. El mensaje es privado.')}</p>
  <form data-act="suggest82">
- <label>${t('Tipus','Tipo')}<select name="kind82">${Object.entries(labels).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
- <label>${t('Lloc, dades correctes i font, si en tens','Lugar, datos correctos y fuente, si la tienes')}<textarea required name="body" maxlength="700" rows="3"></textarea></label>
+ <label>${t('Tipus','Tipo')}<select name="kind82">${Object.entries(labels).map(([k,v])=>`<option value="${k}" ${k===choice85.kind?'selected':''}>${v}</option>`).join('')}</select></label>
+ <label>${t('Lloc, dades correctes i font, si en tens','Lugar, datos correctos y fuente, si la tienes')}<textarea required name="body" maxlength="700" rows="3">${choice85.place?esc(choice85.place)+' · ':''}</textarea></label>
  ${upload82(true)}
  <label>${t('Autor de la foto o àlies públic','Autor de la foto o alias público')}<input name="credit" maxlength="96"></label>
  <label class="consent81"><input name="rights" type="checkbox">${t('Si adjunto una foto, en tinc els drets i autoritzo publicar-la amb el crèdit indicat a Vidreres a mà. Sense menors identificables ni dades privades.','Si adjunto una foto, tengo los derechos y autorizo publicarla con el crédito indicado en Vidreres a mà. Sin menores identificables ni datos privados.')}</label>
  <button class="primary">${t('Envia a revisió','Enviar a revisión')}</button></form>
- <h3>${t('Les meves propostes','Mis propuestas')} · ${entries.length}</h3>${cards}</details>`
+ </section>`
 }
-async function participate82(){
+let choice85=null
+function participate82(kind,place=''){
+ choice85={kind,place}
  tab79='profile'
- await open79()
- const el=panel79.querySelector('#participa82')
- if(el){
-  el.open=true
-  el.scrollIntoView({block:'start'})
- }
+ return open79()
 }
 
 function christmas83(){
@@ -219,4 +217,35 @@ function winter83(title){
  <path fill="none" stroke="#90bfa8" d="M0 2Q58 26 116 2Q174 26 232 2"/>
  ${Array.from({length:12},(_,i)=>`<circle cx="${9+i*19}" cy="${[7,12,15,15,12,7][i%6]}" r="3" fill="${['#ffd674','#fe8881','#f5fff0'][i%3]}"/>`).join('')}</svg>
  <strong>${title.slice(3)}</strong><span>Agenda ›</span></button>`
+}
+
+function symbol85(key){
+ const paths={
+ heart:'M12 20 3.8 12C-1 6 6 0 12 6c6-6 13 0 8.2 6Z M9 11h6m-3-3v6',
+ image:'M3 6h5l2-3h4l2 3h5v14H3Z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ hours:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 6v6l4 2',
+ missing:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z M9 9h6m-3-3v6',
+ other:'M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Z M10 21h4',
+ mine:'M9 5H5v17h14V5h-4 M9 2h6v5H9Z M9 12h6m-6 5h4'
+ }
+ if(!paths[key])return ico(key)
+ return `<svg class="icon69" data-tone="${({image:'purple',hours:'blue',missing:'teal',other:'orange',mine:'berry'})[key]||'green'}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`
+}
+function shortcuts85(){
+ return `<div class="short791 quick85">
+ <button class="club79" onclick="go('community')">${ico('groups')}<span>${t('Espai veïnal','Espacio vecinal')}</span><span id="badge79"></span></button>
+ <button class="club79" onclick="go('shops')">${ico('shops')}<span>${t('Comerços','Comercios')}</span></button>
+ <button class="club79 invite82" onclick="go('participa')">${symbol85('heart')}<span>Participa</span></button></div>`
+}
+function participation85(){
+ const items=[
+ ['image','image','Envia una fotografia','Envía una fotografía'],
+ ['shop','shops','Proposa un comerç','Propón un comercio'],
+ ['hours','hours','Corregeix un horari','Corrige un horario'],
+ ['missing','missing','Falta informació?','¿Falta información?'],
+ ['other','other','Proposa una millora','Propón una mejora'],
+ ['mine','mine','Les meves aportacions','Mis aportaciones']]
+ return `<section class="share85"><h2>${t('Participa amb','Participa con')} Vidreres a mà</h2>
+ <p>${t('Les propostes són privades. Revisem les fotos abans de publicar-les.','Las propuestas son privadas. Revisamos las fotos antes de publicarlas.')}</p>
+ ${items.map(([kind,icon,ca,es])=>`<button data-kind="${kind}" onclick="participate82('${kind}')">${symbol85(icon)}<span>${t(ca,es)}</span><b aria-hidden="true">›</b></button>`).join('')}</section>`
 }

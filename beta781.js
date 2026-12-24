@@ -123,7 +123,8 @@ function place781(z){
   'Aiguaviva Park':t('El local social és un punt de trobada veïnal. La biblioteca també acull activitats infantils.','El local social es un punto de encuentro vecinal. La biblioteca también acoge actividades infantiles.'),
   'La Goba':t('La piscina ha acollit activitats veïnals com la visita del patge reial el desembre de 2025.','La piscina ha acogido actividades vecinales como la visita del paje real en diciembre de 2025.')
  }
- return `<div class="block781">${facts[z]?`<p>${facts[z]}</p>`:''}
+ return `<div class="block781"><button class="context85" data-place="${esc(z)}" onclick="participate82('image',this.dataset.place)">${t('Tens una foto d’aquesta zona? Envia-la!','¿Tienes una foto de esta zona? ¡Envíala!')} ›</button>
+ ${facts[z]?`<p>${facts[z]}</p>`:''}
  ${z==='Mas Flassià'?link('https://vidreres.cat/mas-flassia/','Història municipal','Historia municipal'):''}
  ${z==='Aiguaviva Park'?'<a href="mailto:aiguavivaparc@gmail.com">AAVV · Aiguaviva Parc</a>':''}
  ${water?`<p>${t('Servei municipal d’aigua des de l’agost de 2024.','Servicio municipal de agua desde agosto de 2024.')}</p>${link('https://vidreres.cat/wp-content/uploads/2024/11/FAQS_Aigua-def.pdf','Gestió de l’aigua','Gestión del agua')}`:''}

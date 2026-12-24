@@ -53,7 +53,10 @@ with sync_playwright() as pw:
    assert p.locator('#session83').inner_text()=='Prova'
    snap('signed')
    p.click('.invite82')
-   p.wait_for_selector('#participa82[open]')
+   assert p.locator('.share85 button').count()==6
+   snap('participa-menu')
+   p.click('[data-kind=image]')
+   p.wait_for_selector('#participa82 textarea')
    p.fill('#participa82 textarea','Vista del monument')
    p.fill('#participa82 input[name=credit]','Fixture')
    p.set_input_files('#participa82 input[type=file]','media/ranxers.webp')
@@ -64,6 +67,21 @@ with sync_playwright() as pw:
    p.wait_for_selector('#participa82 article')
    assert p.evaluate("!!state79.me.avatar && state79.suggestions.length===1")
    p.click('#space79 [data-act=close]')
+   p.click('[data-kind=mine]')
+   p.wait_for_selector('#participa82 article')
+   p.click('#space79 [data-act=close]')
+   for kind,source in [('hours',"contact79('Can Prova','','')"),('image',"place781('La Goba')")]:
+    p.evaluate("document.querySelector('main').innerHTML="+source)
+    p.click('.context85')
+    p.wait_for_selector('#participa82 textarea')
+    assert p.locator('#participa82 select').input_value()==kind
+    assert p.locator('#participa82 textarea').input_value().startswith('Can Prova' if kind=='hours' else 'La Goba')
+    p.click('#space79 [data-act=close]')
+   p.evaluate("go('home')")
+   p.click('.actions80 button:last-child')
+   p.click('.profile85')
+   assert p.locator('.share85 button').count()==6
+   p.evaluate("go('home')")
   p.evaluate("panel79.showModal();state79={me:{alias:'Prova',topics:'',zone:'La Goba',admin:true},notices:[],review:[],people:[]};tab79='profile';draw79()")
   snap('perfil')
   assert p.evaluate("panel79.scrollWidth<=panel79.clientWidth")

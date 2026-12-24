@@ -647,6 +647,7 @@ function contact79(name,address,phone,restaurantIndex){
  ${c.email?`<a href="mailto:${esc(c.email)}" title="${esc(c.email)}">${t('Correu','Correo')}</a>`:''}
  ${restaurantIndex===undefined?'':`<button onclick="reservation53(${restaurantIndex})">${t('Preparar reserva','Preparar reserva')}</button>`}
  </div>
+ <button class="context85" data-place="${esc(name)}" onclick="participate82('hours',this.dataset.place)">${t('Has detectat un error? Ajuda’ns a corregir-lo','¿Has detectado un error? Ayúdanos a corregirlo')} ›</button>
  ${source&&source!==web?external(source,t('Font de contacte','Fuente de contacto')+' ↗'):''}
  </div>`
 }

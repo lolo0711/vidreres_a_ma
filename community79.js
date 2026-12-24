@@ -42,9 +42,15 @@ async function open79(){
   panel79.innerHTML='<button data-act="close">✕ '+tr79('Tanca','Cerrar')+'</button><p>'+tr79('Cal connexió i una sessió al lloc de proves.','Se necesita conexión y una sesión en el sitio de pruebas.')+'</p><button data-act="refresh">'+tr79('Torna-ho a provar','Reintentar')+'</button>'
  }
 }
+panel79.addEventListener('close',()=>{if(!panel79.open)choice85=null})
 function draw79(){
  const {me,posts,notices,people,review}=state79
  const t=tr79,e=safe79
+ if(choice85&&me&&!me.blocked){
+  panel79.innerHTML=`<div class="top79"><strong>Participa</strong><button data-act="close">✕ ${t('Tanca','Cerrar')}</button></div><p role="status" id="feedback79"></p>${contribute82()}`
+  panel79.scrollTop=0
+  return
+ }
  const labels={neighbor:t('Anuncis','Anuncios'),shop:t('Comerços','Comercios'),news:t('Avisos','Avisos'),profile:t('Perfil','Perfil'),admin:t('Gestió','Gestión')}
  const button=(act,label,id='')=>`<button type="button" data-act="${act}" data-id="${e(id)}">${label}</button>`
  const tabs=['neighbor','shop','news','profile',...(me?.admin?['admin']:[])]
@@ -61,7 +67,7 @@ function draw79(){
    const mine=(posts||[]).filter(p=>p.mine&&!p.parent&&p.kind==='neighbor')
    html+=`<div class="identity81">${me.avatar?`<img class="avatar82" src="data:image/webp;base64,${me.avatar}" alt="">`:`<span aria-hidden="true">${e(Array.from(me.alias)[0]||'')}</span>`}<div><strong>${e(me.alias)}</strong><small>${e(me.zone||'')}${me.admin?' · Admin':''}</small></div></div>
     <div class="personal81">${button('myGames',t('Les meves partides','Mis partidas'))}${button('myBoard',t('Classificacions','Clasificaciones'))}${button('myAlerts',t('Notificacions','Notificaciones'))}${me.admin?button('tab','⚙ '+labels.admin+' · '+(review.length+(state79.suggestions||[]).filter(x=>x.state==='pending').length),'admin'):''}</div>
-    ${contribute82()}
+    <button data-act="participa" class="profile85">${symbol85('heart')} ${t('Participa amb','Participa con')} Vidreres a mà ›</button>
     <details><summary>${t('Els meus anuncis recents','Mis anuncios recientes')} · ${mine.length}</summary>
     ${mine.map(p=>`<article><strong>${e(p.title)}</strong><p>${e(p.body)}</p><small>${date(p.created)}</small></article>`).join('')}
     ${button('tab',t('Ves als anuncis','Ir a anuncios'),'neighbor')}</details>
@@ -128,11 +134,8 @@ async function send79(data){
   if(data.action==='erase')save63('sync791',false)
   if(data.action==='profile')tab79='neighbor'
   if(data.action==='activate')tab79='admin'
+  if(data.action==='suggest82')choice85={kind:'mine'}
   await open79()
-  if(data.action==='suggest82'){
-   const area=panel79.querySelector('#participa82')
-   if(area)area.open=true
-  }
   const msg=document.querySelector('#feedback79')
   if(msg)msg.textContent=data.action==='suggest82'?tr79('Enviat a revisió','Enviado a revisión'):tr79('Canvis desats','Cambios guardados')
  }catch(err){
@@ -165,6 +168,7 @@ panel79.onclick=event=>{
  const target=event.target.closest('button[data-act]')
  if(!target)return
  const {act,id}=target.dataset
+ if(act==='participa'){panel79.close();return go('participa')}
  if(act==='withdraw82')return confirm(tr79('Vols retirar la proposta?','¿Retirar la propuesta?'))&&send79({action:act,id:Number(id)})
  if(act==='myAlerts'){panel79.close();return inbox80()}
  if(act==='myGames'||act==='myBoard'){

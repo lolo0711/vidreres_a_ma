@@ -255,8 +255,6 @@ body #space79 .contrib82>summary{color:inherit;background:var(--fog781);border-r
 #space79 .contrib82 article small{display:block}
 #space79 .contrib82 article img{max-width:100%;max-height:300px;object-fit:contain}
 #participa82{scroll-margin-top:78px}
-#main button.invite82{display:block;width:100%;border:1px solid var(--line781);background:var(--fog781);color:inherit;text-align:left;padding:14px;border-radius:16px;margin:12px 0}
-.invite82 small{display:block;font-size:.88em;margin-top:3px}
 #space79 .contrib82 form input[type=file]{min-width:0;width:100%;padding:5px}
 #timer82{white-space:nowrap}
 
@@ -306,3 +304,14 @@ body header .tools81 .actions80 button.active83{border-radius:50%;background:#12
 body.xmas83 header .tools81 .actions80 button.active83{background:#943735}
 body #main .winter83{background:linear-gradient(125deg,#0b3835,#1d6156)}
 @media(max-width:350px){.winter83 svg{opacity:.7;mask-image:linear-gradient(90deg,transparent 25%,black 83%)}}
+body #main .quick85{grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 16px}
+body #main .quick85 .club79{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;position:relative;margin:0;padding:10px 3px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--fg);font-size:.84em;overflow-wrap:anywhere;white-space:normal}
+.quick85 #badge79{position:absolute;right:5px;top:5px}
+body #main .share85 button,body #space79 .profile85{display:flex;align-items:center;width:100%;margin:9px 0;gap:12px;padding:12px;text-align:left;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:16px;font-weight:600;white-space:normal}
+body #main .share85 b{margin-left:auto;font-size:1.3em}
+body #main .share85 button:last-child,body #space79 .profile85{background:var(--fog781);margin-top:14px}
+body #main .share85 button{padding:10px;margin-bottom:7px}
+body #main :is(.quick85,.share85) svg.icon69,body #space79 .profile85 svg.icon69{width:36px!important;height:36px!important;flex:none;box-sizing:border-box;padding:7px!important;background:var(--icon-bg)!important;stroke:var(--icon-fg)!important;border-radius:12px}
+body #main button.context85{background:var(--fog781);color:inherit;border:0;padding:12px;text-align:left;white-space:normal;border-radius:12px;margin:10px 0;line-height:1.35}
+@media(max-width:350px){body #main .quick85 .club79{font-size:.79em}}
+body.large #main .quick85{grid-template-columns:1fr}
