@@ -111,8 +111,19 @@ function draw79(){
     people.map(u=>`<article>${e(u.alias)} · ${e(u.id.slice(0,6))} ${button(u.blocked?'allow':'block',u.blocked?t('Reactiva','Reactivar'):t('Suspèn','Suspender'),u.id)}</article>`).join('')
   }else{
    if(tab79==='news'){
-    if(notices.length)html+=button('read',t('Marca com a llegits','Marcar como leídos'),notices[0].id)
-    html+=notices.map(n=>`<p>${n.seen?'':'● '}${topic80()[n.message]|| (n.message==='review'?t('Publicació pendent de revisió','Publicación pendiente de revisión'):n.message==='live'?t('Nova publicació aprovada','Nueva publicación aprobada'):t('Publicació retirada','Publicación retirada'))} · ${date(n.created)} ${n.thread83?button('thread',t('Veure el fil','Ver hilo'),n.thread83):''}</p>`).join('')
+    const pending=notices.filter(n=>!n.seen).length
+    html+=`<section class="personal83"><div class="feed80"><strong>${t('Activitat personal','Actividad personal')}</strong>
+      ${button('refresh',t('Actualitza','Actualizar'))}</div>
+      <div class="status83"><span>${pending?pending+' '+t('sense llegir','sin leer'):t('Tot al dia','Todo al día')}</span>
+      ${pending?button('read',t('Marca-ho tot com a llegit','Marcar todo como leído'),notices[0].id):''}</div>`
+    html+=notices.map(n=>{
+     const title=posts.find(p=>p.id===n.thread83&&p.state==='live')?.title
+     const message=topic80()[n.message]|| (n.message==='review'?t('Publicació pendent de revisió','Publicación pendiente de revisión'):n.message==='live'?t('Nova publicació aprovada','Nueva publicación aprobada'):t('Publicació retirada','Publicación retirada'))
+     return `<div class="notice83 ${n.seen?'':'new83'}"><strong>${message}</strong>
+       ${title?'<div>'+e(title)+'</div>':''}<div class="status83"><small>${date(n.created)}</small>
+       ${n.thread83?button('thread',t('Veure el fil','Ver hilo')+' ›',n.thread83):''}</div></div>`
+    }).join('')
+    html+='</section><h3 class="bulletins83">'+t('Comunicats destacats','Comunicados destacados')+'</h3>'
    }
    if(tab79==='shop')html+='<p class="hint80">'+t('Proposa un negoci que falta al directori. Les propostes es revisen abans de publicar-se.','Propón un negocio que falte en el directorio. Las propuestas se revisan antes de publicarse.')+'</p>'
    if(tab79!=='news'||me.admin)html+=`<details class="composer80"><summary>${tab79==='shop'?t('Proposa un comerç','Proponer comercio'):tab79==='news'?t('Publica un avís','Publicar aviso'):t('Publica un anunci','Publicar anuncio')}</summary>
@@ -122,8 +133,9 @@ function draw79(){
    const entries=posts.filter(p=>p.kind===tab79&&!p.parent)
    const thread=p=>card(p)+(p.state==='live'?`<div class="replies791">${posts.filter(x=>x.parent===p.id).reverse().map(x=>card(x)).join('')}
     <details ${p.solved?'hidden':''}><summary>${t('Comenta','Comentar')}</summary><form data-act="create" data-parent="${p.id}"><label>${t('Comentari','Comentario')}<textarea name="body" maxlength="500" required></textarea></label><button>${t('Envia','Enviar')}</button></form></details></div>`:'')
-   html+='<div class="feed80"><strong>'+labels[tab79]+' · '+entries.length+'</strong>'+button('refresh','↻ '+t('Actualitza','Actualizar'))+'</div>'+entries.map(thread).join('')
-   if(!entries.length)html+='<p class="empty80">'+(tab79==='neighbor'?t('Encara no hi ha anuncis. Comparteix una troballa, demana ajuda o busca un animal perdut.','Aún no hay anuncios. Comparte un hallazgo, pide ayuda o busca una mascota perdida.'):tab79==='shop'?t('Encara no hi ha propostes.','Todavía no hay propuestas.'):t('Cap avís publicat.','Sin avisos publicados.'))+'</p>'
+   if(tab79!=='news')html+='<div class="feed80"><strong>'+labels[tab79]+' · '+entries.length+'</strong>'+button('refresh','↻ '+t('Actualitza','Actualizar'))+'</div>'
+   html+=entries.map(thread).join('')
+   if(!entries.length)html+='<p class="empty80">'+(tab79==='neighbor'?t('Encara no hi ha anuncis. Comparteix una troballa, demana ajuda o busca un animal perdut.','Aún no hay anuncios. Comparte un hallazgo, pide ayuda o busca una mascota perdida.'):tab79==='shop'?t('Encara no hi ha propostes.','Todavía no hay propuestas.'):t('Encara no hi ha comunicats destacats.','Aún no hay comunicados destacados.'))+'</p>'
   }
  }
  if(tab79==='neighbor'||tab79==='profile')html+='<footer class="extra80">'+button('youth','Espai Jove')+button('local',t('Esborranys locals','Borradores locales'))+'</footer>'

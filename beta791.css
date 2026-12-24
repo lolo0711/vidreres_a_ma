@@ -403,3 +403,11 @@ body #main #veins83 .photos83 button.zoom80{flex-basis:100%}
 body #main #veins83 .replies791 textarea{min-width:0;flex:1;margin:0;min-height:50px;padding:10px;font-size:16px}
 body #main #veins83 .replies791 form button{background:#175548;color:white}
 body.large #veins83 .filters83{grid-template-columns:1fr}
+#space79 .personal83 .feed80{margin:8px 0}
+#space79 .status83{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px}
+#space79 .personal83 .status83 button{background:transparent;border:0;color:inherit;padding:6px 0;margin:0;font-size:.88em;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+#space79 .personal83>.status83>span{background:#d9f3e8;color:#135544;padding:5px 10px;font-weight:600;font-size:.85em;border-radius:20px}
+#space79 .notice83{margin:12px 0;padding:14px 14px 8px;border:1px solid var(--line781);border-radius:16px;overflow-wrap:anywhere;line-height:1.55}
+#space79 .notice83.new83{background:var(--fog781);border-inline-start:5px solid #269975}
+#space79 .notice83 .status83{margin-top:5px}
+#space79 .bulletins83{margin:22px 0 12px;border-top:1px solid var(--line781);padding-top:18px;font-size:1.05em}
