@@ -119,7 +119,7 @@ function avatarForm82(me){
  ${me?.avatar?`<label class="consent81"><input type="checkbox" name="removePhoto">${t('Elimina la foto','Eliminar foto')}</label>`:''}
  <small>${t('Visible només per a tu, llevat que la comparteixis.','Visible solo para ti, salvo que la compartas.')}</small>
  <label class="switch791"><input type="checkbox" role="switch" name="showPhoto" ${me?.showPhoto?'checked':''}>${t('Foto a la classificació','Foto en la clasificación')}</label>
- <label class="switch791"><input type="checkbox" role="switch" name="showZone" ${me?.showZone?'checked':''}>${t('Mostrar la zona i sumar-hi punts','Mostrar la zona y sumar puntos en ella')}</label>`
+ <label class="switch791"><input type="checkbox" role="switch" name="showZone" ${(!me||me.showZone)?'checked':''}>${t('Mostrar la zona i sumar-hi punts','Mostrar la zona y sumar puntos en ella')}</label>`
 }
 
 // Local calendar alarms remain useful when the browser is closed.
@@ -248,4 +248,29 @@ function participation85(){
  return `<section class="share85"><h2>${t('Participa amb','Participa con')} Vidreres a mà</h2>
  <p>${t('Les propostes són privades. Revisem les fotos abans de publicar-les.','Las propuestas son privadas. Revisamos las fotos antes de publicarlas.')}</p>
  ${items.map(([kind,icon,ca,es])=>`<button data-kind="${kind}" onclick="participate82('${kind}')">${symbol85(icon)}<span>${t(ca,es)}</span><b aria-hidden="true">›</b></button>`).join('')}</section>`
+}
+
+function loading87(){
+ return `<span class="loading87" role="status"><img src="icon.svg?v=87" alt="">${t('Carregant…','Cargando…')}</span>`
+}
+function badge87(path,tone){
+ return `<svg class="icon69 badge87" data-tone="${tone}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>`
+}
+function zone87(zone,alias=''){
+ if(!zone)return `<span class="initial87">${esc(Array.from(alias)[0]||'')}</span>`
+ const i=zones.indexOf(zone)
+ const signs=[
+ ['blue','M3 21h18M5 21V10l7-7 7 7v11M10 21v-7h4v7'],
+ ['teal','M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2M8 15q0 3 3 3'],
+ ['green','M12 2 5 12h3l-5 6h18l-5-6h3ZM12 18v4'],
+ ['orange','M2 19 9 6l4 7 3-5 6 11ZM5 4h3M3 7h1'],
+ ['purple','M3 8h12a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3'],
+ ['berry','M3 20h18M6 20V9l6-5 6 5v11M9 20v-6h6v6M3 12l9-8 9 8']]
+ const [tone,path]=signs[i-1]||['slate','M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13Z']
+ return badge87(path,tone)
+}
+function venue87(i){
+ const field='M2 5h20v14H2ZM12 5v14M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0'
+ const court='M4 3h16v18H4ZM4 12h16M8 3v18M16 3v18M8 7h8M8 17h8'
+ return badge87([field,'M2 20V9l10-6 10 6v11ZM7 20v-8h10v8','M3 14q3-3 6 0t6 0t6 0M3 19q3-3 6 0t6 0t6 0M7 12V5a2 2 0 0 1 4 0M14 12V5a2 2 0 0 1 4 0M7 9h7',court,court,court,field][i]||field,i===2?'blue':'green')
 }

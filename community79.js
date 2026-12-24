@@ -27,7 +27,7 @@ async function open79(){
   <button data-act="local">${tr79('Tauler local','Tablón local')}</button>`
   return
  }
- panel79.innerHTML='<p role="status">…</p>'
+ panel79.innerHTML=loading87()
  try{
   state79=await request79()
   badge79()
@@ -62,17 +62,11 @@ function draw79(){
  const erase=button('erase',t('Elimina el perfil i les publicacions','Eliminar perfil y publicaciones'))
  if(me?.blocked)html+=t('Perfil suspès','Perfil suspendido')+erase
  else if(tab79==='profile'){
-  if(me){
    const comments=(posts||[]).filter(p=>p.mine&&p.parent)
    const mine=(posts||[]).filter(p=>p.mine&&!p.parent&&p.kind==='neighbor')
+  if(me){
    html+=`<div class="identity81">${me.avatar?`<img class="avatar82" src="data:image/webp;base64,${me.avatar}" alt="">`:`<span aria-hidden="true">${e(Array.from(me.alias)[0]||'')}</span>`}<div><strong>${e(me.alias)}</strong><small>${e(me.zone||'')}${me.admin?' · Admin':''}</small></div></div>
-    <div class="personal81">${button('myGames',t('Les meves partides','Mis partidas'))}${button('myBoard',t('Classificacions','Clasificaciones'))}${button('myAlerts',t('Notificacions','Notificaciones'))}${me.admin?button('tab','⚙ '+labels.admin+' · '+(review.length+(state79.suggestions||[]).filter(x=>x.state==='pending').length),'admin'):''}</div>
-    <button data-act="participa" class="profile85">${symbol85('heart')} ${t('Participa amb','Participa con')} Vidreres a mà ›</button>
-    <details><summary>${t('Els meus anuncis recents','Mis anuncios recientes')} · ${mine.length}</summary>
-    ${mine.map(p=>`<article><strong>${e(p.title)}</strong><p>${e(p.body)}</p><small>${date(p.created)}</small></article>`).join('')}
-    ${button('tab',t('Ves als anuncis','Ir a anuncios'),'neighbor')}</details>
-    <details><summary>${t('Els meus comentaris recents','Mis comentarios recientes')} · ${comments.length}</summary>${comments.map(p=>`<article>${e(p.body)}<small> · ${date(p.created)}</small></article>`).join('')}</details>
-    <details><summary>${t('Edita el perfil','Editar perfil')}</summary>`
+    <details class="edit87"><summary>${badge87('M4 16 16 4l4 4L8 20H4ZM13 7l4 4','green')} ${t('Edita el perfil','Editar perfil')}</summary>`
   }else html+='<h2>'+t('Crea el teu perfil','Crea tu perfil')+'</h2>'
   html+=`
   <p>${t('Àlies i zona visibles per als membres. No publiquis dades privades.','Alias y zona visibles para los miembros. Evita publicar datos privados.')}</p>
@@ -81,7 +75,14 @@ function draw79(){
   ${avatarForm82(me)}<label class="switch791"><input role="switch" name="alerts"  type="checkbox" ${me?.alerts===0?'':'checked'}> ${t('Avisos dins de l’aplicació','Avisos dentro de la aplicación')}</label>
   ${typeof google81!=='undefined'&&!me?`<label class="consent81"><input type="checkbox" required name="rules">${t('Accepto no publicar contingut ofensiu, dades personals de tercers ni fotos sense permís. Els membres veuran el meu àlies, zona i anuncis.','Acepto no publicar contenido ofensivo, datos personales de terceros ni fotos sin permiso. Los miembros verán mi alias, zona y anuncios.')}</label>`:''}
   <button class="primary">${t('Desa el perfil','Guardar perfil')}</button></form>`
-  if(me)html+='</details>'
+  if(me)html+=`</details>
+    <div class="personal81">${button('myGames',t('Les meves partides','Mis partidas'))}${button('myBoard',t('Classificacions','Clasificaciones'))}${button('myAlerts',t('Notificacions','Notificaciones'))}${me.admin?button('tab','⚙ '+labels.admin+' · '+(review.length+(state79.suggestions||[]).filter(x=>x.state==='pending').length),'admin'):''}</div>
+    <button data-act="participa" class="profile85">${symbol85('heart')} ${t('Participa amb','Participa con')} Vidreres a mà ›</button>
+    <details><summary>${t('Els meus anuncis recents','Mis anuncios recientes')} · ${mine.length}</summary>
+    ${mine.map(p=>`<article><strong>${e(p.title)}</strong><p>${e(p.body)}</p><small>${date(p.created)}</small></article>`).join('')}
+    ${button('tab',t('Ves als anuncis','Ir a anuncios'),'neighbor')}</details>
+    <details><summary>${t('Els meus comentaris recents','Mis comentarios recientes')} · ${comments.length}</summary>${comments.map(p=>`<article>${e(p.body)}<small> · ${date(p.created)}</small></article>`).join('')}</details>
+`
   if(me)html+=topics80(me)+pushPanel80(me)
   if(me&&!me.admin&&!state79.activation&&typeof google81!=='undefined')html+=erase
   if(me&&!me.admin&&state79.activation)html+=`<details><summary>${t('Administració','Administración')}</summary><form data-act="activate"><label>${t('Codi únic','Código único')}<input type="password" autocomplete="off" name="code" required></label><button>Activar</button></form></details>${erase}`
@@ -132,7 +133,7 @@ async function send79(data){
   await request79(data)
   if(['localImage','moderate82','withdraw82'].includes(data.action)){places82=null;render()}
   if(data.action==='erase')save63('sync791',false)
-  if(data.action==='profile')tab79='neighbor'
+  if(data.action==='profile')tab79=state79.me?'profile':'neighbor'
   if(data.action==='activate')tab79='admin'
   if(data.action==='suggest82')choice85={kind:'mine'}
   await open79()

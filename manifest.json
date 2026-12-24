@@ -7,19 +7,19 @@
   "theme_color": "#DDB64B",
   "icons": [
     {
-      "src": "icon-maskable791.png",
+      "src": "icon-maskable87.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icon-192-791.png",
+      "src": "icon-192-87.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512-791.png",
+      "src": "icon-512-87.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

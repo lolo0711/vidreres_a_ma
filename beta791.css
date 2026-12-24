@@ -322,3 +322,39 @@ body #main .family83 .menu69:has(>:nth-child(4):last-child) .tile69,body:is(.lar
 @media(max-width:350px){body #main .family83 .menu69 .tile69{flex-basis:calc(50% - 4px)}}
 #play791 .rank86,#play791 .mine86{padding:12px;background:var(--fog781);border-radius:14px;margin:12px 0}
 #play791 .rank86 p{margin:6px 0;font-size:.92em}
+
+body #nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body header h1 img{border-radius:8px}
+.loading87{display:flex;align-items:center;justify-content:center;gap:12px;padding:22px 4px;font-weight:600}
+.loading87 img{width:42px;height:42px;border-radius:13px}
+@media(prefers-reduced-motion:no-preference){body:not(.still82) .loading87 img{animation:pulse87 1s ease-in-out infinite alternate}}
+@keyframes pulse87{to{box-shadow:0 0 0 6px #dcb54855;transform:scale(.94)}}
+body #space79 .edit87{margin:10px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:0}
+body #space79 .edit87>summary,body #content .venues87 summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:12px;font-weight:650;min-width:0}
+body #space79 .edit87>summary{background:#15584c;color:#fff}
+.edit87 summary::-webkit-details-marker,.venues87 summary::-webkit-details-marker{display:none}
+.edit87>summary:after,.venues87 summary:after{content:'⌄';margin-left:auto;line-height:1;font-size:1.2em}
+.edit87[open]>summary:after,.venues87 details[open] summary:after{transform:rotate(180deg)}
+body #space79 .edit87>form,body #space79 .edit87>p{padding:0 12px}
+body #space79 .edit87[open]>form{padding-bottom:12px}
+body #main .badge87,body #space79 .badge87,.initial87,body #main .row87 .avatar82{display:grid;place-items:center;flex:none;width:38px!important;height:38px!important;box-sizing:border-box;padding:7px!important;background:var(--icon-bg,var(--fog781))!important;stroke:var(--icon-fg)!important;border-radius:13px}
+body #main .row87 .avatar82{padding:0!important;object-fit:cover}
+body #main .ranks87{margin:14px 0 22px;display:grid;gap:8px}
+body #main .row87{display:grid;grid-template-columns:22px 38px minmax(0,1fr) auto;gap:8px;align-items:center;padding:12px 10px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;text-align:left;overflow-wrap:anywhere;line-height:1.3}
+body #main .row87.mine86{background:var(--fog781);border-color:#d6b465}
+.row87 small,.venues87 small{display:block;font-weight:400;margin-top:3px;opacity:.84}
+.row87>b:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.88em}
+.position87{text-align:center;font-size:.83em}
+body #main .period80{gap:7px;margin:14px 0}
+body #content .sports87{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+body #content .sports87 button{flex:1 1 auto;padding:10px 7px;border-radius:13px;font-size:.84em;border:1px solid var(--line);background:var(--card);color:inherit;margin:0;min-height:44px;width:auto}
+body #content .sports87 button[aria-pressed=true]{background:#15584c;color:#fff;border-color:#15584c}
+body #content .venues87 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0;margin:9px 0;overflow-wrap:anywhere}
+body #content .venues87 details>div{padding:0 12px 12px}
+body #content .venues87 .links79{display:flex;flex-wrap:wrap;gap:8px}
+body #content .venues87 .links79 a{background:var(--fog781);border-radius:12px;padding:10px;color:inherit}
+@media(max-width:355px){body #main .row87{grid-template-columns:18px 34px minmax(0,1fr)}.row87>b:last-child{grid-column:3}.row87 .badge87{align-self:start}}
+body #main #content .venues87 .links79 a{display:flex;align-items:center;justify-content:center;flex:1 1 36%;min-height:44px;font-size:.92em;font-weight:600;text-decoration:none}
+body #space79 details.edit87:not([open]){padding:0!important}
+body #main .row87 .badge87{color:var(--icon-fg)!important}
+body #main .row87>.avatar82{width:38px;height:38px}

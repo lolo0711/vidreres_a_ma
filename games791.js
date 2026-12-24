@@ -40,7 +40,7 @@ const play791=(()=>{
  function ranxerBoard(){category=7;week=1;return board()}
  async function ranxer(){
   push()
-  paint('<p>…</p>')
+  paint(loading87())
   let account
   try{account=await restore()}
   catch(e){if(['401','403'].includes(e.message))save63('sync791',false)}
@@ -59,13 +59,21 @@ const play791=(()=>{
    <path d="M8 14H32" stroke-width="3"/>
    ${win||n%3!==0?'<path d="M31 41L36 18" stroke="#42240d" stroke-width="3"/><ellipse cx="36" cy="16" rx="4" ry="6" fill="#c38a46"/>':''}</svg>`
   const model83=person(1,true)
+  const decoy87=i=>{
+   const n=(i*17+seed+g*11)%29
+   const variant=(Math.imul(i+1,2654435761)^(seed*97+g))>>>0
+   if(variant%10>=(g===7?4:7))return person(n,false)
+   return [model83.replace('#c45c31','#277569'),model83.replace('#d82d23','#145859'),
+    model83.replace('#fff5d5','#e7b145'),model83.replace(/<path d="M31 41.*?<\/svg>/,'</svg>'),
+    model83.replace('#c45c31','#60538c')][Math.floor(variant/10)%5]
+  }
   const key=scoped86('hunt82-'+g)
   let round=read63(key,{})
   if(round.seed!==seed)round={seed,start:Date.now(),miss:[],hint:0}
   save63(key,round)
   paint(`<h2>Buscant el Ranxer · ${g-6}/2</h2>
-   <div class="guide82">${model83}<strong>${tr('Barretina vermella, davantal blanc i cullera|Barretina roja, delantal blanco y cuchara')}</strong><b id="timer82"></b></div>
-   <div class="view82"><div class="hunt82" style="background-image:url('${photos35[pic][1]}')">${Array.from({length:48},(_,i)=>`<button aria-label="${i+1}" data-pick="${i}" style="--tilt:${i===target?0:(i*seed%15)-7}deg" ${round.miss.includes(i)?'disabled':''}>${i===target?model83:person((i*17+seed)%29,false)}</button>`).join('')}</div></div>
+   <div class="guide82">${model83}<strong>${tr('Barretina vermella, camisa taronja, davantal blanc i cullera|Barretina roja, camisa naranja, delantal blanco y cuchara')}</strong><b id="timer82"></b></div>
+   <div class="view82"><div class="hunt82" style="background-image:url('${photos35[pic][1]}')">${Array.from({length:48},(_,i)=>`<button aria-label="${i+1}" data-pick="${i}" style="--tilt:${i===target?0:(i*seed%15)-7}deg" ${round.miss.includes(i)?'disabled':''}>${i===target?model83:decoy87(i)}</button>`).join('')}</div></div>
    ${photo(pic)}<div class="tools791"><button id="zoom82">＋ / −</button><button id="hint82">Pista −20</button></div><p role="status" id="answer82"></p>`)
   const grid=document.querySelector('.hunt82'),clock=document.querySelector('#timer82'),result=document.querySelector('#answer82')
   const elapsed=()=>Math.min(86400,Math.max(1,Math.ceil((Date.now()-round.start)/1000)))
@@ -161,7 +169,7 @@ const play791=(()=>{
    return
   }
   push()
-  paint('<p role="status">…</p>')
+  paint(loading87())
   try{
    if(mode==='leave'&&!confirm(tr('Esborrar les dades de joc del servidor?|¿Borrar los datos de juego del servidor?')))mode=''
    let warning=''
@@ -189,9 +197,14 @@ const play791=(()=>{
    <div class="period80">${[1,0,2].map((k,i)=>btn('period('+k+')',tr(['Setmana|Semana','Mes|Mes','Rècords|Récords'][i]),week===k?'primary':'')).join('')}</div>
    <p>${week===2?tr('Millor puntuació individual de cada participant en una ronda diària.|Mejor puntuación individual de cada participante en una ronda diaria.'):tr('Suma de punts de les rondes diàries del període actual.|Suma de puntos de las rondas diarias del periodo actual.')}</p>
    <select aria-label="${tr('Joc|Juego')}" onchange="play791.filter(+this.value)"><option value="-1">${tr('Tots|Todos')}</option>${[...names,"Ranxer"].map((n,i)=>`<option value="${i}" ${category===i?'selected':''}>${title(i)}</option>`).join('')}</select>
-   ${result.rows.map((v,i)=>`<p class="score791 ${v.mine?'mine86':''}"><b>${v.avatar?`<img class="avatar82" src="data:image/webp;base64,${v.avatar}" alt="">`:''}${['🥇','🥈','🥉'][(v.position||i+1)-1]||v.position||i+1} · ${esc(v.alias)}${v.zone?' · '+esc(v.zone):''}${v.mine?tr(' (tu)| (tú)'):''}</b> ${v.points} pts</p>`).join('')||'<p>'+tr('Encara sense puntuacions|Todavía sin puntuaciones')+'</p>'}
-   <details class="areas82"><summary>${tr('Classificació per zones|Clasificación por zonas')}</summary>
-   ${(result.areas||[]).map(x=>`<p><b>${esc(x.zone)} · ${x.total} pts</b><br>${x.members} · ${tr('Mitjana|Media')} ${x.average} pts</p>`).join('')||tr('Sense participants amb zona visible|Sin participantes con zona visible')}</details>
+   <div class="ranks87">${result.rows.map((v,i)=>`<div class="row87 ${v.mine?'mine86':''}"><b class="position87">${v.position||i+1}</b>
+   ${v.avatar?`<img class="avatar82" src="data:image/webp;base64,${v.avatar}" alt="">`:zone87(v.zone,v.alias)}
+   <div><strong>${esc(v.alias)}${v.mine?tr(' (tu)| (tú)'):''}</strong>${v.zone?`<small>${esc(v.zone)}</small>`:''}</div>
+   <b>${v.points} pts</b></div>`).join('')||'<p>'+tr('Encara sense puntuacions|Todavía sin puntuaciones')+'</p>'}</div>
+   <h3>${tr('Classificació per zones|Clasificación por zonas')}</h3>
+   <div class="ranks87">${(result.areas||[]).map((x,i)=>`<div class="row87"><b class="position87">${i+1}</b>${zone87(x.zone)}
+   <div><strong>${esc(x.zone)}</strong><small>${x.members} ${x.members===1?tr('veí|vecino'):tr('veïns|vecinos')} · ${tr('Mitjana|Media')} ${x.average}</small></div>
+   <b>${x.total} pts</b></div>`).join('')||tr('Sense participants amb zona visible|Sin participantes con zona visible')}</div>
    <p>${tr('Es mostren àlies i punts. La foto i la zona són opcionals a Perfil.|Se muestran alias y puntos. Foto y zona son opcionales en Perfil.')}</p>
    ${btn("board('leave')",tr('Esborra les puntuacions del servidor|Borrar mis puntuaciones del servidor'))}`)
   }catch{paint('<p>'+tr('Cal un perfil i connexió per veure el rànquing.|Necesitas un perfil y conexión para ver la clasificación.')+'</p><button onclick="tab79=&quot;profile&quot;;open79()">'+tr('Obre el perfil|Abrir perfil')+'</button>')}
@@ -201,7 +214,7 @@ const play791=(()=>{
   push()
   if(!d)scope86=''
   if(d){
-   paint('<p>…</p>')
+   paint(loading87())
    try{await restore()}catch{notice=tr('Mode local|Modo local')}
    if(!history.state?.playing)return
   }

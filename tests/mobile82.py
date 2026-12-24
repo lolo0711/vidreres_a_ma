@@ -19,6 +19,7 @@ with sync_playwright() as pw:
    assert not errors,errors
    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),(w,k)
    if w==390:p.screenshot(path='/tmp/v82-'+k+'.png')
+  assert p.locator('#nav button').count()==4
   snap('inicio')
   for count in ['','12','']:
    assert p.evaluate('''count=>{
@@ -44,6 +45,8 @@ with sync_playwright() as pw:
   if w==390:
    p.context.add_cookies([dict(name='test',value='contrib82',url=base)])
    p.click('.actions80 button:last-child')
+   assert p.locator('[name=showZone]').is_checked()
+   p.select_option('form[data-act=profile] select',label='La Goba')
    p.fill('input[name=alias]','Prova')
    p.set_input_files('form[data-act=profile] input[type=file]','media/ranxers.webp')
    p.wait_for_selector('.preview80 img')
@@ -84,6 +87,9 @@ with sync_playwright() as pw:
    p.evaluate("go('home')")
   p.evaluate("panel79.showModal();state79={me:{alias:'Prova',topics:'',zone:'La Goba',admin:true},notices:[],review:[],people:[]};tab79='profile';draw79()")
   snap('perfil')
+  p.click('.edit87 summary')
+  assert p.locator('.edit87 form').is_visible()
+  p.click('.edit87 summary')
   assert p.evaluate("panel79.scrollWidth<=panel79.clientWidth")
   p.click('[data-id=admin]')
   p.click('.admin82 summary')
@@ -92,6 +98,11 @@ with sync_playwright() as pw:
   for k in ['schools','sports','weather','neighbors','festes','history','settings','daily']:
    p.evaluate('k=>go(k)',k)
    snap(k)
+   if k=='sports':
+    p.click(".sports87 button:last-child")
+    p.locator('.venues87 summary').first.click()
+    snap('venues')
+
   p.click('.launch82')
   p.wait_for_selector('.hunt82')
   snap('ranxer')
@@ -109,6 +120,7 @@ with sync_playwright() as pw:
    p.click('button[onclick*="ranxerBoard"]')
    p.wait_for_selector('.mine86')
    snap('ranking')
+   assert p.locator('.ranks87').last.locator('.badge87').count()==1
    assert p.evaluate("""async()=>{const r=await request79({action:'board',game:7});return r.rows.some(v=>v.mine&&v.games===2&&v.points===read63(Object.keys(localStorage).find(k=>k.startsWith('j791-history:')&&!k.endsWith(':guest')),[]).filter(x=>x.g>=7).reduce((a,x)=>a+x.score,0))}""")
    p.evaluate("save63('sync791',false);play791.ranxer()")
    p.wait_for_selector('button[onclick*="ranxerBoard"]')
