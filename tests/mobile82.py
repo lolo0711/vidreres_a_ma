@@ -20,6 +20,13 @@ with sync_playwright() as pw:
    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),(w,k)
    if w==390:p.screenshot(path='/tmp/v82-'+k+'.png')
   snap('inicio')
+  for count in ['','12','']:
+   assert p.evaluate('''count=>{
+    document.querySelector('#count80').textContent=count
+    const buttons=[...document.querySelectorAll('header .tools81 button')]
+    const center=el=>{const r=el.getBoundingClientRect();return r.top+r.height/2}
+    return buttons.length===3&&buttons.every((el,i)=>Math.abs(center(el.querySelector('svg'))-center(buttons[0]))<1&&(!i||el.getBoundingClientRect().left-buttons[i-1].getBoundingClientRect().right>=7))
+   }''',count)
   p.evaluate("go('more')")
   snap('menu')
   assert p.evaluate("document.querySelectorAll('.family83 .tile69').length===menuKeys69(sections.filter(x=>!['memory','transport','charging','carpool','meetups','elections'].includes(x[0])).map(x=>x[0])).length")
