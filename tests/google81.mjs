@@ -40,6 +40,7 @@ env.ADMIN_ACCOUNT=(await (await send('auth/me',a)).json()).account
 const profile={action:'profile',alias:'Prueba',admin:true}
 assert.equal((await community(b,profile)).status,400)
 for(const c of [a,b])assert.equal((await community(c,{...profile,rules:'on'})).status,200)
+assert.equal((await (await send('community?badge=1&avatar=1',a)).json()).alias,profile.alias)
 assert.equal((await (await community(a)).json()).me.admin,1)
 assert.equal((await (await community(b)).json()).me.admin,0)
 assert.equal((await community(b,{action:'create',title:'Aviso',body:'Llaves',kind:'neighbor'})).status,200)

@@ -38,13 +38,14 @@ const play791=(()=>{
    <path fill="${win||n%3===0?'#d82d23':['#145859','#edac43'][n%2]}" d="M8 14Q6 1 19 3L34 7Q38 11 31 13Z"/>
    <path d="M8 14H32" stroke-width="3"/>
    ${win||n%3!==0?'<path d="M31 41L36 18" stroke="#42240d" stroke-width="3"/><ellipse cx="36" cy="16" rx="4" ry="6" fill="#c38a46"/>':''}</svg>`
+  const model83=person(1,true)
   const key='hunt82-'+g
   let round=read63(key,{})
   if(round.seed!==seed)round={seed,start:Date.now(),miss:[],hint:0}
   save63(key,round)
   paint(`<h2>Buscant el Ranxer · ${g-6}/2</h2>
-   <div class="guide82">${person(1,true)}<strong>${tr('Barretina vermella, davantal blanc i cullera|Barretina roja, delantal blanco y cuchara')}</strong><b id="timer82"></b></div>
-   <div class="view82"><div class="hunt82" style="background-image:url('${photos35[pic][1]}')">${Array.from({length:48},(_,i)=>`<button aria-label="${i+1}" data-pick="${i}" style="--tilt:${(i*seed%15)-7}deg" ${round.miss.includes(i)?'disabled':''}>${person((i*17+seed)%29,i===target)}</button>`).join('')}</div></div>
+   <div class="guide82">${model83}<strong>${tr('Barretina vermella, davantal blanc i cullera|Barretina roja, delantal blanco y cuchara')}</strong><b id="timer82"></b></div>
+   <div class="view82"><div class="hunt82" style="background-image:url('${photos35[pic][1]}')">${Array.from({length:48},(_,i)=>`<button aria-label="${i+1}" data-pick="${i}" style="--tilt:${i===target?0:(i*seed%15)-7}deg" ${round.miss.includes(i)?'disabled':''}>${i===target?model83:person((i*17+seed)%29,false)}</button>`).join('')}</div></div>
    ${photo(pic)}<div class="tools791"><button id="zoom82">＋ / −</button><button id="hint82">Pista −20</button></div><p role="status" id="answer82"></p>`)
   const grid=document.querySelector('.hunt82'),clock=document.querySelector('#timer82'),result=document.querySelector('#answer82')
   const elapsed=()=>Math.min(86400,Math.max(1,Math.ceil((Date.now()-round.start)/1000)))

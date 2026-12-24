@@ -252,3 +252,50 @@ body #space79 .contrib82>summary{color:inherit;background:var(--fog781);border-r
 .invite82 small{display:block;font-size:.88em;margin-top:3px}
 #space79 .contrib82 form input[type=file]{min-width:0;width:100%;padding:5px}
 #timer82{white-space:nowrap}
+
+body #session83{display:flex;align-items:center;gap:5px;width:fit-content;max-width:100%;padding:2px 0;background:none;color:var(--fg);border:0;min-height:0;font-size:.8rem;font-weight:650;overflow-wrap:anywhere;line-height:1.2}
+body #session83[hidden]{display:none}
+#session83:before{content:'';flex:none;width:8px;height:8px;background:#15925d;border-radius:50%}
+header .actions80 button.active83{border-radius:50%;background:#125246;color:white;overflow:hidden;padding:0}
+header .active83:after{content:attr(data-initial);font-weight:bold;font-size:1.1rem}
+body #main .winter83{position:relative;isolation:isolate;overflow:hidden;width:100%;display:grid;justify-items:start;gap:6px;border:0;border-radius:20px;margin:6px 0 12px;background:linear-gradient(125deg,#0b3835,#1d6156);color:#fff7de;text-align:left;padding:26px 44% 15px 16px}
+.winter83 svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent 0%,black 6%);pointer-events:none}
+.winter83 strong{font:700 clamp(20px,6.6vw,29px)/1.1 Georgia,serif;text-shadow:0 1px 5px #073832}
+.winter83 span{font-size:.82rem;background:#ffe4a1;color:#352711;padding:4px 12px;border-radius:25px}
+body.xmas83 header{border-bottom:3px solid #bc984d;background:linear-gradient(120deg,#103e38,#15594c);color:#fff8e4}
+body.xmas83 header :is(h1,#subtitle,#session83){color:#fff8e4}
+body.xmas83 #session83:before{background:#96efb8}
+body.xmas83 header .tools81 button{background:#fff5da;color:#114238}
+body.xmas83 header .tools81 button.active83{background:#943735;color:white;box-shadow:inset 0 0 0 2px #f3cf86}
+body.xmas83 nav button.active{background:#155145;color:#fff4d9}
+body #main .links83{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+body #main .links83 a{flex:1 1 135px;text-align:center;margin:0;padding:10px;border-radius:12px}
+body #space79 .identity81{padding:14px;background:var(--fog781);border-radius:18px;overflow-wrap:anywhere}
+body #space79 details.contrib82{margin:12px 0;border:0}
+body #space79 details.contrib82>summary{padding:12px 14px;display:flex;align-items:center;gap:6px}
+#space79 details.contrib82>summary:after{content:'＋';margin-left:auto}
+#space79 details.contrib82[open]>summary:after{content:'−'}
+body #main .family83{margin:20px 0 26px}
+body #main .family83 h3{display:flex;gap:8px;align-items:center;font-size:1rem;margin:0 0 10px}
+.family83 h3:before{content:'';height:1.1em;width:5px;border-radius:4px;background:var(--family)}
+.family83[data-tone=blue]{--family:#4584cd}
+.family83[data-tone=purple]{--family:#9266b4}
+.family83[data-tone=red]{--family:#d45364}
+.family83[data-tone=green]{--family:#36976c}
+.family83[data-tone=orange]{--family:#d27635}
+.family83[data-tone=teal]{--family:#21979e}
+.family83[data-tone=berry]{--family:#b75b8b}
+.family83[data-tone=slate]{--family:#718196}
+body svg.icon69[data-tone=teal]{--icon-fg:#086671;--icon-bg:#d3f3f5}
+body svg.icon69[data-tone=berry]{--icon-fg:#90305f;--icon-bg:#f9e1ef}
+body svg.icon69[data-tone=green]{--icon-fg:#146342;--icon-bg:#d9f3e3}
+body.dark svg.icon69[data-tone=green]{--icon-fg:#a1e9be;--icon-bg:#1a4934}
+body.dark svg.icon69[data-tone=teal]{--icon-fg:#98e9ee;--icon-bg:#194249}
+body.dark svg.icon69[data-tone=berry]{--icon-fg:#ffbbda;--icon-bg:#552741}
+body #main .family83 .menu69:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+body #main .family83 .tile69{border-color:color-mix(in srgb,var(--family) 28%,var(--card))}
+body #main h2 svg.icon69[data-tone]{stroke:var(--icon-fg)!important;color:var(--icon-fg)!important}
+body header .tools81 .actions80 button.active83{border-radius:50%;background:#125246;color:white}
+body.xmas83 header .tools81 .actions80 button.active83{background:#943735}
+body #main .winter83{background:linear-gradient(125deg,#0b3835,#1d6156)}
+@media(max-width:350px){.winter83 svg{opacity:.7;mask-image:linear-gradient(90deg,transparent 25%,black 83%)}}

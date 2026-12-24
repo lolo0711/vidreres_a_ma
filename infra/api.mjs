@@ -43,7 +43,7 @@ export async function api(request,db,activation,env={},ctx){
   if(!me||me.blocked)return reply({me:me??null})
   if(new URL(request.url).searchParams.has('badge')){
    const unread=await sql('SELECT count(*) AS n FROM notices WHERE recipient=? AND seen=0',uid).first()
-   return reply({unread:unread.n,...(url.searchParams.has('avatar')?await sql('SELECT avatar FROM profiles WHERE id=?',uid).first():{})})
+   return reply({alias:me.alias,unread:unread.n,...(url.searchParams.has('avatar')?await sql('SELECT avatar FROM profiles WHERE id=?',uid).first():{})})
   }
   me.avatar=(await sql('SELECT avatar FROM profiles WHERE id=?',uid).first()).avatar
   const posts=await list(`SELECT p.category,p.pictures,p.solved,p.parent,p.id,p.title,p.body,p.kind,p.state,p.created,u.alias,u.zone,p.owner=? AS mine

@@ -50,7 +50,7 @@ function timed82(){
 }
 function banner82(){
  const title=theme82(),items=timed82()
- return (title?'<button class="fest82" onclick="go(\'agenda\')">'+title+' <span>'+t('Agenda','Agenda')+' ›</span></button>':'')+items.map(x=>'<button class="clock82" onclick="go(\'weather\')">'+x+' ›</button>').join('')
+ return (christmas83()?winter83(title):title?'<button class="fest82" onclick="go(\'agenda\')">'+title+' <span>'+t('Agenda','Agenda')+' ›</span></button>':'')+items.map(x=>'<button class="clock82" onclick="go(\'weather\')">'+x+' ›</button>').join('')
 }
 function season82(){
  const {season:s,change:c,day}=clock82()
@@ -134,10 +134,22 @@ function exportTime82(){
  a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}))
  a.download='Vidreres-'+change.date+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
-function avatar82(photo){
+function avatar82(photo,alias){
+ const label=document.getElementById('session83')
+ if(label){
+  if(alias!==label.textContent)avatarLoaded82=false
+  label.hidden=!alias
+  label.textContent=alias||''
+  label.setAttribute('aria-label',t('Sessió iniciada','Sesión iniciada')+' · '+(alias||''))
+ }
+
  const b=document.querySelector('.actions80 button:last-child')
  if(!b)return
- if(!photo){b.querySelector('img')?.remove();b.querySelector('svg').style.display='';return}
+ if(alias&&photo===undefined&&avatarLoaded82)return
+ avatarLoaded82=!!alias&&photo!==undefined
+ b.classList.toggle('active83',!!alias)
+ b.dataset.initial=alias&&!photo?Array.from(alias)[0].toUpperCase():''
+ if(!photo){b.querySelector('img')?.remove();b.querySelector('svg').style.display=alias?'none':'';return}
  b.querySelector('svg').style.display='none'
  const img=b.querySelector('img')||new Image()
  img.alt='';img.className='avatar82';img.src='data:image/webp;base64,'+photo;b.append(img)
@@ -188,4 +200,23 @@ async function participate82(){
   el.open=true
   el.scrollIntoView({block:'start'})
  }
+}
+
+function christmas83(){
+ const d=localDate().slice(5)
+ return !prefs.classic82&&(d>='12-08'||d<='01-06')
+}
+function winter83(title){
+ const tree=(x,y,n)=>`<g transform="translate(${x} ${y}) scale(${n})"><path fill="#0c423b" d="M0 0l-11 20h5l-10 14h6l-12 16h44L10 34h6L6 20h5Z"/><path fill="#f3faf5" d="M0 0l-9 16 9-5 9 5ZM-6 20l-8 12 14-7 14 7-8-12-6 3Z"/></g>`
+ return `<button class="winter83" onclick="go('agenda')"><svg aria-hidden="true" viewBox="0 0 360 110" preserveAspectRatio="xMaxYMax slice">
+ <circle cx="290" cy="38" r="20" fill="#ffdf91"/>
+ <path fill="#327068" d="M0 107Q130 109 217 62T360 68V110H0Z"/>
+ <path fill="#59948a" d="M154 110Q280 54 360 48V110Z"/>
+ ${tree(333,19,1.52)}${tree(214,49,.9)}
+ <g fill="#fbe7be"><path d="M251 91V61l13-10 13 10v30Zm-20 1V47h15v45Z"/><path fill="#b74a3b" d="M227 48l11-25 12 25Zm18 15 19-16 20 16Z"/><path fill="#fff" d="M245 63l19-16 20 16-20-11Z"/><path fill="#743631" d="M236 54h5v9h-5zm24 19h8v16h-8z"/></g>
+ <path fill="#def2ec" d="M138 110Q226 69 291 86T360 85V110Z"/>${tree(304,47,1.15)}${tree(349,58,1)}
+ ${Array.from({length:34},(_,i)=>`<circle cx="${(17+i*97)%358}" cy="${(i*31)%89}" r="${i%3===0?1.5:.85}" fill="#fff" opacity=".62"/>`).join('')}
+ <path fill="none" stroke="#90bfa8" d="M0 2Q58 26 116 2Q174 26 232 2"/>
+ ${Array.from({length:12},(_,i)=>`<circle cx="${9+i*19}" cy="${[7,12,15,15,12,7][i%6]}" r="3" fill="${['#ffd674','#fe8881','#f5fff0'][i%3]}"/>`).join('')}</svg>
+ <strong>${title.slice(3)}</strong><span>Agenda ›</span></button>`
 }

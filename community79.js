@@ -12,7 +12,7 @@ async function request79(data){
  return r.json()
 }
 function badge79(){
- avatar82(state79.me?.avatar)
+ avatar82(state79.me?.avatar,state79.me?.alias)
  const badge=document.querySelector('#badge79')
  if(badge)badge.textContent=state79.notices?.filter(n=>!n.seen).length||''
 }
@@ -191,10 +191,11 @@ panel79.onclick=event=>{
 let avatarLoaded82=false
 async function poll79(){
  if(document.hidden||panel79.open||(!location.host.endsWith('.chatgpt.site')&&typeof google81==='undefined'))return
- try{const r=await fetch('./api/community?badge=1'+(avatarLoaded82?'':'&avatar=1'),{cache:'no-store'});if(r.ok){const data=await r.json();if('avatar' in data){avatar82(data.avatar);avatarLoaded82=true}const badge=document.querySelector('#badge79');if(badge)badge.textContent=data.unread||''}}catch{}
+ try{const r=await fetch('./api/community?badge=1'+(avatarLoaded82?'':'&avatar=1'),{cache:'no-store'});if(r.ok){const data=await r.json();if(!panel79.open)avatar82(data.avatar,data.alias);const badge=document.querySelector('#badge79');if(badge)badge.textContent=data.unread||''}else if(r.status===401)avatar82(null)}catch{}
 }
 poll79()
 setInterval(poll79,60000)
+document.addEventListener('visibilitychange',poll79)
 
 if(fromPages79){
  panel79.addEventListener('close',()=>location.replace('https://lolo0711.github.io/vidreres_a_ma/?local=1'),{once:true})
