@@ -2,23 +2,6 @@
   "updated": "2026-12-18",
   "agenda": [
     {
-      "date": "2026-12-25",
-      "end": "2026-12-25",
-      "title": "Activitats per a gent gran",
-      "url": "https://vidreres.cat/agenda/activitats-per-a-gent-gran-178/",
-      "place": "Casal del Jubilat i Pensionista",
-      "time": "10:00",
-      "endTime": "12:00"
-    },
-    {
-      "date": "2026-12-25",
-      "title": "Missa de Nadal",
-      "es": "Misa de Navidad",
-      "time": "10:30",
-      "place": "Santa Maria",
-      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
-    },
-    {
       "date": "2026-12-26",
       "end": "2026-12-26",
       "title": "Quina de Sant Esteve",
@@ -160,8 +143,8 @@
       "date": "2026-11-18"
     }
   ],
-  "agendaUpdated": "2026-12-25",
-  "newsUpdated": "2026-12-25",
+  "agendaUpdated": "2026-12-26",
+  "newsUpdated": "2026-12-26",
   "guards": {
     "2026-01-03": [
       3
@@ -400,7 +383,7 @@
       3
     ]
   },
-  "guardsUpdated": "2026-12-25",
+  "guardsUpdated": "2026-12-26",
   "programme": [
     {
       "date": "2026-12-25",
