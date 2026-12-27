@@ -170,7 +170,7 @@ const play791=(()=>{
  async function board(mode){
   if(location.hostname==='lolo0711.github.io'){
    push()
-   paint(`<h2>${tr('Classificacions|Clasificaciones')}</h2><p>${tr('Entra amb el perfil veïnal per jugar les rondes sincronitzades i consultar les classificacions. Les partides locals es queden en aquest dispositiu.|Entra con el perfil vecinal para jugar las rondas sincronizadas y consultar las clasificaciones. Las partidas locales se quedan en este dispositivo.')}</p><a class="club79" href="https://vidreres-pilot.lolo-claro.workers.dev/?jocs=1" rel="noreferrer">${tr('Entrar als jocs compartits|Entrar a los juegos compartidos')} →</a>`)
+   paint(`<h2>${tr('Classificacions|Clasificaciones')}</h2><p>${tr('Entra amb el perfil veïnal per jugar les rondes sincronitzades i consultar les classificacions. Les partides locals es queden en aquest dispositiu.|Entra con el perfil vecinal para jugar las rondas sincronizadas y consultar las clasificaciones. Las partidas locales se quedan en este dispositivo.')}</p><a class="club79" href="https://vidreresama.mrgstudio.es/?jocs=1" rel="noreferrer">${tr('Entrar als jocs compartits|Entrar a los juegos compartidos')} →</a>`)
    return
   }
   push()

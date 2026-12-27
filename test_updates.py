@@ -89,6 +89,20 @@ class Updates(unittest.TestCase):
         fetch.return_value = "9:00 a 21:00"
         self.assertRaises(ValueError, app.guards)
 
+    def test_standings_have_their_own_revision(self):
+        from sports_import import merge
+        old=json.loads(Path('sports.json').read_text())
+        club=old['clubs'][0]
+        team=club['teams'][0]
+        team.update(checkedAt='2026-10-10',standingsCheckedAt='2026-10-01',latestStandings=[])
+        change=dict(club=club['name'],id=team['id'],checkedAt='2026-10-05',
+                    source='https://www.fcf.cat/',standings=[['PJ','Pts'],[2,3]])
+        feed=dict(season=old['season'],updates=[change])
+        merged=merge(old,feed)
+        self.assertEqual(merged['clubs'][0]['teams'][0]['checkedAt'],'2026-10-10')
+        change['checkedAt']='2026-10-04'
+        self.assertRaises(ValueError,merge,merged,feed)
+
     def test_sport_updates(self):
         from sports_import import merge
         old = json.loads(Path("sports.json").read_text())

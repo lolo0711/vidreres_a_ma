@@ -201,25 +201,19 @@ const catalog86 = {
           11,
           12,
           14,
-          15,
-          19,
           23,
-          29,
           30,
           44,
           47,
           58,
-          59
-        ],
-        "Caldera": [
-          13
+          59,
+          24
         ],
         "Pare Noel": [
           16,
           18,
           20,
-          22,
-          24
+          22
         ],
         "Trobades a taula": [
           38,
@@ -254,11 +248,12 @@ const catalog86 = {
           10
         ],
         "Aquazumba": [
-          0,
-          25
+          0
         ],
         "Pessebre": [
-          27
+          27,
+          15,
+          19
         ],
         "Holi Party": [
           31

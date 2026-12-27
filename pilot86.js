@@ -33,6 +33,7 @@ function calendar86(){
  function month(j){
   const first=new Date(Date.UTC(y,j,1)),n=new Date(Date.UTC(y,j+1,0)).getUTCDate()
   const dates=Array.from({length:n},(_,i)=>new Date(Date.UTC(y,j,i+1)).toISOString().slice(0,10))
+  const known=dates.filter(d=>codes86(d)!=null).length
   const changes=dates.filter(d=>d in catalog86.exceptions)
   return `<section class="month86">${year86?`<h4>${name(j)}</h4>`:''}
   <div class="grid86">${Array.from({length:7},(_,i)=>`<small>${new Date(Date.UTC(2026,1,2+i)).toLocaleDateString(locale,{weekday:'short',timeZone:'UTC'}).replace('.','')}</small>`).join('')}
@@ -42,7 +43,7 @@ function calendar86(){
    return `<button class="${c==null?'pending86':c?'pickup86':'off86'}" ${!i?`style="grid-column:${(first.getUTCDay()+6)%7+1}"`:''} ${date===today?'aria-current="date"':''} aria-pressed="false" aria-label="${esc(title)}" onclick="selectDay86(this)">${i+1}<span aria-hidden="true">${dots(c)}</span></button>`
   }).join('')}</div>
   <output aria-live="polite"></output>
-  ${dates.some(d=>codes86(d)==null)?`<p class="note86">${t('Dies sense símbol · pendents de confirmar','Días sin símbolo · pendientes de confirmar')}</p>`:''}
+  ${known<dates.length?`<p class="note86">${known}/${dates.length} ${t('dies documentats','días documentados')} · ${t('Dies sense símbol · pendents de confirmar','Días sin símbolo · pendientes de confirmar')}</p>`:''}
   ${changes.length?`<h4>${t('Canvis de servei','Cambios de servicio')}</h4>${changes.map(d=>`<div class="change86"><b>${d.slice(-2)} ${name(j).slice(0,3)}</b><span>${esc(wasteDay(d))}</span></div>`).join('')}`:''}</section>`
  }
  return `<section class="block781" id="cal86"><div class="nav86"><button aria-label="Anterior" onclick="move86(-1)">‹</button><button onclick="year86=!year86;move86(0)">${year86?t('Veure mes','Ver mes'):t('Veure any','Ver año')}</button><button aria-label="${t('Següent','Siguiente')}" onclick="move86(1)">›</button></div>
@@ -87,8 +88,8 @@ function fiesta86(z){
  const next=events86([]).filter(e=>e.zone===z)
  return `<section class="block781"><h3>${t('Festes de','Fiestas de')} ${esc(z)} · ${esc(f.title)}</h3>
  <p>${t('Esport, música i activitats en família.','Deporte, música y actividades en familia.')} ${next.length?next.map(e=>esc(e.date+' '+e.title)).join(' · '):t('Proper programa pendent de confirmació.','Próximo programa pendiente de confirmación.')}</p>
- ${Object.entries(f.archive).map(([yr,rows])=>`<details><summary>${t('Arxiu','Archivo')} · ${yr} · ${t('programa històric','programa histórico')}</summary><small><a href="https://gobasantjaume.com/2026/eventos/fiesta-mayor-de-la-goba-sant-jaume-2026/">24–26/07/2026 ↗</a></small>${rows.map(([d,h,k,v])=>`<p><b>${d}/07 · ${h}</b> · ${esc(festaLabel86(k))}<br>${esc(v)}</p>`).join('')}</details>`).join('')}
- <p>Aquazumba · ${t('Diumenges d’estiu a les 10 h. Temporada pendent de confirmació.','Domingos de verano a las 10 h. Temporada pendiente de confirmación.')}</p>
+ ${Object.entries(f.archive).map(([yr,rows])=>`<details><summary>${t('Arxiu','Archivo')} · ${yr} · ${t('programa històric','programa histórico')}</summary><small>${z==='La Goba'&&yr==='2026'?'<a href="https://gobasantjaume.com/2026/eventos/fiesta-mayor-de-la-goba-sant-jaume-2026/">24–26/07/2026 ↗</a>':''}</small>${rows.map(([d,h,k,v])=>`<p><b>${d}/07 · ${h}</b> · ${esc(festaLabel86(k))}<br>${esc(v)}</p>`).join('')}</details>`).join('')}
+ ${z==='La Goba'?`<p>Aquazumba · ${t('Diumenges d’estiu a les 10 h. Temporada pendent de confirmació.','Domingos de verano a las 10 h. Temporada pendiente de confirmación.')}</p>`:''}
  <details><summary>${t('Galeria i cartells','Galería y carteles')}</summary><small>${t('Fotografies sense data confirmada','Fotografías sin fecha confirmada')}</small>${Object.entries(f.gallery).map(([k,a])=>`<h4>${esc(festaLabel86(k))}</h4>${gallery86(a,festaLabel86(k))}`).join('')}</details></section>`
 }
 function sportsHealth86(){
@@ -117,11 +118,12 @@ function market86(){
  return `<section class="block781"><h3>${t('Del camp al centre històric','Del campo al centro histórico')}</h3>
  <p>${t('Cada dijous hi predominen les parades d’alimentació, especialment els productes de l’hort i de proximitat.','Cada jueves predominan los puestos de alimentación, en especial los productos de huerta y de proximidad.')}</p>
  ${gallery86(catalog86.marketGallery,'Mercat')}
- <button onclick="this.outerHTML='<iframe loading=lazy title=Vidreres width=100% height=295 src=https://www.openstreetmap.org/export/embed.html?bbox=2.775,41.786,2.786,41.795></iframe>'">${t('Veure el centre','Ver el centro')} · OpenStreetMap</button>
+ <p>${t('La normativa permet muntar les parades a partir de les 6.30 h i exigeix deixar lliure el circuit a les 15 h.','La ordenanza permite montar los puestos desde las 6:30 y exige dejar libre el circuito a las 15:00.')}</p>
+ <button onclick="participate82('image','Mercat setmanal')">${t('Aporta una foto del mercat','Aporta una foto del mercado')}</button>
  <p>${link('https://vidreres.cat/el-municipi/', 'Mapa d’aparcaments i mercat municipal','Mapa de aparcamientos y mercado municipal')}</p></section>`
 }
 function transfer86(){
- return `<details class="block781"><summary>${t('Trasllada les preferències','Traslada tus preferencias')}</summary><p>${t('Desa el fitxer i obre’l al nou domini. Només idioma, zona, tema, lletra i mode senzill. Torna a iniciar sessió i activa els avisos.','Guarda el archivo y ábrelo en el nuevo dominio. Solo idioma, zona, tema, letra y modo sencillo. Vuelve a iniciar sesión y activa las notificaciones.')}</p>
+ return `<details class="block781"><summary>${t('Opcions avançades · preferències','Opciones avanzadas · preferencias')}</summary><p>${t('Desa el fitxer i obre’l al nou domini. Només idioma, zona, tema, lletra i mode senzill. Torna a iniciar sessió i activa els avisos.','Guarda el archivo y ábrelo en el nuevo dominio. Solo idioma, zona, tema, letra y modo sencillo. Vuelve a iniciar sesión y activa las notificaciones.')}</p>
  <button onclick="export86()">${t('Desa el fitxer','Guardar archivo')}</button>
  <label>${t('Importa','Importar')}<input type="file" accept=".json" onchange="import86(this)" style="max-width:100%"></label><output role="status"></output></details>`
 }

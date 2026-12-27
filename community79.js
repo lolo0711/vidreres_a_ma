@@ -28,7 +28,7 @@ async function open79(){
  if(pages79){
   panel79.innerHTML=`<div class="top79"><strong>${tr79('Espai veïnal','Espacio vecinal')}</strong><button data-act="close">✕ ${tr79('Tanca','Cerrar')}</button></div>
   <p>${tr79('Inicia sessió per compartir anuncis amb el veïnat.','Inicia sesión para compartir anuncios con tus vecinos.')}</p>
-  <a class="club79" href="https://vidreres-pilot.lolo-claro.workers.dev/?espai=1" rel="noreferrer">${tr79('Entra a l’espai veïnal','Entrar al espacio vecinal')} →</a>
+  <a class="club79" href="https://vidreresama.mrgstudio.es/?espai=1" rel="noreferrer">${tr79('Entra a l’espai veïnal','Entrar al espacio vecinal')} →</a>
   <button data-act="local">${tr79('Tauler local','Tablón local')}</button>`
   return
  }

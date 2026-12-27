@@ -9,6 +9,8 @@ seed87('board-goba',{name:'La Goba – Sant Jaume',zone:'La Goba',
  members:'Isaac Sáez\nPep Casero\nSanti Moyano\nAram\nM. Jesús, José Luis, Lluís, Carmen i Montse',
  contact:'gobasantjaume@gmail.com',source:'https://gobasantjaume.com/contacto/',documents:'https://drive.google.com/drive/folders/16jg1j-cbbGe3Oa2w5kzX0m257bcGFSVM',news:'https://gobasantjaume.com/'})
 for(const [id,name,ca,es,zone='',alias=''] of [
+ [6662,'Can Fullà de Caulès','Al costat de Santa Susanna, una finestra duu l’any 1635. El portal conserva l’arc de mig punt i les finestres antigues, els ampits motllurats.','Junto a Santa Susanna, una ventana lleva la fecha de 1635. Se conservan el arco de medio punto del portal y los alféizares moldurados.','Caulès'],
+ [6665,'Can Mundet','El mas dels dominis de Cabrera es coneixia com a Massades. Al segle XIX, un casal de tres plantes substituí l’edifici del XVI.','El mas de los dominios de Cabrera se conocía como Massades. En el siglo XIX, un caserón de tres plantas sustituyó al edificio del XVI.','Caulès','Massades'],
  [6660,'Can Canyet','1730 · Planta basilical amb cos central elevat i portal de mig punt.','1730 · Planta basilical con cuerpo central elevado y portal de medio punto.'],
  [6675,'Can Castells','Segle XVIII · Dues plantes sobre un nucli més antic.','Siglo XVIII · Dos plantas sobre un núcleo anterior.'],
  [6659,'Can Manlleu','Masia de tipus clàssic amb portal adovellat i finestres de pedra treballada.','Masía de tipo clásico con portal adovelado y ventanas de piedra labrada.'],
@@ -19,14 +21,14 @@ for(const [id,name,ca,es,zone='',alias=''] of [
 const farms87=()=>[...records87.values()].filter(x=>x.id.startsWith('farm-')).sort((a,b)=>a.name.localeCompare(b.name,'ca'))
 function fields87(){return {name:'Nom / Nombre',zone:'Zona',ca:'Català',es:'Castellano',source:'Font / Fuente (https)',alias:'Altres noms / Otros nombres',protection:'Protecció / Protección',members:t('Presidència, vicepresidència, secretaria, tresoreria i vocals · una línia per càrrec','Presidencia, vicepresidencia, secretaría, tesorería y vocales · una línea por cargo'),contact:'Contacte / Contacto',news:'Comunicats / Comunicados',meeting:'Assemblees / Asambleas',projects:'Projectes / Proyectos',documents:'Documents (https)',photo:'Foto · media/…'}}
 function body87(x){
- const labels=fields87()
+ const labels={contact:t('Contacte','Contacto'),news:t('Comunicats','Comunicados'),meeting:t('Assemblees','Asambleas'),projects:t('Projectes','Proyectos'),documents:t('Documents','Documentos')}
  return `${x.photo?`<img loading="lazy" src="${esc(x.photo)}" alt="${esc(x.name)}">`:''}<p>${esc(t(x.ca,x.es))}</p>
- ${x.members?x.members.split('\n').map((v,i)=>`<p><b>${['President','Vicepresident','Secretari','Tresorer','Vocals'].map((a,j)=>t(a,['Presidente','Vicepresidente','Secretario','Tesorero','Vocales'][j]))[i]||''}</b> · ${esc(v)}</p>`).join(''):''}
- ${['contact','news','meeting','projects','documents'].filter(k=>x[k]).map(k=>`<p>${x[k].startsWith('https://')?`<a href="${esc(x[k])}">${labels[k]} ↗</a>`:labels[k]+' · '+esc(x[k])}</p>`).join('')}
+ ${x.members?x.members.split('\n').map((v,i)=>`<div class="member88"><b>${['President','Vicepresident','Secretari','Tresorer','Vocals'].map((a,j)=>t(a,['Presidente','Vicepresidente','Secretario','Tesorero','Vocales'][j]))[i]||''}</b><span>${esc(i===4&&prefs.lang==='es'?v.replace(' i Montse',' y Montse'):v)}</span></div>`).join(''):''}
+ ${['contact','news','meeting','projects','documents'].filter(k=>x[k]).map(k=>`<p>${x[k].startsWith('https://')?`<a href="${esc(x[k])}">${labels[k]} ↗</a>`:k==='contact'&&/^[\w.+-]+@[\w.-]+$/.test(x[k])?`<a href="mailto:${esc(x[k])}">${esc(x[k])}</a>`:labels[k]+' · '+esc(x[k])}</p>`).join('')}
  <small><a href="${esc(x.source)}">${t('Font','Fuente')} ↗</a> · ${new Date(x.updated).toLocaleDateString('ca')}</small>`
 }
 function board87(z){
- return `<div data-board87="${esc(z)}">${[...records87.values()].filter(x=>!x.id.startsWith('farm-')&&x.zone===z).map(x=>`<details class="block781 card87"><summary>${x.id.startsWith('board-')?t('Junta de Conservació','Junta de Conservación'):t('Associació veïnal','Asociación vecinal')} · ${esc(x.name)}</summary>${body87(x)}</details>`).join('')}</div>`
+ return `<div data-board87="${esc(z)}">${[...records87.values()].filter(x=>!x.id.startsWith('farm-')&&x.zone===z).map(x=>`<details class="block781 card87 board88"><summary>${x.id.startsWith('board-')?t('Junta de Conservació','Junta de Conservación'):t('Associació veïnal','Asociación vecinal')} · ${esc(x.name)}</summary>${body87(x)}</details>`).join('')}</div>`
 }
 function rural87(){
  const list=farms87(),filter=(key,title)=>`<select aria-label="${title}" onchange="filter87()" id="${key}87"><option value="">${title}</option>${[...new Set(list.map(x=>x[key]).filter(Boolean))].map(s=>`<option>${esc(s)}</option>`).join('')}<option value="?">${missing86()}</option></select>`
@@ -38,16 +40,17 @@ function rural87(){
  <a href="https://vidreres.cat/wp-content/uploads/2021/01/infovidreres3.pdf#page=10">Infovidreres · 2016</a> · <a href="https://vidreres.cat/pgou/">${t('Planejament municipal','Planeamiento municipal')} ↗</a>
  <details><summary>${t('Mapa orientatiu del terme','Mapa orientativo del municipio')}</summary><button onclick="map87(this)">${t('Carrega','Cargar')} OpenStreetMap</button></details>
  <input id="q87" type="search" aria-label="${t('Cerca','Buscar')}" placeholder="Can Pla…" oninput="filter87()">
- <div class="pair87">${filter('zone','Zona')}${filter('protection',t('Protecció','Protección'))}</div>
+ <div class="pair87">${filter('zone','Zona')}${list.some(x=>x.protection)?filter('protection',t('Protecció','Protección')):''}</div>
  <small id="count87" aria-live="polite"></small>
  ${list.map(x=>`<details data-farm87="${x.id}"><summary>${esc(x.name)}${x.alias?' · '+esc(x.alias):''}<small>${esc(x.zone)} · ${esc(x.protection||t('Protecció pendent','Protección pendiente'))}</small></summary>${body87(x)}
+ ${x.zone==='Caulès'||x.zone==='Sant Iscle'?`<p><a href="https://www.openstreetmap.org/search?query=${encodeURIComponent((x.zone==='Caulès'?'Santa Susanna de Caulès':'Castell de Sant Iscle')+', Vidreres')}">${t('Referència de zona','Referencia de zona')} · ${x.zone==='Caulès'?'Santa Susanna':'Castell de Sant Iscle'} ↗</a></p>`:''}
  <button data-name="${esc(x.name)}" onclick="participate82('image',this.dataset.name)">${t('Aporta una foto o una història per revisar','Aporta una foto o una historia para revisar')}</button></details>`).join('')}</details>`
 }
 function map87(b){
  b.outerHTML='<iframe title="Vidreres · OpenStreetMap" width="100%" height="260" src="https://www.openstreetmap.org/export/embed.html?bbox=2.74,41.73,2.88,41.83&amp;layer=mapnik"></iframe>'
 }
 function filter87(){
- const v=id=>document.getElementById(id+'87').value
+ const v=id=>document.getElementById(id+'87')?.value||''
  let count=0
  document.querySelectorAll('[data-farm87]').forEach(el=>{
   const x=records87.get(el.dataset.farm87)
@@ -90,6 +93,9 @@ function guide87(){
  ['🛋','Voluminosos','Voluminosos','Mobles amb cita','Muebles con cita','Runa','Escombros'],
  ['🔋','Especials','Especiales','Piles i pintures a la deixalleria','Pilas y pinturas al punto limpio','Barrejar productes','Mezclar productos']]
  return `<section class="block781 card87"><h3>${t('On va cada cosa?','¿Dónde va cada cosa?')}</h3>${items.map(([i,a,b,c,d,e,f])=>`<details><summary>${i} ${t(a,b)}</summary>✓ ${t(c,d)}<br>✕ No · ${t(e,f)}</details>`).join('')}</section>
+ <section class="block781"><h3>${t('Deixalleria mòbil','Punto limpio móvil')}</h3>
+ <p>${t('Sense parades ni dates confirmades per a','Sin paradas ni fechas confirmadas para')} ${esc(zoneName(prefs.zone))}.</p>
+ <a href="mailto:portaporta@vidreres.cat?subject=${encodeURIComponent('Deixalleria mòbil · '+prefs.zone)}">${t('Demana el calendari i les parades','Consultar calendario y paradas')} ↗</a></section>
  <section class="block781"><h3>${t('Deixalleria municipal','Punto limpio municipal')}</h3>
  <p>${t('Servei diferent de l’aportació excepcional. Mobles, electrodomèstics, piles i pintures.','Servicio distinto de la aportación excepcional. Muebles, electrodomésticos, pilas y pinturas.')}</p>
  <a href="https://www.google.com/maps/search/?api=1&query=deixalleria+municipal+Vidreres">Camí Vell de Caldes, s/n ↗</a>
@@ -97,18 +103,28 @@ function guide87(){
  <a href="tel:637759060">637 759 060</a> · <a href="https://vidreres.cat/deixalleria/">Ajuntament ↗</a></section>`
 }
 function help87(){
- return `<details class="block781 card87"><summary>${t('Ajuda i instal·lació','Ayuda e instalación')}</summary>
+ return `<details class="block781 card87"><summary>${t('Ajuda i manuals','Ayuda y manuales')}</summary>
  <p>Android · Chrome → ⋮ → ${t('Instal·la l’aplicació','Instalar aplicación')}</p>
  <p>iPhone · Safari → ${t('Comparteix → Afegeix a la pantalla d’inici','Compartir → Añadir a pantalla de inicio')}</p>
  <p>${t('També pots fer servir el navegador. Si canvies de domini, exporta primer les preferències.','También puedes usar el navegador. Si cambias de dominio, exporta primero las preferencias.')}</p>
- <a href="./Manual.pdf">Manual PDF · CA / ES</a></details>`
+ <p>${t('Per canviar de domini, importa el fitxer a Opcions avançades i torna a activar els avisos.','Para cambiar de dominio, importa el archivo en Opciones avanzadas y vuelve a activar los avisos.')}</p><a href="./Manual.pdf">Manual PDF · CA / ES</a></details>`
 }
 function phones87(){
  const extra=[['Policia local','Policía local','972850000'],['Biblioteca','Biblioteca','972851285'],['Piscina municipal','Piscina municipal','972850027'],['Pavelló','Pabellón','972058752'],['Llar de jubilats','Hogar de jubilados','972850907'],['Acollida d’animals','Acogida de animales','972342030'],['Mossos · Santa Coloma','Mossos · Santa Coloma','972181675'],['TEISA','TEISA','972260196'],['SARFA','SARFA','972850157'],['Sagalés','Sagalés','972365832']]
  return [...services,...extra.filter(x=>!services.some(y=>y[2]===x[2])).map(x=>[...x,'','','','https://vidreres.cat/'+(x[0]==='Sagalés'?'transport-public/':'informacio-dinteres/')])]
 }
 function bus87(){
- return `<section class="block781"><h3>e4 · 663</h3><p>Girona ↔ Vidreres ↔ Lloret de Mar<br>663 · Sils (Renfe)</p><p>${t('Consulta les parades i el sentit per a la data del viatge.','Consulta las paradas y el sentido para la fecha del viaje.')}</p><a href="https://www.sagales.com/linia/663?direction=1">663 · ${t('Horaris','Horarios')} ↗</a> · <a href="tel:972365832">972 365 832</a><p><a href="https://compras.moventis.es/">Moventis · ${t('Bitllets','Billetes')} ↗</a></p></section>`
+ return `<section class="block781 bus88"><small>Sagalés · e4 / 663</small>
+ <h3>Lloret de Mar ↔ Girona</h3>
+ <p>${t('Per anar a l’estació de Sils, comprova que l’expedició de la 663 para a Ajuntament de Sils – Renfe.','Para ir a la estación de Sils, comprueba que la expedición de la 663 para en Ajuntament de Sils – Renfe.')}</p>
+ <ol>${['Lloret de Mar','Vidreres','Ajuntament de Sils – Renfe','Girona'].map(x=>`<li>${x}</li>`).join('')}</ol>
+ <p>${t('Dies feiners · reforç des del 30/11/2026. Els caps de setmana i festius, consulta la data concreta.','Laborables · refuerzo desde el 30/11/2026. En fines de semana y festivos consulta la fecha concreta.')}</p>
+ <details><summary>${t('Horari de referència als extrems','Horario de referencia en las cabeceras')}</summary><p>${t('Feiners · des de Lloret a partir de les 05.30 h, des de Girona també després de les 22.30 h. Són sortides d’origen, no hores de pas per Vidreres.','Laborables · desde Lloret a partir de las 05:30, desde Girona también después de las 22:30. Son salidas de origen, no horas de paso por Vidreres.')}</p>
+ <a href="https://www.sagales.com/noticia/866/sagales-reforca-les-linies-e4-i-663-per-millorar-la-connexio-entre-lloret-de-mar-i-girona">Sagalés · e4 / 663 ↗</a></details>
+ <small>${t('Sense hores de pas verificades per a Vidreres.','Sin horas de paso verificadas para Vidreres.')}</small>
+ <p><a href="https://www.sagales.com/linia/663?direction=1">663 · ${t('Horaris i parades','Horarios y paradas')} ↗</a> <a href="https://rodalies.gencat.cat/">Rodalies · Sils ↗</a></p>
+ <a href="tel:972365832">Sagalés · 972 365 832</a></section>
+ <section class="block781 bus88"><h3>Moventis · Sarfa</h3><a href="https://compras.moventis.es/">${t('Trajectes i bitllets','Trayectos y billetes')} ↗</a></section>${link('https://vidreres.cat/transport-public/','Transport municipal','Transporte municipal')}`
 }
 function star87(number){
  const old=read63('phones87',[])
@@ -132,4 +148,25 @@ function drawPhones(){
   <a aria-label="${t('Truca','Llamar')} ${esc(n)}" href="tel:${esc(n)}">${ico('phones')}</a></div>`)
  }
  document.getElementById('phonelist').innerHTML=[...sections].map(([label,rows])=>rows.length?`<h3>${label}</h3>${rows.join('')}`:'').join('')||t('Cap resultat','Sin resultados')
+}
+function transition88(){
+ if(location.hostname!=='vidreres-pilot.lolo-claro.workers.dev')return ''
+ return `<section><h3>${t('Canvi de domini','Cambio de dominio')}</h3>
+ <p>${t('Desa les preferències. Obre el nou domini, importa el fitxer a Opcions avançades i torna a entrar amb el mateix compte. Instal·la la nova icona i activa els avisos abans de retirar l’anterior.','Guarda las preferencias. En el nuevo dominio importa el archivo en Opciones avanzadas y entra con la misma cuenta. Instala el nuevo icono y activa los avisos antes de retirar el anterior.')}</p>
+ <button onclick="export86()">1 · ${t('Desa preferències','Guardar preferencias')}</button>
+ <a href="https://vidreresama.mrgstudio.es/" target="_blank" rel="noopener">2 · vidreresama.mrgstudio.es ↗</a></section>`
+}
+function route88(i,x){
+ const detail={
+  0:[240,'1 h',0,'Del poble al castell de Sant Iscle. Preveu també el camí de tornada.','Del pueblo al castillo de Sant Iscle. Cuenta también con la vuelta.'],
+  1:[116,'2 h 30',1,'Volta a peu pels pantans amb sortida i arribada a Vidreres.','Vuelta a pie por los embalses con salida y llegada a Vidreres.'],
+  2:[788,'4 h 30',1,'Puja a l’ermita de Caulès i al turó de Puig Ventós abans de tornar a Vidreres.','Sube a la ermita de Caulès y al cerro de Puig Ventós antes de volver a Vidreres.'],
+  3:[900,'4 h',2,'Travessa de la serra de Marina fins a Lloret. Planifica la tornada.','Travesía de la sierra de Marina hasta Lloret. Planifica la vuelta.'],
+  8:[122,'1 h 20',0,'Camí fins a Sils. Si continues en tren o autobús, consulta abans les connexions.','Camino hasta Sils. Si continúas en tren o autobús, consulta antes las conexiones.'],
+  9:[543,'1 h 35',0,'A peu fins a Caldes de Malavella. El temps correspon només a l’anada.','A pie hasta Caldes de Malavella. El tiempo corresponde solo a la ida.']
+ }[i]
+ if(!detail)return routeStats47(i)+([5,6,7].includes(i)?link('https://www.wikiloc.com/wikiloc/find.do?q='+encodeURIComponent(x[0]+' Vidreres'),'Cerca de propostes · Wikiloc','Buscar propuestas · Wikiloc'):link('https://vidreres.cat/senders-locals-de-la-selva/','Senders locals','Senderos locales'))
+ const [id,time,level,ca,es]=detail
+ return `<strong>${time} · ${t(['Fàcil','Mitjana','Alta'][level],['Fácil','Media','Alta'][level])}</strong>
+ <p>${t(ca,es)}</p>${routeStats47(i)}${link('https://www.laselvaturisme.com/es/que-hacer/naturaleza/'+id,'Recorregut · La Selva Turisme','Recorrido · La Selva Turisme')}`
 }

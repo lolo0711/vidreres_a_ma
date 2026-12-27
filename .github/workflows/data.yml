@@ -42,6 +42,7 @@ jobs:
         continue-on-error: true
         run: python -B sports_import.py
         env:
+          SPORTS_FEED_FUTSAL: ${{ vars.SPORTS_FEED_FUTSAL }}
           SPORTS_FEED_BASKET: ${{ vars.SPORTS_FEED_BASKET }}
           SPORTS_FEED: ${{ vars.SPORTS_FEED }}
           SPORTS_REUSE_APPROVED: ${{ vars.SPORTS_REUSE_APPROVED }}

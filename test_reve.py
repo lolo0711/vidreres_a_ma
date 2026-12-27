@@ -18,6 +18,9 @@ class Charging(unittest.TestCase):
         data=api.refresh(data,get)
         self.assertEqual(data['cursor']['statusCalls'],4)
         self.assertTrue(all(x['checkedAt']==api.STAMP for x in data['points']))
+        self.assertEqual(api.refresh(data,get)['cursor']['statusCalls'],4)
+        for point in data['points']:
+            point['checkedAt']='2020-01-01T00:00:00+00:00'
         self.assertEqual(api.refresh(data,get)['cursor']['statusCalls'],5)
 
     def test_inventory(self):

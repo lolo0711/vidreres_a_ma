@@ -91,7 +91,7 @@ function evPanel781(data){
  const info=data?`${t('Última còpia','Última copia')} · ${stamp781(data.queriedAt)}` : t('Sense dades locals confirmades de REVE','Sin datos locales confirmados de REVE')
  return `<div class="ev781">
  <div class="block781"><strong>${stations781.length} ${t('ubicacions','ubicaciones')}</strong> · ${count===1?t('1 lliure confirmat','1 libre confirmado'):count+' '+t('lliures confirmats','libres confirmados')}
- <p>${info}</p><small>${t('Sense estat verificable','Sin estado verificable')} · ${data?.points.filter(x=>state781(x)[0]==='unknown').length||0}</small><br><small>${t('Cobertura parcial. Estat del punt compartit pels seus connectors.','Cobertura parcial. Los conectores comparten el estado del punto.')}</small>
+ <p>${info}</p>${data?.health86?.mode==='snapshot'?`<small>${t('Actualitza consulta l’última publicació. Les lectures caduquen als 20 minuts.','Actualizar consulta la última publicación. Las lecturas caducan a los 20 minutos.')}</small>`:''}<small>${t('Sense estat verificable','Sin estado verificable')} · ${data?.points.filter(x=>state781(x)[0]==='unknown').length||0}</small><br><small>${t('Cobertura parcial. Estat del punt compartit pels seus connectors.','Cobertura parcial. Los conectores comparten el estado del punto.')}</small>
  <button onclick="loadCharging781(true)" ${evBusy781?'disabled':''}>${t('Actualitza','Actualizar')} ↻</button>
  <small role="status">${refresh791}</small><details id="mapDetails781" ${openMap?'open':''} ontoggle="if(this.open)showMap781(stations781)"><summary>${t('Mapa de punts','Mapa de puntos')}</summary><div id="evMap781"></div></details></div>
  ${stations781.map((x,i)=>`<article id="station781-${i}" class="block781">

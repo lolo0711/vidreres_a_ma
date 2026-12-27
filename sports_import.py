@@ -24,8 +24,11 @@ def merge(snapshot, feed):
         club = next(c for c in result['clubs'] if c['name'] == update['club'])
         team = next(t for t in club['teams'] if t['id'] == update['id'])
         checked = date.fromisoformat(update['checkedAt'])
-        if checked > TODAY or str(checked) < (team.get('checkedAt') or snapshot['updatedAt']):
-            raise ValueError('invalid revision')
+        if checked > TODAY:
+            raise ValueError('future revision')
+        for field, stamp in [('matches', 'checkedAt'), ('standings', 'standingsCheckedAt')]:
+            if update.get(field) and str(checked) < (team.get(stamp) or ''):
+                raise ValueError('older ' + field)
         source = update['source']
         if not official(source, club['sport']):
             raise ValueError('unverified source')
@@ -82,7 +85,7 @@ def merge(snapshot, feed):
 
 
 if __name__ == '__main__':
-    urls = list(dict.fromkeys(filter(None, (os.getenv('SPORTS_FEED'), os.getenv('SPORTS_FEED_BASKET')))))
+    urls = list(dict.fromkeys(filter(None, (os.getenv('SPORTS_FEED'), os.getenv('SPORTS_FEED_BASKET'), os.getenv('SPORTS_FEED_FUTSAL')))))
     if not urls or os.getenv('SPORTS_REUSE_APPROVED') != 'yes':
         print('::warning::Sports unchanged. No authorized feed configured.')
     else:

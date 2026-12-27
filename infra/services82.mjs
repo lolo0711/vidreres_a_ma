@@ -13,12 +13,12 @@ export async function vapid82(env){
 }
 // Optional Worker-only status collection. Inventory and tariffs continue on GitHub.
 // Do not set REVE_STATUS_KEY until GitHub's status job has been disabled.
-export async function collect82(env,now=Date.now()){
+export async function collect82(env,now=Date.now(),inventory=null){
  if(!env.REVE_STATUS_KEY)return false
  const db=env.DB
  const slot=await db.prepare("INSERT INTO charge_checks(id,attempted) VALUES('refresh82',?) ON CONFLICT(id) DO UPDATE SET attempted=excluded.attempted WHERE attempted<=?").bind(now,Math.min(now-600000,Math.floor(now/720000)*720000-1)).run()
  if(!slot.meta.changes)return false
- const data=await latest82(env)
+ const data=inventory||await latest82(env)
  const prev=(await db.prepare('SELECT id,attempted FROM charge_checks').all()).results
  const times=new Map(prev.map(p=>[p.id,p.attempted]))
  const point=data.points.filter(x=>/^ES\*[A-Z0-9]{3}\*E[A-Z0-9*]{1,30}$/.test(x.id)).sort((a,b)=>(times.get(a.id)||0)-(times.get(b.id)||0))[0]
@@ -44,17 +44,17 @@ async function latest82(env){
  return (await env.ASSETS.fetch(new Request('https://vidreres-pilot.lolo-claro.workers.dev/charging.json'))).json()
 }
 export async function charge82(env,manual){
- let updated=false
- if(env.REVE_STATUS_KEY&&(manual||env.ENABLE_REVE_RECOVERY==="1"))try{updated=await collect82(env)}catch{console.warn('REVE refresh failed')}
  const data=await latest82(env)
+ let updated=false
+ if(env.REVE_STATUS_KEY&&(manual||env.ENABLE_REVE_RECOVERY==="1"))try{updated=await collect82(env,Date.now(),data)}catch{console.warn('REVE refresh failed')}
  for(const row of (await env.DB.prepare('SELECT * FROM charge_checks WHERE checked IS NOT NULL').all()).results){
   const p=data.points.find(p=>p.id===row.id)
-  if(p&&row.checked>(Date.parse(p.checkedAt)||0)){
+  if(p&&row.checked<=Date.now()&&row.checked>(Date.parse(p.checkedAt)||0)){
    Object.assign(p,{status:row.status,reportedAt:row.changed,checkedAt:new Date(row.checked).toISOString()})
    if(row.checked>Date.parse(data.queriedAt))data.queriedAt=p.checkedAt
   }
  }
- data.health86={mode:env.REVE_STATUS_KEY?'worker':'snapshot',stale:data.points.filter(p=>!(Date.now()-Date.parse(p.checkedAt)<1200000)).length}
+ data.health86={mode:env.REVE_STATUS_KEY?'worker':'snapshot',stale:data.points.filter(p=>!(Date.parse(p.checkedAt)<=Date.now()&&Date.now()-Date.parse(p.checkedAt)<1200000)).length}
  if(updated)data.channel='reve'
  return data
 }

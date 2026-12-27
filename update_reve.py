@@ -177,7 +177,16 @@ def refresh(previous, getter=fetch):
     used = cursor.get('statusCalls',0) if cursor.get('statusHour')==hour else 0
     cursor.update(statusHour=hour,statusCalls=used)
     quota = 0 if os.getenv('REVE_STATUS_WORKER')=='1' else 2
-    for point in ordered[:min(quota, max(0,5-used))]:
+    # Scheduled jobs can start together after a queue delay.
+    def due(point):
+        try:
+            age = NOW - datetime.fromisoformat(point['checkedAt'])
+            return not timedelta(0) <= age < timedelta(minutes=12)
+        except (KeyError, ValueError, TypeError):
+            return True
+
+    pending = [point for point in ordered if due(point)]
+    for point in pending[:min(quota, max(0,5-used))]:
         cursor['statusCalls']+=1
         point['attemptAt']=STAMP
         attempt('EVSE',lambda:status(point,getter))
@@ -198,7 +207,7 @@ def refresh(previous, getter=fetch):
                 print(f'::warning::REVE {point["id"]} · última lectura válida {checked or "—"}')
         print(f'::notice::REVE {cursor["statusCalls"]}/5 consultas de estado en la hora UTC')
     print(f'::notice::Vidreres · {len(points)} EVSE · {sum("checkedAt" in p for p in points.values())} reports')
-    if not rows and not tariffs and not any(p.get('checkedAt')==STAMP for p in points.values()):
+    if not rows and not tariffs and not any(p.get('checkedAt')==STAMP or not due(p) for p in points.values()):
         raise RuntimeError('No valid responses')
     return dict(schema=1,queriedAt=STAMP,cursor=cursor,points=sorted(points.values(),key=lambda p:p['id']))
 

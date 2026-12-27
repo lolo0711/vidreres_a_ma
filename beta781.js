@@ -27,10 +27,14 @@ function market781(){
  const streets=['Carrer Pau Casals','Plaça Lluís Companys','Plaça de l’Església','Passatge Casino','Carrer Catalunya']
  return `${place82('market')}<section class="block781 market781"><small>${t('Previsió segons l’horari habitual','Previsión según el horario habitual')}</small>
  <h3>${day===localDate()?t('Avui','Hoy'):t('Falten','Faltan')+' '+Math.round((Date.parse(day)-Date.parse(localDate()))/86400000)+' '+t('dies','días')} · ${prettyDate19(day)}</h3>
- <strong>08:00 – 14:00</strong><p><button onclick="reminder86('${day}')">${t('Afegeix al calendari','Añadir al calendario')} · −30 min</button></p><p>${t('Centre de Vidreres','Centro de Vidreres')}</p></section>
+ <strong>08:00 – 14:00</strong><p>${t('Els dijous, algunes parades comencen a plegar a les 13 h.','Los jueves, algunos puestos empiezan a recoger a las 13 h.')}</p><p><button onclick="reminder86('${day}')">${t('Afegeix al calendari','Añadir al calendario')} · −30 min</button></p><p>${t('Centre de Vidreres','Centro de Vidreres')}</p></section>
  <div class="block781"><h3>${t('Parades','Puestos')}</h3><div class="products781">
  ${[['🍐','Alimentació','Alimentación'],['🧵','Tèxtil','Textil'],['👞','Calçat','Calzado'],['🧺','Artesania','Artesanía']].map(([symbol,a,b])=>`<span><i aria-hidden="true">${symbol}</i>${t(a,b)}</span>`).join('')}</div>
- <h3>${t('Carrers i places','Calles y plazas')}</h3>${streets.map(x=>`<a class="street781" href="${map40(x)}">${x} ↗</a>`).join('')}
+ ${stalls88()}<h3>${t('Circuit del mercat','Circuito del mercado')}</h3>
+ <p>${streets.join(' · ')}</p>
+ <details><summary>${t('Referències del centre històric','Referencias del centro histórico')}</summary>${['casino','santa-maria'].map(key=>photo35(photos35.findIndex(x=>x[1]==='media/'+key+'.webp'))).join('')}</details>
+ <button onclick="this.outerHTML='<iframe class=marketMap88 title=OpenStreetMap src=https://www.openstreetmap.org/export/embed.html?bbox=2.776,41.787,2.785,41.793></iframe>'">${t('Mapa del centre','Mapa del centro')} · OpenStreetMap</button>
+ <p><a href="${map40(streets[1])}">${t('Com arribar a','Cómo llegar a')} ${streets[1]} ↗</a></p>
  <p>${t('Confirma els canvis per festius abans de sortir.','Confirma los cambios por festivos antes de salir.')}</p>
  ${link('https://vidreres.cat/wp-content/uploads/2024/03/Ordenanca-reguladora-de-la-venda-no-sedentaria.pdf','Ordenança municipal','Ordenanza municipal')}</div>
  <button onclick="go('shops')">${t('Comerç local','Comercio local')} →</button>`
@@ -145,4 +149,21 @@ function schoolLinks781(name,phone,email,url){
 function localFest781(){
  const dates=[['2027-02-09','Dimarts del Ranxo','Martes del Ranxo'],['2027-09-06','Dilluns de Festa Major','Lunes de Fiesta Mayor']].filter(d=>d[0]>=localDate())
  return dates.length?`<div class="block781 fest781"><strong>${t('Festius locals','Festivos locales')} · 2027</strong>${dates.map(([date,a,b])=>`<p>${prettyDate19(date)} · ${t(a,b)}</p>`).join('')}${link('https://vidreres.cat/vidreres-fixa-els-dos-dies-festius-locals-per-a-lany-2027/','Acord del Ple','Acuerdo del Pleno')}</div>`:''
+}
+function stalls88(){
+ const groups=new Map(),sources=new Set()
+ let count=0
+ for(const [name,x] of Object.entries(contacts79)){
+  if(x.category!=='market')continue
+  const street=x.address.replace('Lluis','Lluís').replace('C/ ','Carrer ')
+  if(!groups.has(street))groups.set(street,[])
+  groups.get(street).push(name.replace(/^Mercat · /,''))
+  sources.add(x.source)
+  count++
+ }
+ if(!count)return ''
+ return `<details class="stalls88"><summary>${t('Parades per carrer','Puestos por calle')} · ${count}</summary>
+ <p>${t('Referències del directori de la Diputació. Les parades poden variar cada dijous.','Referencias del directorio de la Diputación. Los puestos pueden variar cada jueves.')}</p>
+ ${[...groups].map(([street,rows])=>`<h4><a href="${map40(street)}">${esc(street)} ↗</a></h4><ul>${rows.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`).join('')}
+ <small>Diputació de Girona · ${[...sources].map(url=>`<a href="${esc(url)}">${t('Pàg.','Pág.')} ${esc(new URL(url).searchParams.get('page'))}</a>`).join(' · ')}</small></details>`
 }

@@ -28,6 +28,8 @@ with sync_playwright() as pw:
    p.evaluate('k=>go(k)',k)
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(k,w)
    if k=='settings':
+    assert p.locator('.preferences88>section').count()==7
+    assert not p.locator('button[onclick="export86()"]').is_visible()
     import json
     p.locator('details:has([onclick="export86()"]) summary').click()
     with p.expect_download() as save:p.click('[onclick="export86()"]')
@@ -40,7 +42,19 @@ with sync_playwright() as pw:
     assert p.evaluate("""()=>{const e={url:'https://vidreres.cat/',title:'Local',zone:'La Goba',confirmed:true,time:'16:00',date:dateOffset(1)}
     catalog86.confirmed=[e,e]
     return events86([]).length===1&&events86([e]).length===1}""")
+   if k=='transport':
+    assert p.locator('a[href="tel:972365832"]').count()==1
+   if k=='sports':
+    assert p.evaluate('''()=>{
+      const snapshot=(match,rank,score)=>({updatedAt:'2026-10-10',clubs:[{name:'club',teams:[{id:'one',checkedAt:match,standingsCheckedAt:rank,latestStandings:[['Pts'],[score]],rounds:[]}]}]})
+      const a=snapshot('2026-10-10','2026-10-01',1),b=snapshot('2026-10-07','2026-10-06',2)
+      return [merge63(a,b),merge63(b,a)].every(d=>d.clubs[0].teams[0].checkedAt==='2026-10-10'&&d.clubs[0].teams[0].latestStandings[1][0]===2)
+    }''')
    if k=='market':
+    p.click('.stalls88 summary')
+    assert p.locator('.stalls88 li').count()==16
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    p.click('.stalls88 summary')
     with p.expect_download() as dl:p.click('[onclick*="reminder86"]')
     assert 'VALARM' in dl.value.path().read_text()
    if k=='history':
@@ -49,8 +63,10 @@ with sync_playwright() as pw:
     assert p.locator('[data-farm87]:visible').count()==1
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
    if k=='neighbors':
+    assert 'Caldera' not in p.locator('main').text_content()
+    assert not p.locator('img[src="media/g86t13.webp"]').count()
     assert 'Isaac Sáez' in p.locator('[data-board87]').text_content()
-    assert p.locator('.photos86 img').count()==54,(p.locator('main').inner_text()[:250],errors)
+    assert p.locator('.photos86 img').count()==51,(p.locator('main').inner_text()[:250],errors)
     p.locator('details:has(.photos86)>summary').click()
     p.locator('.photos86 button').first.click()
     p.wait_for_function('document.querySelector("dialog.photo86 img").naturalWidth>0')

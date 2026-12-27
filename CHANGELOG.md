@@ -1,3 +1,13 @@
+# 0.88 · candidata local · 27/12/2026
+
+- Configuración en siete bloques y opciones avanzadas. La dirección anterior explica el traslado y las nuevas instalaciones usan el dominio de MRG Studio desde el manual.
+- La Goba conserva 51 elementos en la galería. Retiradas la categoría Caldera y dos tomas similares. Corregidas las agrupaciones de la piscina y el belén. Junta con filas por cargo.
+- Contador mensual de días documentados y consulta de la deixalleria móvil. Se conservan las excepciones y la guía de siete fracciones. No se asignan días sin fuente.
+- Mercado con 16 puestos del directorio agrupados por calle, toldo, circuito, acceso al mapa, referencias del casco histórico y horario de recogida de los puestos. Las imágenes del centro no son fotos del mercado.
+- Dos fichas nuevas de Caulès, ocho en total. Seis rutas con duración y dificultad contrastadas. La ruta de 20,3 km sigue la Serra de Marina. Transporte sin duplicar la ficha del operador.
+- Resultados y clasificación se comparan por separado. Se admite una fuente de fútbol sala independiente. REVE evita repetir consultas recientes y el Worker reutiliza el inventario.
+- Sin cambios de esquema ni despliegue. Fuentes, pruebas y límites en docs/piloto87.md.
+
 # 0.87 · piloto vecinal · 27/12/2026
 
 - Residuos por zona, semana y año natural. Calendario mensual y anual, selección de día, vuelta a hoy, cambios municipales, orientación de La Goba, guía y consulta a Can Turronet. Fechas sin confirmar en blanco.
