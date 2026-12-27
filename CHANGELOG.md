@@ -1,3 +1,12 @@
+# 0.87 · piloto vecinal · 27/12/2026
+
+- Residuos por zona, semana y año natural. Calendario mensual y anual, selección de día, vuelta a hoy, cambios municipales, orientación de La Goba, guía y consulta a Can Turronet. Fechas sin confirmar en blanco.
+- La Goba y Sant Jaume. Junta, documentos, fechas históricas de julio, Aquazumba sin convocatoria automática, Pessebre, Halloween y Holi Party. Galería revisada de 54 elementos.
+- Seis fichas rurales, fotografías acreditadas de Mas Flassià, búsqueda, mapa general y participación. Actualización editorial por administración en el Worker tras la migración 0009.
+- Agenda telefónica compacta con favoritos locales, transporte, cesta de mercado, indicadores demográficos, ayuda bilingüe en PDF y cierre único de la pantalla de arranque.
+- Diagnóstico deportivo y de REVE. Recuperación de hasta dos estados por ejecución dentro del límite horario. El acceso a datos deportivos nuevos depende de fuentes autorizadas.
+- Dominio personalizado opcional. Se mantiene la dirección anterior. Comprobaciones separadas para Pages y Worker.
+
 # 0.86 · candidato local
 
 - Calendario documentado, archivo de La Goba, arranque, mercado, traslado opcional y diagnóstico de datos. Sin migraciones.

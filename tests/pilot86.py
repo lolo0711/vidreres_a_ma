@@ -15,7 +15,7 @@ with sync_playwright() as pw:
   assert p.locator('.grid86 button').count()>=28,errors
   p.evaluate("cursor86=new Date('2026-12-01T12:00Z');move86(0)")
   assert p.locator('.change86').count()==3
-  p.locator('.pickup86').first.click()
+  p.locator('.pickup86[aria-label*=Cambio]').first.click()
   assert 'pañales' in p.inner_text('.month86 output')
   p.click('.title86 button')
   assert p.locator('#cal86 [aria-current=date]').count()==1
@@ -23,8 +23,8 @@ with sync_playwright() as pw:
   p.click('.nav86 button:nth-child(2)')
   assert p.locator('.grid86').count()==12
   p.click('.nav86 button:last-child')
-  assert p.evaluate("codes86('2027-01-03')===undefined&&codes86('2027-01-01')==='oes'&&codes86('2026-02-04')==='veos'")
-  for k in ['waste','market','settings','sports','neighbors']:
+  assert p.evaluate("codes86('2027-01-03')==='eos'&&codes86('2027-01-03','Terrafortuna')===undefined&&codes86('2027-01-01')==='oes'&&codes86('2026-02-04')==='veos'")
+  for k in ['waste','market','settings','sports','history','phones','transport','neighbors']:
    p.evaluate('k=>go(k)',k)
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(k,w)
    if k=='settings':
@@ -43,8 +43,14 @@ with sync_playwright() as pw:
    if k=='market':
     with p.expect_download() as dl:p.click('[onclick*="reminder86"]')
     assert 'VALARM' in dl.value.path().read_text()
+   if k=='history':
+    p.click('#rural87>summary')
+    p.fill('#q87','bellvei')
+    assert p.locator('[data-farm87]:visible').count()==1
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
    if k=='neighbors':
-    assert p.locator('.photos86 img').count()==59,(p.locator('main').inner_text()[:250],errors)
+    assert 'Isaac Sáez' in p.locator('[data-board87]').text_content()
+    assert p.locator('.photos86 img').count()==54,(p.locator('main').inner_text()[:250],errors)
     p.locator('details:has(.photos86)>summary').click()
     p.locator('.photos86 button').first.click()
     p.wait_for_function('document.querySelector("dialog.photo86 img").naturalWidth>0')

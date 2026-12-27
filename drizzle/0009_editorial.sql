@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS editorial87 (
+ id TEXT PRIMARY KEY NOT NULL,
+ body TEXT NOT NULL CHECK(json_valid(body)),
+ updated INTEGER NOT NULL
+);

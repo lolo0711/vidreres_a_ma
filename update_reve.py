@@ -170,13 +170,13 @@ def refresh(previous, getter=fetch):
     rows=attempt('inventory',lambda: page_of('locations',cursor,getter))
     if rows:
         integrate(points, rows)
-    # Use one query per slot for the EVSE status endpoint, oldest check first.
+    # Recover both points together after delayed runs, oldest first.
     ordered=sorted(points.values(),key=lambda p:p.get('attemptAt',''))
     # Up to five status calls per UTC hour, including manual refreshes.
     hour = STAMP[:13]
     used = cursor.get('statusCalls',0) if cursor.get('statusHour')==hour else 0
     cursor.update(statusHour=hour,statusCalls=used)
-    quota = 0 if os.getenv('REVE_STATUS_WORKER')=='1' else (2 if not used else 1)
+    quota = 0 if os.getenv('REVE_STATUS_WORKER')=='1' else 2
     for point in ordered[:min(quota, max(0,5-used))]:
         cursor['statusCalls']+=1
         point['attemptAt']=STAMP
@@ -191,6 +191,12 @@ def refresh(previous, getter=fetch):
                 prices=rates(row)
                 if prices:
                     plug.update(rates=prices,priceAt=STAMP)
+    if quota:
+        for point in points.values():
+            checked = point.get('checkedAt')
+            if not checked or NOW-datetime.fromisoformat(checked)>=timedelta(minutes=20):
+                print(f'::warning::REVE {point["id"]} · última lectura válida {checked or "—"}')
+        print(f'::notice::REVE {cursor["statusCalls"]}/5 consultas de estado en la hora UTC')
     print(f'::notice::Vidreres · {len(points)} EVSE · {sum("checkedAt" in p for p in points.values())} reports')
     if not rows and not tariffs and not any(p.get('checkedAt')==STAMP for p in points.values()):
         raise RuntimeError('No valid responses')

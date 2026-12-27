@@ -74,6 +74,21 @@ export async function api(request,db,activation,env={},ctx){
  if(!data||typeof data!=='object')return fail(400)
  const {action,id}=data
  const ok=()=>reply({ok:true})
+ if(action==='editorial87'){
+  if(!me?.admin||me.blocked)return fail(403)
+  if(typeof id!=='string'||!/^(farm|board|association)-[a-z0-9-]{1,60}$/.test(id))return fail(400)
+  const row={}
+  for(const key of ['name','alias','zone','protection','ca','es','source','members','contact','news','meeting','projects','documents','photo']){
+   const value=data[key]??''
+   if(typeof value!=='string'||value.length>(['ca','es','news','projects'].includes(key)?2500:500))return fail(400)
+   row[key]=value.trim()
+  }
+  if(!row.name||!row.zone||!row.ca||!row.es)return fail(400)
+  if(!/^https:\/\/[^\s]+$/.test(row.source)||row.documents&&!/^https:\/\/[^\s]+$/.test(row.documents))return fail(400)
+  if(row.photo&&!/^media\/[a-zA-Z0-9_-]+\.(jpg|webp)$/.test(row.photo))return fail(400)
+  await sql('INSERT INTO editorial87(id,body,updated) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body,updated=excluded.updated',id,JSON.stringify(row),Date.now()).run()
+  return ok()
+ }
  if(action==='erase'&&me&&!me.admin){
   if(env.googleIdentity)await db.batch([
    sql('DELETE FROM profiles WHERE id=?',uid),

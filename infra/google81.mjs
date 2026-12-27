@@ -23,6 +23,12 @@ export async function handle81(request,env,ctx,verifyKeys=keys){
   if(!success)return reject(429)
  }
  if(!env.GOOGLE_CLIENT_ID||!env.DB)return reject(503)
+ if(path==='/api/editorial'&&request.method==='GET'){
+  try{
+   const {results}=await env.DB.prepare('SELECT id,body,updated FROM editorial87').all()
+   return response(results.map(({id,body,updated})=>({...JSON.parse(body),id,updated})))
+  }catch{return reject(503)}
+ }
  if(path==='/api/charge'&&request.method==='GET'){
   return response(await charge82(env,url.searchParams.get('manual')==='1'&&request.headers.get('sec-fetch-site')==='same-origin'))
  }
@@ -100,7 +106,7 @@ export async function handle81(request,env,ctx,verifyKeys=keys){
  }
  return api(req,env.DB,'',authEnv,ctx)
 }
-export default {async scheduled(event,env){await env.DB.prepare('DELETE FROM presence84 WHERE seen<?').bind(Date.now()-300000).run();if(env.REVE_STATUS_KEY)await collect82(env)},async fetch(request,env,ctx){
+export default {async scheduled(event,env){await Promise.all([env.DB.prepare('DELETE FROM presence84 WHERE seen<?').bind(Date.now()-300000).run(),env.REVE_STATUS_KEY?collect82(env):false])},async fetch(request,env,ctx){
  try{return await handle81(request,env,ctx)}
  catch{return response({error:503},503)}
 }}

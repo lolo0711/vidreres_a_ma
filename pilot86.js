@@ -4,7 +4,7 @@ const missing86=()=>t('Pendent de verificar','Pendiente de verificar')
 function codes86(date,z=prefs.zone){
  const sector=catalog86.sectors[z]
  if(!Number.isInteger(sector))return
- return catalog86.exceptions[date]??catalog86.days[date]?.[sector]
+ return catalog86.exceptions[date]??catalog86.byZone?.[z]?.[date]??catalog86.days[date]?.[sector]
 }
 function wasteDay(date,z=prefs.zone){
  if(z==='Aiguaviva Park')return t('Àrees de contenidors amb clau electrònica','Áreas de contenedores con llave electrónica')
@@ -16,14 +16,14 @@ function wasteDay(date,z=prefs.zone){
  return codes?[...codes].map(k=>t(...wasteLabels[k])).join(' · '):t('Sense servei','Sin servicio')
 }
 function nextWaste78(){
- const d=Object.keys({...catalog86.days,...catalog86.exceptions}).sort().find(x=>x>localDate()&&codes86(x))
+ const d=Object.keys({...catalog86.byZone?.[prefs.zone],...catalog86.days,...catalog86.exceptions}).sort().find(x=>x>localDate()&&codes86(x))
  return d?t('Següent data documentada','Siguiente fecha documentada')+' · '+fmt63(d)+' · '+wasteDay(d):''
 }
 let cursor86,year86=false
 function calendar86(){
  const point=catalog86.points[prefs.zone]
  const help=`<h3>${t('Aportació excepcional','Aportación excepcional')}</h3>${point?`<a href="${esc(point.map)}">${esc(point.address)} ↗</a><p>${esc(t(...point.details))}</p>`:`<p>${t('Punt no confirmat. Consulta abans de portar-hi residus.','Punto sin confirmar. Consulta antes de llevar residuos.')}</p>`}
- <strong>${t('Oficina informativa','Oficina informativa')} · Can Turronet</strong><p>C. Orient, 40 · ${t('dt. i dj.','mar. y jue.')} 10–12 h</p><a href="tel:622330825">622 330 825</a> · <a href="mailto:portaporta@vidreres.cat">portaporta@vidreres.cat</a>`
+ <strong>${t('Oficina informativa','Oficina informativa')} · Can Turronet</strong><p>C. Orient, 40 · ${t('dt. i dj.','mar. y jue.')} 10–12 h</p><a href="tel:622330825">622 330 825</a> · <a href="mailto:portaporta@vidreres.cat?subject=${encodeURIComponent('Punt excepcional · '+prefs.zone)}&body=${encodeURIComponent('Ubicació, horaris, fraccions admeses i requisits d’accés?')}">portaporta@vidreres.cat</a>`
  if(!Number.isInteger(catalog86.sectors[prefs.zone]))return `<section class="block781">${help}</section>`
  cursor86??=new Date(localDate().slice(0,7)+'-01T12:00Z')
  const y=cursor86.getUTCFullYear(),m=cursor86.getUTCMonth(),today=localDate()
@@ -49,7 +49,7 @@ function calendar86(){
  <div class="title86"><h3 aria-live="polite">${year86?y:name(m)+' '+y}</h3><button onclick="year86=false;cursor86=null;move86(0,true)">${t('Avui','Hoy')}</button></div>
  <details><summary>${t('Llegenda','Leyenda')}</summary><div class="key86">${Object.keys(symbols86).map(k=>`<span>${dots(k)} ${t(...wasteLabels[k])}</span>`).join('')}<span>— ${t('Sense servei','Sin servicio')}</span></div></details>
  ${year86?Array.from({length:12},(_,i)=>month(i)).join(''):month(m)}
- <a href="https://vidreres.cat/porta-a-porta/">Porta a porta ↗</a></section><section class="block781">${help}</section>`
+ <a href="https://vidreres.cat/porta-a-porta/">Porta a porta ↗</a>${prefs.zone==='La Goba'?`<p><a href="https://gobasantjaume.com/porta-porta-goba/">La Goba ↗</a> · ${t('Calendari veïnal orientatiu. Prioritat als canvis municipals.','Calendario vecinal orientativo. Prevalecen los cambios municipales.')}</p>`:''}</section><section class="block781">${help}</section>`
 }
 function selectDay86(button){
  const section=button.closest('section')
@@ -79,7 +79,7 @@ function zoom86(b){
  d.append(img);document.body.append(d);d.onclose=()=>{d.remove();b.focus()};d.showModal()
 }
 function festaLabel86(text){
- const es={'Infantil':'Infantil','Esport':'Deporte','Gastronomia':'Gastronomía','Festa':'Fiesta','Nadal · representacions i disfresses':'Navidad · representaciones y disfraces','Pare Noel':'Papá Noel','Disfresses i maquillatge':'Disfraces y maquillaje','Trobades a taula':'Encuentros en la mesa','Escuma':'Espuma','Colors':'Colores','Graella':'Parrilla','Submarinisme':'Submarinismo','Paella i cuina':'Paella y cocina','Cartells · Sant Jaume':'Carteles · Sant Jaume'}
+ const es={'Infantil':'Infantil','Esport':'Deporte','Gastronomia':'Gastronomía','Festa':'Fiesta','Nadal · representacions i disfresses':'Navidad · representaciones y disfraces','Pare Noel':'Papá Noel','Disfresses i maquillatge':'Disfraces y maquillaje','Trobades a taula':'Encuentros en la mesa','Pessebre':'Belén','Graella':'Parrilla','Submarinisme':'Submarinismo','Paella i cuina':'Paella y cocina','Cartells · Sant Jaume':'Carteles · Sant Jaume'}
  return t(text,es[text]||text)
 }
 function fiesta86(z){
@@ -87,12 +87,15 @@ function fiesta86(z){
  const next=events86([]).filter(e=>e.zone===z)
  return `<section class="block781"><h3>${t('Festes de','Fiestas de')} ${esc(z)} · ${esc(f.title)}</h3>
  <p>${t('Esport, música i activitats en família.','Deporte, música y actividades en familia.')} ${next.length?next.map(e=>esc(e.date+' '+e.title)).join(' · '):t('Proper programa pendent de confirmació.','Próximo programa pendiente de confirmación.')}</p>
- ${Object.entries(f.archive).map(([yr,rows])=>`<details><summary>${t('Arxiu','Archivo')} · ${yr} · ${t('programa històric','programa histórico')}</summary><small>${t('Any deduït dels cartells i les dates dels fitxers.','Año deducido de los carteles y las fechas de los archivos.')}</small>${rows.map(([d,h,k,v])=>`<p><b>${d}/07 · ${h}</b> · ${esc(festaLabel86(k))}<br>${esc(v)}</p>`).join('')}</details>`).join('')}
+ ${Object.entries(f.archive).map(([yr,rows])=>`<details><summary>${t('Arxiu','Archivo')} · ${yr} · ${t('programa històric','programa histórico')}</summary><small><a href="https://gobasantjaume.com/2026/eventos/fiesta-mayor-de-la-goba-sant-jaume-2026/">24–26/07/2026 ↗</a></small>${rows.map(([d,h,k,v])=>`<p><b>${d}/07 · ${h}</b> · ${esc(festaLabel86(k))}<br>${esc(v)}</p>`).join('')}</details>`).join('')}
+ <p>Aquazumba · ${t('Diumenges d’estiu a les 10 h. Temporada pendent de confirmació.','Domingos de verano a las 10 h. Temporada pendiente de confirmación.')}</p>
  <details><summary>${t('Galeria i cartells','Galería y carteles')}</summary><small>${t('Fotografies sense data confirmada','Fotografías sin fecha confirmada')}</small>${Object.entries(f.gallery).map(([k,a])=>`<h4>${esc(festaLabel86(k))}</h4>${gallery86(a,festaLabel86(k))}`).join('')}</details></section>`
 }
 function sportsHealth86(){
+ const teams=data63.clubs.flatMap(c=>c.teams)
+ const overdue=teams.filter(x=>!x.checkedAt||Date.now()-Date.parse(x.checkedAt)>7*86400000).length
  const rows=data63.clubs.flatMap(c=>c.teams.map(x=>`<li>${esc(c.name)} · ${esc(x.name)} · ${fmt63(x.checkedAt)} / ${fmt63(x.standingsCheckedAt)}</li>`))
- return `<details class="block781"><summary>${t('Cobertura parcial · revisió','Cobertura parcial · revisión')} ${fmt63(data63.updatedAt)}</summary><p>${t('Partits / classificació per equip. Un guió indica data desconeguda.','Partidos / clasificación por equipo. Un guion indica fecha desconocida.')}</p><ul>${rows.join('')}</ul></details>`
+ return `<details class="block781"><summary>${t('Cobertura parcial · revisió','Cobertura parcial · revisión')} ${fmt63(data63.updatedAt)}</summary><p>${teams.length} ${t('equips','equipos')} · ${overdue} ${t('sense revisió en 7 dies','sin revisión en 7 días')} · ${teams.filter(x=>!x.latestStandings?.length).length} ${t('sense classificació','sin clasificación')}</p><p>${t('Partits / classificació per equip. Un guió indica data desconeguda.','Partidos / clasificación por equipo. Un guion indica fecha desconocida.')}</p><ul>${rows.join('')}</ul></details>`
 }
 function marketDate86(offset){
  for(let i=offset-7;i<=offset+364;i+=7){

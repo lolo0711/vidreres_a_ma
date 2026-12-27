@@ -1,0 +1,25 @@
+name: Comprobar HTTPS del piloto
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['version.json']
+permissions: {}
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          for host in vidreres-pilot.lolo-claro.workers.dev vidreresama.mrgstudio.es ayuda.mrgstudio.es docs.mrgstudio.es; do
+            code=$(curl -sS --max-time 12 -o /dev/null -w '%{http_code}' "https://$host/" || true)
+            echo "$host HTTPS $code" | tee -a "$GITHUB_STEP_SUMMARY"
+            if [ "$host" = docs.mrgstudio.es ] && [ "$code" = 200 ]; then
+              echo "::error::Revisar protección de documentación"
+              exit 1
+            fi
+            if [ "$code" = 000 ]; then echo "::warning::$host pendiente de conexión"; fi
+          done
+          base=https://vidreres-pilot.lolo-claro.workers.dev
+          curl -fsS --max-time 12 "$base/version.json" | jq '{version}'
+          curl -fsS --max-time 12 "$base/api/charge" | jq '{mode:.health86.mode,checked:[.points[]?.checkedAt]}'

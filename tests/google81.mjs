@@ -45,6 +45,11 @@ assert.equal((await (await community(a)).json()).me.admin,1)
 assert.equal((await (await community(b)).json()).me.admin,0)
 assert.equal((await community(b,{action:'create',title:'Aviso',body:'Llaves',kind:'neighbor'})).status,200)
 assert.equal((await (await community(a)).json()).posts[0].body,'Llaves')
+const entry87={action:'editorial87',id:'farm-test',name:'Test',zone:'Centre',ca:'Descripció',es:'Descripción',source:'https://vidreres.cat/'}
+assert.equal((await community(b,entry87)).status,403)
+assert.equal((await community(a,{...entry87,source:'javascript:alert(1)'})).status,400)
+assert.equal((await community(a,entry87)).status,200)
+assert.equal((await (await send('editorial',a)).json())[0].id,'farm-test')
 // extra82
 const photo='UklGRjoAAABXRUJQVlA4IC4AAADQAQCdASoMAAwAAgA0JaACdLoB+AADsAD+9Q5f/wZ34M78Gd/3R/+B/WK0qAAA'
 const sub={action:'suggest82',kind82:'image',credit:'Author',body:'Escuela',photos:[photo]}

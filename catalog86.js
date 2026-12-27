@@ -197,9 +197,6 @@ const catalog86 = {
         ]
       },
       "gallery": {
-        "Piscina": [
-          0
-        ],
         "Nadal · representacions i disfresses": [
           11,
           12,
@@ -207,7 +204,6 @@ const catalog86 = {
           15,
           19,
           23,
-          26,
           29,
           30,
           44,
@@ -225,36 +221,13 @@ const catalog86 = {
           22,
           24
         ],
-        "Disfresses i maquillatge": [
-          17,
-          28,
-          32,
-          33,
-          34,
-          35,
-          36,
-          37,
-          40,
-          42,
-          45,
-          46
-        ],
         "Trobades a taula": [
-          25,
           38,
           43,
           48
         ],
-        "Escuma": [
-          27
-        ],
-        "Colors": [
-          31,
-          51
-        ],
         "Esport": [
-          39,
-          41
+          39
         ],
         "Graella": [
           49
@@ -267,25 +240,64 @@ const catalog86 = {
         "Paella i cuina": [
           52,
           53,
-          56,
           57
         ],
         "Cartells · Sant Jaume": [
           1,
           2,
           3,
-          4,
           5,
           6,
           7,
           8,
           9,
           10
+        ],
+        "Aquazumba": [
+          0,
+          25
+        ],
+        "Pessebre": [
+          27
+        ],
+        "Holi Party": [
+          31
+        ],
+        "Halloween": [
+          17,
+          28,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          40,
+          42,
+          45,
+          46
         ]
       }
     }
   },
   "confirmed": [],
   "marketChanges": {},
-  "marketGallery": []
+  "marketGallery": [],
+  "byZone": {
+    "La Goba": {
+      "2026-12-02": "eos",
+      "2026-12-04": "pos",
+      "2026-12-06": "eos",
+      "2026-12-09": "veos",
+      "2026-12-11": "pos",
+      "2026-12-13": "ros",
+      "2026-12-16": "eos",
+      "2026-12-18": "pos",
+      "2026-12-20": "eos",
+      "2026-12-23": "veos",
+      "2026-12-27": "ros",
+      "2026-12-30": "eos",
+      "2027-01-03": "eos"
+    }
+  }
 }

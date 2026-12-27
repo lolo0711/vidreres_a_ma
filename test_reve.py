@@ -7,6 +7,19 @@ import update_reve as api
 
 
 class Charging(unittest.TestCase):
+    @patch.dict('os.environ',{'REVE_STATUS_WORKER':'0'})
+    def test_delayed_job_budget(self):
+        def get(path,*args):
+            if path.endswith('/status'):
+                return {'evse_id':path.split('/')[1],'status':'UNKNOWN'},1
+            return [],1
+        data=dict(cursor=dict(evseSeedAt=api.STAMP,statusHour=api.STAMP[:13],statusCalls=2),
+                  points=[dict(id=k,station='one',plugs=[]) for k in ['a','b']])
+        data=api.refresh(data,get)
+        self.assertEqual(data['cursor']['statusCalls'],4)
+        self.assertTrue(all(x['checkedAt']==api.STAMP for x in data['points']))
+        self.assertEqual(api.refresh(data,get)['cursor']['statusCalls'],5)
+
     def test_inventory(self):
         record = dict(id='sample', city='Vidreres', region='17', city_code='213',
                       coordinates=dict(latitude='41.79',longitude='2.78'),
