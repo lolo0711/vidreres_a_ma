@@ -101,6 +101,7 @@ async function board89(host){
    if(past.length){
     const box=document.createElement('details')
     box.innerHTML='<summary>'+t('Hores anteriors','Horas anteriores')+'</summary>'
+    box.open=past.length===rows.length
     box.append(...past.map(row));list.append(box)
    }
   }

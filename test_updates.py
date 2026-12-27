@@ -61,7 +61,10 @@ class Updates(unittest.TestCase):
             app.main()
         for call in save.call_args_list:
             path, data = call.args
-            self.assertEqual(json.loads(path.read_text()), data)
+            original=json.loads(path.read_text())
+            if path.name=='municipal.json':
+                original.update(guardsStatus='fetch_error',guardsChecked=str(app.TODAY))
+            self.assertEqual(original, data)
 
     @patch.object(app, "fetch")
     def test_news(self, fetch):
@@ -82,12 +85,29 @@ class Updates(unittest.TestCase):
     @patch.object(app, "TODAY", date(2026, 12, 21))
     @patch.object(app, "fetch")
     def test_guard(self, fetch):
-        fetch.return_value = "9:00 a 21:00"+"".join(
+        fetch.return_value = "9:00 a 21:00<caption>Guàrdies 2026</caption>"+"".join(
             "<tr><td>"+phone+"</td><td>"+"<br>".join(f"{month}: {i+1}, 25" for month in app.MONTHS)+"</td></tr>"
             for i, phone in enumerate(app.PHONES))
         self.assertEqual(app.guards()["2026-12-25"], [0, 1, 2, 3])
+        fetch.return_value=fetch.return_value.replace("2026","")
+        self.assertRaises(ValueError, app.guards)
         fetch.return_value = "9:00 a 21:00"
         self.assertRaises(ValueError, app.guards)
+
+    def test_guard_year_and_validation(self):
+        rows="".join("<tr><td>"+' '.join(phone)+"</td><td>"+"<br>".join(
+            f"{month}: {i+1}, 25" for month in app.MONTHS)+"</td></tr>"
+            for i,phone in enumerate(app.PHONES))
+        page="09.00 a 21.00<table><caption>Guàrdies 2027</caption>"+rows+"</table>"
+        self.assertEqual(app.guard_calendar(page,date(2027,1,1))["2027-01-01"],[0])
+        for bad in [page.replace('2027',''),page.replace('2027','2026'),
+                    page.replace('Febrer: 1','Febrer: 31'),page.replace('21.00','22.00')]:
+            self.assertRaises(ValueError,app.guard_calendar,bad,date(2027,1,1))
+        data={'guards':{'2026-12-27':[3]},'guardsUpdated':'2026-12-27'}
+        with patch.object(app,'guards',side_effect=ValueError),patch('builtins.print'):
+            app.update_guards(data)
+        self.assertEqual(data['guardsStatus'],'unverified')
+        self.assertEqual(data['guards'],{'2026-12-27':[3]})
 
     def test_standings_have_their_own_revision(self):
         from sports_import import merge

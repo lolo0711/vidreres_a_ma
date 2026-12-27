@@ -33,9 +33,10 @@ export async function collect82(env,now=Date.now(),inventory=null){
  await db.prepare('UPDATE charge_checks SET checked=?,status=?,changed=? WHERE id=?').bind(now,v.status,Number.isFinite(Date.parse(v.last_status_updated))?v.last_status_updated:null,id).run()
  return true
 }
-async function latest82(env){
+async function latest82(env,manual=false){
+ const query=manual?'?refresh='+Math.floor(Date.now()/60000):''
  try{
-  const res=await fetch('https://raw.githubusercontent.com/lolo0711/vidreres_a_ma/main/charging.json',{cf:{cacheTtl:90},redirect:'error',signal:AbortSignal.timeout(4500)})
+  const res=await fetch('https://raw.githubusercontent.com/lolo0711/vidreres_a_ma/main/charging.json'+query,{cf:{cacheTtl:manual?60:90},redirect:'error',signal:AbortSignal.timeout(4500)})
   if(res.ok){
    const data=await res.json()
    if(data?.schema===1&&data.points?.length&&Number.isFinite(Date.parse(data.queriedAt)))return data
@@ -44,12 +45,12 @@ async function latest82(env){
  return (await env.ASSETS.fetch(new Request('https://vidreres-pilot.lolo-claro.workers.dev/charging.json'))).json()
 }
 export async function charge82(env,manual){
- const data=await latest82(env)
+ const data=await latest82(env,manual)
  let updated=false
  if(env.REVE_STATUS_KEY&&(manual||env.ENABLE_REVE_RECOVERY==="1"))try{updated=await collect82(env,Date.now(),data)}catch{console.warn('REVE refresh failed')}
  for(const row of (await env.DB.prepare('SELECT * FROM charge_checks WHERE checked IS NOT NULL').all()).results){
   const p=data.points.find(p=>p.id===row.id)
-  if(p&&row.checked<=Date.now()&&row.checked>(Date.parse(p.checkedAt)||0)){
+  if(p&&row.checked<=Date.now()&&!(Date.parse(p.checkedAt)>=row.checked&&Date.parse(p.checkedAt)<=Date.now())){
    Object.assign(p,{status:row.status,reportedAt:row.changed,checkedAt:new Date(row.checked).toISOString()})
    if(row.checked>Date.parse(data.queriedAt))data.queriedAt=p.checkedAt
   }

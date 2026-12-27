@@ -63,13 +63,13 @@ function evRow781(point){
  ${point.checkedAt?`<small>REVE · ${t('Última consulta vàlida','Última consulta válida')} ${stamp781(point.checkedAt)} · ${t('Últim canvi','Último cambio')} ${stamp781(point.reportedAt)}</small>`:''}</section>`
 }
 function validCharging781(data){
- return data?.schema===1&&Number.isFinite(Date.parse(data.queriedAt))&&Array.isArray(data.points)&&data.points.length>0&&data.points.length<=500&&data.points.every(p=>
+ return data?.schema===1&&Date.parse(data.queriedAt)<=Date.now()&&Array.isArray(data.points)&&data.points.length>0&&data.points.length<=500&&data.points.every(p=>
   typeof p.id==='string'&&typeof p.station==='string'&&Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&p.lat>41.70&&p.lat<41.87&&p.lon>2.64&&p.lon<2.91&&
   Array.isArray(p.plugs)&&p.plugs.length&&p.plugs.every(c=>c&&typeof c.id==='string'&&(!c.rates||Array.isArray(c.rates)&&c.rates.every(r=>r&&Number.isFinite(r.price)))))
 }
 function evPanel781(data){
  clearTimeout(evExpiry781)
- const expires=(data?.points||[]).map(x=>Date.parse(x.checkedAt)+1200000-Date.now()).filter(v=>v>0)
+ const expires=(data?.points||[]).map(x=>Date.parse(x.checkedAt)+1200000-Date.now()).filter(v=>v>0&&v<=1200000)
  if(expires.length)evExpiry781=setTimeout(()=>{
   if(page==='charging')document.getElementById('content').innerHTML=evPanel781(cachedCharging781())
  },Math.min(...expires)+100)
@@ -104,6 +104,10 @@ function evPanel781(data){
  <small>${t('Font','Fuente')} · <a href="https://www.mapareve.es/">REVE · Red Eléctrica de España</a>. ${t('El gris indica estat desconegut o fora de servei. Consulta l’operador abans de sortir.','Gris indica estado desconocido o fuera de servicio. Consulta al operador antes de salir.')}</small></div>`
 }
 let evCopy781
+function checked781(point){
+ const stamp=Date.parse(point.checkedAt)
+ return stamp<=Date.now()?stamp:0
+}
 function cachedCharging781(){
  const data=evCopy781||read63('evData781',null)
  return validCharging781(data)?data:null
@@ -129,13 +133,13 @@ async function loadCharging781(manual=false){
    const newer=data
    data={...saved,points:saved.points.map(p=>{
     const x=newer.points.find(v=>v.id===p.id)
-    return x&&Date.parse(x.checkedAt)>(Date.parse(p.checkedAt)||0)?{...p,status:x.status,checkedAt:x.checkedAt,reportedAt:x.reportedAt}:p
+    return x&&checked781(x)>checked781(p)?{...p,status:x.status,checkedAt:x.checkedAt,reportedAt:x.reportedAt}:p
    })}
   }
   {
    for(const p of data.points){
     const old=cachedCharging781()?.points.find(x=>x.id===p.id)
-    if(old&&Date.parse(old.checkedAt)>(Date.parse(p.checkedAt)||0))Object.assign(p,{status:old.status,checkedAt:old.checkedAt,reportedAt:old.reportedAt})
+    if(old&&checked781(old)>checked781(p))Object.assign(p,{status:old.status,checkedAt:old.checkedAt,reportedAt:old.reportedAt})
    }
    evCopy781=data;save63('evData781',data)
   }

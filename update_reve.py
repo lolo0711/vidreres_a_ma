@@ -178,14 +178,18 @@ def refresh(previous, getter=fetch):
     cursor.update(statusHour=hour,statusCalls=used)
     quota = 0 if os.getenv('REVE_STATUS_WORKER')=='1' else 2
     # Scheduled jobs can start together after a queue delay.
-    def due(point):
+    def due(point,minutes=12):
         try:
             age = NOW - datetime.fromisoformat(point['checkedAt'])
-            return not timedelta(0) <= age < timedelta(minutes=12)
+            return not timedelta(0) <= age < timedelta(minutes=minutes)
         except (KeyError, ValueError, TypeError):
             return True
 
     pending = [point for point in ordered if due(point)]
+    # Reserve calls for later runs instead of refreshing two still-valid readings.
+    pending.sort(key=lambda p: not due(p,20))
+    if used and sum(due(p,20) for p in pending)<2:
+        quota=min(quota,1)
     for point in pending[:min(quota, max(0,5-used))]:
         cursor['statusCalls']+=1
         point['attemptAt']=STAMP
@@ -214,7 +218,7 @@ def refresh(previous, getter=fetch):
 
 def main():
     old=json.loads(DATA.read_text()) if DATA.exists() else {}
-    if old and NOW-datetime.fromisoformat(old['queriedAt'])<timedelta(minutes=14):
+    if old and timedelta(0)<=NOW-datetime.fromisoformat(old['queriedAt'])<timedelta(minutes=14):
         print('Recent refresh. No requests.')
         return
     if not os.getenv('REVE_API_KEY'):

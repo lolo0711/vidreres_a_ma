@@ -409,18 +409,22 @@ function festivalBox(){return localFest781()+pubilla82()+culture.map((x,i)=>`<ar
 function wasteChips(value){return value.replace(/, | i | y /g,m=>/bolquers|pañales/.test(value)?' · ':m).split(' · ').map(x=>{let k=x.toLowerCase(),color=/paper|papel|cart/.test(k)?'#397ac5':/org/.test(k)?'#94602e':/envas/.test(k)?'#d5a900':/vidre|vidrio/.test(k)?'#29845a':'#777';return `<span class="wastechip" style="--bin:${color}">${/paper|papel|cart|org|envas|vidre|vidrio|resta|tèxtil|textil|bolquers|pañales/.test(k)?ico("waste"):""}${esc(x)}</span>`}).join('')}
 function nextFestival(){let days=Math.round((Date.parse('2027-02-09T12:00:00Z')-Date.parse(localDate()+'T12:00:00Z'))/86400000);return days>=0?`<button class="countdown58" onclick="go('festes')"><span class="countnum58"><strong>${days}</strong><small>${t('dies','días')}</small></span><span class="counttext58"><small>${days===0?t('Avui!','¡Hoy!'):t('Falten per a','Faltan para')}</small><strong>El Ranxo</strong><span>9/02/2027 · ${t('Programa pendent','Programa pendiente')}</span></span><span aria-hidden="true">›</span></button>`:''}
 
-let municipal=null;async function loadMunicipal(){try{let r=await snapshot781('./municipal.json',{cache:'no-store'},validMunicipal78);if(!r.ok)throw Error();const data=await r.json()
+let municipal=null,guardNetworkError=false;async function loadMunicipal(){try{let r=await snapshot781('./municipal.json',{cache:'no-store'},validMunicipal78);if(!r.ok)throw Error();const data=await r.json()
 if(!validMunicipal78(data))throw Error()
 try{
  const previous=JSON.parse(localStorage.getItem('municipal78'))
  if(validMunicipal78(previous))for(const k of ['news','agenda','guards']){
   if((previous[k+'Updated']||'')>(data[k+'Updated']||'')){
    data[k]=previous[k];data[k+'Updated']=previous[k+'Updated']
+   if(k==='guards'&&(previous.guardsChecked||previous.guardsUpdated)>(data.guardsChecked||'')){
+    data.guardsStatus=previous.guardsStatus;data.guardsChecked=previous.guardsChecked
+   }
   }
  }
 }catch{}
+guardNetworkError=false
 municipal=data;try{localStorage.setItem('municipal78',JSON.stringify(data))}catch{}
-}catch{if(!municipal)try{const cached=JSON.parse(localStorage.getItem('municipal78'));if(validMunicipal78(cached))municipal=cached}catch{}}
+}catch{guardNetworkError=true;if(!municipal)try{const cached=JSON.parse(localStorage.getItem('municipal78'));if(validMunicipal78(cached))municipal=cached}catch{}}
 if(['home','news','agenda','health','library','neighbors','market','waste'].includes(page))render()}
 function validMunicipal78(data){
  if(!data||!jobIso65(data.updated)||!data.news?.length||!data.agenda?.length||data.guards&&!Object.entries(data.guards).every(([d,ids])=>jobIso65(d)&&Array.isArray(ids)&&ids.every(id=>Number.isInteger(id)&&pharmacies[id])))return false

@@ -68,30 +68,73 @@ def agenda():
     return list(items.values())
 
 
-def guards():
-    # The published table has no year per row. Never roll it into a new year.
-    if TODAY.year != 2026:
-        raise ValueError("verify new calendar year before enabling")
-    page = fetch(CITY + "farmacies-de-guardia/")
-    if not re.search(r"9:00 a 21:00", clean(page)):
-        raise ValueError("check hours")
-    shifts = {}
-    seen = set()
-    for tr in re.findall(r"<tr\b[^>]*>(.*?)</tr>", page, re.S | re.I):
-        row = clean(tr)
-        for i, phone in enumerate(PHONES):
-            if phone not in row:
+def guard_calendar(page, today):
+    """Only import annual tables whose year and daytime service can be identified."""
+    if not re.search(r"\b0?9[:.]00\s*(?:a|[-–])\s*21[:.]00\b", clean(page), re.I):
+        raise ValueError("unverified hours")
+    tables = list(re.finditer(r"<table\b[^>]*>.*?</table>", page, re.S | re.I))
+    if not tables:
+        tables = [re.match(r".*", page, re.S)]
+    tables = [t for t in tables if any(phone in re.sub(r"\D", "", clean(t[0])) for phone in PHONES)]
+    candidates = {}
+    for table in tables:
+        body = table[0]
+        headings = re.findall(r"<h[1-6]\b[^>]*>(.*?)</h[1-6]>", page[:table.start()], re.S | re.I)
+        header = re.findall(r"<(?:caption|thead|th)\b[^>]*>(.*?)</(?:caption|thead|th)>", body, re.S | re.I)
+        title = clean(headings[-1]) if headings else ''
+        if not re.search(r'farm[àa]ci|gu[àa]rd', title, re.I):
+            title = ''
+        years = set(re.findall(r'\b20\d{2}\b', clean(' '.join(header))+' '+title))
+        # The unlabelled table was independently checked for 2026 only.
+        undated = not years
+        if undated and today.year == 2026 and len(tables)==1:
+            years = {'2026'}
+        if len(years)!=1:
+            raise ValueError("ambiguous calendar year")
+        year = int(years.pop())
+        if year not in (today.year,today.year+1):
+            continue
+        shifts = {}
+        seen = set()
+        for tr in re.findall(r"<tr\b[^>]*>(.*?)</tr>", body, re.S | re.I):
+            row = clean(tr)
+            ids = [i for i,phone in enumerate(PHONES) if re.search(r'(?<!\d)'+r'[\s.\-]*'.join(phone)+r'(?!\d)',row)]
+            if not ids:
                 continue
-            seen.add(i)
-            for month, name in enumerate(MONTHS, 1):
-                match = re.search(name + r"\s*:\s*(\d+(?:\s*,\s*\d+)*)", row, re.I)
-                if match:
-                    for n in match[1].split(","):
-                        day = str(date(2026, month, int(n)))
-                        shifts.setdefault(day, []).append(i)
-    if len(seen) != 4 or len(shifts) < 50 or not any(d.startswith("2026-12") for d in shifts):
-        raise ValueError("incomplete calendar")
-    return dict(sorted(shifts.items()))
+            if len(ids)!=1:
+                raise ValueError("ambiguous pharmacy")
+            for month, name in enumerate(MONTHS,1):
+                for match in re.finditer(r'\b'+name+r"\s*:\s*(\d{1,2}(?:(?:\s*[,;]\s*|\s+i\s+)\d{1,2})*)(?!\d)",row,re.I):
+                    for n in re.findall(r'\d+',match[1]):
+                        day = date(year,month,int(n)).isoformat()
+                        shifts.setdefault(day,set()).add(ids[0])
+                        seen.add(ids[0])
+        if len(seen)!=4 or len(shifts)<50 or len({d[:7] for d in shifts})!=12 or year in candidates:
+            raise ValueError("incomplete or duplicate annual calendar")
+        candidates[year] = {d:sorted(ids) for d,ids in shifts.items()}
+        if undated:
+            stored=json.loads(Path("municipal.json").read_text())["guards"]
+            if candidates[year]!={d:v for d,v in stored.items() if d.startswith("2026-")}:
+                raise ValueError("changed calendar without explicit year")
+    if today.year not in candidates:
+        raise ValueError("missing current calendar")
+    return dict(sorted((d,ids) for days in candidates.values() for d,ids in days.items()))
+
+
+def guards():
+    return guard_calendar(fetch(CITY + "farmacies-de-guardia/"), TODAY)
+
+
+def update_guards(data):
+    data['guardsChecked'] = str(TODAY)
+    try:
+        values = guards()
+    except Exception as error:
+        data['guardsStatus'] = 'unverified' if isinstance(error,ValueError) else 'fetch_error'
+        print(f"::warning::guards {data['guardsStatus']} ({type(error).__name__}) · preserving prior calendar")
+        return
+    data.update(guards=values,guardsStatus='ok',guardsUpdated=str(TODAY))
+    print(f"::notice::guards · {len(values)} dates through {max(values)}")
 
 
 def job(url, page):
@@ -181,7 +224,8 @@ def merge_agenda(values, previous):
 def main():
     path = Path("municipal.json")
     data = json.loads(path.read_text())
-    for source in (news, agenda, guards):
+    update_guards(data)
+    for source in (news, agenda):
         key = source.__name__
         try:
             values = source()

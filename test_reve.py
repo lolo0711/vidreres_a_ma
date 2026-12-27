@@ -7,6 +7,7 @@ import update_reve as api
 
 
 class Charging(unittest.TestCase):
+    @patch('builtins.print',new=lambda *a,**kw:None)
     @patch.dict('os.environ',{'REVE_STATUS_WORKER':'0'})
     def test_delayed_job_budget(self):
         def get(path,*args):
@@ -22,6 +23,21 @@ class Charging(unittest.TestCase):
         for point in data['points']:
             point['checkedAt']='2020-01-01T00:00:00+00:00'
         self.assertEqual(api.refresh(data,get)['cursor']['statusCalls'],5)
+
+    @patch('builtins.print',new=lambda *a,**kw:None)
+    @patch.dict('os.environ',{'REVE_STATUS_WORKER':'0'})
+    def test_hourly_distribution(self):
+        def get(path,*args):
+            if path.endswith('/status'):
+                return {'evse_id':path.split('/')[1],'status':'UNKNOWN'},1
+            return [],1
+        data=dict(cursor=dict(evseSeedAt=api.STAMP),points=[dict(id=k,station='one',plugs=[]) for k in ['a','b']])
+        for minute,expected in [(8,2),(23,3),(38,4),(53,5)]:
+            now=api.NOW.replace(minute=minute)
+            with patch.object(api,'NOW',now),patch.object(api,'STAMP',now.isoformat()):
+                data=api.refresh(data,get)
+                self.assertEqual(data['cursor']['statusCalls'],expected)
+                self.assertTrue(all(now-api.datetime.fromisoformat(p['checkedAt'])<api.timedelta(minutes=20) for p in data['points']))
 
     def test_inventory(self):
         record = dict(id='sample', city='Vidreres', region='17', city_code='213',

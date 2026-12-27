@@ -9,17 +9,35 @@ function shiftRows781(){
  return Object.entries(shifts78()).flatMap(([day,ids])=>ids.map(id=>[day,pharmacies[id]]))
  .filter(([day,p])=>p&&(day>localDate()||day===localDate()&&clock78()<'21:00')).sort(([a],[b])=>a.localeCompare(b))
 }
+function guardNote891(active){
+ const last=Object.keys(municipal?.guards||{}).sort().at(-1)
+ const today=localDate()
+ if(guardNetworkError||municipal?.guardsStatus==='fetch_error')
+  return t('Ha fallat la consulta del calendari. Confirma la guàrdia abans de sortir.','Falló la consulta del calendario. Confirma la guardia antes de salir.')
+ if(municipal?.guardsStatus==='unverified')
+  return t('No hem pogut validar el calendari nou. Consulta la font municipal.','No se ha podido validar el calendario nuevo. Consulta la fuente municipal.')
+ if(!last||!municipal.guardsUpdated)return t('Calendari pendent de verificar.','Calendario pendiente de verificar.')
+ if(last<today||last===today&&clock78()>='21:00')
+  return t('Últim torn publicat finalitzat. No hi ha dates posteriors confirmades.','Último turno publicado finalizado. No hay fechas posteriores confirmadas.')
+ if(municipal.guardsUpdated<dateOffset(-2))
+  return t('Còpia antiga. Confirma el torn amb la farmàcia.','Copia antigua. Confirma el turno con la farmacia.')
+ if(active)return ''
+ if(clock78()<'09:00'||clock78()>='21:00')
+  return t('Fora de l’horari de guàrdia municipal (9–21 h).','Fuera del horario de guardia municipal (9–21 h).')
+ return t('El calendari municipal no indica cap torn local avui.','El calendario municipal no indica ningún turno local hoy.')
+}
 function guard781(home=false){
  const rows=shiftRows781(),active=active78()!==undefined
- const heading=active?t('De guàrdia ara','De guardia ahora'):t('Propera guàrdia local','Próxima guardia local')
+ const note=guardNote891(active)
+ const heading=active&&note?t('Torn publicat · cal confirmar','Turno publicado · confirmar'):active?t('De guàrdia ara','De guardia ahora'):t('Propera guàrdia local','Próxima guardia local')
  const list=rows.slice(0,home?1:6).map(([day,[name,phone,address]])=>`
  <div class="shift781"><small>${esc(prettyDate19(day))} · 09–21 h</small><strong>${esc(name)}</strong>
  <a href="${map40(address)}" target="_blank" rel="noopener">${esc(address)}</a>
  <a class="phone781" href="tel:${phone}">☎ ${phone}</a></div>`).join('')
  return `<section class="block781 guard781"><strong>${ico('health')} ${rows.length?heading:t('Farmàcies','Farmacias')}</strong>
- ${!active?`<small>${t('Sense guàrdia local confirmada ara','Sin guardia local confirmada ahora')}</small>`:''}
+ ${note?`<small>${note}</small>`:''}
  ${list}${home&&rows.length?`<button onclick="go('health')">${t('Calendari','Calendario')} →</button>`:`<a href="https://vidreres.cat/farmacies-de-guardia/">${t('Consulta oficial','Consulta oficial')} ↗</a>`}
- ${home?'':`<small>${t('Calendari municipal','Calendario municipal')} · ${esc(municipal?.guardsUpdated||'2026-12-18')}</small>`}</section>`
+ ${home?'':`<small>${t('Calendari municipal','Calendario municipal')} · ${esc(municipal?.guardsUpdated||'—')}</small>`}</section>`
 }
 function market781(){
  const offset=(4-new Date(localDate()+'T12:00Z').getUTCDay()+7)%7
