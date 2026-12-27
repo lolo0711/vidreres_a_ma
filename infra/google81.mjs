@@ -16,6 +16,12 @@ export async function handle81(request,env,ctx,verifyKeys=keys){
  const url=new URL(request.url),path=url.pathname
  if(!path.startsWith('/api/'))return env.ASSETS.fetch(request)
  const reject=status=>response({error:status},status)
+ if(request.headers.get('sec-fetch-site')==='cross-site')return reject(403)
+ if(request.method==='POST'&&Number(request.headers.get('content-length'))>4*1024*1024)return reject(413)
+ if(env.API_LIMIT&&(request.method==='POST'||path==='/api/charge')){
+  const {success}=await env.API_LIMIT.limit({key:request.headers.get('CF-Connecting-IP')||'shared'})
+  if(!success)return reject(429)
+ }
  if(!env.GOOGLE_CLIENT_ID||!env.DB)return reject(503)
  if(path==='/api/charge'&&request.method==='GET'){
   return response(await charge82(env,url.searchParams.get('manual')==='1'&&request.headers.get('sec-fetch-site')==='same-origin'))

@@ -43,8 +43,15 @@ def merge(snapshot, feed):
             elif kind not in ('upcoming', 'pending') or not re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d', value):
                 raise ValueError('bad time')
             competition = fixture.get('competition', '')
+            previous = fixture.get('previousDate', day)
+            date.fromisoformat(previous)
+            if previous != day and not any(
+                r['date'] == previous and r.get('competition','') == competition and
+                any(m[0]==home and m[2]==away for k in ('pending','upcoming') for m in r.get(k,[]))
+                for r in team['rounds']):
+                raise ValueError('unknown rescheduled fixture')
             for row in team['rounds']:
-                if row['date'] != day or row.get('competition', '') != competition:
+                if row['date'] not in (day, previous) or row.get('competition', '') != competition:
                     continue
                 for field in ('results', 'pending', 'upcoming'):
                     if field not in row:
@@ -69,22 +76,34 @@ def merge(snapshot, feed):
             team.update(latestStandings=table, standingsSource=source, standingsCheckedAt=str(checked),
                         standingsProvider=urlsplit(source).hostname)
         if update.get('matches'):
-            team.update(source=source, checkedAt=str(checked))
+            team.update(completeSnapshot86=True, source=source, checkedAt=str(checked))
         result['updatedAt'] = max(result['updatedAt'], str(checked))
     return result
 
 
 if __name__ == '__main__':
-    url = os.getenv('SPORTS_FEED')
-    if not url or os.getenv('SPORTS_REUSE_APPROVED') != 'yes':
-        print('Sports unchanged. No authorized feed configured.')
-    elif not any(official(url, sport) for sport in ('football', 'basket')):
-        raise ValueError('feed must be hosted by a federation')
+    urls = list(dict.fromkeys(filter(None, (os.getenv('SPORTS_FEED'), os.getenv('SPORTS_FEED_BASKET')))))
+    if not urls or os.getenv('SPORTS_REUSE_APPROVED') != 'yes':
+        print('::warning::Sports unchanged. No authorized feed configured.')
     else:
         path = Path('sports.json')
-        try:
-            updated = merge(json.loads(path.read_text()), json.loads(fetch(url)))
-        except Exception as error:
-            print(f'::warning::Sports unchanged ({type(error).__name__})')
-        else:
+        updated = json.loads(path.read_text())
+        failed = False
+        for url in urls:
+            try:
+                if not any(official(url, sport) for sport in ('football', 'basket')):
+                    raise ValueError('invalid federation')
+                feed = json.loads(fetch(url))
+                for u in feed['updates']:
+                    club = next(c for c in updated['clubs'] if c['name'] == u['club'])
+                    if not official(url, club['sport']):
+                        raise ValueError('wrong provider')
+                updated = merge(updated, feed)
+                print(f"Accepted {len(feed['updates'])} team updates")
+            except Exception as error:
+                failed = True
+                print(f'::warning::Provider skipped ({type(error).__name__})')
+        if updated != json.loads(path.read_text()):
             save(path, updated)
+        if failed:
+            raise SystemExit('Sports feed incomplete')

@@ -335,7 +335,7 @@ const play791=(()=>{
 })()
 
 addEventListener('DOMContentLoaded',()=>{
- if(location.hostname==='vidreres-pilot.lolo-claro.workers.dev'&&new URLSearchParams(location.search).get('jocs')==='1'){
+ if(['vidreres-pilot.lolo-claro.workers.dev','vidreresama.mrgstudio.es'].includes(location.hostname)&&new URLSearchParams(location.search).get('jocs')==='1'){
   go('daily')
   play791.board()
  }

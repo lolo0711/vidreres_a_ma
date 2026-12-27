@@ -106,3 +106,18 @@ class Updates(unittest.TestCase):
         self.assertRaises(ValueError, merge, old, feed)
         update['source'] = 'https://example.com'
         self.assertRaises(ValueError, merge, old, feed)
+
+    def test_reschedule86(self):
+        from sports_import import merge
+        old=json.loads(Path('sports.json').read_text())
+        club=old['clubs'][0]
+        team=club['teams'][0]
+        team['rounds']=[dict(date='2027-01-01',upcoming=[['A','10:00','B']])]
+        fixture=dict(previousDate='2027-01-01',date='2027-01-02',kind='pending',match=['A','11:30','B'])
+        update=dict(club=club['name'],id=team['id'],checkedAt=old['updatedAt'],source='https://www.fcf.cat/',matches=[fixture])
+        feed=dict(season=old['season'],updates=[update])
+        new=merge(old,feed)['clubs'][0]['teams'][0]
+        self.assertEqual(len(new['rounds']),1)
+        self.assertEqual(new['rounds'][0]['date'],'2027-01-02')
+        fixture['previousDate']='2027-02-01'
+        self.assertRaises(ValueError,merge,old,feed)

@@ -16,7 +16,7 @@ export async function vapid82(env){
 export async function collect82(env,now=Date.now()){
  if(!env.REVE_STATUS_KEY)return false
  const db=env.DB
- const slot=await db.prepare("INSERT INTO charge_checks(id,attempted) VALUES('refresh82',?) ON CONFLICT(id) DO UPDATE SET attempted=excluded.attempted WHERE attempted<=?").bind(now,now-730000).run()
+ const slot=await db.prepare("INSERT INTO charge_checks(id,attempted) VALUES('refresh82',?) ON CONFLICT(id) DO UPDATE SET attempted=excluded.attempted WHERE attempted<=?").bind(now,Math.min(now-600000,Math.floor(now/720000)*720000-1)).run()
  if(!slot.meta.changes)return false
  const data=await latest82(env)
  const prev=(await db.prepare('SELECT id,attempted FROM charge_checks').all()).results
@@ -45,7 +45,7 @@ async function latest82(env){
 }
 export async function charge82(env,manual){
  let updated=false
- if(manual&&env.REVE_STATUS_KEY)try{updated=await collect82(env)}catch{console.warn('REVE refresh failed')}
+ if(env.REVE_STATUS_KEY&&(manual||env.ENABLE_REVE_RECOVERY==="1"))try{updated=await collect82(env)}catch{console.warn('REVE refresh failed')}
  const data=await latest82(env)
  for(const row of (await env.DB.prepare('SELECT * FROM charge_checks WHERE checked IS NOT NULL').all()).results){
   const p=data.points.find(p=>p.id===row.id)
@@ -54,6 +54,7 @@ export async function charge82(env,manual){
    if(row.checked>Date.parse(data.queriedAt))data.queriedAt=p.checkedAt
   }
  }
+ data.health86={mode:env.REVE_STATUS_KEY?'worker':'snapshot',stale:data.points.filter(p=>!(Date.now()-Date.parse(p.checkedAt)<1200000)).length}
  if(updated)data.channel='reve'
  return data
 }

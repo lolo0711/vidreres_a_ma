@@ -23,16 +23,16 @@ function guard781(home=false){
 }
 function market781(){
  const offset=(4-new Date(localDate()+'T12:00Z').getUTCDay()+7)%7
- const day=dateOffset(!offset&&clock78()>='14:00'?7:offset)
+ const day=marketDate86(offset)
  const streets=['Carrer Pau Casals','Plaça Lluís Companys','Plaça de l’Església','Passatge Casino','Carrer Catalunya']
  return `${place82('market')}<section class="block781 market781"><small>${t('Previsió segons l’horari habitual','Previsión según el horario habitual')}</small>
- <h3>${day===localDate()?t('Avui','Hoy'):t('Dijous','Jueves')} · ${prettyDate19(day)}</h3>
- <strong>08:00 – 14:00</strong><p>${t('Centre de Vidreres','Centro de Vidreres')}</p></section>
+ <h3>${day===localDate()?t('Avui','Hoy'):t('Falten','Faltan')+' '+Math.round((Date.parse(day)-Date.parse(localDate()))/86400000)+' '+t('dies','días')} · ${prettyDate19(day)}</h3>
+ <strong>08:00 – 14:00</strong><p><button onclick="reminder86('${day}')">${t('Afegeix al calendari','Añadir al calendario')} · −30 min</button></p><p>${t('Centre de Vidreres','Centro de Vidreres')}</p></section>
  <div class="block781"><h3>${t('Parades','Puestos')}</h3><div class="products781">
  ${[['🍐','Alimentació','Alimentación'],['🧵','Tèxtil','Textil'],['👞','Calçat','Calzado'],['🧺','Artesania','Artesanía']].map(([symbol,a,b])=>`<span><i aria-hidden="true">${symbol}</i>${t(a,b)}</span>`).join('')}</div>
  <h3>${t('Carrers i places','Calles y plazas')}</h3>${streets.map(x=>`<a class="street781" href="${map40(x)}">${x} ↗</a>`).join('')}
  <p>${t('Confirma els canvis per festius abans de sortir.','Confirma los cambios por festivos antes de salir.')}</p>
- ${link('https://vidreres.cat/wp-content/uploads/2024/04/Ordenanca-reguladora-de-la-venda-no-sedentaria.pdf','Ordenança municipal','Ordenanza municipal')}</div>
+ ${link('https://vidreres.cat/wp-content/uploads/2024/03/Ordenanca-reguladora-de-la-venda-no-sedentaria.pdf','Ordenança municipal','Ordenanza municipal')}</div>
  <button onclick="go('shops')">${t('Comerç local','Comercio local')} →</button>`
 }
 function weekend781(teams){

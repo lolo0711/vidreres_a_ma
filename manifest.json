@@ -3,7 +3,7 @@
   "short_name": "Vidreres",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#F6EAC4",
+  "background_color": "#faf7ef",
   "theme_color": "#DDB64B",
   "icons": [
     {

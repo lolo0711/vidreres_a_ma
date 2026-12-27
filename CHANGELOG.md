@@ -1,3 +1,21 @@
+# 0.86 · candidato local
+
+- Calendario documentado, archivo de La Goba, arranque, mercado, traslado opcional y diagnóstico de datos. Sin migraciones.
+
+- 0.85 Encuesta aplazable con comentarios, 51 fichas nuevas, menús con fotos y vistas aéreas
+- 0.84 Panel privado de actividad, medición opcional y encuesta beta de cuatro valoraciones
+- 0.83.4 Retira el borrado de puntuaciones de la clasificación
+- 0.83.3 Separa actividad personal y comunicados, identifica cada hilo y resalta avisos pendientes
+- 0.83.2 Identifica la pantalla de anuncios como Tauler veïnal
+- 0.83.1 Destaca el Ranxer con el personaje del juego y separa su tarjeta
+- 0.83 Veïns a pantalla completa con filtros, hilos, avisos y nuevo icono del castillo
+- 0.82.5 Explorar unificado, insignias de zona, perfil, instalaciones, icono y Ranxer más difícil
+- 0.82.4 Clasificación automática con perfil, rondas separadas por cuenta y menús sin huecos
+- 0.82.3 Participa desde Inicio, Perfil, comercios y urbanizaciones con seguimiento de aportaciones
+- 0.82.2 Separa identidad y zona en la cabecera y centra la campana con y sin avisos
+- 0.82.1 Unifica el Ranxer, muestra la sesión y organiza los servicios por colores con portada navideña
+- 0.82 Participación vecinal moderada, fotos, juegos por zona, avisos y calendario local
+
 # 0.81 · desarrollo
 
 - Piloto independiente con Google Identity Services, sesiones en D1 y despliegue de Worker. Requiere configurar las cuentas de los proveedores.

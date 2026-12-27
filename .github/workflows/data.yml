@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
+    - cron: '43 8-21 * * 6,0'
     - cron: '17 5,15 * * *'
 permissions:
   contents: read
@@ -17,7 +18,7 @@ jobs:
       - run: python -B -m unittest && node --check sw.js
   update:
     needs: verify
-    if: github.ref == 'refs/heads/main' || github.event_name == 'schedule'
+    if: github.ref == 'refs/heads/main' && (github.event.schedule != '43 8-21 * * 6,0' || vars.SPORTS_REUSE_APPROVED == 'yes')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -27,14 +28,21 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: main
-      - if: hashFiles('media/*.webp') == ''
+      - if: github.event.schedule != '43 8-21 * * 6,0' && hashFiles('media/*.webp') == ''
         run: sudo apt-get update -qq && sudo apt-get install -y imagemagick
-      - run: python -B media/prepare.py
-      - run: python -B media/ortho85.py
-      - run: python -B forecast.py
-      - run: python -B update_municipal.py
-      - run: python -B sports_import.py
+      - if: github.event.schedule != '43 8-21 * * 6,0'
+        run: python -B media/prepare.py
+      - if: github.event.schedule != '43 8-21 * * 6,0'
+        run: python -B media/ortho85.py
+      - if: github.event.schedule != '43 8-21 * * 6,0'
+        run: python -B forecast.py
+      - if: github.event.schedule != '43 8-21 * * 6,0'
+        run: python -B update_municipal.py
+      - id: sports
+        continue-on-error: true
+        run: python -B sports_import.py
         env:
+          SPORTS_FEED_BASKET: ${{ vars.SPORTS_FEED_BASKET }}
           SPORTS_FEED: ${{ vars.SPORTS_FEED }}
           SPORTS_REUSE_APPROVED: ${{ vars.SPORTS_REUSE_APPROVED }}
       - run: python -B -m unittest
@@ -48,3 +56,5 @@ jobs:
           git commit -m "Actualiza datos municipales y previsión"
           git pull --rebase origin main
           git push origin HEAD:refs/heads/main
+      - if: steps.sports.outcome == 'failure'
+        run: exit 1

@@ -28,6 +28,7 @@ let refresh791=''
 let stations781=[],evBusy781=false,evExpiry781
 function state781(point){
  const age=Date.now()-Date.parse(point.checkedAt)
+ if(age>=1200000)return ['unknown',t('Informació desactualitzada','Información desactualizada')]
  if(!(age>=0&&age<20*60000))return ['unknown',t('Estat desconegut','Estado desconocido')]
  const states={
   AVAILABLE:['free',t('Lliure','Libre')],
@@ -53,14 +54,13 @@ function stamp781(value){
 }
 function evRow781(point){
  const [color,label]=state781(point)
- const prior=Date.now()-Date.parse(point.checkedAt)>=1200000?state781({...point,checkedAt:new Date().toISOString()})[1]:''
  const plugs=point.plugs.map(plug=>{
   const type=({IEC_62196_T2:t('Tipus 2','Tipo 2'),IEC_62196_T2_COMBO:'CCS2',IEC_62196_T1:t('Tipus 1','Tipo 1'),IEC_62196_T1_COMBO:'CCS1'})[plug.type]||plug.type
   return `<div>${esc(type||t('Connector','Conector'))} · ${plug.kw?esc(plug.kw)+' kW':'—'}${prices781(plug)}</div>`
  }).join('')
- return `<section class="evRow781"><strong class="status781 ${color}">${label}</strong>${prior?`<small>${t('Lectura anterior, sense confirmar','Lectura anterior, sin confirmar')} · ${prior}</small>`:''}${plugs}
+ return `<section class="evRow781"><strong class="status781 ${color}">${label}</strong>${plugs}
 
- ${point.checkedAt?`<small>REVE · ${t('Consulta','Consulta')} ${stamp781(point.checkedAt)} · ${t('Últim canvi','Último cambio')} ${stamp781(point.reportedAt)}</small>`:''}</section>`
+ ${point.checkedAt?`<small>REVE · ${t('Última consulta vàlida','Última consulta válida')} ${stamp781(point.checkedAt)} · ${t('Últim canvi','Último cambio')} ${stamp781(point.reportedAt)}</small>`:''}</section>`
 }
 function validCharging781(data){
  return data?.schema===1&&Number.isFinite(Date.parse(data.queriedAt))&&Array.isArray(data.points)&&data.points.length>0&&data.points.length<=500&&data.points.every(p=>
@@ -88,10 +88,10 @@ function evPanel781(data){
  }
  const openMap=document.querySelector('#mapDetails781')?.open
  const count=data?.points.filter(x=>state781(x)[0]==='free').length||0
- const info=data?`${t('Última consulta REVE','Última consulta REVE')} · ${stamp781(data.queriedAt)}` : t('Sense dades locals confirmades de REVE','Sin datos locales confirmados de REVE')
+ const info=data?`${t('Última còpia','Última copia')} · ${stamp781(data.queriedAt)}` : t('Sense dades locals confirmades de REVE','Sin datos locales confirmados de REVE')
  return `<div class="ev781">
  <div class="block781"><strong>${stations781.length} ${t('ubicacions','ubicaciones')}</strong> · ${count===1?t('1 lliure confirmat','1 libre confirmado'):count+' '+t('lliures confirmats','libres confirmados')}
- <p>${info}</p><small>${t('Cobertura parcial. Estat del punt compartit pels seus connectors.','Cobertura parcial. Los conectores comparten el estado del punto.')}</small>
+ <p>${info}</p><small>${t('Sense estat verificable','Sin estado verificable')} · ${data?.points.filter(x=>state781(x)[0]==='unknown').length||0}</small><br><small>${t('Cobertura parcial. Estat del punt compartit pels seus connectors.','Cobertura parcial. Los conectores comparten el estado del punto.')}</small>
  <button onclick="loadCharging781(true)" ${evBusy781?'disabled':''}>${t('Actualitza','Actualizar')} ↻</button>
  <small role="status">${refresh791}</small><details id="mapDetails781" ${openMap?'open':''} ontoggle="if(this.open)showMap781(stations781)"><summary>${t('Mapa de punts','Mapa de puntos')}</summary><div id="evMap781"></div></details></div>
  ${stations781.map((x,i)=>`<article id="station781-${i}" class="block781">
@@ -122,9 +122,17 @@ async function loadCharging781(manual=false){
     return r
    }).catch(()=>snapshot781('./charging.json?ts='+Date.now(),{cache:'no-store'},validCharging781)):location.hostname.endsWith('.chatgpt.site')?
    await fetch('./api/charge?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(13000)}):await snapshot781('./charging.json?ts='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(9000)},validCharging781)
-  const data=await response.json()
+  let data=await response.json()
   if(!response.ok||!validCharging781(data))throw Error()
-  if(!cachedCharging781()||Date.parse(data.queriedAt)>=Date.parse(cachedCharging781().queriedAt)){
+  const saved=cachedCharging781()
+  if(saved&&Date.parse(data.queriedAt)<Date.parse(saved.queriedAt)){
+   const newer=data
+   data={...saved,points:saved.points.map(p=>{
+    const x=newer.points.find(v=>v.id===p.id)
+    return x&&Date.parse(x.checkedAt)>(Date.parse(p.checkedAt)||0)?{...p,status:x.status,checkedAt:x.checkedAt,reportedAt:x.reportedAt}:p
+   })}
+  }
+  {
    for(const p of data.points){
     const old=cachedCharging781()?.points.find(x=>x.id===p.id)
     if(old&&Date.parse(old.checkedAt)>(Date.parse(p.checkedAt)||0))Object.assign(p,{status:old.status,checkedAt:old.checkedAt,reportedAt:old.reportedAt})

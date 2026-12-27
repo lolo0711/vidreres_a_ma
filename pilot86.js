@@ -1,0 +1,120 @@
+// Dates use the existing Europe/Madrid helpers. Missing ≠ no service.
+const symbols86={o:'🍂',p:'▤',e:'♻',s:'✚',r:'●',v:'♢'}
+const missing86=()=>t('Pendent de verificar','Pendiente de verificar')
+function codes86(date,z=prefs.zone){
+ const sector=catalog86.sectors[z]
+ if(!Number.isInteger(sector))return
+ return catalog86.exceptions[date]??catalog86.days[date]?.[sector]
+}
+function wasteDay(date,z=prefs.zone){
+ if(z==='Aiguaviva Park')return t('Àrees de contenidors amb clau electrònica','Áreas de contenedores con llave electrónica')
+ if(!Number.isInteger(catalog86.sectors[z]))return t('Selecciona la teva zona','Selecciona tu zona')
+ const codes=codes86(date,z)
+ if(codes==null)return missing86()
+ const h=holiday.find(x=>x[0]===date)
+ if(h&&catalog86.exceptions[date]!=null)return t(h[1],h[2])
+ return codes?[...codes].map(k=>t(...wasteLabels[k])).join(' · '):t('Sense servei','Sin servicio')
+}
+function nextWaste78(){
+ const d=Object.keys({...catalog86.days,...catalog86.exceptions}).sort().find(x=>x>localDate()&&codes86(x))
+ return d?t('Següent data documentada','Siguiente fecha documentada')+' · '+fmt63(d)+' · '+wasteDay(d):''
+}
+let cursor86,year86=false
+function calendar86(){
+ const point=catalog86.points[prefs.zone]
+ const help=`<h3>${t('Aportació excepcional','Aportación excepcional')}</h3>${point?`<a href="${esc(point.map)}">${esc(point.address)} ↗</a><p>${esc(t(...point.details))}</p>`:`<p>${t('Punt no confirmat. Consulta abans de portar-hi residus.','Punto sin confirmar. Consulta antes de llevar residuos.')}</p>`}
+ <strong>${t('Oficina informativa','Oficina informativa')} · Can Turronet</strong><p>C. Orient, 40 · ${t('dt. i dj.','mar. y jue.')} 10–12 h</p><a href="tel:622330825">622 330 825</a> · <a href="mailto:portaporta@vidreres.cat">portaporta@vidreres.cat</a>`
+ if(!Number.isInteger(catalog86.sectors[prefs.zone]))return `<section class="block781">${help}</section>`
+ cursor86??=new Date(localDate().slice(0,7)+'-01T12:00Z')
+ const y=cursor86.getUTCFullYear(),m=cursor86.getUTCMonth(),today=localDate()
+ const locale=prefs.lang==='es'?'es':prefs.lang==='oc'?'oc':'ca'
+ function dots(c){return c==null?'?':c?[...c].map(k=>`<i class="d86 ${k}">${symbols86[k]}</i>`).join(''):'—'}
+ function month(j){
+  const first=new Date(Date.UTC(y,j,1)),n=new Date(Date.UTC(y,j+1,0)).getUTCDate()
+  return `<section><h4>${first.toLocaleDateString(locale,{month:'long',year:'numeric',timeZone:'UTC'})}</h4><div class="grid86">${Array.from({length:7},(_,i)=>`<small>${new Date(Date.UTC(2026,1,2+i)).toLocaleDateString(locale,{weekday:'short',timeZone:'UTC'})}</small>`).join('')}
+  ${Array.from({length:n},(_,i)=>{
+   const date=new Date(Date.UTC(y,j,i+1)).toISOString().slice(0,10),title=esc(fmt63(date)+' · '+wasteDay(date))
+   return `<button ${!i?`style="grid-column:${(first.getUTCDay()+6)%7+1}"`:''} ${date===today?'aria-current="date"':''} aria-label="${title}" onclick="this.closest('section').querySelector('output').textContent=this.getAttribute('aria-label')">${i+1}${date in catalog86.exceptions?'*':''}<span aria-hidden="true">${dots(codes86(date))}</span></button>`
+  }).join('')}</div><output aria-live="polite"></output></section>`
+ }
+ return `<section class="block781" id="cal86"><div class="nav86"><button aria-label="${t('Anterior','Anterior')}" onclick="move86(-1)">‹</button><button onclick="year86=!year86;move86(0)">${year86?t('Veure mes','Ver mes'):t('Veure any','Ver año')} · ${y}</button><button aria-label="${t('Següent','Siguiente')}" onclick="move86(1)">›</button></div>
+ <div class="key86">${Object.keys(symbols86).map(k=>`<span>${dots(k)} ${t(...wasteLabels[k])}</span>`).join('')}</div>
+ <small>? ${missing86()} · — ${t('Sense servei','Sin servicio')} · * ${t('Canvi','Cambio')}</small>
+ ${year86?Array.from({length:12},(_,i)=>month(i)).join(''):month(m)}
+ <a href="https://vidreres.cat/porta-a-porta/">Porta a porta ↗</a>${help}</section>`
+}
+function move86(n){
+ cursor86.setUTCMonth(cursor86.getUTCMonth()+n*(year86?12:1))
+ document.querySelector('#cal86').outerHTML=calendar86()
+ document.querySelectorAll('#cal86 button')[n+1].focus({preventScroll:true})
+}
+function events86(base){
+ const list=base.slice(),key=x=>[x.date,x.time||'',x.title.trim().toLowerCase()].join('|')
+ for(const e of catalog86.confirmed)if(e.date>=localDate()&&e.confirmed===true&&/^https:\/\//.test(e.url)&&!list.some(x=>key(x)===key(e)||(e.url===x.url&&e.date===x.date&&e.time===x.time)))list.push(e)
+ return list
+}
+function gallery86(items,label){
+ return `<div class="photos86">${items.map((id,i)=>`<button onclick="zoom86(this)"><img loading="lazy" decoding="async" alt="${esc(label)} · ${i+1}" src="media/g86t${id}.webp"></button>`).join('')}</div>`
+}
+function zoom86(b){
+ const d=document.createElement('dialog'),img=b.firstChild.cloneNode()
+ img.src=img.src.replace('/g86t','/g86f');img.loading='eager'
+ d.className='photo86';d.innerHTML=`<button onclick="this.parentNode.close()">× ${t('Tanca','Cerrar')}</button>`
+ d.append(img);document.body.append(d);d.onclose=()=>{d.remove();b.focus()};d.showModal()
+}
+function festaLabel86(text){
+ const es={'Infantil':'Infantil','Esport':'Deporte','Gastronomia':'Gastronomía','Festa':'Fiesta','Nadal · representacions i disfresses':'Navidad · representaciones y disfraces','Pare Noel':'Papá Noel','Disfresses i maquillatge':'Disfraces y maquillaje','Trobades a taula':'Encuentros en la mesa','Escuma':'Espuma','Colors':'Colores','Graella':'Parrilla','Submarinisme':'Submarinismo','Paella i cuina':'Paella y cocina','Cartells · Sant Jaume':'Carteles · Sant Jaume'}
+ return t(text,es[text]||text)
+}
+function fiesta86(z){
+ const f=catalog86.festival[z];if(!f)return ''
+ const next=events86([]).filter(e=>e.zone===z)
+ return `<section class="block781"><h3>${t('Festes de','Fiestas de')} ${esc(z)} · ${esc(f.title)}</h3>
+ <p>${t('Esport, música i activitats en família.','Deporte, música y actividades en familia.')} ${next.length?next.map(e=>esc(e.date+' '+e.title)).join(' · '):t('Proper programa pendent de confirmació.','Próximo programa pendiente de confirmación.')}</p>
+ ${Object.entries(f.archive).map(([yr,rows])=>`<details><summary>${t('Arxiu','Archivo')} · ${yr} · ${t('programa històric','programa histórico')}</summary><small>${t('Any deduït dels cartells i les dates dels fitxers.','Año deducido de los carteles y las fechas de los archivos.')}</small>${rows.map(([d,h,k,v])=>`<p><b>${d}/07 · ${h}</b> · ${esc(festaLabel86(k))}<br>${esc(v)}</p>`).join('')}</details>`).join('')}
+ <details><summary>${t('Galeria i cartells','Galería y carteles')}</summary><small>${t('Fotografies sense data confirmada','Fotografías sin fecha confirmada')}</small>${Object.entries(f.gallery).map(([k,a])=>`<h4>${esc(festaLabel86(k))}</h4>${gallery86(a,festaLabel86(k))}`).join('')}</details></section>`
+}
+function sportsHealth86(){
+ const rows=data63.clubs.flatMap(c=>c.teams.map(x=>`<li>${esc(c.name)} · ${esc(x.name)} · ${fmt63(x.checkedAt)} / ${fmt63(x.standingsCheckedAt)}</li>`))
+ return `<details class="block781"><summary>${t('Cobertura parcial · revisió','Cobertura parcial · revisión')} ${fmt63(data63.updatedAt)}</summary><p>${t('Partits / classificació per equip. Un guió indica data desconeguda.','Partidos / clasificación por equipo. Un guion indica fecha desconocida.')}</p><ul>${rows.join('')}</ul></details>`
+}
+function marketDate86(offset){
+ for(let i=offset-7;i<=offset+364;i+=7){
+  const day=dateOffset(i),actual=catalog86.marketChanges[day]??day
+  if(actual&&actual>=localDate()&&(actual!==localDate()||clock78()<'14:00'))return actual
+ }
+ return ''
+}
+function download86(name,type,content){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function reminder86(date){
+ const d=date.replaceAll('-',''),stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'')
+ download86('mercat.ics','text/calendar',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MRG Studio//Mercat//CA','BEGIN:VEVENT','UID:mercat-'+d+'@mrgstudio.es','DTSTAMP:'+stamp,'DTSTART;TZID=Europe/Madrid:'+d+'T080000','DTEND;TZID=Europe/Madrid:'+d+'T140000','SUMMARY:Mercat de Vidreres · previsió','LOCATION:Centre de Vidreres','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Mercat de Vidreres','TRIGGER:-PT30M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n'))
+}
+function market86(){
+ return `<section class="block781"><h3>${t('Del camp al centre històric','Del campo al centro histórico')}</h3>
+ <p>${t('Cada dijous hi predominen les parades d’alimentació, especialment els productes de l’hort i de proximitat.','Cada jueves predominan los puestos de alimentación, en especial los productos de huerta y de proximidad.')}</p>
+ ${gallery86(catalog86.marketGallery,'Mercat')}
+ <button onclick="this.outerHTML='<iframe loading=lazy title=Vidreres width=100% height=295 src=https://www.openstreetmap.org/export/embed.html?bbox=2.775,41.786,2.786,41.795></iframe>'">${t('Veure el centre','Ver el centro')} · OpenStreetMap</button>
+ <p>${link('https://vidreres.cat/el-municipi/', 'Mapa d’aparcaments i mercat municipal','Mapa de aparcamientos y mercado municipal')}</p></section>`
+}
+function transfer86(){
+ return `<details class="block781"><summary>${t('Trasllada les preferències','Traslada tus preferencias')}</summary><p>${t('Desa el fitxer i obre’l al nou domini. Només idioma, zona, tema, lletra i mode senzill. Torna a iniciar sessió i activa els avisos.','Guarda el archivo y ábrelo en el nuevo dominio. Solo idioma, zona, tema, letra y modo sencillo. Vuelve a iniciar sesión y activa las notificaciones.')}</p>
+ <button onclick="export86()">${t('Desa el fitxer','Guardar archivo')}</button>
+ <label>${t('Importa','Importar')}<input type="file" accept=".json" onchange="import86(this)" style="max-width:100%"></label><output role="status"></output></details>`
+}
+function export86(){
+ const {lang,zone,theme,font,simple}=prefs
+ download86('vidreres.json','application/json',JSON.stringify({lang,zone,theme,font,simple}))
+}
+async function import86(el){
+ try{
+  const file=el.files[0];if(!file||file.size>2048)throw Error()
+  const {lang,zone,theme,font,simple}=JSON.parse(await file.text())
+  if(!['ca','es','oc'].includes(lang)||!zones.includes(zone)||!['auto','light','dark'].includes(theme)||!['17','21','25'].includes(font)||typeof simple!=='boolean')throw Error()
+  if(confirm(t('Substituir les preferències?','¿Sustituir las preferencias?'))){Object.assign(prefs,{lang,zone,theme,font,simple});save()}
+ }catch{el.closest('details').querySelector('output').textContent=t('Fitxer no vàlid','Archivo no válido')}
+}
