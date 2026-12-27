@@ -25,15 +25,18 @@ function market781(){
  const offset=(4-new Date(localDate()+'T12:00Z').getUTCDay()+7)%7
  const dates=marketDates89(offset),day=dates[0]
  const streets=['Carrer Pau Casals','Plaça Lluís Companys','Plaça de l’Església','Passatge Casino','Carrer Catalunya']
- return `${place82('market')}<section class="block781 market781"><small>${t('Previsió segons l’horari habitual','Previsión según el horario habitual')}</small>
- <h3>${day===localDate()?t('Avui','Hoy'):t('Falten','Faltan')+' '+Math.round((Date.parse(day)-Date.parse(localDate()))/86400000)+' '+t('dies','días')} · ${prettyDate19(day)}</h3>
- <strong>08:00 – 14:00</strong><p>${t('Els dijous, algunes parades comencen a plegar a les 13 h.','Los jueves, algunos puestos empiezan a recoger a las 13 h.')}</p><p><button onclick="reminder86('${day}')">${t('Afegeix al calendari','Añadir al calendario')} · −30 min</button></p><p>${t('Centre de Vidreres','Centro de Vidreres')}</p>
- <details><summary>${t('Properes dates previstes','Próximas fechas previstas')}</summary>
+ return `<h1>${t('Mercat de Vidreres','Mercado de Vidreres')}</h1><p class="sub891">${t('Comerç de proximitat · Cada dijous','Comercio de proximidad · Cada jueves')}</p>
+ <div class="hero891"><small>${t('Pròxim mercat previst · horari habitual','Próximo mercado previsto · horario habitual')}</small>
+ <h2>${new Intl.DateTimeFormat(prefs.lang==='es'?'es-ES':prefs.lang==='oc'?'oc':'ca-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Madrid'}).format(new Date(day+'T12:00Z'))}</h2><strong>08:00 – 14:00</strong>
+ <p>${t('Algunes parades pleguen a les 13 h. Confirma els canvis per festius.','Algunos puestos cierran a las 13 h. Confirma los cambios por festivos.')}</p>
+ <button class="cta891" onclick="reminder86('${day}')">${t('Afegeix al calendari','Añadir al calendario')}</button></div>
+ ${stalls88()}
+  <details><summary>${t('Properes dates previstes','Próximas fechas previstas')}</summary>
  ${dates.slice(1,5).map(d=>'<p>'+prettyDate19(d)+'</p>').join('')}
- <small>${t('Confirma els canvis per festius amb l’Ajuntament.','Confirma los cambios por festivos con el Ayuntamiento.')}</small></details></section>
+ <small>${t('Confirma els canvis per festius amb l’Ajuntament.','Confirma los cambios por festivos con el Ayuntamiento.')}</small></details>${place82('market')}
  <div class="block781"><h3>${t('Parades','Puestos')}</h3><div class="products781">
  ${[['🍐','Alimentació','Alimentación'],['🧵','Tèxtil','Textil'],['👞','Calçat','Calzado'],['🧺','Artesania','Artesanía']].map(([symbol,a,b])=>`<span><i aria-hidden="true">${symbol}</i>${t(a,b)}</span>`).join('')}</div>
- ${stalls88()}<h3>${t('Circuit del mercat','Circuito del mercado')}</h3>
+ <h3>${t('Circuit del mercat','Circuito del mercado')}</h3>
  <p>${streets.join(' · ')}</p>
  <details><summary>${t('Referències del centre històric','Referencias del centro histórico')}</summary>${['casino','santa-maria'].map(key=>photo35(photos35.findIndex(x=>x[1]==='media/'+key+'.webp'))).join('')}</details>
  <button onclick="this.outerHTML='<iframe class=marketMap88 title=OpenStreetMap src=https://www.openstreetmap.org/export/embed.html?bbox=2.776,41.787,2.785,41.793></iframe>'">${t('Mapa del centre','Mapa del centro')} · OpenStreetMap</button>
@@ -173,24 +176,24 @@ function stalls88(){
   count++
  }
  if(!count)return ''
- return `<details class="stalls88"><summary>${t('Parades per carrer','Puestos por calle')} · ${count}</summary>
- <p>${t('Referències del directori de la Diputació. Les parades poden variar cada dijous.','Referencias del directorio de la Diputación. Los puestos pueden variar cada jueves.')}</p>
- <input type="search" placeholder="${t('Cerca per parada o carrer','Buscar por puesto o calle')}" aria-label="${t('Cerca al mercat','Buscar en el mercado')}" oninput="filterMarket89(this)">
- <output aria-live="polite"></output>
- ${[...groups].map(([street,rows])=>`<div data-street89><h4><a href="${map40(street)}">${esc(street)} ↗</a></h4><ul>${rows.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`).join('')}
- <small>Diputació de Girona · ${[...sources].map(url=>`<a href="${esc(url)}">${t('Pàg.','Pág.')} ${esc(new URL(url).searchParams.get('page'))}</a>`).join(' · ')}</small></details>`
+ return `<div class="stalls88"><h2>${t('Troba la teva parada','Encuentra tu puesto')}</h2>
+  <input type="search" placeholder="${t('Cerca producte, parada o carrer','Busca producto, puesto o calle')}" aria-label="${t('Cerca al mercat','Buscar en el mercado')}" oninput="filterMarket89(this)">
+ <output aria-live="polite">${count} ${t("referències","referencias")}</output>
+ ${[...groups].map(([street,rows])=>`<details data-street89 class="box891"><summary>${esc(street)} · ${rows.length}</summary><a href="${map40(street)}">${esc(street)} ↗</a><ul>${rows.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></details>`).join('')}
+ <small>${t('Les parades poden variar cada dijous.','Los puestos pueden variar cada jueves.')} Diputació de Girona · ${[...sources].map(url=>`<a href="${esc(url)}">${t('Pàg.','Pág.')} ${esc(new URL(url).searchParams.get('page'))}</a>`).join(' · ')}</small></div>`
 }
 
 function filterMarket89(input){
  const q=norm(input.value)
  let total=0
  for(const group of input.parentElement.querySelectorAll('[data-street89]')){
-  const street=group.querySelector('h4').textContent
+  const street=group.querySelector('a').textContent
   for(const item of group.querySelectorAll('li')){
    item.hidden=!norm(street+' '+item.textContent).includes(q)
    if(!item.hidden)total++
   }
+  group.open=!!q
   group.hidden=!group.querySelector('li:not([hidden])')
  }
- input.nextElementSibling.textContent=q?total+' '+(total===1?t('parada','puesto'):t('parades','puestos')):''
+ input.nextElementSibling.textContent=q?total+' '+(total===1?t('parada','puesto'):t('parades','puestos')):total+' '+t('referències','referencias')
 }

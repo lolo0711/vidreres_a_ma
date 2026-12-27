@@ -32,29 +32,37 @@ function board87(z){
 }
 function rural87(){
  const list=farms87(),filter=(key,title)=>`<select aria-label="${title}" onchange="filter87()" id="${key}87"><option value="">${title}</option>${[...new Set(list.map(x=>x[key]).filter(Boolean))].map(s=>`<option>${esc(s)}</option>`).join('')}<option value="?">${missing86()}</option></select>`
- return `<details class="block781 card87" id="rural87"><summary>${t('Masies i patrimoni rural','Masías y patrimonio rural')} · ${list.length}</summary>
+ return `<h1>${t('Masies i patrimoni rural','Masías y patrimonio rural')}</h1>
+ <p class="sub891">${t('Descobreix la història del terme','Descubre la historia del municipio')}</p>
+ <div class="hero891"><b>${list.length} ${t('fitxes documentades','fichas documentadas')}</b>
+ <p>${t('El butlletí municipal de 2016 descrivia 146 immobles. Aquest catàleg és una selecció parcial. Respecta els habitatges privats.','El boletín municipal de 2016 describía 146 inmuebles. Este catálogo es una selección parcial. Respeta las viviendas privadas.')}</p>
+ <a href="https://vidreres.cat/wp-content/uploads/2021/01/infovidreres3.pdf#page=10">${t('Consulta el butlletí','Consulta el boletín')}</a></div>
+ <input id="q87" type="search" aria-label="${t('Cerca','Buscar')}" placeholder="${t('Cerca una masia o un nom antic','Busca una masía o un nombre antiguo')}" oninput="filter87()">
+ <div class="chips891">${['',...new Set(list.map(x=>x.zone).filter(Boolean))].map(z=>`<button data-zone891="${esc(z)}" aria-pressed="${!z}" onclick="filter87(this)">${esc(z||t('Totes','Todas'))}</button>`).join('')}</div>
+ ${list.some(x=>x.protection)?filter('protection',t('Protecció','Protección')):''}
+ <small id="count87" aria-live="polite"></small>
+ ${list.map(x=>`<article class="box891 pad891" data-farm87="${esc(x.id)}"><small>${esc(x.zone)} · ${esc(x.protection||t('Protecció pendent','Protección pendiente'))}</small><h2>${esc(x.name)}${x.alias?' · '+esc(x.alias):''}</h2>${body87(x)}
+  ${x.zone==='Caulès'||x.zone==='Sant Iscle'?`<p><a href="https://www.openstreetmap.org/search?query=${encodeURIComponent((x.zone==='Caulès'?'Santa Susanna de Caulès':'Castell de Sant Iscle')+', Vidreres')}">${t('Referència de zona','Referencia de zona')} · ${x.zone==='Caulès'?'Santa Susanna':'Castell de Sant Iscle'} ↗</a></p>`:''}
+ <button data-name="${esc(x.name)}" onclick="participate82('image',this.dataset.name)">${t('Aporta una foto o una història per revisar','Aporta una foto o una historia para revisar')}</button></article>`).join('')}
+  <a href="https://vidreres.cat/wp-content/uploads/2021/01/infovidreres3.pdf#page=10">Infovidreres · 2016</a> · <a href="https://vidreres.cat/pgou/">${t('Planejament municipal','Planeamiento municipal')} ↗</a>
+ <details><summary>${t('Mapa orientatiu del terme','Mapa orientativo del municipio')}</summary><button onclick="map87(this)">${t('Carrega','Cargar')} OpenStreetMap</button></details>
  <h3>${t('Masia destacada','Masía destacada')} · Mas Flassià</h3>
  ${photo35(photos35.findIndex(x=>x[1]==='media/mas-flassia.webp'))}
  <details><summary>${t('Galeria · el molí','Galería · el molino')}</summary>${photo35(photos35.findIndex(x=>x[1]==='media/moli.webp'))}</details>
- <p>${t('De les masies medievals a les torres de defensa. El butlletí de 2016 descrivia 146 immobles. Aquesta selecció és parcial. Respecta els habitatges privats.','De las masías medievales a las torres de defensa. El boletín de 2016 describía 146 inmuebles. Esta selección es parcial. Respeta las viviendas privadas.')}</p>
- <a href="https://vidreres.cat/wp-content/uploads/2021/01/infovidreres3.pdf#page=10">Infovidreres · 2016</a> · <a href="https://vidreres.cat/pgou/">${t('Planejament municipal','Planeamiento municipal')} ↗</a>
- <details><summary>${t('Mapa orientatiu del terme','Mapa orientativo del municipio')}</summary><button onclick="map87(this)">${t('Carrega','Cargar')} OpenStreetMap</button></details>
- <input id="q87" type="search" aria-label="${t('Cerca','Buscar')}" placeholder="Can Pla…" oninput="filter87()">
- <div class="pair87">${filter('zone','Zona')}${list.some(x=>x.protection)?filter('protection',t('Protecció','Protección')):''}</div>
- <small id="count87" aria-live="polite"></small>
- ${list.map(x=>`<details data-farm87="${x.id}"><summary>${esc(x.name)}${x.alias?' · '+esc(x.alias):''}<small>${esc(x.zone)} · ${esc(x.protection||t('Protecció pendent','Protección pendiente'))}</small></summary>${body87(x)}
- ${x.zone==='Caulès'||x.zone==='Sant Iscle'?`<p><a href="https://www.openstreetmap.org/search?query=${encodeURIComponent((x.zone==='Caulès'?'Santa Susanna de Caulès':'Castell de Sant Iscle')+', Vidreres')}">${t('Referència de zona','Referencia de zona')} · ${x.zone==='Caulès'?'Santa Susanna':'Castell de Sant Iscle'} ↗</a></p>`:''}
- <button data-name="${esc(x.name)}" onclick="participate82('image',this.dataset.name)">${t('Aporta una foto o una història per revisar','Aporta una foto o una historia para revisar')}</button></details>`).join('')}</details>`
+`
 }
 function map87(b){
  b.outerHTML='<iframe title="Vidreres · OpenStreetMap" width="100%" height="260" src="https://www.openstreetmap.org/export/embed.html?bbox=2.74,41.73,2.88,41.83&amp;layer=mapnik"></iframe>'
 }
-function filter87(){
+function filter87(button){
+ if(button)document.querySelectorAll('[data-zone891]').forEach(b=>b.setAttribute('aria-pressed',b===button))
+ const zone=document.querySelector('[data-zone891][aria-pressed=true]')?.dataset.zone891
+
  const v=id=>document.getElementById(id+'87')?.value||''
  let count=0
  document.querySelectorAll('[data-farm87]').forEach(el=>{
   const x=records87.get(el.dataset.farm87)
-  el.hidden=!norm(x.name+' '+x.alias).includes(norm(v('q')))||['zone','protection'].some(k=>v(k)&&v(k)!==(x[k]||'?'))
+  el.hidden=!norm(x.name+' '+x.alias).includes(norm(v('q')))||!!(zone&&zone!==x.zone)||!!(v('protection')&&v('protection')!==x.protection)
   if(!el.hidden)count++
  })
  document.querySelector('#count87').textContent=count+t(' resultats',' resultados')
@@ -79,8 +87,7 @@ addEventListener('DOMContentLoaded',async()=>{
   if(!res.ok)return
   for(const x of await res.json())records87.set(x.id,x)
   document.querySelectorAll('[data-board87]').forEach(el=>el.outerHTML=board87(el.dataset.board87))
-  const panel=document.querySelector('#rural87')
-  if(panel&&!panel.open)panel.outerHTML=rural87()
+  if(page==='farms891'&&!document.querySelector('#q87')?.value&&!document.querySelector('[data-zone891][aria-pressed=true]')?.dataset.zone891&&!document.querySelector('#protection87')?.value)render891(main)
  }catch{/* Offline seed */}
 })
 function guide87(){
@@ -105,13 +112,22 @@ function guide87(){
 let install89=null
 function installation89(){
  const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone||sessionInstalled89
- if(installed)return '<p>'+t('Aplicació instal·lada','Aplicación instalada')+'</p>'
  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
- const android=/Android/.test(navigator.userAgent)
- return `<p>${t('Accedeix-hi des de la pantalla d’inici.','Accede desde la pantalla de inicio.')}</p>
- ${install89?'<button onclick="promptInstall89()">＋ '+t('Instal·la l’aplicació','Instalar aplicación')+'</button>':''}
- <details ${android?'open':''}><summary>Android · Chrome</summary><p>⋮ → ${t('Afegeix a la pantalla d’inici → Instal·la','Añadir a pantalla de inicio → Instalar')}</p></details>
- <details ${ios?'open':''}><summary>iPhone · Safari</summary><p>${t('Comparteix → Afegeix a la pantalla d’inici → Afegeix','Compartir → Añadir a pantalla de inicio → Añadir')}</p></details>`
+ const guide=(title,open,steps)=>`<details ${open?'open':''}><summary>${title}</summary><ol>${steps.map(step=>'<li>'+step+'</li>').join('')}</ol></details>`
+ return `${installed?'<p>'+t('Aplicació instal·lada','Aplicación instalada')+'</p>':install89?'<button class="cta891" onclick="promptInstall89()">＋ '+t('Instal·la l’aplicació','Instalar aplicación')+'</button>':''}
+ <h2>${t('Quin mòbil tens?','¿Qué móvil tienes?')}</h2><div class="box891">
+ ${guide('Android · Chrome',!ios,[
+ t('Obre Vidreres a mà a Chrome.','Abre Vidreres a mà en Chrome.'),
+ t('Prem els tres punts ⋮.','Pulsa los tres puntos ⋮.'),
+ t('Tria «Instal·la l’aplicació» o «Afegeix a la pantalla d’inici».','Elige «Instalar aplicación» o «Añadir a pantalla de inicio».'),
+ t('Confirma i busca la icona al mòbil.','Confirma y busca el icono en el móvil.')])}
+ ${guide('iPhone · Safari',ios,[
+ t('Obre l’adreça a Safari.','Abre la dirección en Safari.'),
+ t('Prem Compartir (quadrat amb fletxa).','Pulsa Compartir (cuadrado con flecha).'),
+ t('Tria «Afegeix a la pantalla d’inici».','Elige «Añadir a pantalla de inicio».'),
+ t('Prem Afegeix.','Pulsa Añadir.')])}
+ <details><summary>${t('Cal instal·lar-la?','¿Hay que instalarla?')}</summary>${t('No. També pots utilitzar-la des del navegador.','No. También puedes usarla desde el navegador.')}</details>
+ <details><summary>${t('Ja tinc l’aplicació antiga','Ya tengo la aplicación anterior')}</summary>${t('Conserva-la fins que hagis comprovat el nou accés i les preferències.','Consérvala hasta comprobar el nuevo acceso y las preferencias.')}</details></div>`
 }
 let sessionInstalled89=false
 function refreshInstall89(){
@@ -133,10 +149,6 @@ async function promptInstall89(){
  const event=install89
  install89=null
  try{await event.prompt()}finally{refreshInstall89()}
-}
-function help87(){
- return `<details class="block781 card87"><summary>${t('Ajuda i instal·lació','Ayuda e instalación')}</summary>
- <div id="install89">${installation89()}</div><a href="./Manual.pdf">Manual PDF · CA / ES ↗</a></details>`
 }
 function phones87(){
  const extra=[['Policia local','Policía local','972850000'],['Biblioteca','Biblioteca','972851285'],['Piscina municipal','Piscina municipal','972850027'],['Pavelló','Pabellón','972058752'],['Llar de jubilats','Hogar de jubilados','972850907'],['Acollida d’animals','Acogida de animales','972342030'],['Mossos · Santa Coloma','Mossos · Santa Coloma','972181675'],['TEISA','TEISA','972260196'],['SARFA','SARFA','972850157'],['Sagalés','Sagalés','972365832']]
@@ -185,7 +197,7 @@ function transition88(){
  <button onclick="export86()">1 · ${t('Desa preferències','Guardar preferencias')}</button>
  <a href="https://vidreresama.mrgstudio.es/" target="_blank" rel="noopener">2 · vidreresama.mrgstudio.es ↗</a></section>`
 }
-function route88(i,x){
+function route88(i,x,preview=false){
  const detail={
   0:[240,'1 h',0,'Del poble al castell de Sant Iscle. Preveu també el camí de tornada.','Del pueblo al castillo de Sant Iscle. Cuenta también con la vuelta.'],
   1:[116,'2 h 30',1,'Volta a peu pels pantans amb sortida i arribada a Vidreres.','Vuelta a pie por los embalses con salida y llegada a Vidreres.'],
@@ -194,8 +206,8 @@ function route88(i,x){
   8:[122,'1 h 20',0,'Camí fins a Sils. Si continues en tren o autobús, consulta abans les connexions.','Camino hasta Sils. Si continúas en tren o autobús, consulta antes las conexiones.'],
   9:[543,'1 h 35',0,'A peu fins a Caldes de Malavella. El temps correspon només a l’anada.','A pie hasta Caldes de Malavella. El tiempo corresponde solo a la ida.']
  }[i]
- if(!detail)return routeStats47(i)+([5,6,7].includes(i)?link('https://www.wikiloc.com/wikiloc/find.do?q='+encodeURIComponent(x[0]+' Vidreres'),'Cerca de propostes · Wikiloc','Buscar propuestas · Wikiloc'):link('https://vidreres.cat/senders-locals-de-la-selva/','Senders locals','Senderos locales'))
+ if(!detail)return preview?"":([5,6,7].includes(i)?link('https://www.wikiloc.com/wikiloc/find.do?q='+encodeURIComponent(x[0]+' Vidreres'),'Cerca de propostes · Wikiloc','Buscar propuestas · Wikiloc'):link('https://vidreres.cat/senders-locals-de-la-selva/','Senders locals','Senderos locales'))
  const [id,time,level,ca,es]=detail
- return `<strong>${time} · ${t(['Fàcil','Mitjana','Alta'][level],['Fácil','Media','Alta'][level])}</strong>
- <p>${t(ca,es)}</p>${routeStats47(i)}${link('https://www.laselvaturisme.com/es/que-hacer/naturaleza/'+id,'Recorregut · La Selva Turisme','Recorrido · La Selva Turisme')}`
+ return `${routeStats47(i,time)} · <small>${t(['Fàcil','Mitjana','Alta'][level],['Fácil','Media','Alta'][level])}</small>
+ ${preview?'':`<p>${t(ca,es)}</p>${link('https://www.laselvaturisme.com/es/que-hacer/naturaleza/'+id,'Recorregut · La Selva Turisme','Recorrido · La Selva Turisme')}`}`
 }

@@ -28,10 +28,10 @@ with sync_playwright() as pw:
    p.evaluate('k=>go(k)',k)
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(k,w)
    if k=='settings':
-    assert p.locator('.preferences88>section').count()==7
+    assert p.locator('.view891 .item891').count()==7
     assert not p.locator('button[onclick="export86()"]').is_visible()
     import json
-    p.locator('details:has([onclick="export86()"]) summary').click()
+    p.click('.advanced891>summary');p.click('.advanced891 details>summary')
     with p.expect_download() as save:p.click('[onclick="export86()"]')
     data=json.loads(save.value.path().read_text())
     assert set(data)=={'zone','font','simple','lang','theme'}
@@ -58,7 +58,7 @@ with sync_playwright() as pw:
     with p.expect_download() as dl:p.click('[onclick*="reminder86"]')
     assert 'VALARM' in dl.value.path().read_text()
    if k=='history':
-    p.click('#rural87>summary')
+    p.click('#rural87>button')
     p.fill('#q87','bellvei')
     assert p.locator('[data-farm87]:visible').count()==1
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')

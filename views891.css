@@ -1,0 +1,69 @@
+/* V10 components only. Keep the app's header, navigation and font preference. */
+.view891{--soft891:#f6eac4;--sub891:#62605a;--gold891:#80601b;max-width:488px;margin:auto;font-size:.95em;line-height:1.5;overflow-wrap:anywhere;color:var(--fg)}
+body.dark .view891{--soft891:#403722;--sub891:#c8c5bd;--gold891:#e5c36b}
+#main .view891 [hidden]{display:none!important}
+#main .view891 h1{font-size:1.75em;line-height:1.15;margin:0 0 8px;letter-spacing:normal}
+#main .view891 h2{display:block;font-size:1.19em;margin:20px 0 9px;line-height:1.4;padding:0;border:0;text-align:left}
+#main .view891 h3{line-height:1.35}
+#main .view891 p{margin:8px 0 14px}
+#main .view891 :is(.sub891,small,.note891){color:var(--sub891)}
+#main .view891 .note891{text-align:center;font-size:.8em}
+#main .view891 .box891,#main .box891#rural87{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:12px 0;padding:0;box-shadow:none}
+#main .view891 .pad891{padding:16px}
+#main .view891 .hero891{padding:20px;background:var(--soft891);border-radius:16px;margin-bottom:14px}
+#main .view891 :is(.hero891,.pad891) h2:first-child,#main .view891 .pad891 small+h2{margin-top:0}
+#main .view891 .hero891 a:not(.cta891){color:var(--gold891)}
+#main .view891 .cta891{background:var(--gold891);color:var(--card);border:0;border-radius:12px;padding:12px 16px;display:block;width:100%;font-weight:650;text-align:center;text-decoration:none}
+#main .view891 .item891{display:flex;width:100%;align-items:center;gap:12px;text-align:left;background:none;color:inherit;border:0;border-bottom:1px solid var(--line);padding:14px;min-height:54px;margin:0;border-radius:0;font:inherit;box-shadow:none;white-space:normal}
+#main .view891 .item891:last-child{border-bottom:0}
+#main .view891 .item891 span:first-child{width:26px;flex-shrink:0;color:var(--gold891);font-size:1.25em}
+#main .view891 .item891 strong{flex:1;font-weight:600;min-width:0}
+#main .view891 .item891 small{font-size:.82em;max-width:38%}
+#main .view891 .item891:hover{background:var(--soft891)}
+#main .view891 .box891>details{background:none;margin:0;padding:14px;border:0;border-radius:0;border-bottom:1px solid var(--line);box-shadow:none}
+#main .view891 .pad891>details{padding:12px 0}
+#main .view891 summary{font-weight:600;cursor:pointer}
+#main .view891 #updateStatus:not(:empty){padding:12px}
+#main .view891 input[type=search],#main .view891 select{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:12px;width:100%;padding:12px;min-width:0;margin:0 0 10px;font:inherit}
+#main .view891 .chips891{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 12px}
+#main .view891 :where(.chips891 button,.chips891 a,#board89 button:not(.row89 button)){display:inline-flex;align-items:center;justify-content:center;min-height:36px;width:auto;margin:0;border-radius:20px;border:1px solid var(--line);padding:7px 12px;color:inherit;font-size:.86em;font-weight:600;background:var(--card);text-decoration:none}
+#main .view891 :is(.chips891,#board89) button[aria-pressed=true]{color:var(--gold891);background:var(--soft891);border-color:var(--gold891)}
+#main .view891 .hours44{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+#main .view891 .hours44 strong{text-align:right}
+#main .view891 .hours781{background:none;color:inherit;padding:0;font-size:1.16em;font-weight:650}
+#main .view891 .stalls88{background:none;border:none;padding:0;margin:0}
+#main .view891 .stalls88 details{padding:14px}
+#main .view891 .route891{padding:14px}
+#main .view891 .route891 figure{margin:-14px -14px 12px;width:auto;max-width:none;border:none;border-radius:0}
+#main .view891 .route891 img{width:100%;height:160px;object-fit:cover;border-radius:0;display:block}
+#main .view891 .route891 figcaption{font-size:.72em;padding:6px 12px}
+#main .view891 .routehead42{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#main .view891 .routehead42 h3{margin:0;font-size:1.16em}
+#main .view891 .routehead42 button{width:40px;flex-shrink:0;padding:4px;margin:0;color:var(--gold891);font-size:1.45em;background:none;border:0}
+.stats891{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0}
+.stats891 div{background:var(--bg);border-radius:9px;padding:8px 3px;text-align:center;font-weight:650;font-size:.9em}
+.stats891 small{display:block;font-weight:400}
+#main .view891 [data-farm87] img{width:100%;border-radius:12px}
+#main .view891 #board89 .busdays{flex-wrap:wrap}
+#main .view891 #board89 #busdate{min-width:115px;max-width:100%}
+#main .view891 #board89 .flags89 label{margin:0;padding:0;font-size:.82em}
+#main .view891 #board89 .flags89 input{margin:0}
+#main .view891 .row89 strong{color:var(--gold891)}
+#main .view891 #board89 .row89 details{padding:0;border:0}
+#main .view891 .row89 summary{list-style:none}
+#main .view891 .row89 small{margin-left:6em}
+@media(max-width:350px){#main .view891 .item891{gap:7px;padding:12px 10px}#main .view891 .hero891{padding:15px}}
+
+
+#main .view891 #board89 button[aria-pressed=true],#main .view891 .chips891 button[aria-pressed=true]{color:var(--gold891);background:var(--soft891);border-color:var(--gold891)}
+#main .view891 .story781 summary strong{display:block;margin:4px 0}
+#main .view891 #board89 .busdays button,#main .view891 #board89 #chips89 button{border:1px solid var(--line);font-size:.84em;font-weight:600;min-height:36px}
+#main .view891 #board89 .busdays button[aria-pressed=true],#main .view891 #board89 #chips89 button[aria-pressed=true]{border-color:var(--gold891)}
+#main .view891 .route891 .cta891{margin-top:12px}
+#main .view891 .buslabels891{display:grid;grid-template-columns:5.8rem auto;gap:8px;font-size:.75em;color:var(--sub891);margin:10px 0}
+#main .view891 #board89 .row89{grid-template-columns:5.8rem minmax(0,1fr) auto;gap:0 8px}
+#main .view891 .row89 small{margin:0;grid-column:2/-1}
+#main .view891 .row89 button{min-width:36px;padding:4px}
+#main .view891 .row89 details[open]{grid-column:1/-1}
+body.large #main .view891 #board89 .row89{grid-template-columns:auto minmax(0,1fr) auto}
+body.large #main .view891 .row89 small{grid-column:1/-1}

@@ -1,4 +1,6 @@
-# Vidreres a mà 0.89
+# Vidreres a mà 0.89.1
+
+Configuración y seis secciones adaptadas al V10. Las pantallas usan views891.js y views891.css. Para comprobar los ajustes y la navegación ejecutar `npm run assets` y `python tests/views891.py` con Chromium y Playwright. El panel de autobuses sigue pendiente de horarios verificados.
 
 [Guía de cambios, pruebas y restauración](ENTREGA-089.md)
 

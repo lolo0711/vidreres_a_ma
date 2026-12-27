@@ -23,16 +23,15 @@ with sync_playwright() as pw:
     assert p.evaluate("busdate.value===dateOffset(1)")
     p.click('.busdays button:first-child')
    if k=='market':
-    p.click('.stalls88 summary')
     p.fill('.stalls88 input','formatges')
     assert p.locator('.stalls88 li:visible').count()==1
    if k=='settings':
-    p.click('details:has(#install89)>summary')
+    p.click('[onclick*=help891]')
     assert not p.locator('#install89 button').count()
    if k=='sports':assert 'sense revisió' not in p.inner_text('main')
-   if k=='history':p.click('#rural87>summary')
+   if k=='history':p.click('#rural87>button')
    if k in ['settings','market','history']:
-    p.locator(dict(settings='#install89',market='.stalls88',history='#rural87')[k]).evaluate("e=>{e.scrollIntoView();window.scrollBy(0,-155)}")
+    p.locator(dict(settings='#install89',market='.stalls88',history='#q87')[k]).evaluate("e=>{e.scrollIntoView();window.scrollBy(0,-155)}")
    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),(k,width)
    p.wait_for_timeout(450)
    p.screenshot(path=out/f'{k}-{theme}.png')

@@ -40,6 +40,7 @@ with sync_playwright() as pw:
   assert not p.locator('#welcome80').count()
   assert p.evaluate("prefs.lang==='es'")
   p.evaluate("()=>{prefs.font=25;go('settings')}")
+  p.click('[onclick*="help891"]')
   p.click('button[onclick="welcome80()"]')
   p.select_option('#welcome80 select','oc')
   assert p.evaluate("document.querySelector('#welcome80').scrollWidth<=document.querySelector('#welcome80').clientWidth")

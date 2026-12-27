@@ -34,11 +34,11 @@ async function board89(host){
   if(!data.trips.length)host.querySelector('#operators89').open=true
   const stops=[...new Set(data.trips.flatMap(x=>x.calls.filter(c=>c[1]).map(c=>c[0])))].sort()
   if(!stops.includes(s.stop))s.stop=stops[0]||'Vidreres'
-  root.innerHTML=`<div class="buscontrols"><strong>${t('Horaris de pas per Vidreres','Horarios de paso por Vidreres')}</strong>
-  ${stops.length>1?`<select aria-label="Parada" id="stop89">${stops.map(x=>`<option ${s.stop===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`:esc(s.stop)}
+  root.innerHTML=`<div class="buscontrols">
+  ${stops.length>1?`<select aria-label="Parada" id="stop89">${stops.map(x=>`<option ${s.stop===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`:`<strong>${esc(s.stop)} · ${t('parada de referència','parada de referencia')}</strong>`}
   <div class="busdays"><button>${t('Avui','Hoy')}</button><button>${t('Demà','Mañana')}</button><input id="busdate" type="date" aria-label="${t('Data','Fecha')}"></div>
   <div id="chips89"></div><div class="flags89"><label><input type="checkbox" ${s.stars?'checked':''}>${t('Només preferits','Solo favoritos')}</label><label><input type="checkbox" ${s.reverse?'checked':''}>${t('Tornada','Vuelta')}</label></div></div>
-  <section class="block781 busboard"></section>`
+  <section class="box891 pad891 busboard"></section>`
   const date=root.querySelector('#busdate'),list=root.querySelector('.busboard'),chips=root.querySelector('#chips89')
   function draw(){
    const day=s.date||localDate()
@@ -47,6 +47,7 @@ async function board89(host){
    const all=departures89(data.trips,day,s.stop,s.reverse)
    const favorites=new Set(read63('busFavorites89',[]))
    const options=['',...new Set(all.map(x=>x.destination))]
+   chips.hidden=!all.length
    if(!options.includes(s.destination))s.destination=''
    chips.replaceChildren()
    for(const name of options){
@@ -74,7 +75,8 @@ async function board89(host){
     }
     return b
    }
-   list.innerHTML=`<h3>${s.reverse?t('Tornada a','Vuelta a')+' '+esc(s.stop):t('Sortides','Salidas')}</h3><small>${prettyDate19(day)} · ${t('Horari programat','Horario programado')}</small>`
+   list.innerHTML=`<h3>${s.reverse?t('Tornada a','Vuelta a')+' '+esc(s.stop):t('Horaris de pas','Horarios de paso')}</h3><small>${prettyDate19(day)} · ${t('Horari programat','Horario programado')}</small>`
+   if(rows.length)list.insertAdjacentHTML('beforeend',`<div class="buslabels891"><span>${s.reverse?t('Hora de sortida','Hora de salida'):t('Hora a Vidreres','Hora en Vidreres')}</span><span>${s.reverse?t('Origen','Origen'):t('Destinació','Destino')}</span></div>`)
    if(!rows.length){
     const p=document.createElement('p')
     p.textContent=all.length?t('Cap coincidència amb els filtres.','Sin coincidencias con los filtros.'):t('Sense horaris verificats per a aquesta consulta. Consulta les línies i els operadors.','Sin horarios verificados para esta consulta. Consulta las líneas y los operadores.')

@@ -1,3 +1,10 @@
+# 0.89.1 · Adaptación del diseño V10
+
+- Configuración por filas con preferencias en subpantallas, guía de instalación independiente y opciones avanzadas.
+- Actividades de Biblioteca antes de horarios, búsqueda visible del Mercado y fichas de rutas con filtros. Catálogo independiente de masías desde Historia.
+- Panel de autobuses adaptado a la disponibilidad de datos. No hay expediciones verificadas en la entrega inicial.
+- Caché vidreres-v0891 y verificación de los recursos de diseño en Pages y Cloudflare. Sin cambios en D1 ni en las claves de preferencias.
+
 # 0.89
 
 Panel GTFS pendiente de fuente, ayuda de instalación, ajustes compactos, búsqueda del mercado, agenda de biblioteca y revisión deportiva. [Detalle y límites](ENTREGA-089.md).
