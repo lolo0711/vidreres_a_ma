@@ -25,12 +25,13 @@ function departures89(trips,date,stop,reverse){
 let feed89
 async function board89(host){
  const s=transit89
- host.innerHTML='<div id="board89">'+loading87()+'</div><details class="block781"><summary>'+t('Línies, fonts i connexions','Líneas, fuentes y conexiones')+'</summary><section class="block781"><h3>TEISA · L0537</h3>Olot ↔ Santa Coloma de Farners ↔ Vidreres ↔ Lloret de Mar<p><a href="https://www.teisa-bus.com/">TEISA ↗</a> · <a href="tel:972260196">972 260 196</a></p></section>'+bus87()+'</details>'
+ host.innerHTML='<div id="board89">'+loading87()+'</div><details id="operators89" class="block781"><summary>'+t('Línies, fonts i connexions','Líneas, fuentes y conexiones')+'</summary><section class="block781"><h3>TEISA · L0537</h3>Olot ↔ Santa Coloma de Farners ↔ Vidreres ↔ Lloret de Mar<p><a href="https://www.teisa-bus.com/">TEISA ↗</a> · <a href="tel:972260196">972 260 196</a></p></section>'+bus87()+'</details>'
  const root=host.querySelector('#board89')
  try{
   feed89??=fetch('transit89.json').then(r=>r.json())
   const data=await feed89
-  if(!root.isConnected)return
+  if(!root.isConnected||host.querySelector('#board89')!==root)return
+  if(!data.trips.length)host.querySelector('#operators89').open=true
   const stops=[...new Set(data.trips.flatMap(x=>x.calls.filter(c=>c[1]).map(c=>c[0])))].sort()
   if(!stops.includes(s.stop))s.stop=stops[0]||'Vidreres'
   root.innerHTML=`<div class="buscontrols"><strong>${t('Horaris de pas per Vidreres','Horarios de paso por Vidreres')}</strong>

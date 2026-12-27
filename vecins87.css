@@ -64,3 +64,11 @@ body #main .market781{border-top:none}
 .row89 small,.row89 details[open]{grid-column:1/-1}
 .row89 details{margin:0;padding:0;border:none}
 .row89 button{grid-area:1/3}
+.preferences88{gap:9px}
+.preferences88>section,.preferences88>details{border-radius:16px;padding:12px 14px}
+.preferences88>section h3{margin:0 0 6px;border:0;padding:0}
+.preferences88 button,.preferences88 select,.preferences88 a{margin-block:5px}
+.preferences88 label[for]{margin:4px 0}
+#install89 details{padding:10px 0;border-bottom:1px solid #8884}
+.stalls88 [hidden]{display:none!important}
+.stalls88 input{width:100%;min-width:0;box-sizing:border-box}

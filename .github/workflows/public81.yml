@@ -1,4 +1,4 @@
-name: Verificar acceso 0.88
+name: Verificar acceso 0.89
 on:
   workflow_dispatch:
   push:
@@ -15,18 +15,18 @@ jobs:
           base=https://vidreresama.mrgstudio.es
           if [ "$GITHUB_REF_NAME" = main ]; then base=https://lolo0711.github.io/vidreres_a_ma; fi
           for i in {1..30}; do
-            if curl -fsSL "$base/version.json?check=$i" | jq -e '.version=="0.88"'; then break; fi
+            if curl -fsSL "$base/version.json?check=$i" | jq -e '.version=="0.89"'; then break; fi
             sleep 5
           done
           if [ "$GITHUB_REF_NAME" != main ]; then
-            curl -fsS --retry 3 https://vidreres-pilot.lolo-claro.workers.dev/version.json | jq -e '.version=="0.88"'
+            curl -fsS --retry 3 https://vidreres-pilot.lolo-claro.workers.dev/version.json | jq -e '.version=="0.89"'
           fi
-          curl -fsSL "$base/version.json" | jq -e '.version=="0.88"'
+          curl -fsSL "$base/version.json" | jq -e '.version=="0.89"'
           curl --retry 3 -fsSL "$base/" -o app
           grep -q vecins87.js app
-          grep -q "const VERSION='0.88'" app
+          grep -q "const VERSION='0.89'" app
           curl -fsSL "$base/sw.js" -o sw
-          grep -q vidreres-v0880 sw
+          grep -q vidreres-v0890 sw
           curl -fsSL "$base/manifest.json" -o manifest
           jq -e '.display=="standalone" and .id=="./"' manifest
           if [ "$GITHUB_REF_NAME" != main ]; then

@@ -23,11 +23,14 @@ function guard781(home=false){
 }
 function market781(){
  const offset=(4-new Date(localDate()+'T12:00Z').getUTCDay()+7)%7
- const day=marketDate86(offset)
+ const dates=marketDates89(offset),day=dates[0]
  const streets=['Carrer Pau Casals','Plaça Lluís Companys','Plaça de l’Església','Passatge Casino','Carrer Catalunya']
  return `${place82('market')}<section class="block781 market781"><small>${t('Previsió segons l’horari habitual','Previsión según el horario habitual')}</small>
  <h3>${day===localDate()?t('Avui','Hoy'):t('Falten','Faltan')+' '+Math.round((Date.parse(day)-Date.parse(localDate()))/86400000)+' '+t('dies','días')} · ${prettyDate19(day)}</h3>
- <strong>08:00 – 14:00</strong><p>${t('Els dijous, algunes parades comencen a plegar a les 13 h.','Los jueves, algunos puestos empiezan a recoger a las 13 h.')}</p><p><button onclick="reminder86('${day}')">${t('Afegeix al calendari','Añadir al calendario')} · −30 min</button></p><p>${t('Centre de Vidreres','Centro de Vidreres')}</p></section>
+ <strong>08:00 – 14:00</strong><p>${t('Els dijous, algunes parades comencen a plegar a les 13 h.','Los jueves, algunos puestos empiezan a recoger a las 13 h.')}</p><p><button onclick="reminder86('${day}')">${t('Afegeix al calendari','Añadir al calendario')} · −30 min</button></p><p>${t('Centre de Vidreres','Centro de Vidreres')}</p>
+ <details><summary>${t('Properes dates previstes','Próximas fechas previstas')}</summary>
+ ${dates.slice(1,5).map(d=>'<p>'+prettyDate19(d)+'</p>').join('')}
+ <small>${t('Confirma els canvis per festius amb l’Ajuntament.','Confirma los cambios por festivos con el Ayuntamiento.')}</small></details></section>
  <div class="block781"><h3>${t('Parades','Puestos')}</h3><div class="products781">
  ${[['🍐','Alimentació','Alimentación'],['🧵','Tèxtil','Textil'],['👞','Calçat','Calzado'],['🧺','Artesania','Artesanía']].map(([symbol,a,b])=>`<span><i aria-hidden="true">${symbol}</i>${t(a,b)}</span>`).join('')}</div>
  ${stalls88()}<h3>${t('Circuit del mercat','Circuito del mercado')}</h3>
@@ -67,7 +70,15 @@ function agenda781(x){
  <a href="${esc(x.url)}" target="_blank" rel="noopener">${t('Fitxa municipal','Ficha municipal')} ↗</a></details>`
 }
 function libraryEvents781(){
- return feedItems('agenda').filter(x=>/biblioteca|biblio|club de lectura/i.test(x.place+' '+x.title)).slice(0,6).map(agenda781).join('')||`<p>${t('Sense activitats confirmades','Sin actividades confirmadas')}</p>`
+ const seen=new Set()
+ return feedItems('agenda').filter(x=>x.date>=localDate()||eventDay781(x,localDate()))
+ .filter(x=>/biblioteca|biblio|club de lectura/i.test(x.place+' '+x.title))
+ .filter(x=>{
+  const key=[x.date,x.time,norm(x.title)].join('|')
+  if(seen.has(key))return false
+  seen.add(key)
+  return true
+ }).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))).slice(0,6).map(agenda781).join('')||`<p>${t('Sense activitats confirmades','Sin actividades confirmadas')}</p>`
 }
 function shopStar781(index,name){
  const selected=read63('shopStars781',[]).includes(name)
@@ -164,6 +175,22 @@ function stalls88(){
  if(!count)return ''
  return `<details class="stalls88"><summary>${t('Parades per carrer','Puestos por calle')} · ${count}</summary>
  <p>${t('Referències del directori de la Diputació. Les parades poden variar cada dijous.','Referencias del directorio de la Diputación. Los puestos pueden variar cada jueves.')}</p>
- ${[...groups].map(([street,rows])=>`<h4><a href="${map40(street)}">${esc(street)} ↗</a></h4><ul>${rows.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`).join('')}
+ <input type="search" placeholder="${t('Cerca per parada o carrer','Buscar por puesto o calle')}" aria-label="${t('Cerca al mercat','Buscar en el mercado')}" oninput="filterMarket89(this)">
+ <output aria-live="polite"></output>
+ ${[...groups].map(([street,rows])=>`<div data-street89><h4><a href="${map40(street)}">${esc(street)} ↗</a></h4><ul>${rows.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`).join('')}
  <small>Diputació de Girona · ${[...sources].map(url=>`<a href="${esc(url)}">${t('Pàg.','Pág.')} ${esc(new URL(url).searchParams.get('page'))}</a>`).join(' · ')}</small></details>`
+}
+
+function filterMarket89(input){
+ const q=norm(input.value)
+ let total=0
+ for(const group of input.parentElement.querySelectorAll('[data-street89]')){
+  const street=group.querySelector('h4').textContent
+  for(const item of group.querySelectorAll('li')){
+   item.hidden=!norm(street+' '+item.textContent).includes(q)
+   if(!item.hidden)total++
+  }
+  group.hidden=!group.querySelector('li:not([hidden])')
+ }
+ input.nextElementSibling.textContent=q?total+' '+(total===1?t('parada','puesto'):t('parades','puestos')):''
 }

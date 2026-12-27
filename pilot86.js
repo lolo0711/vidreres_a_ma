@@ -98,12 +98,14 @@ function sportsHealth86(){
  const rows=data63.clubs.flatMap(c=>c.teams.map(x=>`<li>${esc(c.name)} · ${esc(x.name)} · ${fmt63(x.checkedAt)} / ${fmt63(x.standingsCheckedAt)}</li>`))
  return `<details class="block781"><summary>${t('Cobertura parcial · revisió','Cobertura parcial · revisión')} ${fmt63(data63.updatedAt)}</summary><p>${teams.length} ${t('equips','equipos')} · ${overdue} ${t('sense revisió en 7 dies','sin revisión en 7 días')} · ${teams.filter(x=>!x.latestStandings?.length).length} ${t('sense classificació','sin clasificación')}</p><p>${t('Partits / classificació per equip. Un guió indica data desconeguda.','Partidos / clasificación por equipo. Un guion indica fecha desconocida.')}</p><ul>${rows.join('')}</ul></details>`
 }
-function marketDate86(offset){
+function marketDate86(offset){return marketDates89(offset)[0]||''}
+function marketDates89(offset){
+ const days=new Set()
  for(let i=offset-7;i<=offset+364;i+=7){
   const day=dateOffset(i),actual=catalog86.marketChanges[day]??day
-  if(actual&&actual>=localDate()&&(actual!==localDate()||clock78()<'14:00'))return actual
+  if(actual&&actual>=localDate()&&(actual!==localDate()||clock78()<'14:00'))days.add(actual)
  }
- return ''
+ return [...days].sort()
 }
 function download86(name,type,content){
  const a=document.createElement('a')

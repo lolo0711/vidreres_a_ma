@@ -102,12 +102,41 @@ function guide87(){
  <p>${t('Dl., dc. i dv.','Lun., mié. y vie.')} 8–15 h<br>${t('Dt. i dj.','Mar. y jue.')} 9–13 / 15–18 h<br>${t('Ds.','Sáb.')} 9–14 h</p>
  <a href="tel:637759060">637 759 060</a> · <a href="https://vidreres.cat/deixalleria/">Ajuntament ↗</a></section>`
 }
+let install89=null
+function installation89(){
+ const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone||sessionInstalled89
+ if(installed)return '<p>'+t('Aplicació instal·lada','Aplicación instalada')+'</p>'
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
+ const android=/Android/.test(navigator.userAgent)
+ return `<p>${t('Accedeix-hi des de la pantalla d’inici.','Accede desde la pantalla de inicio.')}</p>
+ ${install89?'<button onclick="promptInstall89()">＋ '+t('Instal·la l’aplicació','Instalar aplicación')+'</button>':''}
+ <details ${android?'open':''}><summary>Android · Chrome</summary><p>⋮ → ${t('Afegeix a la pantalla d’inici → Instal·la','Añadir a pantalla de inicio → Instalar')}</p></details>
+ <details ${ios?'open':''}><summary>iPhone · Safari</summary><p>${t('Comparteix → Afegeix a la pantalla d’inici → Afegeix','Compartir → Añadir a pantalla de inicio → Añadir')}</p></details>`
+}
+let sessionInstalled89=false
+function refreshInstall89(){
+ const el=document.getElementById('install89')
+ if(el)el.innerHTML=installation89()
+}
+addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault()
+ install89=event
+ refreshInstall89()
+})
+addEventListener('appinstalled',()=>{
+ sessionInstalled89=true
+ install89=null
+ refreshInstall89()
+})
+async function promptInstall89(){
+ if(!install89)return
+ const event=install89
+ install89=null
+ try{await event.prompt()}finally{refreshInstall89()}
+}
 function help87(){
- return `<details class="block781 card87"><summary>${t('Ajuda i manuals','Ayuda y manuales')}</summary>
- <p>Android · Chrome → ⋮ → ${t('Instal·la l’aplicació','Instalar aplicación')}</p>
- <p>iPhone · Safari → ${t('Comparteix → Afegeix a la pantalla d’inici','Compartir → Añadir a pantalla de inicio')}</p>
- <p>${t('També pots fer servir el navegador. Si canvies de domini, exporta primer les preferències.','También puedes usar el navegador. Si cambias de dominio, exporta primero las preferencias.')}</p>
- <p>${t('Per canviar de domini, importa el fitxer a Opcions avançades i torna a activar els avisos.','Para cambiar de dominio, importa el archivo en Opciones avanzadas y vuelve a activar los avisos.')}</p><a href="./Manual.pdf">Manual PDF · CA / ES</a></details>`
+ return `<details class="block781 card87"><summary>${t('Ajuda i instal·lació','Ayuda e instalación')}</summary>
+ <div id="install89">${installation89()}</div><a href="./Manual.pdf">Manual PDF · CA / ES ↗</a></details>`
 }
 function phones87(){
  const extra=[['Policia local','Policía local','972850000'],['Biblioteca','Biblioteca','972851285'],['Piscina municipal','Piscina municipal','972850027'],['Pavelló','Pabellón','972058752'],['Llar de jubilats','Hogar de jubilados','972850907'],['Acollida d’animals','Acogida de animales','972342030'],['Mossos · Santa Coloma','Mossos · Santa Coloma','972181675'],['TEISA','TEISA','972260196'],['SARFA','SARFA','972850157'],['Sagalés','Sagalés','972365832']]
