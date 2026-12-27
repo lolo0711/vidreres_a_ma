@@ -2,16 +2,6 @@
   "updated": "2026-12-18",
   "agenda": [
     {
-      "date": "2026-12-26",
-      "end": "2026-12-26",
-      "title": "Quina de Sant Esteve",
-      "url": "https://vidreres.cat/agenda/quina-de-sant-esteve-4/",
-      "place": "Casino «La Unio»",
-      "time": "18:00",
-      "endTime": "21:00",
-      "es": "Quina de Sant Esteve"
-    },
-    {
       "date": "2026-12-27",
       "end": "2027-01-04",
       "title": "PIV – Parc Infantil de Nadal",
@@ -143,8 +133,8 @@
       "date": "2026-11-18"
     }
   ],
-  "agendaUpdated": "2026-12-26",
-  "newsUpdated": "2026-12-26",
+  "agendaUpdated": "2026-12-27",
+  "newsUpdated": "2026-12-27",
   "guards": {
     "2026-01-03": [
       3
@@ -383,7 +373,7 @@
       3
     ]
   },
-  "guardsUpdated": "2026-12-26",
+  "guardsUpdated": "2026-12-27",
   "programme": [
     {
       "date": "2026-12-25",
