@@ -1,4 +1,4 @@
-# Vidreres a mà 0.89 · desarrollo local
+# Vidreres a mà 0.89
 
 [Guía de cambios, pruebas y restauración](ENTREGA-089.md)
 

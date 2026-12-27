@@ -1,6 +1,6 @@
-# Vidreres a mà 0.89 · revisión local
+# Vidreres a mà 0.89 · entrega
 
-Base 0.88 de main en 84303c7, conservada en stable-088. Trabajo en develop-089. No se ha publicado ni modificado el dominio. La revisión sigue abierta.
+Base 0.88 de main en 84303c7, conservada en stable-088. Publicación autorizada en main y en la rama del Worker desarrollo-0.81 sin horarios reales. No se modifica la configuración del dominio.
 
 ## Uso y cambios
 
@@ -27,4 +27,4 @@ Una integración futura GTFS-Realtime debe identificar proveedor, trip_id, fecha
 
 ## Prueba y restauración
 
-Con Node 24, Python y Chromium, ejecutar npm ci, npm run assets y seguir PILOTO81.md para el Worker local. Para probar la interfaz estática ejecutar python -m http.server 18779 --bind 127.0.0.1 y abrir http://127.0.0.1:18779/. Ejecutar python -m unittest y python tests/release89.py. Para recuperar la base sin tocar el trabajo actual usar git worktree add ../vidreres-088 84303c7 desde el repositorio. El ZIP de fuentes no contiene el historial Git. No desplegar hasta validar datos, completar las pruebas pendientes y obtener aprobación. Seguir el procedimiento del Worker existente tras aprobar la versión.
+Con Node 24, Python y Chromium, ejecutar npm ci, npm run assets y seguir PILOTO81.md para el Worker local. Para probar la interfaz estática ejecutar python -m http.server 18779 --bind 127.0.0.1 y abrir http://127.0.0.1:18779/. Ejecutar python -m unittest y python tests/release89.py. Para recuperar la base sin tocar el trabajo actual usar git worktree add ../vidreres-088 84303c7 desde el repositorio. El ZIP de fuentes no contiene el historial Git. Para verificar la publicación, consultar el flujo Verificar acceso 0.89 en ambas ramas y comprobar version.json en https://vidreresama.mrgstudio.es/

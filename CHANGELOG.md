@@ -1,4 +1,4 @@
-# 0.89 · desarrollo local
+# 0.89
 
 Panel GTFS pendiente de fuente, ayuda de instalación, ajustes compactos, búsqueda del mercado, agenda de biblioteca y revisión deportiva. [Detalle y límites](ENTREGA-089.md).
 
