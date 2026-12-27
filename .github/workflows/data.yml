@@ -38,7 +38,8 @@ jobs:
         run: python -B forecast.py
       - if: github.event.schedule != '43 8-21 * * 6,0'
         run: python -B update_municipal.py
-      - if: github.event.schedule != '43 8-21 * * 6,0'
+      - id: timetable
+        if: github.event.schedule != '43 8-21 * * 6,0'
         continue-on-error: true
         run: python -B transit89.py
         env:
@@ -62,5 +63,5 @@ jobs:
           git commit -m "Actualiza datos municipales y previsión"
           git pull --rebase origin main
           git push origin HEAD:refs/heads/main
-      - if: steps.sports.outcome == 'failure'
+      - if: steps.sports.outcome == 'failure' || steps.timetable.outcome == 'failure'
         run: exit 1
