@@ -1,3 +1,7 @@
+# 0.89 · desarrollo local
+
+Panel GTFS pendiente de fuente, ayuda de instalación, ajustes compactos, búsqueda del mercado, agenda de biblioteca y revisión deportiva. [Detalle y límites](ENTREGA-089.md).
+
 # 0.88 · candidata local · 27/12/2026
 
 - Configuración en siete bloques y opciones avanzadas. La dirección anterior explica el traslado y las nuevas instalaciones usan el dominio de MRG Studio desde el manual.
