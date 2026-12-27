@@ -48,3 +48,19 @@ body #main .market781{border-top:none}
 .stalls88 h4{margin:.8rem 0 .25rem}
 .stalls88 ul{padding:0;margin:0;list-style:none}
 .stalls88 li{font-size:.87em;padding:.6rem 0;border-bottom:1px solid #8884;overflow-wrap:anywhere}
+#board89 .buscontrols{display:grid;gap:10px;margin-bottom:12px;grid-template-columns:minmax(0,1fr)}
+#board89 .buscontrols>strong{font-size:.92em;opacity:.8;font-weight:600}
+#board89 .busdays,#chips89,.flags89{display:flex;align-items:center;gap:8px}
+#chips89,.flags89{flex-wrap:wrap}
+#board89 button{margin:0;width:auto;border-radius:20px;padding:7px 11px;font-size:.92em;min-height:40px}
+#board89 button[aria-pressed=true]{background:#f6eac4;color:#513b08;border-color:#c49b37}
+#board89 #busdate{flex:1;min-width:0;width:0;margin:0;padding:7px 4px;font-size:14px;min-height:40px}
+#board89 .flags89 label{display:flex;align-items:center;gap:5px;font-size:.9em}
+.flags89 input{width:auto;accent-color:#886515}
+#board89 .busboard{padding:12px 14px;overflow-wrap:anywhere}
+.busboard h3{margin:0 0 5px}
+.row89{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-top:1px solid #8885;align-items:center}
+.row89 strong{font-size:1.45em;font-variant-numeric:tabular-nums}
+.row89 small,.row89 details[open]{grid-column:1/-1}
+.row89 details{margin:0;padding:0;border:none}
+.row89 button{grid-area:1/3}

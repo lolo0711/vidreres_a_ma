@@ -38,6 +38,11 @@ jobs:
         run: python -B forecast.py
       - if: github.event.schedule != '43 8-21 * * 6,0'
         run: python -B update_municipal.py
+      - if: github.event.schedule != '43 8-21 * * 6,0'
+        continue-on-error: true
+        run: python -B transit89.py
+        env:
+          GTFS_VIDRERES: ${{ vars.GTFS_VIDRERES }}
       - id: sports
         continue-on-error: true
         run: python -B sports_import.py
@@ -50,7 +55,7 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add municipal.json jobs.json sports.json
+          git add transit89.json municipal.json jobs.json sports.json
           git add media/
           if test -f forecast.json; then git add forecast.json; fi
           git diff --cached --quiet && exit 0
