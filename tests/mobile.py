@@ -142,6 +142,8 @@ with sync_playwright() as pw:
     page.locator('#routefilter').select_option('bike')
     assert page.locator('#routeitems').inner_text().strip()
     page.evaluate("go('history')")
+    page.click('#rural87>summary')
+    page.locator('#rural87 img').first.scroll_into_view_if_needed()
     page.wait_for_function("document.querySelector('main img')?.naturalWidth>0")
     assert page.evaluate("VERSION==='0.87' && !document.getElementById('releaseNotice')")
     page.evaluate("()=>{prefs.lang='es';save()}")

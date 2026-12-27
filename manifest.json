@@ -1,7 +1,8 @@
 {
   "name": "Vidreres a mà",
   "short_name": "Vidreres",
-  "start_url": "./",
+  "id": "./",
+  "start_url": "./?local=1",
   "display": "standalone",
   "background_color": "#faf7ef",
   "theme_color": "#DDB64B",

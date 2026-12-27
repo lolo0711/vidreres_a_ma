@@ -21,6 +21,16 @@ jobs:
           curl -fsSL "$base/version.json" | jq -e '.version=="0.87"'
           curl --retry 3 -fsSL "$base/" -o app
           grep -q vecins87.js app
+          grep -q "const VERSION='0.87'" app
+          curl -fsSL "$base/sw.js" -o sw
+          grep -q vidreres-v0870 sw
+          curl -fsSL "$base/manifest.json" -o manifest
+          jq -e '.display=="standalone" and .id=="./"' manifest
+          if [ "$GITHUB_REF_NAME" != main ]; then
+            jq -e '.start_url=="./"' manifest
+          else
+            jq -e '.start_url=="./?local=1"' manifest
+          fi
           if [ "$GITHUB_REF_NAME" != main ]; then grep -q google81.js app; fi
           curl -fsSL "$base/vida82.js" -o vida
           grep -q participate82 vida

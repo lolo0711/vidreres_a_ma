@@ -19,3 +19,9 @@ Realizar exportación remota de D1 y comprobar restauración aislada antes de 00
 ## Verificación
 
 Ejecutar npm test, python -B -m unittest, node tests/reve86.mjs, npm run assets y wrangler deploy --dry-run. Con Chromium y Playwright, tests/mobile.py y tests/pilot86.py (servidor aislado de tests/community.mjs --serve). Revisar en Android real el arranque en frío y en dos dispositivos las sesiones, notificaciones y publicaciones.
+
+## Publicación de la misma 0.87
+
+El build de producción está vinculado a desarrollo-0.81. Avanzar esa referencia solo tras validar main y con aprobación de despliegue. El flujo public81 comprueba HTML, manifiesto, versión y service worker en cada destino. La instalación de Pages conserva local=1. En el Worker el arranque usa la raíz y el identificador de instalación no cambia. Android controla la pantalla nativa anterior al primer render.
+
+El despliegue de código no requiere migrar D1. Una vez respaldada y verificada la base, la migración requiere las dos variables de aprobación del build APPLY_APPROVED_MIGRATIONS=1 y APPROVED_THROUGH=0009_editorial.sql. Retirar ambas después. No activar si existen otras migraciones pendientes.
