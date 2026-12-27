@@ -199,7 +199,6 @@ const catalog86 = {
       "gallery": {
         "Nadal · representacions i disfresses": [
           11,
-          12,
           14,
           23,
           30,
@@ -259,6 +258,7 @@ const catalog86 = {
           31
         ],
         "Halloween": [
+          12,
           17,
           28,
           32,
