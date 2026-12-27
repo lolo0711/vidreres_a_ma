@@ -16,6 +16,11 @@ def official(url, sport):
     return parts.scheme == 'https' and parts.hostname in (domain, 'www.'+domain) and not parts.username
 
 
+def scores(team):
+    return sorted((r['date'], r.get('competition', ''), tuple(m))
+                  for r in team['rounds'] for m in r.get('results', []))
+
+
 def merge(snapshot, feed):
     result = deepcopy(snapshot)
     if feed['season'] != snapshot['season'] or not feed['updates']:
@@ -34,6 +39,7 @@ def merge(snapshot, feed):
             raise ValueError('unverified source')
         if not (update.get('matches') or update.get('standings')):
             raise ValueError('empty update')
+        before = scores(team)
         for fixture in update.get('matches', []):
             day, kind, match = fixture['date'], fixture['kind'], fixture['match']
             home, value, away = match
@@ -79,6 +85,8 @@ def merge(snapshot, feed):
             team.update(latestStandings=table, standingsSource=source, standingsCheckedAt=str(checked),
                         standingsProvider=urlsplit(source).hostname)
         if update.get('matches'):
+            if scores(team) != before:
+                team['resultsChangedAt'] = str(checked)
             team.update(completeSnapshot86=True, source=source, checkedAt=str(checked))
         result['updatedAt'] = max(result['updatedAt'], str(checked))
     return result

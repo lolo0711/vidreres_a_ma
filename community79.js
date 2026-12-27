@@ -102,7 +102,7 @@ function draw79(){
     (p.mine?button('delete',t('Elimina','Eliminar'),p.id):button('report',t('Denuncia','Denunciar'),p.id))+
     (me.admin&&p.state==='live'?button('hide',t('Amaga','Ocultar'),p.id):'')}</article>`
   if(tab79==='admin'){
-   html+='<h2>⚙ '+labels.admin+'</h2>'+button('stats84',t('Estadístiques de l’aplicació','Estadísticas de la aplicación'))+button('tab',t('Publica un avís destacat','Publicar aviso destacado'),'news')+contribute82(true)+admin82()
+   html+='<h2>⚙ '+labels.admin+'</h2>'+button('stats84',t('Estadístiques de l’aplicació','Estadísticas de la aplicación'))+button('tab',t('Publica un avís destacat','Publicar aviso destacado'),'news')+contribute82(true)+admin82()+(me.admin?sportsHealth86():"")
    html+='<p>'+t('Membres actius','Miembros activos')+' · '+people.filter(u=>!u.blocked).length+' · '+t('Denúncies','Denuncias')+' · '+review.reduce((n,p)=>n+p.flags,0)+'</p>'
    html+='<h2>'+t('Moderació','Moderación')+' · '+review.length+'</h2>'+['shop','other'].map(k=>{
     const group=review.filter(p=>(p.kind==='shop'&&!p.parent&&!p.flags)===(k==='shop'))

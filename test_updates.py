@@ -115,6 +115,9 @@ class Updates(unittest.TestCase):
         feed = dict(season=old['season'], updates=[update])
         merged = merge(old, feed)
         rows = merged['clubs'][0]['teams'][0]['rounds']
+        self.assertNotIn("resultsChangedAt", merged["clubs"][0]["teams"][0])
+        update["matches"][0]["match"] = [match[0], "99-98", match[2]]
+        self.assertEqual(merge(old, feed)["clubs"][0]["teams"][0]["resultsChangedAt"], old["updatedAt"])
         self.assertEqual(sum(match in r.get('results', []) for r in rows if r['date'] == row['date']), 1)
         update['matches'][0]['match'] = [match[0], '???', match[2]]
         self.assertRaises(ValueError, merge, old, feed)
