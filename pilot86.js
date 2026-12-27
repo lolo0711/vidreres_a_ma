@@ -28,25 +28,41 @@ function calendar86(){
  cursor86??=new Date(localDate().slice(0,7)+'-01T12:00Z')
  const y=cursor86.getUTCFullYear(),m=cursor86.getUTCMonth(),today=localDate()
  const locale=prefs.lang==='es'?'es':prefs.lang==='oc'?'oc':'ca'
- function dots(c){return c==null?'?':c?[...c].map(k=>`<i class="d86 ${k}">${symbols86[k]}</i>`).join(''):'—'}
+ const name=j=>new Date(Date.UTC(y,j,1)).toLocaleDateString(locale,{month:'long',timeZone:'UTC'})
+ const dots=c=>c==null?'':c?[...c].map(k=>`<i class="d86 ${k}">${symbols86[k]}</i>`).join(''):'—'
  function month(j){
   const first=new Date(Date.UTC(y,j,1)),n=new Date(Date.UTC(y,j+1,0)).getUTCDate()
-  return `<section><h4>${first.toLocaleDateString(locale,{month:'long',year:'numeric',timeZone:'UTC'})}</h4><div class="grid86">${Array.from({length:7},(_,i)=>`<small>${new Date(Date.UTC(2026,1,2+i)).toLocaleDateString(locale,{weekday:'short',timeZone:'UTC'})}</small>`).join('')}
-  ${Array.from({length:n},(_,i)=>{
-   const date=new Date(Date.UTC(y,j,i+1)).toISOString().slice(0,10),title=esc(fmt63(date)+' · '+wasteDay(date))
-   return `<button ${!i?`style="grid-column:${(first.getUTCDay()+6)%7+1}"`:''} ${date===today?'aria-current="date"':''} aria-label="${title}" onclick="this.closest('section').querySelector('output').textContent=this.getAttribute('aria-label')">${i+1}${date in catalog86.exceptions?'*':''}<span aria-hidden="true">${dots(codes86(date))}</span></button>`
-  }).join('')}</div><output aria-live="polite"></output></section>`
+  const dates=Array.from({length:n},(_,i)=>new Date(Date.UTC(y,j,i+1)).toISOString().slice(0,10))
+  const changes=dates.filter(d=>d in catalog86.exceptions)
+  return `<section class="month86">${year86?`<h4>${name(j)}</h4>`:''}
+  <div class="grid86">${Array.from({length:7},(_,i)=>`<small>${new Date(Date.UTC(2026,1,2+i)).toLocaleDateString(locale,{weekday:'short',timeZone:'UTC'}).replace('.','')}</small>`).join('')}
+  ${dates.map((date,i)=>{
+   const c=codes86(date),change=changes.includes(date)
+   const title=fmt63(date)+' · '+(change?t('Canvi','Cambio')+' · ':'')+wasteDay(date)
+   return `<button class="${c==null?'pending86':c?'pickup86':'off86'}" ${!i?`style="grid-column:${(first.getUTCDay()+6)%7+1}"`:''} ${date===today?'aria-current="date"':''} aria-pressed="false" aria-label="${esc(title)}" onclick="selectDay86(this)">${i+1}<span aria-hidden="true">${dots(c)}</span></button>`
+  }).join('')}</div>
+  <output aria-live="polite"></output>
+  ${dates.some(d=>codes86(d)==null)?`<p class="note86">${t('Dies sense símbol · pendents de confirmar','Días sin símbolo · pendientes de confirmar')}</p>`:''}
+  ${changes.length?`<h4>${t('Canvis de servei','Cambios de servicio')}</h4>${changes.map(d=>`<div class="change86"><b>${d.slice(-2)} ${name(j).slice(0,3)}</b><span>${esc(wasteDay(d))}</span></div>`).join('')}`:''}</section>`
  }
- return `<section class="block781" id="cal86"><div class="nav86"><button aria-label="${t('Anterior','Anterior')}" onclick="move86(-1)">‹</button><button onclick="year86=!year86;move86(0)">${year86?t('Veure mes','Ver mes'):t('Veure any','Ver año')} · ${y}</button><button aria-label="${t('Següent','Siguiente')}" onclick="move86(1)">›</button></div>
- <div class="key86">${Object.keys(symbols86).map(k=>`<span>${dots(k)} ${t(...wasteLabels[k])}</span>`).join('')}</div>
- <small>? ${missing86()} · — ${t('Sense servei','Sin servicio')} · * ${t('Canvi','Cambio')}</small>
+ return `<section class="block781" id="cal86"><div class="nav86"><button aria-label="Anterior" onclick="move86(-1)">‹</button><button onclick="year86=!year86;move86(0)">${year86?t('Veure mes','Ver mes'):t('Veure any','Ver año')}</button><button aria-label="${t('Següent','Siguiente')}" onclick="move86(1)">›</button></div>
+ <div class="title86"><h3 aria-live="polite">${year86?y:name(m)+' '+y}</h3><button onclick="year86=false;cursor86=null;move86(0,true)">${t('Avui','Hoy')}</button></div>
+ <details><summary>${t('Llegenda','Leyenda')}</summary><div class="key86">${Object.keys(symbols86).map(k=>`<span>${dots(k)} ${t(...wasteLabels[k])}</span>`).join('')}<span>— ${t('Sense servei','Sin servicio')}</span></div></details>
  ${year86?Array.from({length:12},(_,i)=>month(i)).join(''):month(m)}
- <a href="https://vidreres.cat/porta-a-porta/">Porta a porta ↗</a>${help}</section>`
+ <a href="https://vidreres.cat/porta-a-porta/">Porta a porta ↗</a></section><section class="block781">${help}</section>`
 }
-function move86(n){
- cursor86.setUTCMonth(cursor86.getUTCMonth()+n*(year86?12:1))
- document.querySelector('#cal86').outerHTML=calendar86()
- document.querySelectorAll('#cal86 button')[n+1].focus({preventScroll:true})
+function selectDay86(button){
+ const section=button.closest('section')
+ section.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false')
+ button.setAttribute('aria-pressed','true')
+ section.querySelector('output').textContent=button.getAttribute('aria-label')
+}
+function move86(n,reset=false){
+ if(!reset)cursor86.setUTCMonth(cursor86.getUTCMonth()+n*(year86?12:1))
+ const panel=document.querySelector('#cal86'),open=panel.querySelector('details').open
+ panel.outerHTML=calendar86()
+ document.querySelector('#cal86 details').open=open
+ document.querySelectorAll('#cal86 button')[reset?3:n+1].focus({preventScroll:true})
 }
 function events86(base){
  const list=base.slice(),key=x=>[x.date,x.time||'',x.title.trim().toLowerCase()].join('|')

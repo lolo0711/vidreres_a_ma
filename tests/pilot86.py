@@ -13,6 +13,13 @@ with sync_playwright() as pw:
   p.click('[data-w=skip]')
   p.evaluate("prefs.zone='La Goba';prefs.lang='es';save();go('waste')")
   assert p.locator('.grid86 button').count()>=28,errors
+  p.evaluate("cursor86=new Date('2026-12-01T12:00Z');move86(0)")
+  assert p.locator('.change86').count()==3
+  p.locator('.pickup86').first.click()
+  assert 'pañales' in p.inner_text('.month86 output')
+  p.click('.title86 button')
+  assert p.locator('#cal86 [aria-current=date]').count()==1
+  p.evaluate("document.querySelector('#cal86').scrollIntoView();window.scrollBy(0,-120)")
   p.click('.nav86 button:nth-child(2)')
   assert p.locator('.grid86').count()==12
   p.click('.nav86 button:last-child')

@@ -23,3 +23,31 @@
 body #main:has(.hunt82) > h2,body #main:has(.hunt82) #content>h2:first-child:not(#play791 h2){display:none}
 body #main #play791 .hunt82:not(.zoom82){min-width:0;width:min(100%,clamp(264px,calc(75dvh - 260px),425px));padding:5px}
 body #main #play791 .hunt82:not(.zoom82) button{min-height:0}
+#cal86{--mint:#e1f3eb;--pine:#135b47;--gold:#ffdf85;--fog:#f3f3ef}
+body.dark #cal86{--mint:#153c34;--pine:#9be2c8;--fog:#323634}
+#cal86 .nav86,#cal86 .title86{display:flex;align-items:center;justify-content:space-between;margin:0;gap:6px;flex-wrap:nowrap}
+#cal86 .nav86 button,#cal86 .title86 button{min-width:42px;padding:5px 9px;margin:0;min-height:44px}
+#cal86 .nav86 button:nth-child(2){flex:1;background:var(--fog);border:0}
+#cal86 .nav86 button:not(:nth-child(2)){font-size:24px;line-height:1}
+#cal86 .title86{margin-top:14px}
+#cal86 h3,#cal86 h4{margin:0;text-transform:capitalize}
+#cal86 h4{margin:18px 0 8px;text-transform:none}
+#cal86 .title86 button{background:var(--mint);color:var(--pine);font-weight:600;border:0;font-size:.84em}
+#cal86 summary{font-size:.87em;color:var(--pine)}
+#cal86 .grid86{gap:4px 2px}
+#cal86 .grid86 small{font-weight:bold;padding:6px 0;text-transform:uppercase;font-size:min(.72em,13px)}
+#main #cal86 .grid86 button{border:0;margin:0;background:transparent;box-shadow:none;min-height:44px;line-height:1.2;font-size:min(.94em,18px);width:100%;color:inherit}
+#main #cal86 button.pickup86{background:var(--mint);color:var(--pine);font-weight:bold}
+#main #cal86 button.off86{background:var(--fog)}
+#main #cal86 button[aria-current]{background:var(--gold);color:#392a05;outline:0;font-weight:bold}
+#main #cal86 button[aria-pressed=true],#main #cal86 button:focus-visible{outline:2px solid var(--pine);outline-offset:-2px}
+#cal86 .grid86 span{min-height:13px;align-items:center;line-height:1;gap:2px}
+#cal86 .grid86 i{font-size:0;min-width:0;width:6px;height:7px;border-radius:4px}
+#cal86 .key86{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));text-align:left}
+#cal86 .key86 i{min-width:22px;height:22px;vertical-align:middle}
+#cal86 .note86{font-size:.8em;margin:10px 0;background:var(--fog);padding:10px;border-radius:10px}
+#cal86 output:empty{display:none}
+#cal86 output:not(:empty){padding:12px;background:var(--mint);color:var(--pine);border-radius:10px;margin-top:8px}
+.change86{display:flex;gap:12px;padding:11px 0;font-size:.9em;border-top:1px solid var(--line)}
+.change86 b{min-width:4em;color:var(--pine)}
+.month86{margin-bottom:16px}
