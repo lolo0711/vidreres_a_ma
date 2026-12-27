@@ -1,3 +1,9 @@
+# 0.89.2 · Horarios y revisión de servicios
+
+- Horarios de TEISA por fecha y parada, con restricciones de embarque.
+- Corrección de la galería de La Goba, validación del calendario de guardias y reparto de consultas de REVE.
+- Caché vidreres-v0892. [Pruebas y limitaciones](docs/revision-0891.md).
+
 # 0.89.1 · Adaptación del diseño V10
 
 - Configuración por filas con preferencias en subpantallas, guía de instalación independiente y opciones avanzadas.

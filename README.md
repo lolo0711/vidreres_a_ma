@@ -1,6 +1,6 @@
-# Vidreres a mà 0.89.1
+# Vidreres a mà 0.89.2
 
-Configuración y seis secciones adaptadas al V10. Las pantallas usan views891.js y views891.css. Para comprobar los ajustes y la navegación ejecutar `npm run assets` y `python tests/views891.py` con Chromium y Playwright. El panel de autobuses sigue pendiente de horarios verificados.
+Configuración y seis secciones adaptadas al V10. Las pantallas usan views891.js y views891.css. Para comprobar los ajustes y la navegación ejecutar `npm run assets` y `python tests/views891.py` con Chromium y Playwright. El panel incorpora el GTFS oficial de TEISA para L018 y L104.
 
 [Guía de cambios, pruebas y restauración](ENTREGA-089.md)
 
