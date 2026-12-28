@@ -1,3 +1,7 @@
+## 0.91 · 28/12/2026
+
+Comunidad y preferencias D1, contadores del tablón y mercado, tarjetas de Inicio, favoritos de transporte, pauta provisional de residuos, catálogo REVE y guardias diarias. [Detalle](docs/entrega-091.md)
+
 # 0.90 · Candidata de revisión
 
 - Inicio personalizable, actividad vecinal y persistencia de anuncios, mensajes, quedadas y trayectos.
