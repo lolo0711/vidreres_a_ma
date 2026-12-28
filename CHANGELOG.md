@@ -1,3 +1,7 @@
+## 0.91 · revisión 091-r2
+
+Can Turronet sin duplicados al navegar. Personalización, galería, filtros sociales y favoritos de transporte. [Informe](docs/revision-091-r2.md)
+
 ## 0.91 · 28/12/2026
 
 Comunidad y preferencias D1, contadores del tablón y mercado, tarjetas de Inicio, favoritos de transporte, pauta provisional de residuos, catálogo REVE y guardias diarias. [Detalle](docs/entrega-091.md)

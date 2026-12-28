@@ -1,3 +1,5 @@
+[Revisión 091-r2 y matriz actualizada](revision-091-r2.md)
+
 # Vidreres a mà 0.91 · informe técnico
 
 28/12/2026 · [Aplicación](https://vidreresama.mrgstudio.es) · [Guía](manual-091.md) · [Histórico y fuentes](entrega-090.md)

@@ -1,3 +1,5 @@
+[Revisión 091-r2 · auditoría y restauración](docs/revision-091-r2.md)
+
 # Vidreres a mà 0.91
 
 [Arquitectura, matriz y restauración](docs/entrega-091.md) · [Guía de uso](docs/manual-091.md)
