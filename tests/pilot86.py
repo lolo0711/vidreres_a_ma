@@ -23,6 +23,7 @@ with sync_playwright() as pw:
   p.click('.nav86 button:nth-child(2)')
   assert p.locator('.grid86').count()==12
   p.click('.nav86 button:last-child')
+  assert p.evaluate("codes86('2026-12-28')===''&&codes86('2027-01-08')==='pos'&&codes86('2027-01-10')==='ros'&&codes86('2027-01-11')===undefined")
   assert p.evaluate("codes86('2027-01-03')==='eos'&&codes86('2027-01-03','Terrafortuna')===undefined&&codes86('2027-01-01')==='oes'&&codes86('2026-02-04')==='veos'")
   for k in ['waste','market','settings','sports','history','phones','transport','neighbors']:
    p.evaluate('k=>go(k)',k)
