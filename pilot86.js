@@ -75,11 +75,15 @@ function nextWaste78(){
  return d?source91(d)+' · '+fmt63(d)+' · '+wasteDay(d):''
 }
 let cursor86,year86=false
-function calendar86(){
+function exception91(){
  const point=catalog86.points[prefs.zone]
- const help=`<h3>${t('Aportació excepcional','Aportación excepcional')}</h3>${point?`<a href="${esc(point.map)}">${esc(point.address)} ↗</a><p>${esc(t(...point.details))}</p>`:`<p>${t('Punt no confirmat. Consulta abans de portar-hi residus.','Punto sin confirmar. Consulta antes de llevar residuos.')}</p>`}
- <strong>${t('Oficina informativa','Oficina informativa')} · Can Turronet</strong><p>C. Orient, 40 · ${t('dt. i dj.','mar. y jue.')} 10–12 h</p><a href="tel:622330825">622 330 825</a> · <a href="mailto:portaporta@vidreres.cat?subject=${encodeURIComponent('Punt excepcional · '+prefs.zone)}&body=${encodeURIComponent('Ubicació, horaris, fraccions admeses i requisits d’accés?')}">portaporta@vidreres.cat</a>`
- if(!Number.isInteger(catalog86.sectors[prefs.zone]))return `<section class="block781">${help}</section>`
+ return `<section class="block781" id="exception91"><h3>${t('Aportació excepcional','Aportación excepcional')}</h3>${point?`<a href="${esc(point.map)}">${esc(point.address)} ↗</a><p>${esc(t(...point.details))}</p>`:`<p>${t('Punt d’aportació excepcional pendent de confirmar.','Punto de aportación excepcional pendiente de confirmar.')}</p>`}
+ </section><section id="office91" class="block781"><h3>${t('Oficina informativa','Oficina informativa')}</h3><strong>Can Turronet</strong>
+ <small>${t('Només informació. No és un punt de dipòsit.','Solo información. No es un punto de depósito.')}</small>
+<p>C. Orient, 40 · ${t('Dimarts i dijous ·','Martes y jueves ·')} 10–12 h</p><a href="tel:622330825">622 330 825</a> · <a href="mailto:portaporta@vidreres.cat?subject=${encodeURIComponent('Punt excepcional · '+prefs.zone)}&body=${encodeURIComponent('Ubicació, horaris, fraccions admeses i requisits d’accés?')}">portaporta@vidreres.cat</a></section>`
+}
+function calendar86(){
+ if(!Number.isInteger(catalog86.sectors[prefs.zone]))return ''
  cursor86??=new Date(localDate().slice(0,7)+'-01T12:00Z')
  const y=cursor86.getUTCFullYear(),m=cursor86.getUTCMonth(),today=localDate()
  const locale=prefs.lang==='es'?'es':prefs.lang==='oc'?'oc':'ca'
@@ -106,7 +110,7 @@ function calendar86(){
  <div class="title86"><h3 aria-live="polite">${year86?y:name(m)+' '+y}</h3><button onclick="year86=false;cursor86=null;move86(0,true)">${t('Avui','Hoy')}</button></div>
  <details><summary>${t('Llegenda','Leyenda')}</summary><div class="key86">${Object.keys(symbols86).map(k=>`<span>${dots(k)} ${t(...wasteLabels[k])}</span>`).join('')}<span>— ${t('Sense servei','Sin servicio')}</span></div></details>
  ${year86?Array.from({length:12},(_,i)=>month(i)).join(''):month(m)}
- <a href="https://vidreres.cat/porta-a-porta/">Porta a porta ↗</a>${prefs.zone==='La Goba'?`<p><a href="https://gobasantjaume.com/porta-porta-goba/">La Goba ↗</a> · ${t('Calendari veïnal orientatiu. Prioritat als canvis municipals.','Calendario vecinal orientativo. Prevalecen los cambios municipales.')}</p>`:''}</section><section class="block781">${help}</section>`
+ <a href="https://vidreres.cat/porta-a-porta/">Porta a porta ↗</a>${prefs.zone==='La Goba'?`<p><a href="https://gobasantjaume.com/porta-porta-goba/">La Goba ↗</a> · ${t('Calendari veïnal orientatiu. Prioritat als canvis municipals.','Calendario vecinal orientativo. Prevalecen los cambios municipales.')}</p>`:''}</section>`
 }
 function selectDay86(button){
  const section=button.closest('section')
