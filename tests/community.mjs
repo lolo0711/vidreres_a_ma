@@ -29,14 +29,15 @@ async function call(user,data,status=200,from=origin){
 if(process.argv.includes('--serve')){
  const {createServer}=await import('node:http')
  const worker=(await import('/tmp/local79/server/index.js')).default
+ const port=Number(process.env.TEST_PORT||18779)
  createServer(async(req,res)=>{
   const chunks=[]
   for await(const part of req)chunks.push(part)
   const headers={...req.headers,'oai-authenticated-user-id':req.headers.cookie||'moderator'}
-  const r=await worker.fetch(new Request('http://127.0.0.1:18779'+req.url,{method:req.method,headers,body:chunks.length?Buffer.concat(chunks):undefined}),{DB:db})
+  const r=await worker.fetch(new Request('http://127.0.0.1:'+port+req.url,{method:req.method,headers,body:chunks.length?Buffer.concat(chunks):undefined}),{DB:db})
   res.writeHead(r.status,Object.fromEntries(r.headers))
   res.end(Buffer.from(await r.arrayBuffer()))
- }).listen(18779,'127.0.0.1')
+ }).listen(port,'127.0.0.1')
 }else{
  await call('',undefined,401)
  const profile={action:'profile',alias:'neighbour',alerts:true,admin:true}

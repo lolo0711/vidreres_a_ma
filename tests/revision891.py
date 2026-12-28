@@ -21,11 +21,13 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory='.')) as server
         p.click('[data-w=skip]')
         p.evaluate("prefs.lang='es';prefs.theme='dark';go('transport')")
         p.wait_for_selector('#busdate')
+        p.clock.set_fixed_time('2026-12-28T05:00:00Z')
         p.fill('#busdate','2026-12-28')
         board=p.inner_text('.busboard')
         assert all(x in board for x in ('Olot','10:33','19:33','08:20','15:35')),board
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         p.fill('#busdate','2027-01-01')
+        p.select_option('#stop89','Vidreres - Mercadona (direcció Sils)')
         assert '10:33' not in p.inner_text('.busboard')
         assert '19:33' in p.inner_text('.busboard')
         p.evaluate("loadMunicipal()")
