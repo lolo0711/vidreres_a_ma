@@ -155,6 +155,8 @@ with sync_playwright() as pw:
     page.wait_for_function('!!municipal && !!meteo')
     assert page.evaluate("prefs.lang==='es'&&teamFav63.size===1")
     assert page.evaluate("""()=>{
+        // Isolate the municipal fallback from today’s official college roster.
+        municipal={...municipal,daily91:null,previous91:null}
         shifts78=()=>({[localDate()]:[2]})
         clock78=()=> '09:00'
         if(active78()!==2)return false

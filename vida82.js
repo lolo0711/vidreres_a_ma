@@ -172,7 +172,7 @@ function contribute82(admin=false){
  const entries=(state79.suggestions||[]).filter(x=>admin?x.state==='pending':x.mine)
  const options=Object.entries(slots82()).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')
  const cards=entries.map(x=>`<article><strong>${labels[x.kind]}</strong>
- <small>${admin?esc(x.alias)+' · ':''}${new Date(x.created).toLocaleDateString('es-ES')} · ${x.state==='published'&&!x.destination?state.resolved:state[x.state]}</small>
+ <small>${admin?esc(x.alias)+' · ':''}${new Date(x.created).toLocaleDateString('en-GB',{timeZone:'Europe/Madrid'})} · ${x.state==='published'&&!x.destination?state.resolved:state[x.state]}</small>
  <p>${esc(x.body)}</p>
  ${admin?`<form data-act="moderate82" data-entry="${x.id}">
  ${x.image?`<img loading="lazy" src="./api/community?submission=${x.id}" alt="${t('Proposta','Propuesta')}"><small>© ${esc(x.credit)} · ${t('Autorització declarada','Autorización declarada')}</small>

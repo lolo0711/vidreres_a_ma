@@ -25,7 +25,7 @@ function body87(x){
  return `${x.photo?`<img loading="lazy" src="${esc(x.photo)}" alt="${esc(x.name)}">`:''}<p>${esc(t(x.ca,x.es))}</p>
  ${x.members?x.members.split('\n').map((v,i)=>`<div class="member88"><b>${['President','Vicepresident','Secretari','Tresorer','Vocals'].map((a,j)=>t(a,['Presidente','Vicepresidente','Secretario','Tesorero','Vocales'][j]))[i]||''}</b><span>${esc(i===4&&prefs.lang==='es'?v.replace(' i Montse',' y Montse'):v)}</span></div>`).join(''):''}
  ${['contact','news','meeting','projects','documents'].filter(k=>x[k]).map(k=>`<p>${x[k].startsWith('https://')?`<a href="${esc(x[k])}">${labels[k]} ↗</a>`:k==='contact'&&/^[\w.+-]+@[\w.-]+$/.test(x[k])?`<a href="mailto:${esc(x[k])}">${esc(x[k])}</a>`:labels[k]+' · '+esc(x[k])}</p>`).join('')}
- <small><a href="${esc(x.source)}">${t('Font','Fuente')} ↗</a> · ${new Date(x.updated).toLocaleDateString('ca')}</small>`
+ <small><a href="${esc(x.source)}">${t('Font','Fuente')} ↗</a> · ${new Date(x.updated).toLocaleDateString('en-GB',{timeZone:'Europe/Madrid'})}</small>`
 }
 function board87(z){
  return `<div data-board87="${esc(z)}">${[...records87.values()].filter(x=>!x.id.startsWith('farm-')&&x.zone===z).map(x=>`<details class="block781 card87 board88"><summary>${x.id.startsWith('board-')?t('Junta de Conservació','Junta de Conservación'):t('Associació veïnal','Asociación vecinal')} · ${esc(x.name)}</summary>${body87(x)}</details>`).join('')}</div>`
