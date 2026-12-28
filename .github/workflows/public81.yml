@@ -19,11 +19,22 @@ jobs:
             sleep 5
           done
           if [ "$GITHUB_REF_NAME" != main ]; then
+            for i in {1..18}; do
+              if curl -fsS "https://vidreres-pilot.lolo-claro.workers.dev/version.json?check=$i" | jq -e '.version=="0.90"'; then break; fi
+              sleep 5
+            done
             curl -fsS --retry 3 https://vidreres-pilot.lolo-claro.workers.dev/version.json | jq -e '.version=="0.90"'
           fi
           curl -fsSL "$base/version.json" | jq -e '.version=="0.90"'
           curl --retry 3 -fsSL "$base/" -o app
           grep -q vecins87.js app
+          for asset in social90.js social90.css sagales90.js; do
+            grep -Fq "$asset" app
+            curl -fsSL "$base/$asset" -o "$asset"
+            test -s "$asset"
+          done
+          grep -Fq 'function socialPage90' social90.js
+          grep -Fq 'function sagales90' sagales90.js
           for asset in views891.js views891.css; do
             grep -Fq "$asset" app
             curl -fsSL "$base/$asset" -o "$asset"
@@ -60,5 +71,9 @@ jobs:
               if curl -fsSL "https://lolo0711.github.io/vidreres_a_ma/?check=$GITHUB_RUN_ID-$i" -o page && grep -q 'location.replace(destination81.href)' page; then exit 0; fi
               sleep 10
             done
+            exit 1
+          fi
+          if ! curl -fsS --retry 2 "$base/api/ready90" | jq -e '.ready==true'; then
+            echo "::error::Falta verificar la migración social 0010 en D1"
             exit 1
           fi

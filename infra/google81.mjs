@@ -23,6 +23,13 @@ export async function handle81(request,env,ctx,verifyKeys=keys){
   if(!success)return reject(429)
  }
  if(!env.GOOGLE_CLIENT_ID||!env.DB)return reject(503)
+ if(path==='/api/ready90'&&request.method==='GET'){
+  try{
+   // Compile the joins without reading or returning any account records.
+   await env.DB.prepare('SELECT i.payload,m.member,p.recipient,b.other,s.cards FROM items90 i,members90 m,private90 p,blocks90 b,settings90 s LIMIT 0').all()
+   return response({ready:true})
+  }catch{return response({ready:false},503)}
+ }
  if(path==='/api/editorial'&&request.method==='GET'){
   try{
    const {results}=await env.DB.prepare('SELECT id,body,updated FROM editorial87').all()

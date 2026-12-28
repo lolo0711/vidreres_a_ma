@@ -18,6 +18,7 @@ const send=(path,cookie='',body,from=origin)=>handle81(new Request(origin+'/api/
  headers:{cookie,origin:from,'content-type':'application/json','oai-authenticated-user-id':'untrusted','oai-authenticated-user-email':'owner@local.invalid'},
  method:body?'POST':'GET',body:body?JSON.stringify(body):undefined
 }),env,null,publicKey)
+assert.deepEqual(await (await send('ready90')).json(),{ready:true})
 const community=(c,b)=>send('community',c,b)
 assert.equal((await community()).status,401)
 assert.equal((await send('auth/start','',{},'https://other.invalid')).status,403)
