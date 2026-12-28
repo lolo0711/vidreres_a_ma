@@ -351,7 +351,16 @@ async function social90({sql,list,db,uid,me,now,data:d}){
  const cutoff=now-30*86400000
  const fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'})
  const clock=fmt.format(now).replace(' ','T')
- const active=(x,p)=>x.kind==='market'?x.created>cutoff:p.until+'T'+p.time>clock
+ function next(p){
+  let day=p.date>clock.slice(0,10)?p.date:clock.slice(0,10)
+  for(let i=0;i<8&&day<=p.until;i++){
+   const dt=new Date(day+'T12:00Z')
+   if(day+'T'+p.time>clock&&(p.days?.length?p.days.includes(String(dt.getUTCDay())):day===p.date))return day
+   day=new Date(dt.getTime()+86400000).toISOString().slice(0,10)
+  }
+  return null
+ }
+ const active=(x,p)=>x.kind==='market'?x.created>cutoff:!!next(p)
  const ok=()=>reply({ok:true})
  if(op==='cards'){
   const c=d.cards
@@ -370,7 +379,7 @@ async function social90({sql,list,db,uid,me,now,data:d}){
   const members=await list(`SELECT item,member,m.state FROM members90 m JOIN items90 i ON i.id=m.item WHERE i.owner=? AND i.kind='ride'`,uid)
   const messages=await list(`SELECT id,item,sender=? AS mine,CASE WHEN sender=? THEN recipient ELSE sender END AS peer,body,created FROM private90 WHERE sender=? OR recipient=? ORDER BY id DESC LIMIT 100`,uid,uid,uid,uid)
   return reply({admin:!!me.admin,scope:uid.slice(0,16),cards:JSON.parse((await sql('SELECT cards FROM settings90 WHERE owner=?',uid).first())?.cards||'null'),members,messages,
-   items:items.flatMap(({payload,...x})=>{const p=JSON.parse(payload),current=active(x,p);return current||x.mine||me.admin?[{...x,p,current}]:[]})})
+   items:items.flatMap(({payload,...x})=>{const p=JSON.parse(payload),current=active(x,p);return current||x.mine||me.admin?[{...x,p,current,next:x.kind==='market'?null:next(p)}]:[]})})
  }
  const x=Number.isSafeInteger(id)?await sql('SELECT i.* FROM items90 i JOIN profiles u ON u.id=i.owner WHERE i.id=? AND u.blocked=0',id).first():null
  const mine=x?.owner===uid
@@ -385,6 +394,10 @@ async function social90({sql,list,db,uid,me,now,data:d}){
   }
   if(!p.title||!p.body||bad([p.title,p.body,p.zone,p.origin,p.point,p.category].join(' '))||
     !['Nucli urbà','Mas Flassià','La Goba','Puigventós','Terrafortuna','Aiguaviva Park','Altres / Otras'].includes(p.zone))return fail(400)
+  if(kind==='market'&&!['home','books','tech','sports','other'].includes(p.category))return fail(400)
+  if(kind==='meet'&&!['sports','youth','leisure'].includes(p.category))return fail(400)
+  if(kind!=='ride')Object.assign(p,{origin:'',back:''})
+  if(kind==='meet')Object.assign(p,{price:'',mode:''})
   const photos=d.photos??JSON.parse(x?.photos||'[]')
   if(!Array.isArray(photos)||photos.length>(kind==='market'?3:0)||!photos.every(validPhoto80))return fail(400)
   p.images=photos.length
@@ -422,7 +435,7 @@ async function social90({sql,list,db,uid,me,now,data:d}){
   const r=await sql('UPDATE items90 SET state=?,updated=? WHERE id=? AND updated=?',op==='approve'?'live':'hidden',now,id,d.updated).run()
   return r.meta.changes?ok():fail(409)
  }
- if(!mine&&!me.admin&&(x.state!=='live'||await blocked(uid,x.owner)))return fail(403)
+ if(!mine&&(!me.admin&&x.state!=='live'||(!me.admin||!['photos','report','block'].includes(op))&&await blocked(uid,x.owner)))return fail(403)
  if(op==='photos')return reply({photos:JSON.parse(x.photos)})
  if(op==='report'&&!mine){
   await sql("UPDATE items90 SET state='reported',updated=? WHERE id=?",now,id).run()
@@ -435,7 +448,8 @@ async function social90({sql,list,db,uid,me,now,data:d}){
   return ok()
  }
  if(op==='leave'&&!mine){
-  await sql('DELETE FROM members90 WHERE member=? AND item=?',uid,id).run()
+  const r=await sql('DELETE FROM members90 WHERE member=? AND item=?',uid,id).run()
+  if(r.meta.changes)await notice(x.owner,'cancel90').run()
   return ok()
  }
  const p=JSON.parse(x.payload)
