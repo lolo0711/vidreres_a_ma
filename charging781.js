@@ -29,7 +29,7 @@ let stations781=[],evBusy781=false,evExpiry781
 function state781(point){
  const age=Date.now()-Date.parse(point.checkedAt)
  if(age>=1200000)return ['unknown',t('Disponibilitat no confirmada · informació desactualitzada','Disponibilidad no confirmada · información desactualizada')]
- if(!(age>=0&&age<20*60000))return ['unknown',t('Estat desconegut','Estado desconocido')]
+ if(!(age>=0&&age<20*60000))return ['unknown',t('Disponibilitat no confirmada','Disponibilidad no confirmada')]
  const states={
   AVAILABLE:['free',t('Lliure','Libre')],
   CHARGING:['busy',t('En càrrega','Ocupado')],
@@ -40,7 +40,7 @@ function state781(point){
   PLANNED:['unknown',t('Previst','Previsto')],
   REMOVED:['unknown',t('Retirat','Retirado')]
  }
- return states[point.status]||['unknown',t('Desconegut','Desconocido')]
+ return states[point.status]||['unknown',t('Disponibilitat no confirmada','Disponibilidad no confirmada')]
 }
 function prices781(plug){
  const units={ENERGY:'€/kWh',TIME:'€/h',FLAT:'€',PARKING_TIME:'€/h · P',CONGESTION_TIME:'€/h · '+t('congestió','congestión')}
@@ -155,7 +155,7 @@ async function loadCharging781(manual=false){
   clearTimeout(timer91)
   const stale=failed||cachedCharging781()?.points.some(p=>Date.now()-checked781(p)>=1200000)
   retry91=stale?Math.min(3,retry91+1):0
-  timer91=setTimeout(()=>{if(!document.hidden&&page==='charging')loadCharging781()},[900000,30000,90000,900000][retry91])
+  timer91=setTimeout(()=>{if(!document.hidden&&(page==='charging'||page==='home'&&document.querySelector('#tile-charge')))loadCharging781().then(updateCharge90)},[900000,30000,90000,900000][retry91])
   if(page==='charging'){
    const content=document.getElementById('content')
    content.innerHTML=evPanel781(cachedCharging781())+(failed?`<small>${t('No s’ha pogut renovar la còpia.','No se ha podido renovar la copia.')}</small>`:'')
