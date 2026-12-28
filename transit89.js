@@ -6,14 +6,13 @@ function departures89(trips,date,stop,reverse){
   for(let i=0;i<calls.length-1;i++){
    const [origin,local,time,,pickup]=calls[i]
    if(!pickup||!time||(!reverse&&(!local||(stop&&origin!==stop))))continue
-   const [h,m]=time.split(':').map(Number)
-   const serviceDay=new Date(Date.parse(date)-Math.floor(h/24)*86400000).toISOString().slice(0,10)
-   if(!dates.includes(serviceDay))continue
    for(let j=calls.length-1;j>i;j--){
     const [end,inTown,,,,drop]=calls[j]
     if(!drop||(reverse?(!inTown||(stop&&end!==stop)||local):inTown))continue
     const destination=reverse?origin:end
     const [vh,vm]=(reverse?calls[j][3]||calls[j][2]:time).split(':').map(Number)
+    const serviceDay=new Date(Date.parse(date)-Math.floor(vh/24)*86400000).toISOString().slice(0,10)
+    if(!dates.includes(serviceDay))continue
     const minutes=vh%24*60+vm
     const key=JSON.stringify([minutes,line,destination,origin,end])
     if(!rows.has(key))rows.set(key,{id,serviceDay,minutes,line,destination,path:calls.slice(i,j+1)})

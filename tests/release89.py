@@ -40,7 +40,8 @@ with sync_playwright() as pw:
   assert p.evaluate("""()=>{
    const trips=[{dates:['2026-12-24'],line:['X','Test'],calls:[['A',false,'22:20:00','',true,true],['B',true,'24:10:00','',true,true],['C',false,'24:50:00','',true,true]]}]
    return departures89(trips,'2026-12-25','B',false)[0].minutes===10 &&
-   departures89(trips,'2026-12-24','B',true)[0].destination==='A' &&
+   !departures89(trips,'2026-12-24','B',true).length &&
+   departures89(trips,'2026-12-25','B',true)[0].minutes===10 && departures89(trips,'2026-12-25','B',true)[0].destination==='A' &&
    !departures89(trips,'2026-12-26','B',false).length
   }""")
   assert not errors,errors

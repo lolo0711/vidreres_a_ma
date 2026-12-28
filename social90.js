@@ -26,8 +26,8 @@ async function refresh90(){
  if(seq!==loading90||route!==page)return
  shared90=data||null
  if(page==='home'&&!prefs.simple){
-  if(cards90().some(x=>x.key==='charge'))loadCharging781().then(updateCharge90)
   if(data?.cards&&!read63('pending90',false))save63('cards90',data.cards)
+  if(cards90().some(x=>x.key==='charge'))loadCharging781().then(updateCharge90)
   const el=document.querySelector('#tiles90')
   if(el&&!document.querySelector('#configure90'))el.innerHTML=tiles90()
   fill90()
@@ -82,13 +82,19 @@ async function configure90(){
  try{trips=(await timetable89()).trips}catch{}
  function draw(){
   const el=root.firstChild
+  if(!el)return
   const stopList=[...new Set(trips.flatMap(x=>x.calls.filter(c=>c[1]).map(c=>c[0])))]
-  const targets=[...new Set(trips.map(x=>x.calls.at(-1)[0]).filter(v=>!stopList.includes(v)))]
+  const targets=stop=>[...new Set(trips.filter(x=>!stop||x.calls.some(c=>c[0]===stop&&c[4])).filter(x=>x.calls.some(c=>c[1]&&c[4])&&x.calls.at(-1)[5]).map(x=>x.calls.at(-1)[0]).filter(v=>!stopList.includes(v)))]
   el.innerHTML=draft90.map(({key:k,target,stop},i)=>{
-   const select=(key,values,v,title)=>`<label>${title}<select onchange="draft90[${i}].${key}=this.value"><option value="">—</option>${options90(values,v)}</select></label>`
+   const select=(key,values,v,title)=>`<label>${title}<select data-field="${key}" data-index="${i}"><option value="">—</option>${options90(values,v)}</select></label>`
    return `<div class="bar90"><strong>${label90(k)}</strong><button data-move="${i}" ${!i?'disabled':''} aria-label="${t('Pujar','Subir')}">↑</button><button data-remove="${i}" ${draft90.length<=2?'disabled':''} aria-label="${t('Treure','Quitar')}">×</button></div>`+
-   (k==='bus'?select('stop',stopList,stop,'Parada')+select('target',targets,target,t('Destí','Destino')):k==='charge'?select('target',cachedCharging781()?.points.map(p=>p.id)||[],target,t('Punt','Punto')):k==='sport'?`<label>${label90(k)}<select onchange="draft90[${i}].target=this.value"><option value="">★ ${t('Preferits','Favoritos')}</option>${all63().map(x=>`<option value="${esc(x.key)}" ${x.key===target?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:'')
+   (k==='bus'?select('stop',stopList,stop,'Parada')+select('target',targets(stop),target,t('Destí','Destino')):k==='charge'?select('target',cachedCharging781()?.points.map(p=>p.id)||[],target,t('Punt','Punto')):k==='sport'?`<label>${label90(k)}<select onchange="draft90[${i}].target=this.value"><option value="">★ ${t('Preferits','Favoritos')}</option>${all63().map(x=>`<option value="${esc(x.key)}" ${x.key===target?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:'')
   }).join('')+(draft90.length<4?`<select aria-label="${t('Afegir','Añadir')}" id="add90"><option value="">＋ ${t('Afegir','Añadir')}</option>${options90(['guard','waste','bus','sport','charge','agenda','library','ride','market'].filter(k=>!draft90.some(x=>x.key===k)))}</select>`:'')+`<button class="primary" id="save90">${t('Desar','Guardar')}</button><button onclick="render()">${t('Cancel·lar','Cancelar')}</button>`
+  el.querySelectorAll('[data-field]').forEach(field=>field.onchange=()=>{
+   const card=draft90[+field.dataset.index]
+   card[field.dataset.field]=field.value
+   if(field.dataset.field==='stop'){card.target='';draw()}
+  })
   el.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{const i=+b.dataset.move;draft90.splice(i-1,0,...draft90.splice(i,1));draw()})
   el.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{draft90.splice(+b.dataset.remove,1);draw()})
   const add=el.querySelector('#add90')
@@ -122,7 +128,7 @@ function editor90(kind,x){
 }
 function item90(x){
  const {id,kind:k,p,mine,state,current}=x,ride=k==='ride',market=k==='market',active=current&&state==='live'
- const button=(op,title,peer='')=>`<button data-op="${op}" data-id="${id}" data-peer="${esc(peer)}">${title}</button>`
+ const button=(op,title,peer='')=>`<button ${op==='star'?'aria-label="'+t('Preferit','Favorito')+'" aria-pressed="'+favorite+'"':''} data-op="${op}" data-id="${id}" data-peer="${esc(peer)}">${title}</button>`
  const fresh=!mine&&x.updated>last90
  const date=new Date(x.created).toLocaleDateString('ca')
  const favorite=read63('stars90-'+shared90.scope,[]).includes(id)
@@ -171,7 +177,7 @@ function paint90(){
  ${page==='community'?`<div class="tabs90">${tabs.map(v=>`<button aria-pressed="${v===k}" onclick="start90('${v}')">${v==='market'?t('Mercat','Mercado'):v==='ride'?t('Cotxe','Coche'):label90(v)}</button>`).join('')}</div>`:''}
  <div class="bar90"><button class="primary" data-op="new">＋ ${t('Nova publicació','Nueva publicación')}</button><button onclick="refresh90()" aria-label="${t('Actualitzar','Actualizar')}">↻</button></div>
  <div id="compose90"></div><div role="status">${!s?`<button onclick="open79()">${t('Connecta el perfil per veure la comunitat','Conecta tu perfil para ver la comunidad')}</button>`:''}</div>
- ${market||k==='ride'?`<div id="find90"><input type="search" aria-label="${t('Cerca','Buscar')}" placeholder="${k==='ride'?t('Destí','Destino'):t('Cerca','Buscar')}">${picker('mode',market?['sale','gift','swap','wanted']:['offer','seek'],t('Tipus','Tipo'))}${market?picker('cat',['home','books','tech','sports','other'],t('Categoria','Categoría'))+`<label><input type="checkbox" name="star">★</label><label><input type="checkbox" name="mine">${t('Els meus anuncis','Mis anuncios')}</label>`:''}</div>`:''}
+ ${market||k==='ride'?`<div id="find90"><input type="search" aria-label="${t('Cerca','Buscar')}" placeholder="${k==='ride'?t('Destí','Destino'):t('Cerca','Buscar')}">${picker('mode',market?['sale','gift','swap','wanted']:['offer','seek'],t('Tipus','Tipo'))}${market?picker('cat',['home','books','tech','sports','other'],t('Categoria','Categoría'))+`<label><input type="checkbox" name="star">★ ${t('Preferits','Favoritos')}</label><label><input type="checkbox" name="mine">${t('Els meus anuncis','Mis anuncios')}</label>`:''}</div>`:''}
  <div class="${market?'grid90':''}">${visible.map(item90).join('')}</div>
  ${s&&!visible.length&&!all&&k!=='jobs'?t('Sense publicacions actives','Sin publicaciones activas'):''}
  ${k==='jobs'||all?jobsRows65().slice(0,all?2:12).map(x=>`<article><small>${label90('jobs')} · ${esc(x.published)}</small><strong>${jobText65(x.title)}</strong>${esc(x.place)} · <a href="${esc(x.url)}" rel="noopener" target="_blank">${t('Oferta','Oferta')} ↗</a></article>`).join('')+'<button onclick="go(\'jobs\')">'+t('Totes les ofertes','Todas las ofertas')+'</button>':''}
