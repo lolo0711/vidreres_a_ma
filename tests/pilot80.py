@@ -33,7 +33,7 @@ with sync_playwright() as pw:
  click('#inbox80 [value=waste]')
  click('#inbox80 [value=agenda]')
  click('#inbox80 [value=sports]')
- p.fill('#inbox80 input[type=time]','00:00')
+ p.fill('#inbox80 input[name=hour]','00:00')
  click('#inbox80 .primary')
  assert 'La Goba' in p.locator('#inbox80 .row80').first.inner_text()
  snap('campana')
