@@ -14,5 +14,5 @@ const file='wrangler.local.json'
 writeFileSync(file,JSON.stringify(config))
 const run=(...args)=>execFileSync('node_modules/.bin/wrangler',[...args,'--config',file],{stdio:'inherit'})
 run('deploy','--dry-run')
-if(process.env.APPLY_APPROVED_MIGRATIONS==='1'&&process.env.APPROVED_THROUGH==='0009_editorial.sql')run('d1','migrations','apply','DB','--remote')
+if(process.env.APPLY_APPROVED_MIGRATIONS==='1'&&process.env.APPROVED_THROUGH==='0010_social.sql')run('d1','migrations','apply','DB','--remote')
 run('deploy','--keep-vars')

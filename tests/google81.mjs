@@ -43,6 +43,37 @@ for(const c of [a,b])assert.equal((await community(c,{...profile,rules:'on'})).s
 assert.equal((await (await send('community?badge=1&avatar=1',a)).json()).alias,profile.alias)
 assert.equal((await (await community(a)).json()).me.admin,1)
 assert.equal((await (await community(b)).json()).me.admin,0)
+const social=async(c,op,data={},expected=200)=>{
+ const r=await community(c,{action:'social90',op,...data})
+ assert.equal(r.status,expected,op)
+ return r.json()
+}
+const post90={kind:'ride',title:'Girona',origin:'Vidreres',zone:'La Goba',body:'Estudis',date:'2030-10-12',time:'13:00',point:'Biblioteca',capacity:1,adult:'on',mode:'offer'}
+await social(b,'save',{...post90,adult:''},400)
+await social(b,'save',{...post90,title:'Carrer Major 23'},400)
+await social(b,'save',post90)
+const item90=(await social(a,'list')).items[0]
+assert.equal(item90.state,'pending')
+const ref90={id:item90.id}
+await social(b,'approve',item90,403)
+await social(a,'approve',item90)
+await social(a,'join',{...ref90,adult:'on'})
+await social(a,'delete',ref90,403)
+await social(a,'save',{...post90,...ref90},403)
+const member90=(await social(b,'list')).members[0]
+await social(b,'yes',{...ref90,peer:member90.member})
+assert.equal((await social(a,'list')).items[0].membership,'yes')
+await social(b,'delete',ref90)
+await social(b,'cards',{cards:[{key:'bus'},{key:'agenda'}]})
+assert.equal((await social(a,'list')).cards,null)
+await social(a,'save',{...post90,kind:'market',mode:'gift',category:'books',status:'available'})
+const market90=(await social(b,'list')).items[0]
+await social(b,'message',{id:market90.id,adult:'on',body:'Disponible?'})
+assert.equal((await social(a,'list')).messages[0].body,'Disponible?')
+await social(b,'block',{id:market90.id})
+assert.equal((await social(b,'list')).items.length,0)
+await social(a,'delete',{id:market90.id})
+console.log('Social 0.90 sessions, moderation, ownership, bookings, cards, private messages and blocking OK')
 assert.equal((await community(b,{action:'create',title:'Aviso',body:'Llaves',kind:'neighbor'})).status,200)
 assert.equal((await (await community(a)).json()).posts[0].body,'Llaves')
 const entry87={action:'editorial87',id:'farm-test',name:'Test',zone:'Centre',ca:'Descripció',es:'Descripción',source:'https://vidreres.cat/'}
