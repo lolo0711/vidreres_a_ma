@@ -35,6 +35,9 @@ async function timetable89(){
 }
 async function board89(host){
  const s=transit89
+ const hasFav=['busFavorites89','lines91','stops91'].some(k=>read63(k,[]).length)
+ s.stars=hasFav
+ if(hasFav){s.destination='';s.stop='';s.reverse=false}
  host.innerHTML='<div id="board89">'+loading87()+'</div><details id="operators89" class="block781"><summary>'+t('Línies, fonts i connexions','Líneas, fuentes y conexiones')+'</summary><section class="block781"><a href="https://www.sagales.com/uploads/imagenes/c74edf66d8a92fd26d8a4b8f9fee185f1a5beb55.pdf">Sagalés e4 / 663 · 30/11/2026 · PDF ↗</a><h3>TEISA · L018 / 101</h3>Olot ↔ Santa Coloma de Farners ↔ Vidreres ↔ Lloret de Mar<p>'+t('No admet viatgers entre Vidreres i Lloret.','No admite viajeros entre Vidreres y Lloret.')+'</p><p>L104 · Breda ↔ Vidreres ↔ Santa Coloma de Farners</p><p><a href="https://github.com/teisa-bus/teisa-dades-obertes">GTFS · TEISA (Transports Elèctrics Interurbans, SA)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · '+t('Selecció de parades i horaris','Selección de paradas y horarios')+'</p><p><a href="https://www.teisa-bus.com/">TEISA ↗</a> · <a href="tel:972260196">972 260 196</a></p></section>'+bus87()+'</details>'
  const root=host.querySelector('#board89')
  try{
@@ -46,9 +49,10 @@ async function board89(host){
   const stops=[...new Set(data.trips.flatMap(x=>x.calls.filter(c=>c[1]).map(c=>c[0])))].sort()
   if(!stops.includes(s.stop))s.stop=stops.length===1?stops[0]:''
   root.innerHTML=`<div class="buscontrols">
+  <div class="scopeR2"><button>☆ ${t('Preferits','Favoritos')}</button><button>${t('Tots','Todos')}</button></div>
   ${stops.length>1?`<select aria-label="Parada" id="stop89"><option value="">Vidreres · ${t('Totes les parades','Todas las paradas')}</option>${stops.map(x=>`<option ${s.stop===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`:`<strong>${esc(s.stop||'Vidreres')} · ${t('parada de referència','parada de referencia')}</strong>`}
   <div class="busdays"><button>${t('Avui','Hoy')}</button><button>${t('Demà','Mañana')}</button><input id="busdate" type="date" aria-label="${t('Data','Fecha')}"></div>
-  <div id="chips89"></div><div class="flags89"><label><input type="checkbox" ${s.stars?'checked':''}>${t('Només preferits','Solo favoritos')}</label><label><input type="checkbox" ${s.reverse?'checked':''}>${t('Tornada','Vuelta')}</label></div></div>
+  <details class="destR2"><summary>${t('Destinació','Destino')}</summary><div id="chips89"></div></details><div class="flags89"><label><input type="checkbox" ${s.reverse?'checked':''}>${t('Tornada','Vuelta')}</label></div></div>
   <section class="box891 pad891 busboard"></section>`
   const date=root.querySelector('#busdate'),list=root.querySelector('.busboard'),chips=root.querySelector('#chips89')
   function draw(){
@@ -57,20 +61,26 @@ async function board89(host){
    root.querySelectorAll('.busdays button').forEach((b,i)=>b.setAttribute('aria-pressed',day===dateOffset(i)))
    const all=departures89(data.trips,day,s.stop,s.reverse)
    const favorites=new Set(read63('busFavorites89',[]))
+   const lines=read63('lines91',[]),favStops=read63('stops91',[])
+   root.querySelectorAll('.scopeR2 button').forEach((btn,i)=>{
+    btn.setAttribute('aria-pressed',String(i===0?s.stars:!s.stars))
+    btn.onclick=()=>{s.stars=i===0;s.destination='';draw()}
+   })
    const options=['',...new Set(all.map(x=>x.destination))]
    chips.hidden=!all.length
    if(!options.includes(s.destination))s.destination=''
+   root.querySelector('.destR2 summary').textContent=s.destination||t('Destinació','Destino')
    chips.replaceChildren()
    for(const name of options){
     const b=document.createElement('button')
     b.textContent=name||t('Tots','Todos')
     b.setAttribute('aria-pressed',s.destination===name)
-    b.onclick=()=>{s.destination=name;draw()}
+    b.onclick=()=>{s.destination=name;root.querySelector('.destR2').open=false;draw()}
     chips.append(b)
    }
    const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format().split(':').map(Number)
    const now=day===localDate()?h*60+m:day<localDate()?1440:-1
-   const rows=all.filter(x=>(!s.destination||x.destination===s.destination)&&(!s.stars||favorites.has(x.destination)))
+   const rows=all.filter(x=>(!s.destination||x.destination===s.destination)&&(!s.stars||((favorites.size||lines.length||favStops.length)&&(!favorites.size||favorites.has(x.destination))&&(!lines.length||lines.includes(x.line.join(' · ')))&&(!favStops.length||favStops.includes((s.reverse?x.path.at(-1):x.path[0])[0])))))
    const fmt=n=>String(n).padStart(2,'0')
    function row(x){
     const b=document.createElement('article')
@@ -108,11 +118,12 @@ async function board89(host){
     list.append(p)
    }
    list.append(...rows.filter(x=>x.minutes>=now).map(row))
+   if(rows.length&&rows.every(x=>x.minutes<now)&&day===localDate())list.insertAdjacentHTML('beforeend','<p>'+t('Sense més sortides avui','Sin más salidas hoy')+'</p>')
    const past=rows.filter(x=>x.minutes<now)
    if(past.length){
     const box=document.createElement('details')
     box.innerHTML='<summary>'+t('Hores anteriors','Horas anteriores')+'</summary>'
-    box.open=past.length===rows.length
+    box.open=day<localDate()
     box.append(...past.map(row));list.append(box)
    }
   }
@@ -120,7 +131,7 @@ async function board89(host){
   date.onchange=()=>{s.date=date.value;draw()}
   const select=root.querySelector('select')
   if(select)select.onchange=()=>{s.stop=select.value;draw()}
-  root.querySelectorAll('.flags89 input').forEach((b,i)=>b.onchange=()=>{s[i?'reverse':'stars']=b.checked;draw()})
+  root.querySelectorAll('.flags89 input').forEach((b,i)=>b.onchange=()=>{s.reverse=b.checked;draw()})
   draw()
   const timer=setInterval(()=>{
    if(!root.isConnected)clearInterval(timer)

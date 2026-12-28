@@ -67,3 +67,9 @@ body.dark .view891{--soft891:#403722;--sub891:#c8c5bd;--gold891:#e5c36b}
 #main .view891 .row89 details[open]{grid-column:1/-1}
 body.large #main .view891 #board89 .row89{grid-template-columns:auto minmax(0,1fr) auto}
 body.large #main .view891 .row89 small{grid-column:1/-1}
+#main .view891 #board89 .scopeR2{display:flex;margin-bottom:8px;gap:4px}
+#main .view891 #board89 .scopeR2 button{flex:1}
+#main .view891 #board89 .scopeR2 button[aria-pressed=true]{background:#dfb748;color:#242424;font-weight:650}
+#main .view891 #board89 .destR2 summary{cursor:pointer;padding:7px 0}
+#main .view891 #board89 .row89>strong{color:var(--accent)}
+#main .view891 #board89 .row89 details button{width:auto;height:auto;font-size:.84em;border-radius:8px;padding:6px;max-width:100%;overflow-wrap:anywhere}
