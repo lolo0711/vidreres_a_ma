@@ -417,6 +417,9 @@ let municipal=null,guardNetworkError=false;async function loadMunicipal(){try{le
 if(!validMunicipal78(data))throw Error()
 try{
  const previous=JSON.parse(localStorage.getItem('municipal78'))
+ if(validMunicipal78(previous)&&previous.daily91?.date>(data.daily91?.date||'')){
+  data.daily91=previous.daily91;data.previous91=previous.previous91
+ }
  if(validMunicipal78(previous))for(const k of ['news','agenda','guards']){
   if((previous[k+'Updated']||'')>(data[k+'Updated']||'')){
    data[k]=previous[k];data[k+'Updated']=previous[k+'Updated']
@@ -431,6 +434,7 @@ municipal=data;try{localStorage.setItem('municipal78',JSON.stringify(data))}catc
 }catch{guardNetworkError=true;if(!municipal)try{const cached=JSON.parse(localStorage.getItem('municipal78'));if(validMunicipal78(cached))municipal=cached}catch{}}
 if(['home','news','agenda','health','library','neighbors','market','waste'].includes(page))render()}
 function validMunicipal78(data){
+ for(const day of [data?.daily91,data?.previous91])if(day&&(!jobIso65(day.date)||!Array.isArray(day.rows)||!day.rows.every(x=>x&&/^\d{9}$/.test(x.phone)&&[x.start,x.end].every(v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v))&&[x.town,x.address,x.name].every(v=>typeof v==='string'))))return false
  if(!data||!jobIso65(data.updated)||!data.news?.length||!data.agenda?.length||data.guards&&!Object.entries(data.guards).every(([d,ids])=>jobIso65(d)&&Array.isArray(ids)&&ids.every(id=>Number.isInteger(id)&&pharmacies[id])))return false
  return ['agenda','news'].every(k=>Array.isArray(data[k])&&data[k].every(x=>typeof x.title==='string'&&/^https:\/\/(www\.)?vidreres\.cat\//.test(x.url)&&(k!=='agenda'||jobIso65(x.date))))}
 function feedBox(kind){let items=feedItems(kind);return `<p class="muted">${(municipal?.[kind+'Updated']||municipal?.updated)?esc(municipal[kind+'Updated']||municipal.updated):t('Actualització pendent','Actualización pendiente')} · ${t('Titulars de la font original (català)','Titulares de la fuente original (catalán)')}</p>`+items.slice(0,12).map(agenda781).join('')+(items.length?'':`<p>${t('Sense dades verificades disponibles. Consulta la font oficial.','Sin datos verificados disponibles. Consulta la fuente oficial.')}</p>`)}function feedItems(kind){let a=municipal?.[kind]||[];if(kind==='agenda')a=events86(a);return kind==='agenda'?a.filter(x=>(x.end||x.date)>localDate()||((x.end||x.date)===localDate()&&(!x.endTime||x.endTime>clock78()))).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||'')):[...a].sort((a,b)=>b.date.localeCompare(a.date))}function feedHeadline(kind,fallback){let x=feedItems(kind)[0];return esc(x?(kind==='agenda'?prettyDate19(x.date)+' · ':'')+(prefs.lang==='es'&&x.es?x.es:x.title):fallback)}
