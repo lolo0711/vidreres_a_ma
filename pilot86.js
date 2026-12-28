@@ -66,7 +66,7 @@ function wasteDay(date,z=prefs.zone){
  const codes=codes86(date,z)
  if(codes==null)return missing86()
  const h=holiday.find(x=>x[0]===date)
- if(h&&catalog86.exceptions[date]!=null)return t(h[1],h[2])
+ if(h&&!changes91.has('waste-'+date+'-'+z)&&catalog86.exceptions[date]!=null)return t(h[1],h[2])
  return codes?[...codes].map(k=>t(...wasteLabels[k])).join(' · '):t('Sense servei','Sin servicio')
 }
 function nextWaste78(){

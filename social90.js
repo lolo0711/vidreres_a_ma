@@ -37,7 +37,7 @@ async function refresh90(){
  status91=status
  shared90=data||null
  if(data&&hydrate91(data)&&page==='home'&&!document.querySelector('#configure90')){render();return}
- if(page==='home'&&!prefs.simple){
+ if(page==='home'){
   if(cards90().some(x=>x.key==='charge'))loadCharging781().then(updateCharge90)
   const el=document.querySelector('#tiles90')
   if(el&&!document.querySelector('#configure90'))el.innerHTML=tiles90()
@@ -57,14 +57,14 @@ setInterval(()=>{
  updateCharge90()
  if(!document.querySelector('#configure90'))refresh90()
 },60000)
-function tiles90(){
- return cards90().map(({key:k,target,stop})=>{
+function tiles90(cards=cards90()){
+ return cards.map(({key:k,target,stop})=>{
   if(k==='guard')return guardCard()
   if(k==='waste')return wasteTile90()
   const route={bus:'transport',sport:'sports',charge:'charging',ride:'carpool',market:'community'}[k]||k
   let body=''
-  if(k==='agenda'){const a=feedItems('agenda').find(x=>x.date>=localDate()&&(!target||x.title.toLowerCase().includes(target.toLowerCase())));if(a)body=esc(fmt91(a.date)+' · '+a.title)}
-  if(k==='library')body=libraryHours781()+' '+esc(feedItems('agenda').find(x=>x.date>=localDate()&&/biblioteca/i.test(x.title))?.title||'')
+  if(k==='agenda'){const a=feedItems('agenda').find(x=>x.date>=localDate()&&(!target||x.title.toLowerCase().includes(target.toLowerCase())));if(a)body=`<time class="dateR2">${esc(fmt91(a.date))}</time><b>${esc(a.title)}</b>`}
+  if(k==='library')body=libraryHours781()+' '+esc(feedItems('agenda').find(x=>x.date>=localDate()&&/biblioteca/i.test(x.title+' '+(x.place||''))&&(!target||x.title.toLowerCase().includes(target.toLowerCase())))?.title||'')
   if(k==='sport')body=all63().filter(x=>teamFav63.size?teamFav63.has(x.key):x.key===target).map(x=>esc(x.name+' · '+fmt91(matches63(x,'upcoming')[0]?.date||'—')+' · '+(matches63(x,'results')[0]?.m?.join(' ')||''))).join('<br>')
   if(k==='charge')body=chargeText90(target)
   if(keys90.includes(k))body=esc(live90(k)?.find(x=>!target||x.p.category===target||x.p.title.toLowerCase().includes(target.toLowerCase()))?.p.title||'—')
@@ -90,7 +90,7 @@ async function fill90(){
   const rows=departures89(trips,localDate(),stops.length?'':cfg.stop,false).filter(x=>x.minutes>=h*60+m&&
    (!lines.length||lines.includes(x.line.join(' · ')))&&(!stops.length||stops.includes(x.path[0][0]))&&
    (fav.length?fav.includes(x.destination):!cfg.target||x.destination===cfg.target))
-  b.innerHTML=rows.filter((x,i)=>rows.findIndex(y=>y.id===x.id)===i).slice(0,2).map(x=>`<span class="busrow91"><b>${String(Math.floor(x.minutes/60)).padStart(2,'0')}:${String(x.minutes%60).padStart(2,'0')}</b> ${esc(x.destination.split(' - ')[0])}<small>${esc(x.path[0][0])} · ${esc(x.line.join(' · '))}</small></span>`).join('')||t('Sense més sortides avui','Sin más salidas hoy')
+  b.innerHTML=rows.filter((x,i)=>rows.findIndex(y=>y.id===x.id)===i).slice(0,2).map(x=>`<span class="busrow91"><b>${String(Math.floor(x.minutes/60)).padStart(2,'0')}:${String(x.minutes%60).padStart(2,'0')}</b> ${esc(x.destination.split(' - ')[0])}<small>${esc(x.path[0][0])} · ${esc(x.line.join(' · '))}</small></span>`).join('')||((fav.length||lines.length||stops.length||cfg.target)?t('Sense més sortides preferides avui','Sin más salidas favoritas hoy'):t('Sense més sortides avui','Sin más salidas hoy'))
   if(!fav.length&&!cfg.target)b.innerHTML+='<small>☆ '+t('Tria preferits','Elige favoritos')+'</small>'
  }catch{b.textContent=t('Consulta els horaris','Consulta los horarios')}
 }
@@ -111,12 +111,17 @@ async function configure90(){
   if(!el)return
   const stopList=[...new Set(trips.flatMap(x=>x.calls.filter(c=>c[1]).map(c=>c[0])))]
   const targets=stop=>[...new Set(trips.filter(x=>!stop||x.calls.some(c=>c[0]===stop&&c[4])).filter(x=>x.calls.some(c=>c[1]&&c[4])&&x.calls.at(-1)[5]).map(x=>x.calls.at(-1)[0]).filter(v=>!stopList.includes(v)))]
-  el.innerHTML=draft90.map(({key:k,target,stop},i)=>{
+  const available=['guard','waste','bus','sport','charge','agenda','library','ride','market']
+  el.innerHTML=`<h3>${t('Personalitzar el meu inici','Personalizar mi inicio')}</h3><p>${t('Tria de 2 a 4 targetes','Elige de 2 a 4 tarjetas')}</p>`+draft90.map(({key:k,target,stop},i)=>{
    const select=(key,values,v,title)=>`<label>${title}<select data-field="${key}" data-index="${i}"><option value="">—</option>${options90(values,v)}</select></label>`
-   return `<div class="bar90"><strong>${label90(k)}</strong><button data-move="${i}" ${!i?'disabled':''} aria-label="${t('Pujar','Subir')}">↑</button><button data-remove="${i}" ${draft90.length<=2?'disabled':''} aria-label="${t('Treure','Quitar')}">×</button></div>`+
-   (k==='market'?select('target',['home','books','tech','sports','other'],target,t('Categoria','Categoría')):['ride','agenda'].includes(k)?`<label>${t('Filtra per text','Filtra por texto')}<input maxlength="90" value="${esc(target||'')}" data-index="${i}" data-field="target"></label>`:k==='bus'?select('stop',stopList,stop,'Parada')+select('target',targets(stop),target,t('Destí','Destino')):k==='charge'?select('target',cachedCharging781()?.points.map(p=>p.id)||[],target,t('Punt','Punto')):k==='sport'?`<label>${label90(k)}<select onchange="draft90[${i}].target=this.value"><option value="">★ ${t('Preferits','Favoritos')}</option>${all63().map(x=>`<option value="${esc(x.key)}" ${x.key===target?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:'')
-  }).join('')+(draft90.length<4?`<select aria-label="${t('Afegir','Añadir')}" id="add90"><option value="">＋ ${t('Afegir','Añadir')}</option>${options90(['guard','waste','bus','sport','charge','agenda','library','ride','market'].filter(k=>!draft90.some(x=>x.key===k)))}</select>`:'')+`<button class="primary" id="save90">${t('Desar','Guardar')}</button><button onclick="render()">${t('Cancel·lar','Cancelar')}</button>`
-  el.insertAdjacentHTML('beforeend',`<button id="reset91">${t('Restableix','Restaurar')}</button>`)
+   return `<div class="bar90">${icon91(k)}<strong>${label90(k)}</strong><button data-move="${i}" ${!i?'disabled':''} aria-label="${t('Pujar','Subir')}">↑</button><button data-remove="${i}" ${draft90.length<=2?'disabled':''} aria-label="${t('Treure','Quitar')}">×</button></div>`+
+   (k==='market'?select('target',['home','books','tech','sports','other'],target,t('Categoria','Categoría')):['ride','agenda','library'].includes(k)?`<label>${t('Filtra per text','Filtra por texto')}<input maxlength="90" value="${esc(target||'')}" data-index="${i}" data-field="target"></label>`:k==='bus'?select('stop',stopList,stop,'Parada')+select('target',targets(stop),target,t('Destí','Destino')):k==='charge'?select('target',cachedCharging781()?.points.map(p=>p.id)||[],target,t('Punt','Punto')):k==='sport'?`<label>${label90(k)}<select onchange="draft90[${i}].target=this.value"><option value="">★ ${t('Preferits','Favoritos')}</option>${all63().map(x=>`<option value="${esc(x.key)}" ${x.key===target?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:'')
+  }).join('')+available.filter(k=>!draft90.some(c=>c.key===k)).map(k=>`<button class="addR2" data-add="${k}" ${draft90.length===4?'disabled':''}>${icon91(k)} ${label90(k)} <span>＋</span></button>`).join('')+
+  `<h4>${t('Vista prèvia','Vista previa')}</h4><div class="previewR2">${draft90.map(c=>`<span>${icon91(c.key)} ${label90(c.key)}</span>`).join('')}</div>
+  <button class="primary" id="save90">${t('Desar preferències','Guardar preferencias')}</button>
+  <button onclick="render()">${t('Cancel·lar','Cancelar')}</button>
+  <button id="reset91">${t('Restaurar configuració original','Restaurar configuración original')}</button>`
+  el.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{if(draft90.length<4){draft90.push({key:b.dataset.add});draw()}})
   el.querySelector('#reset91').onclick=()=>{draft90=[{key:'guard'},{key:'waste'}];draw()}
   el.querySelectorAll('[data-field]').forEach(field=>field.onchange=()=>{
    const card=draft90[+field.dataset.index]
@@ -125,8 +130,6 @@ async function configure90(){
   })
   el.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{const i=+b.dataset.move;draft90.splice(i-1,0,...draft90.splice(i,1));draw()})
   el.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{draft90.splice(+b.dataset.remove,1);draw()})
-  const add=el.querySelector('#add90')
-  if(add)add.onchange=()=>{if(add.value)draft90.push({key:add.value});draw()}
   el.querySelector('#save90').onclick=async()=>{
    save63('cards90',draft90);save63('pending90',true)
    if(shared90)try{await api90('cards',{cards:draft90,scope:shared90.scope});save63('pending90',false)}catch{}
@@ -271,8 +274,10 @@ async function click90(e){
  try{await api90(op,{id,peer,updated:x.updated,adult:op==='join'?'on':undefined});await refresh90()}
  catch(err){error90(b.closest('article').querySelector('output:last-child'),err);b.disabled=false}
 }
-function wasteTile90(){return `<section class="block781"><strong>${ico('waste')} ${t('Porta a porta','Puerta a puerta')}</strong>${zonePicker781()}<button class="waste781" onclick="go('waste')">${wasteChips(wasteDay(localDate()))}${labelWaste91(localDate())}<small>${t('Demà','Mañana')} · ${esc(wasteDay(dateOffset(1)))}</small>${labelWaste91(dateOffset(1))}</button></section>`}
-
+function wasteTile90(){
+ const today=localDate(),tomorrow=dateOffset(1)
+ return `<section class="block781 wasteR2"><strong>${icon91('waste')} ${t('Porta a porta','Puerta a puerta')}</strong>${zonePicker781()}<button class="waste781" onclick="go('waste')"><b>${t('Avui','Hoy')}</b>${wasteChips(wasteDay(today))}${source91(today)!==source91(tomorrow)?labelWaste91(today):''}<small>${t('Demà','Mañana')} · ${esc(wasteDay(tomorrow))}</small>${labelWaste91(tomorrow)}</button></section>`
+}
 let status91='',writing91=Promise.resolve(),revision91=0
 const keys91=['busFavorites89','vidTeamFavorites','vidSportsFavorites','shopStars781','jobs65-favs','charge91','lines91','stops91']
 const fmt91=s=>String(s??'').replace(/^(\d{4})-(\d{2})-(\d{2})/,'$3/$2/$1')
@@ -334,6 +339,12 @@ function hydrate91(data){
 }
 function icon91(k){
  const path={
+ guard:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z',waste:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
+ all:'M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
+ bag:'M4 7h16l1 14H3ZM8 9V6a4 4 0 0 1 8 0v3',
+ jobs:'M3 7h18v14H3ZM8 7V3h8v4M3 12l9 2 9-2M12 12v4',
+ photo:'M3 3h18v18H3Zm0 15 6-7 4 4 3-3 5 5M15 7h.1',
+
  meet:'M8 2v4m8-4v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01 M5 4h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Z',
  market:'M15 5.5 21 3v16l-6-2.5a15 15 0 0 0-5.8-1.2H5A3 3 0 0 1 2 12v-2a3 3 0 0 1 3-3h4.2A15 15 0 0 0 15 5.5ZM6 15.5l2 5.5h4l-2-5.5',
  ride:'M2 10h20M4 10l2-5q.5-1 2-1h8q1.5 0 2 1l2 5M4 10q-1 1-1 3v4q0 1 1 1h16q1 0 1-1v-4q0-2-1-3M5 18v2m14-2v2M7 14h.01M17 14h.01',

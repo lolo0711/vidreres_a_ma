@@ -108,7 +108,7 @@ try:
     u.evaluate("go('home')")
     u.wait_for_function("document.querySelector('#count-market')?.textContent==='1'")
     u.click('[onclick="configure90()"]')
-    u.select_option('#add90','bus')
+    u.click('[data-add=bus]')
     u.click('[data-move="2"]')
     shot(u,'tarjetas')
     u.click('#save90')
@@ -121,7 +121,7 @@ try:
     u.evaluate("document.querySelector('.homeheading14').scrollIntoView()")
     shot(u,'inicio')
     u.click('[onclick="configure90()"]')
-    u.select_option('#add90','agenda')
+    u.click('[data-add=agenda]')
     u.click('#save90')
     u.wait_for_function('cards90().length===4')
     assert u.locator('#tiles90>section').count()==4

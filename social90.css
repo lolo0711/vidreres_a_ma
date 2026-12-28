@@ -76,3 +76,26 @@
 #board90 #veins83>.top83:first-child,#board90:not([data-filter=neighbor]) .filters83,#board90 .composer80:not([open]){display:none}
 #board90 .composer80[open] summary{font-size:.9em}
 #state91 button{font:inherit;color:var(--accent);background:none;border:none}
+#tiles90>section{--tint:#397f59;background:color-mix(in srgb,var(--card) 89%,var(--tint))!important;padding:12px;line-height:1.35}
+#tiles90 .bus91,#tiles90 .ride91{--tint:#326d9b}
+#tiles90 .wasteR2{--tint:#69833e}
+#tiles90 .agenda91{--tint:#86539c}
+#tiles90 .market91,#tiles90 .sport91{--tint:#c66a28}
+#tiles90 .library91{--tint:#a65f48}
+#tiles90 .charge91{--tint:#138579}
+#tiles90>section>strong svg{color:var(--tint)}
+.dark #tiles90>section>strong svg{color:color-mix(in srgb,var(--tint),white 55%)}
+#tiles90 .picker781{font-size:0;margin:5px 0}
+#tiles90 .picker781 select{font-size:15px;padding:4px;min-height:36px;margin:0;background:transparent}
+#tiles90 .waste781{text-align:left;padding:5px 0;min-height:0}
+#tiles90 .dateR2{display:table;background:var(--card);border-radius:8px;padding:5px;margin-bottom:6px}
+#tiles90 .busrow91 b{color:var(--fg);font-size:1.32em}
+.stats90 svg{padding:7px;box-sizing:content-box;border-radius:50%;background:color-mix(in srgb,var(--ink91) 12%,transparent)}
+#configure90 .addR2,#configure90 .bar90{display:flex;align-items:center;width:100%;gap:8px;margin:4px 0}
+#configure90 .addR2 span{margin-left:auto}
+#configure90 .addR2:disabled{opacity:.55}
+#configure90 .previewR2{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin:8px 0}
+#configure90 .previewR2 span{background:var(--soft);border-radius:12px;padding:9px}
+#configure90 .previewR2 span:nth-child(3):last-child{grid-column:1/-1}
+#configure90 svg{vertical-align:middle;flex:none;width:20px}
+#configure90 #save90,#configure90 #reset91{margin:5px 0}
