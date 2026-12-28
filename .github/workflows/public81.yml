@@ -1,9 +1,9 @@
-name: Verificar acceso 0.90
+name: Verificar acceso 0.91
 on:
   workflow_dispatch:
   push:
     branches: [main, desarrollo-0.81]
-    paths: ['index.html', '.github/workflows/public81.yml']
+    paths: ['index.html', 'social90.*', 'infra/*.mjs', '.github/workflows/public81.yml']
 permissions: {}
 jobs:
   verify:
@@ -15,38 +15,38 @@ jobs:
           base=https://vidreresama.mrgstudio.es
           if [ "$GITHUB_REF_NAME" = main ]; then base=https://lolo0711.github.io/vidreres_a_ma; fi
           for i in {1..30}; do
-            if curl -fsSL "$base/version.json?check=$i" | jq -e '.version=="0.90"'; then break; fi
+            if curl -fsSL "$base/version.json?check=$i" | jq -e '.version=="0.91"'; then break; fi
             sleep 5
           done
           if [ "$GITHUB_REF_NAME" != main ]; then
             for i in {1..18}; do
-              if curl -fsS "https://vidreres-pilot.lolo-claro.workers.dev/version.json?check=$i" | jq -e '.version=="0.90"'; then break; fi
+              if curl -fsS "https://vidreres-pilot.lolo-claro.workers.dev/version.json?check=$i" | jq -e '.version=="0.91"'; then break; fi
               sleep 5
             done
-            curl -fsS --retry 3 https://vidreres-pilot.lolo-claro.workers.dev/version.json | jq -e '.version=="0.90"'
+            curl -fsS --retry 3 https://vidreres-pilot.lolo-claro.workers.dev/version.json | jq -e '.version=="0.91"'
           fi
-          curl -fsSL "$base/version.json" | jq -e '.version=="0.90"'
+          curl -fsSL "$base/version.json" | jq -e '.version=="0.91"'
           curl --retry 3 -fsSL "$base/" -o app
           grep -q vecins87.js app
           for asset in social90.js social90.css sagales90.js; do
             grep -Fq "$asset" app
-            curl -fsSL "$base/$asset" -o "$asset"
+            curl -fsSL --retry 4 --retry-all-errors "$base/$asset" -o "$asset"
             test -s "$asset"
           done
           grep -Fq 'function socialPage90' social90.js
           grep -Fq 'function sagales90' sagales90.js
           for asset in views891.js views891.css; do
             grep -Fq "$asset" app
-            curl -fsSL "$base/$asset" -o "$asset"
+            curl -fsSL --retry 4 --retry-all-errors "$base/$asset" -o "$asset"
             grep -Fq item891 "$asset"
           done
           grep -q transit89.js app
           curl -fsSL "$base/transit89.js" -o transit.js
           grep -q "function departures89" transit.js
           curl -fsSL "$base/transit89.json" | jq -e '(.trips | length) > 0 and (.teisa.version != null)'
-          grep -q "const VERSION='0.90'" app
+          grep -q "const VERSION='0.91'" app
           curl -fsSL "$base/sw.js" -o sw
-          grep -q vidreres-v090 sw
+          grep -q vidreres-v091 sw
           grep -Fq views891.js sw
           grep -Fq views891.css sw
           curl -fsSL "$base/manifest.json" -o manifest
@@ -73,7 +73,7 @@ jobs:
             done
             exit 1
           fi
-          if ! curl -fsS --retry 2 "$base/api/ready90" | jq -e '.ready==true'; then
-            echo "::error::Falta verificar la migración social 0010 en D1"
+          if ! curl -fsS --retry 5 --retry-all-errors "$base/api/ready90" | jq -e '.ready==true'; then
+            echo "::error::Falta verificar la migración social 0010–0011 en D1"
             exit 1
           fi
