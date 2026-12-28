@@ -99,3 +99,51 @@
 #configure90 .previewR2 span:nth-child(3):last-child{grid-column:1/-1}
 #configure90 svg{vertical-align:middle;flex:none;width:20px}
 #configure90 #save90,#configure90 #reset91{margin:5px 0}
+#social90 .tabs90,#find90 .quickR2{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;grid-column:1/-1}
+#social90 .tabs90::-webkit-scrollbar,#find90 .quickR2::-webkit-scrollbar{display:none}
+#social90 .tabs90 button,#find90 .quickR2 button{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;font-weight:550;padding:7px 10px;font-size:.86em;flex:none;min-width:max-content;border-radius:16px}
+#social90 .tabs90 svg{width:17px;height:17px}
+#social90 [data-tab=neighbor]{--hue:#33785c}
+#social90 [data-tab=meet],#social90 .meetR2{--hue:#86539c}
+#social90 [data-tab=market],#social90 .marketR2{--hue:#c66a28}
+#social90 [data-tab=ride],#social90 .rideR2{--hue:#326d9b}
+#social90 [data-tab=jobs]{--hue:#167c78}
+#social90 .tabs90 button:not([aria-pressed=true]),#social90 .emptyR2{background:color-mix(in srgb,var(--card) 86%,var(--hue,#dfb748));color:var(--fg)}
+#social90 .tabs90 [aria-pressed=true],#find90 .quickR2 [aria-pressed=true]{background:#dfb748;color:#242424}
+#social90 .emptyR2{padding:18px;border-radius:18px;margin:12px 0}
+#social90 .emptyR2 svg{vertical-align:middle;margin-right:8px}
+#social90 .emptyR2 p{margin:8px 0 0}
+#social90 #find90{margin:10px 0;gap:8px}
+#find90 select,#find90 .mineR2{grid-column:1/-1}
+#find90 label{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;line-height:1.15}
+#social90 #find90 select[hidden],#social90 article[hidden]{display:none}
+#social90 .listingR2{position:relative;cursor:pointer}
+#social90 .listingR2 [data-pics],#social90 .placeholder90{aspect-ratio:1;display:flex;overflow:hidden;border-radius:12px;background:color-mix(in srgb,var(--card) 80%,#fbad50);color:#bf6412}
+#social90 .placeholder90{align-items:center;justify-content:center}
+#social90 .placeholder90 svg{width:42px;height:42px}
+#social90 .listingR2 [data-pics] img{flex:0 0 100%;height:100%;object-fit:cover}
+#social90 .listingR2 [data-pics]:not([data-total="1"])::before{content:attr(data-total) " fotos";position:absolute;top:15px;left:13px;font-size:.8em;color:white;background:#14352fcc;padding:4px;border-radius:8px}
+#social90 .listingR2 [data-op=star]{position:absolute;top:12px;right:12px;border-radius:50%;background:var(--card);font-size:1.35em;padding:0;width:38px;min-height:38px}
+#social90 .listingR2 [data-op=star][aria-pressed=true]{color:#cc4d52}
+#social90 .listingR2:has(details[open]) [data-pics]{aspect-ratio:auto;overflow-x:auto;scroll-snap-type:x mandatory}
+#social90 .listingR2:has(details[open]) [data-pics] img{height:240px;object-fit:contain;scroll-snap-align:start}
+#social90 .listingR2:not(:has(details[open]))>small:first-of-type{display:none}
+#social90 .listingR2>b,#social90 article time b{font-size:1.22em;color:var(--accent)}
+#social90 .listingR2>details{border:none;background:none;margin:0}
+#social90 .listingR2>details>summary{color:var(--accent);font-size:.88em}
+#social90 .listingR2>details[open]{cursor:auto}
+#board90 .post83 .replies791>article{background:none;border:0;border-left:2px solid var(--line);border-radius:0;padding:5px 10px;margin:4px 0}
+#board90 .replies791>article p{margin:3px 0}
+#social90 #list83 .listingR2:not(:has(details[open])) :is([data-pics],.placeholder90){width:92px;float:left;margin-right:12px}
+#social90 #list83 .listingR2>details{clear:both}
+#social90 #list83 .listingR2>strong{padding-right:36px}
+#social90 #list83 .listingR2 [data-pics] img{object-fit:cover}
+#social90 #list83 .listingR2 [data-pics]:before{display:none}
+#youthR2{display:flex;gap:6px;overflow:auto;scrollbar-width:none}
+#youthR2 button{flex:none}
+#youthR2 button[aria-pressed=true]{background:#dfb748;color:#242424}
+#social90 #find90 label:has(input:checked){outline:2px solid var(--accent)}
+#social90 #find90 label{justify-content:center;position:relative;cursor:pointer;min-height:40px}
+#social90 #find90 label input[type=checkbox]{position:absolute;opacity:0}
+#social90 #find90 label:focus-within{outline:2px solid var(--accent)}
+#social90 #find90 label:has(input:checked)::before{content:'✓ ';padding-right:4px}

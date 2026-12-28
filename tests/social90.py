@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 import hashlib,shutil,subprocess,os,time
-out=Path('/workspace/Capturas-091')
+out=Path('/workspace/Revision091')
 out.mkdir(exist_ok=True)
 base='http://127.0.0.1:18790/'
 subprocess.run(['python','infra/build.py','/tmp/local79'],env=dict(os.environ,ACTIVATION_HASH=hashlib.sha256(b'local-fixture').hexdigest()),check=True)
@@ -32,7 +32,7 @@ def visit(p,k):
 def create(p,k,title):
     visit(p,k)
     p.click('[data-op=new]')
-    p.click('button[data-kind='+k+']')
+    assert p.locator('#compose90 form').get_attribute('data-kind')==k
     f=p.locator('#compose90 form')
     for key,v in dict(title=title,body='Prova local').items():f.locator('[name='+key+']').fill(v)
     if k=='market':

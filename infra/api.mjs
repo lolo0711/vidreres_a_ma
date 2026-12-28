@@ -47,10 +47,12 @@ export async function api(request,db,activation,env={},ctx){
   }
   me.avatar=(await sql('SELECT avatar FROM profiles WHERE id=?',uid).first()).avatar
   const thread=Number(url.searchParams.get('anunci'))||0
+  const activeBoard=url.searchParams.get('active')==='1'&&!thread
   const posts=await list(`SELECT CASE WHEN u.feedPhoto THEN u.avatar END AS face,p.category,p.pictures,p.solved,p.parent,p.id,p.title,p.body,p.kind,p.state,p.created,u.alias,CASE WHEN u.showZone THEN u.zone END AS zone,p.owner=? AS mine
     FROM posts p JOIN profiles u ON u.id=p.owner WHERE p.created>? AND u.blocked=0 AND (?=0 OR p.id=? OR p.parent=?) AND
+    ${activeBoard?"p.kind='neighbor' AND p.parent IS NULL AND p.state='live' AND coalesce(p.solved,0)=0 AND":''}
     (p.state='live' OR p.owner=?) AND (p.parent IS NULL OR EXISTS(
-     SELECT 1 FROM posts root JOIN profiles author ON root.owner=author.id WHERE root.id=p.parent AND root.created>? AND root.state='live' AND author.blocked=0)) ORDER BY p.id DESC LIMIT 240`,uid,cutoff,thread,thread,thread,uid,cutoff)
+     SELECT 1 FROM posts root JOIN profiles author ON root.owner=author.id WHERE root.id=p.parent AND root.created>? AND root.state='live' AND author.blocked=0)) ORDER BY p.id DESC ${activeBoard?'':'LIMIT 240'}`,uid,cutoff,thread,thread,thread,uid,cutoff)
   const notices=await list('SELECT id,message,seen,created,thread83 FROM notices WHERE recipient=? ORDER BY id DESC LIMIT 50',uid)
   const review=me.admin?await list(`SELECT p.*,u.alias,(SELECT count(*) FROM reports WHERE post=p.id) AS flags
    FROM posts p JOIN profiles u ON u.id=p.owner WHERE p.created>? AND (p.state='pending' OR EXISTS(SELECT 1 FROM reports WHERE post=p.id))

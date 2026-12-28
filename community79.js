@@ -254,7 +254,7 @@ function feed83(main){
   document.querySelector('#items91')?.append(...host.querySelectorAll('[data-item]'))
   host.innerHTML=heading+loading87()
   try{
-   const r=await fetch('./api/community'+(id?'?anunci='+id:''),{cache:'no-store'})
+   const r=await fetch('./api/community'+(id?'?anunci='+id:filter90==='announcements'?'?active=1':''),{cache:'no-store'})
    if(!r.ok)throw Error(String(r.status))
    const data=await r.json()
    if(!host.isConnected)return
@@ -304,9 +304,9 @@ function feed83(main){
    ${p.solved?'<strong class="solved83">'+t('Resolt','Resuelto')+'</strong>':''}
    <h3>${e(p.title)}</h3><p>${e(p.body)}</p>
    <div class="photos83">${Array.from({length:p.pictures||0},(_,i)=>`<button class="pic80" data-act="zoom"><img loading="lazy" alt="${e(p.title)} ${i+1}" src="./api/community?photo=${p.id}&slot=${i}"></button>`).join('')}</div>
-   <div class="top83">${btn('thread',replies.length+' '+(replies.length===1?t('resposta','respuesta'):t('respostes','respuestas')),p.id)}
+   <div class="top83">${btn('thread',filter90==='announcements'&&!id?t('Veure publicació','Ver publicación'):replies.length+' '+(replies.length===1?t('resposta','respuesta'):t('respostes','respuestas')),p.id)}
     <a target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent('Vidreres a mà · '+location.origin+location.pathname+'?anunci='+p.id)}">${t('Comparteix','Compartir')} <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div>
-   <div class="replies791">${replies.map(r=>`<article id="post83-${r.id}">${author(r)}<p>${e(r.body)}</p></article>`).join('')}
+   <div class="replies791" ${filter90==='announcements'&&!id?'hidden':''}>${replies.map(r=>`<article id="post83-${r.id}">${author(r)}<p>${e(r.body)}</p></article>`).join('')}
    ${p.solved?'':`<form data-act="create" data-parent="${p.id}"><textarea aria-label="${t('Resposta','Respuesta')}" placeholder="${t('Escriu una resposta…','Escribe una respuesta…')}" name="body" rows="2" required maxlength="500"></textarea><button>${t('Envia','Enviar')}</button></form>`}</div></article>`
  }
  function draw(){

@@ -4,9 +4,9 @@ const api90=(op,data={})=>request79({...data,action:'social90',op})
 const names90=()=>({
  guard:t('Farmàcies','Farmacias'),waste:t('Porta a porta','Puerta a puerta'),bus:t('Autobusos','Autobuses'),
  sport:t('Equips','Equipos'),charge:t('Recàrrega','Recarga'),agenda:'Agenda',library:'Biblioteca',
- ride:t('Trajectes','Trayectos'),market:t('Mercat veïnal','Mercado vecinal'),meet:t('Trobades','Quedadas'),
+ ride:t('Trajectes','Trayectos'),market:'De mà en mà',meet:t('Trobades','Quedadas'),
  neighbor:t('Veïnal','Vecinal'),announcements:t('Anuncis','Anuncios'),all:t('Tot','Todo'),jobs:t('Feina','Empleo'),gift:t('Regal','Regalo'),sale:t('Venda','Venta'),swap:t('Intercanvi','Intercambio'),wanted:t('Busco','Busco'),
- offer:t('Ofereixo','Ofrezco'),seek:'Busco',available:t('Disponible','Disponible'),reserved:t('Reservat','Reservado'),sold:t('Venut','Vendido'),
+ offer:t('Ofereixo places','Ofrezco plazas'),seek:t('Busco plaça','Busco plaza'),available:t('Disponible','Disponible'),reserved:t('Reservat','Reservado'),sold:t('Venut','Vendido'),
  pending:t('En revisió','En revisión'),hidden:t('Retirat','Retirado'),reported:t('Denunciat','Denunciado'),
  books:t('Llibres','Libros'),home:t('Llar','Hogar'),leisure:t('Lleure','Ocio'),other:t('Altres','Otros'),tech:'Tecnologia',youth:t('Joventut','Juventud'),sports:t('Esport','Deporte')
 })
@@ -55,7 +55,7 @@ function updateCharge90(){
 setInterval(()=>{
  if(document.hidden||page!=='home')return
  updateCharge90()
- if(!document.querySelector('#configure90'))refresh90()
+ if(!document.querySelector('#configure90')&&!document.activeElement?.closest('#tiles90 select'))refresh90()
 },60000)
 function tiles90(cards=cards90()){
  return cards.map(({key:k,target,stop})=>{
@@ -167,12 +167,12 @@ function item90(x){
  const peers=mine?[...new Set(chat.map(m=>m.peer))]:['']
  const info=`<p>${esc(p.body)}</p>`+(market?'':`<p>${esc(p.point)} · ${x.joined}/${x.capacity} · ${x.capacity-x.joined} ${t('lliures','libres')}</p>`)
  return `<article data-created="${Number(x.created)}" data-item="${id}" data-mode="${esc(p.mode)}" data-cat="${esc(p.category)}" data-mine="${+!!mine}" data-star="${+favorite}" class="${fresh?'fresh90':''}">
- ${market?(p.images?`<div data-pics="${id}"></div>`:'<div class="placeholder90">♧</div>'):''}
+ ${market?(p.images?`<div data-pics="${id}" data-total="${Number(p.images)}"></div>`:`<div class="placeholder90">${icon91('photo')}</div>`):''}
  <small>${icon91(k)} ${esc(x.alias)} · ${fresh?t('Nou','Nuevo')+' · ':''}${market?label90(p.mode):label90(k)} · ${date}</small>
  <strong>${ride?esc(p.origin)+' → ':''}${esc(p.title)}</strong>
- ${market?`<b>${p.mode==='sale'?esc(p.price)+' €':label90(p.mode)}</b> · ${label90(p.status)}`:`<time>${esc(fmt91(x.next||p.date))} · ${esc(p.time)}${p.back?' ↩ '+esc(p.back):''}</time>${p.days?.length?p.days.map(n=>t('dg dl dt dc dj dv ds','do lu ma mi ju vi sá').split(' ')[n]).join(' ')+' → '+esc(fmt91(p.until)):''}${ride?label90(p.mode)+(p.price?' · '+esc(p.price)+' €':''):label90(p.category)}`}
+ ${market?`<b>${p.mode==='sale'?esc(p.price)+' €':label90(p.mode)}</b> · ${label90(p.status)}`:`<time>${esc(fmt91(x.next||p.date))} · <b>${esc(p.time)}</b>${p.back?' ↩ <b>'+esc(p.back)+'</b>':''}</time>${p.days?.length?p.days.map(n=>t('dg dl dt dc dj dv ds','do lu ma mi ju vi sá').split(' ')[n]).join(' ')+' → '+esc(fmt91(p.until)):''}${ride?label90(p.mode)+(Number(p.price)?' · ' +esc(p.price)+' €':' · '+t('Gratuït','Gratis')):label90(p.category)}`}
  <small>${esc(p.zone)} ${state!=='live'?' · '+label90(state):!current?t('· Finalitzat','· Finalizado'):''}</small>
- ${market?button('star',favorite?'★':'☆')+'<details><summary>'+t('Detalls','Detalles')+'</summary>':''}
+ ${market?button('star',favorite?'♥':'♡')+'<details><summary>'+t('Detalls','Detalles')+'</summary>':''}
  ${info}<div class="bar90">
  ${mine?button('edit',t('Editar','Editar'))+button('delete',t('Eliminar','Eliminar')):''}
  ${!mine&&active&&!market?(x.membership?button('leave',(x.membership==='ask'?t('Sol·licitada','Solicitada'):t('Confirmada','Confirmada'))+' · '+t('Cancel·lar','Cancelar')):x.joined<x.capacity?button('join',ride?t('Sol·licitar','Solicitar'):t('Apunta-m’hi','Apuntarme')):''):''}
@@ -206,17 +206,26 @@ function paint90(){
  if(k==='meet'||k==='ride')visible.sort((a,b)=>(a.next||'9999').localeCompare(b.next||'9999'))
  const tabs=['all','neighbor','meet','market','ride','jobs']
  const picker=(name,values,title)=>`<select name="${name}" aria-label="${title}"><option value="">${title}</option>${options90(values)}</select>`
- const local=page==='carpool'||page==='meetups'
+ const local=(page==='carpool'&&rides57().length)||(page==='meetups'&&events55().length)
+ const type=k.replace(/^active/,'')
+ const action={market:t('Publica un anunci','Publica un anuncio'),ride:t('Publica un trajecte','Publica un trayecto'),meet:t('Crea una trobada','Crea una quedada'),neighbor:t('Publica al tauler','Publica en el tablón')}[type]
+ const youth=page==='youth'
+ const empty=type==='ride'?t('Encara no hi ha trajectes','Todavía no hay trayectos'):type==='meet'?t('Encara no hi ha trobades','Todavía no hay quedadas'):t('Encara no hi ha anuncis','Todavía no hay anuncios')
+ const hint=type==='ride'?t('Ofereix places al teu cotxe o publica el trajecte que necessites.','Ofrece plazas en tu coche o publica el trayecto que necesitas.'):type==='meet'?t('Proposa un pla per compartir amb altres veïns.','Propón un plan para compartir con otros vecinos.'):t('Dona una segona vida al que ja no utilitzes.','Da una segunda vida a lo que ya no usas.')
+
  root.innerHTML=`<div class="top90"><h2>${page==='community'?t('Veïns','Vecinos'):k==='meet'?t('Pròximes trobades','Próximas quedadas'):t('Trajectes','Trayectos')}</h2><button onclick="inbox80()">✉ ${t('Bústia','Buzón')}</button></div>
- ${page==='community'?`<div class="tabs90">${tabs.map(v=>`<button aria-pressed="${v===k.replace(/^active/,'')}" onclick="start90('${v}')">${v==='market'?t('Mercat','Mercado'):v==='ride'?t('Cotxe','Coche'):label90(v)}</button>`).join('')}</div>`:''}
- <div class="bar90"><button class="primary" data-op="new">＋ ${t('Nova publicació','Nueva publicación')}</button><button onclick="refresh90();document.querySelector('#veins83 [data-act=refresh]')?.click()" aria-label="${t('Actualitzar','Actualizar')}">↻</button></div>
+ ${page==='community'?`<div class="tabs90">${tabs.map(v=>`<button data-tab="${v}" aria-pressed="${v===k.replace(/^active/,'')}" onclick="start90('${v}')">${icon91(v==='market'?'bag':v)} ${v==='market'?'De mà en mà':v==='ride'?t('Cotxe','Coche'):label90(v)}</button>`).join('')}</div>`:''}
+ ${market?`<small>${t('Compra, ven, regala i intercanvia entre veïns.','Compra, vende, regala e intercambia entre vecinos.')}</small>`:''}
+ <div class="bar90">${k==='jobs'?'':`<button class="primary" data-op="new" data-type="${type}">＋ ${action||t('Nova publicació','Nueva publicación')}</button>`}<button onclick="refresh90();document.querySelector('#veins83 [data-act=refresh]')?.click()" aria-label="${t('Actualitzar','Actualizar')}">↻</button></div>
  <div id="compose90"></div><div role="status">${!s?message91():k==='announcements'?label90(k):''}</div>
  ${market||k==='ride'?`<div id="find90"><input type="search" aria-label="${t('Cerca','Buscar')}" placeholder="${k==='ride'?t('Destí','Destino'):t('Cerca','Buscar')}">${picker('mode',market?['sale','gift','swap','wanted']:['offer','seek'],t('Tipus','Tipo'))}${market?picker('cat',['home','books','tech','sports','other'],t('Categoria','Categoría'))+`<label><input type="checkbox" name="star">★ ${t('Preferits','Favoritos')}</label><label><input type="checkbox" name="mine">${t('Els meus anuncis','Mis anuncios')}</label>`:''}</div>`:''}
- <div id="items91" class="${market?'grid90':''}">${visible.map(item90).join('')}</div>
- ${s&&!visible.length&&!all&&!['neighbor','announcements','jobs'].includes(k)?t('Sense publicacions actives','Sin publicaciones activas'):''}
+ ${youth?`<div class="quickR2" id="youthR2">${['all','sports','leisure','youth'].map(v=>`<button data-group="${v}" aria-pressed="${v==='all'}">${v==='all'?t('Totes','Todas'):label90(v)}</button>`).join('')}</div>`:''}
+ <div id="items91"  class="${market?'grid90':''}">${visible.map(item90).join('')}</div>
+ ${s&&!visible.length&&!all&&!['neighbor','announcements','jobs'].includes(k)?`<section class="emptyR2 ${type}R2">${icon91(market?'bag':type)}<strong>${empty}</strong><p>${hint}</p></section>`:''}
+ ${type==='ride'?`<small>${t('Només per a majors de 18 anys. Trieu sempre punts de trobada públics.','Solo para mayores de 18 años. Elegid siempre puntos de encuentro públicos.')}</small>`:''}
  ${k==='jobs'||all?jobsRows65().slice(0,all?2:12).map(x=>`<article><small>${label90('jobs')} · ${esc(fmt91(x.published))}</small><strong>${jobText65(x.title)}</strong>${esc(x.place)} · <a href="${esc(x.url)}" rel="noopener" target="_blank">${t('Oferta','Oferta')} ↗</a></article>`).join('')+'<button onclick="go(\'jobs\')">'+t('Totes les ofertes','Todas las ofertas')+'</button>':''}
- ${local?`<details ${(k==='ride'?rideForm57:form55)?'open':''}><summary>${t('Prova local · només en aquest dispositiu','Prueba local · solo en este dispositivo')}</summary><div id="legacy90"></div></details>`:''}
- ${page==='youth'?feedItems('agenda').filter(x=>x.date>=localDate()&&/jove|juvenil|esport|taller|lleure/i.test(x.title)).map(x=>event67(x)).join('')+'<details><summary>'+t('Més opcions','Más opciones')+'</summary>'+youthMenu62()+'</details>':''}`
+ ${local?`<details ${(k==='ride'?rideForm57:form55)?'open':''}><summary>${t('Esborranys privats del dispositiu','Borradores privados del dispositivo')}</summary><div id="legacy90"></div></details>`:''}
+ ${youth?'<h3>'+t('Agenda municipal','Agenda municipal')+'</h3>'+feedItems('agenda').filter(x=>x.date>=localDate()&&/jove|juvenil|esport|taller|lleure/i.test(x.title)).map(x=>event67(x)).join('')+'<details><summary>'+t('Altres serveis','Otros servicios')+'</summary>'+youthMenu62()+'</details>':''}`
  if(local)root.querySelector('#legacy90').innerHTML=k==='ride'?carpool57():youth55()
  const board=document.querySelector('#board90')
  board.hidden=!(all||k==='neighbor'||k==='announcements')
@@ -227,12 +236,38 @@ function paint90(){
   mergeFeed91()
  }
 
+ root.querySelector('.tabs90 [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})
+ for(const b of root.querySelectorAll('#youthR2 button'))b.onclick=()=>{
+  for(const opt of b.parentNode.children)opt.setAttribute('aria-pressed',String(opt===b))
+  for(const a of root.querySelectorAll('[data-item]'))a.hidden=b.dataset.group!=='all'&&a.dataset.cat!==b.dataset.group
+ }
  const find=root.querySelector('#find90')
- if(find)find.oninput=()=>root.querySelectorAll('[data-item]').forEach(a=>{
+ if(find){
+  const mode=find.querySelector('select[name=mode]')
+  const group=document.createElement('div')
+  group.className='quickR2'
+  mode.hidden=true
+  for(const opt of mode.options){
+   const b=document.createElement('button')
+   b.textContent=opt.value?opt.textContent:t('Tots','Todos')
+   b.setAttribute('aria-pressed',String(!opt.value))
+   b.onclick=()=>{mode.value=opt.value;for(const btn of group.children)btn.setAttribute('aria-pressed',String(b===btn));find.oninput()}
+   group.append(b)
+  }
+  find.firstChild.after(group)
+  find.firstChild.placeholder=market?t('Cerca articles…','Busca artículos…'):t('On vols anar?','¿A dónde quieres ir?')
+  if(!market)find.insertAdjacentHTML('beforeend',`<label class="mineR2"><input type="checkbox" name="ownride">${t('Els meus trajectes i reserves','Mis trayectos y reservas')}</label>`)
+  find.oninput=()=>root.querySelectorAll('[data-item]').forEach(a=>{
   const val=n=>find.querySelector('[name='+n+']')
-  a.hidden=!a.querySelector('strong').textContent.toLowerCase().includes(find.firstChild.value.toLowerCase())||['mode','cat'].some(n=>val(n)?.value&&val(n).value!==a.dataset[n])||['mine','star'].some(n=>val(n)?.checked&&a.dataset[n]!=='1')
+  a.hidden=!!val('ownride')?.checked&&a.dataset.mine!=='1'&&!a.querySelector('[data-op=leave]')||!a.querySelector('strong').textContent.toLowerCase().includes(find.firstChild.value.toLowerCase())||['mode','cat'].some(n=>val(n)?.value&&val(n).value!==a.dataset[n])||['mine','star'].some(n=>val(n)?.checked&&a.dataset[n]!=='1')
  })
- for(const box of root.querySelectorAll('[data-pics]'))api90('photos',{id:+box.dataset.pics}).then(r=>{for(const photo of r.photos){const img=new Image();img.src='data:image/webp;base64,'+photo;img.alt=box.parentNode.querySelector('strong').textContent;box.append(img)}}).catch(()=>{})
+ }
+ for(const a of root.querySelectorAll('[data-item]')){
+  if(!a.querySelector('[data-op=star]'))continue
+  a.classList.add('listingR2')
+  a.onclick=e=>{if(!e.target.closest('button,details,a'))a.querySelector('details').open=!a.querySelector('details').open}
+ }
+ for(const box of root.querySelectorAll('[data-pics]'))api90('photos',{id:+box.dataset.pics}).then(r=>{for(const photo of r.photos){const img=new Image();img.src='data:image/webp;base64,'+photo;img.alt=box.parentNode.querySelector('strong').textContent;box.append(img)}}).catch(()=>{box.textContent=t('No s’ha pogut carregar la foto','No se pudo cargar la foto')})
  root.onclick=click90
  root.onsubmit=submit90
 }
@@ -260,6 +295,9 @@ async function click90(e){
  if(!shared90){if(op==='new'&&document.querySelector('#board90 .composer80'))return composeBoard91();return open79()}
  const x=shared90.items.find(x=>x.id===id),out=document.querySelector('#compose90')
  if(op==='new'){
+  const type=b.dataset.type
+  if(type==='neighbor')return composeBoard91()
+  if(keys90.includes(type)){out.innerHTML=editor90(type);out.scrollIntoView({block:'nearest'});return}
   out.innerHTML=keys90.map(v=>`<button data-op="edit" data-kind="${v}">${label90(v)}</button>`).join('')+`<button onclick="composeBoard91()">${t('Tauler','Tablón')}</button>`
   return
  }
@@ -283,7 +321,7 @@ const keys91=['busFavorites89','vidTeamFavorites','vidSportsFavorites','shopStar
 const fmt91=s=>String(s??'').replace(/^(\d{4})-(\d{2})-(\d{2})/,'$3/$2/$1')
 const display91=({lang,theme,font,simple})=>({lang,theme,font,simple})
 function sync91(k,v){
- const owner=shared90?.scope
+ const owner=shared90?.scope||(status91!=='auth'&&read63('owner91',''))
  if(!owner)return
  if(k==='stars90-'+owner)k='stars'
  if(!keys91.includes(k)&&!['stars','vidPrefs'].includes(k))return
