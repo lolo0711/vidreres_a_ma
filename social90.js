@@ -61,7 +61,7 @@ function tiles90(){
  }).join('')
 }
 function summary90(){
- return `<div class="top90"><h2>${t('La comunitat avui','La comunidad hoy')}</h2><button onclick="inbox80()" aria-label="${t('Bústia','Buzón')}">✉ <span id="badge79"></span></button></div><div class="stats90">${keys90.map(k=>`<button onclick="start90('${k}')"><b id="count-${k}">—</b>${k==='market'?t('Anuncis','Anuncios'):label90(k)}</button>`).join('')}</div><div class="links90"><button onclick="start90('all')">${t('Espai veïnal','Espacio vecinal')}</button><button onclick="go('shops')">${t('Comerços','Comercios')}</button><button onclick="go('participa')">Participa</button></div>`
+ return `<div class="top90"><h2>${t('La comunitat avui','La comunidad hoy')}</h2><button onclick="inbox80()" aria-label="${t('Bústia','Buzón')}">✉ <span id="badge79"></span></button></div><div class="stats90">${keys90.map(k=>`<button onclick="start90('${k}')"><b id="count-${k}">—</b>${k==='market'?t('Anuncis','Anuncios'):label90(k)}</button>`).join('')}</div><div class="links90"><button onclick="start90('all')">${t('Espai veïnal','Espacio vecinal')}</button><button onclick="go('shops')">${t('Comerços','Comercios')}</button><button class="invite82" onclick="go('participa')">Participa</button></div>`
 }
 async function fill90(){
  for(const k of keys90){const el=document.getElementById('count-'+k);if(el)el.textContent=live90(k)?.length??'—'}
