@@ -13,7 +13,8 @@ function departures89(trips,date,stop,reverse){
     const [end,inTown,,,,drop]=calls[j]
     if(!drop||(reverse?(!inTown||(stop&&end!==stop)||local):inTown))continue
     const destination=reverse?origin:end
-    const minutes=h%24*60+m
+    const [vh,vm]=(reverse?calls[j][3]||calls[j][2]:time).split(':').map(Number)
+    const minutes=vh%24*60+vm
     const key=JSON.stringify([minutes,line,destination,origin,end])
     if(!rows.has(key))rows.set(key,{id,serviceDay,minutes,line,destination,path:calls.slice(i,j+1)})
     if(!reverse)break
@@ -30,11 +31,12 @@ async function timetable89(){
  if(!r.ok)throw Error('GTFS')
  const data=await r.json()
  if(data.trips?.length&&!valid(data))throw Error('GTFS')
+ data.trips=[...(data.trips||[]),...sagales90()]
  return data
 }
 async function board89(host){
  const s=transit89
- host.innerHTML='<div id="board89">'+loading87()+'</div><details id="operators89" class="block781"><summary>'+t('Línies, fonts i connexions','Líneas, fuentes y conexiones')+'</summary><section class="block781"><h3>TEISA · L018 / 101</h3>Olot ↔ Santa Coloma de Farners ↔ Vidreres ↔ Lloret de Mar<p>'+t('No admet viatgers entre Vidreres i Lloret.','No admite viajeros entre Vidreres y Lloret.')+'</p><p>L104 · Breda ↔ Vidreres ↔ Santa Coloma de Farners</p><p><a href="https://github.com/teisa-bus/teisa-dades-obertes">GTFS · TEISA (Transports Elèctrics Interurbans, SA)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · '+t('Selecció de parades i horaris','Selección de paradas y horarios')+'</p><p><a href="https://www.teisa-bus.com/">TEISA ↗</a> · <a href="tel:972260196">972 260 196</a></p></section>'+bus87()+'</details>'
+ host.innerHTML='<div id="board89">'+loading87()+'</div><details id="operators89" class="block781"><summary>'+t('Línies, fonts i connexions','Líneas, fuentes y conexiones')+'</summary><section class="block781"><a href="https://www.sagales.com/uploads/imagenes/c74edf66d8a92fd26d8a4b8f9fee185f1a5beb55.pdf">Sagalés e4 / 663 · 30/11/2026 · PDF ↗</a><h3>TEISA · L018 / 101</h3>Olot ↔ Santa Coloma de Farners ↔ Vidreres ↔ Lloret de Mar<p>'+t('No admet viatgers entre Vidreres i Lloret.','No admite viajeros entre Vidreres y Lloret.')+'</p><p>L104 · Breda ↔ Vidreres ↔ Santa Coloma de Farners</p><p><a href="https://github.com/teisa-bus/teisa-dades-obertes">GTFS · TEISA (Transports Elèctrics Interurbans, SA)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · '+t('Selecció de parades i horaris','Selección de paradas y horarios')+'</p><p><a href="https://www.teisa-bus.com/">TEISA ↗</a> · <a href="tel:972260196">972 260 196</a></p></section>'+bus87()+'</details>'
  const root=host.querySelector('#board89')
  try{
   if(feedDay89!==localDate()){feed89=null;feedDay89=localDate()}
@@ -86,10 +88,10 @@ async function board89(host){
     return b
    }
    list.innerHTML=`<h3>${s.reverse?t('Tornada a','Vuelta a')+' '+esc(s.stop||'Vidreres'):t('Horaris de pas','Horarios de paso')}</h3><small>${prettyDate19(day)} · ${t('Horari programat','Horario programado')}</small>`
-   if(rows.length)list.insertAdjacentHTML('beforeend',`<div class="buslabels891"><span>${s.reverse?t('Hora de sortida','Hora de salida'):t('Hora a Vidreres','Hora en Vidreres')}</span><span>${s.reverse?t('Origen','Origen'):t('Destinació','Destino')}</span></div>`)
+   if(rows.length)list.insertAdjacentHTML('beforeend',`<div class="buslabels891"><span>${t('Hora a Vidreres','Hora en Vidreres')}</span><span>${s.reverse?t('Origen','Origen'):t('Destinació','Destino')}</span></div>`)
    if(!rows.length&&data.teisa&&day>=data.teisa.start&&day<=data.teisa.end&&!all.length){
     const p=document.createElement('p')
-    p.textContent=t('Cap expedició programada per a aquesta consulta a les dades de TEISA.','Sin expediciones programadas para esta consulta en los datos de TEISA.')
+    p.textContent=t('Cap expedició programada per a aquesta consulta a les dades disponibles.','Sin expediciones programadas para esta consulta en los datos disponibles.')
     list.append(p)
    }else if(!rows.length){
     const p=document.createElement('p')

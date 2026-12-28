@@ -13,7 +13,7 @@ if(feed.teisa.version==='2027_v7'){
  assert.deepEqual(olot('2027-09-19'),['19:33:00'])
  assert.equal(rows('2026-12-28').length,4)
  assert.equal(rows('2026-12-28','Vidreres - Mercadona (direcció Lloret)')[0].minutes,935)
- assert.equal(rows('2026-12-28','',true).find(x=>x.destination.startsWith('Olot -')).minutes,510)
+ assert.equal(rows('2026-12-28','',true).find(x=>x.destination.startsWith('Olot -')).minutes,585)
 }
 for(const day of new Set(feed.trips.flatMap(x=>x.dates))){
  for(const reverse of [false,true]){
@@ -23,3 +23,14 @@ for(const day of new Set(feed.trips.flatMap(x=>x.dates))){
  }
 }
 console.log(feed.teisa.version,'GTFS calendars, stop times, sorting, return and restrictions OK')
+const sag=runInNewContext(readFileSync('sagales90.js','utf8')+';sagales90()')
+for(const x of sag){
+ assert.equal(x.calls.length,x.line[0]==='663'?11:3)
+ assert(x.calls.every((c,i,a)=>!i||c[2]>=a[i-1][2]))
+}
+for(const [date,n] of [['2026-12-28',36],['2027-01-01',15],['2027-01-06',15],['2027-01-09',15]]){
+ const out=departures(sag,date,"Costa Brava - Turó de l'Home · 16926",false)
+ assert.equal(out.length,n)
+ assert.equal(out[0].minutes,n===36?355:465)
+ assert.equal(departures(sag,date,'Costa Brava - Onyar · 16927',true)[0].minutes,n===36?395:535)
+}
