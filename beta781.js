@@ -27,6 +27,7 @@ function guardNote891(active){
  return t('El calendari municipal no indica cap torn local avui.','El calendario municipal no indica ningún turno local hoy.')
 }
 function guard781(home=false){
+ const college=college91(home);if(home&&college)return college
  const rows=shiftRows781(),active=active78()!==undefined
  const note=guardNote891(active)
  const heading=active&&note?t('Torn publicat · cal confirmar','Turno publicado · confirmar'):active?t('De guàrdia ara','De guardia ahora'):t('Propera guàrdia local','Próxima guardia local')
@@ -34,7 +35,7 @@ function guard781(home=false){
  <div class="shift781"><small>${esc(prettyDate19(day))} · 09–21 h</small><strong>${esc(name)}</strong>
  <a href="${map40(address)}" target="_blank" rel="noopener">${esc(address)}</a>
  <a class="phone781" href="tel:${phone}">☎ ${phone}</a></div>`).join('')
- return `<section class="block781 guard781"><strong>${ico('health')} ${rows.length?heading:t('Farmàcies','Farmacias')}</strong>
+ return college+`<section class="block781 guard781"><strong>${ico('health')} ${rows.length?heading:t('Farmàcies','Farmacias')}</strong>
  ${note?`<small>${note}</small>`:''}
  ${list}${home&&rows.length?`<button onclick="go('health')">${t('Calendari','Calendario')} →</button>`:`<a href="https://vidreres.cat/farmacies-de-guardia/">${t('Consulta oficial','Consulta oficial')} ↗</a>`}
  ${home?'':`<small>${t('Calendari municipal','Calendario municipal')} · ${esc(municipal?.guardsUpdated||'—')}</small>`}</section>`
@@ -214,4 +215,17 @@ function filterMarket89(input){
   group.hidden=!group.querySelector('li:not([hidden])')
  }
  input.nextElementSibling.textContent=q?total+' '+(total===1?t('parada','puesto'):t('parades','puestos')):total+' '+t('referències','referencias')
+}
+function college91(home){
+ const d=municipal?.daily91,now=clock78(),today=localDate()
+ const rows=d?.date===today?d.rows:[]
+ const prior=[municipal?.previous91,d].find(x=>x?.date===dateOffset(-1))
+ const active=[...(prior?.rows||[]).filter(x=>x.end<=x.start&&now<x.end),...rows.filter(x=>x.start<=now&&(x.end<=x.start||now<x.end))]
+ const local=active.filter(x=>x.town==='VIDRERES')
+ const list=local.length?local:active
+ if(!list.length||!rows.length&&active78()!==undefined)return ''
+ const label=local.length?t('De guàrdia ara','De guardia ahora'):rows.length?t('Sense torn local ara · a prop','Sin turno local ahora · cerca'):t('Torn local sense confirmar · a prop','Turno local sin confirmar · cerca')
+ return `<section class="block781 guard781"><strong>${ico('health')} ${label}</strong>
+ ${list.slice(0,home?1:6).map(x=>`<div class="shift781"><small>${esc(x.town)} · ${esc(x.start)}–${esc(x.end)}</small><strong>${esc(x.name)}</strong><a href="${map40(x.address+', '+x.town)}">${esc(x.address)}</a><a class="phone781" href="tel:${esc(x.phone)}">${t('Truca abans','Llama antes')} · ${esc(x.phone)}</a></div>`).join('')}
+ <a href="https://www.cofgi.org/farmacies/farmacies-de-guardia">COFGI ↗</a> ${home?`<button onclick="go('health')">${t('Calendari','Calendario')} →</button>`:''}</section>`
 }

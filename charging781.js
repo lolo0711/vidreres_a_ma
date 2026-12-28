@@ -28,7 +28,7 @@ let refresh791=''
 let stations781=[],evBusy781=false,evExpiry781
 function state781(point){
  const age=Date.now()-Date.parse(point.checkedAt)
- if(age>=1200000)return ['unknown',t('Informació desactualitzada','Información desactualizada')]
+ if(age>=1200000)return ['unknown',t('Disponibilitat no confirmada · informació desactualitzada','Disponibilidad no confirmada · información desactualizada')]
  if(!(age>=0&&age<20*60000))return ['unknown',t('Estat desconegut','Estado desconocido')]
  const states={
   AVAILABLE:['free',t('Lliure','Libre')],
@@ -50,7 +50,7 @@ function prices781(plug){
  return `<details><summary>${t('Tarifes REVE','Tarifas REVE')} · ${stamp781(plug.priceAt)}</summary>${current.map(r=>`<p>${r.price} ${units[r.unit]} · ${r.vat==null?t('sense IVA','sin IVA'):'+ '+r.vat+'% IVA'} ${r.restricted?t('· Amb condicions','· Con condiciones'):''}</p>`).join('')}<small>${t('Components de preu. Confirma la tarifa amb l’operador.','Componentes de precio. Confirma la tarifa con el operador.')}</small></details>`
 }
 function stamp781(value){
- return Number.isFinite(Date.parse(value))?new Intl.DateTimeFormat(prefs.lang==='es'?'es':'ca',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'}).format(new Date(value)):'—'
+ return Number.isFinite(Date.parse(value))?new Intl.DateTimeFormat(prefs.lang==='es'?'es':'ca',{timeZone:'Europe/Madrid',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(value)):'—'
 }
 function evRow781(point){
  const [color,label]=state781(point)
@@ -58,7 +58,7 @@ function evRow781(point){
   const type=({IEC_62196_T2:t('Tipus 2','Tipo 2'),IEC_62196_T2_COMBO:'CCS2',IEC_62196_T1:t('Tipus 1','Tipo 1'),IEC_62196_T1_COMBO:'CCS1'})[plug.type]||plug.type
   return `<div>${esc(type||t('Connector','Conector'))} · ${plug.kw?esc(plug.kw)+' kW':'—'}${prices781(plug)}</div>`
  }).join('')
- return `<section class="evRow781"><strong class="status781 ${color}">${label}</strong>${plugs}
+ return `<section class="evRow781"><button style="float:right" data-charge="${esc(point.id)}" aria-label="${t('Preferit','Favorito')}" aria-pressed="${read63('charge91',[]).includes(point.id)}" onclick="toggleCharge91(this)">${read63('charge91',[]).includes(point.id)?'★':'☆'}</button><strong class="status781 ${color}">${label}</strong>${plugs}
 
  ${point.checkedAt?`<small>REVE · ${t('Última consulta vàlida','Última consulta válida')} ${stamp781(point.checkedAt)} · ${t('Últim canvi','Último cambio')} ${stamp781(point.reportedAt)}</small>`:''}</section>`
 }
@@ -109,7 +109,8 @@ function checked781(point){
  return stamp<=Date.now()?stamp:0
 }
 function cachedCharging781(){
- const data=evCopy781||read63('evData781',null)
+ let data=evCopy781||read63('evData781',null)
+ if(!validCharging781(data))data=read63('evCatalog91',null)
  return validCharging781(data)?data:null
 }
 async function loadCharging781(manual=false){
@@ -141,6 +142,8 @@ async function loadCharging781(manual=false){
     const old=cachedCharging781()?.points.find(x=>x.id===p.id)
     if(old&&checked781(old)>checked781(p))Object.assign(p,{status:old.status,checkedAt:old.checkedAt,reportedAt:old.reportedAt})
    }
+   data=mergeCatalog91(data,saved)
+   save63('evCatalog91',{...data,points:data.points.map(({status,...p})=>({...p,status:'UNKNOWN'}))})
    evCopy781=data;save63('evData781',data)
   }
   if(manual)refresh791=data.channel==='reve'?t('Consulta directa a REVE','Consulta directa a REVE'):
@@ -149,6 +152,10 @@ async function loadCharging781(manual=false){
  }catch{failed=true;refresh791=''}
  finally{
   evBusy781=false
+  clearTimeout(timer91)
+  const stale=failed||cachedCharging781()?.points.some(p=>Date.now()-checked781(p)>=1200000)
+  retry91=stale?Math.min(3,retry91+1):0
+  timer91=setTimeout(()=>{if(!document.hidden&&page==='charging')loadCharging781()},[900000,30000,90000,900000][retry91])
   if(page==='charging'){
    const content=document.getElementById('content')
    content.innerHTML=evPanel781(cachedCharging781())+(failed?`<small>${t('No s’ha pogut renovar la còpia.','No se ha podido renovar la copia.')}</small>`:'')
@@ -162,3 +169,19 @@ document.addEventListener('visibilitychange',()=>{
   loadCharging781()
  }
 })
+let timer91,retry91=0
+function mergeCatalog91(data,previous){
+ const points=new Map((previous?.points||[]).map(p=>[p.id,p]))
+ for(const p of data.points){
+  const old=points.get(p.id)
+  const plugs=new Map((old?.plugs||[]).map(c=>[c.id,c]))
+  for(const c of p.plugs)plugs.set(c.id,c)
+  points.set(p.id,{...old,...p,plugs:[...plugs.values()]})
+ }
+ return {...data,points:[...points.values()]}
+}
+function toggleCharge91(b){
+ const ids=new Set(read63('charge91',[])),id=b.dataset.charge
+ ids.has(id)?ids.delete(id):ids.add(id)
+ save63('charge91',[...ids]);b.textContent=ids.has(id)?'★':'☆';b.setAttribute('aria-pressed',String(ids.has(id)))
+}

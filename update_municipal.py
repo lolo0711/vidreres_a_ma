@@ -68,6 +68,46 @@ def agenda():
     return list(items.values())
 
 
+COFGI = 'https://www.cofgi.org/farmacies/farmacies-de-guardia'
+
+
+def college91(page, today):
+    if not re.search(r'GUÀRDIA DEL DIA\s+' + today.strftime('%d/%m/%Y'), clean(page).upper()):
+        raise ValueError('date')
+    rows = []
+    total = 0
+    for tr in re.findall(r'<tr\b[^>]*>(.*?)</tr>', page, re.I | re.S):
+        cells = [clean(c) for c in re.findall(r'<td\b[^>]*>(.*?)</td>', tr, re.I | re.S)]
+        if len(cells) < 3:
+            continue
+        name, town, hours = cells[:3]
+        town = town.upper()
+        times = re.findall(r'(?:[01]\d|2[0-3]):[0-5]\d', hours)
+        if len(times) == 2:
+            total += 1
+        if town not in ('VIDRERES','SILS','SANTA COLOMA DE FARNERS'):
+            continue
+        phone = re.sub(r'\D','',cells[-1])
+        if len(times)!=2 or len(cells)<5 or len(phone)!=9 or not name:
+            raise ValueError('incomplete')
+        rows.append(dict(name=name,town=town,start=times[0],end=times[1],address=cells[-2],phone=phone))
+    if total < 12 or not rows:
+        raise ValueError('partial')
+    return dict(date=str(today),source=COFGI,rows=rows)
+
+
+def update_college91(data):
+    try:
+        current=college91(fetch(COFGI), TODAY)
+    except Exception as error:
+        print(f'::warning::COFGI {type(error).__name__} · preserving previous day')
+        return
+    old=data.get('daily91',{})
+    if old and old['date']<current['date']:
+        data['previous91']=old
+    data['daily91']=current
+
+
 def guard_calendar(page, today):
     """Only import annual tables whose year and daytime service can be identified."""
     if not re.search(r"\b0?9[:.]00\s*(?:a|[-–])\s*21[:.]00\b", clean(page), re.I):
@@ -225,6 +265,7 @@ def main():
     path = Path("municipal.json")
     data = json.loads(path.read_text())
     update_guards(data)
+    update_college91(data)
     for source in (news, agenda):
         key = source.__name__
         try:
