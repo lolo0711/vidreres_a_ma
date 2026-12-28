@@ -1,3 +1,7 @@
+# Vidreres a mà 0.90 · candidata local
+
+[Entrega, fuentes, arquitectura, pruebas y restauración](docs/entrega-090.md) · [Guía de uso](docs/manual-090.md)
+
 # Vidreres a mà 0.89.2
 
 Configuración y seis secciones adaptadas al V10. Las pantallas usan views891.js y views891.css. Para comprobar los ajustes y la navegación ejecutar `npm run assets` y `python tests/views891.py` con Chromium y Playwright. El panel incorpora el GTFS oficial de TEISA para L018 y L104.

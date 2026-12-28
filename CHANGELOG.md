@@ -1,3 +1,9 @@
+# 0.90 · Candidata de revisión
+
+- Inicio personalizable, actividad vecinal y persistencia de anuncios, mensajes, quedadas y trayectos.
+- Sagalés e4 y 663, calendario de La Goba y controles de hora y edad.
+- [Pruebas, límites y migración aditiva](docs/entrega-090.md). Sin despliegue.
+
 # 0.89.2 · Horarios y revisión de servicios
 
 - Horarios de TEISA por fecha y parada, con restricciones de embarque.
