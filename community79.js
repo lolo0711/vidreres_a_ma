@@ -118,7 +118,7 @@ function draw79(){
       ${pending?button('read',t('Marca-ho tot com a llegit','Marcar todo como leído'),notices[0].id):''}</div>`
     html+=notices.map(n=>{
      const title=posts.find(p=>p.id===n.thread83&&p.state==='live')?.title
-     const message=topic80()[n.message]|| (n.message==='review'?t('Publicació pendent de revisió','Publicación pendiente de revisión'):n.message==='live'?t('Nova publicació aprovada','Nueva publicación aprobada'):t('Publicació retirada','Publicación retirada'))
+     const message=({request90:t('Nova reserva','Nueva reserva'),cancel90:t('Reserva cancel·lada','Reserva cancelada'),yes90:t('Plaça confirmada','Plaza confirmada'),message90:t('Missatge privat al mercat','Mensaje privado del mercado')})[n.message]||topic80()[n.message]|| (n.message==='review'?t('Publicació pendent de revisió','Publicación pendiente de revisión'):n.message==='live'?t('Nova publicació aprovada','Nueva publicación aprobada'):t('Publicació retirada','Publicación retirada'))
      return `<div class="notice83 ${n.seen?'':'new83'}"><strong>${message}</strong>
        ${title?'<div>'+e(title)+'</div>':''}<div class="status83"><small>${date(n.created)}</small>
        ${n.thread83?button('thread',t('Veure el fil','Ver hilo')+' ›',n.thread83):''}</div></div>`

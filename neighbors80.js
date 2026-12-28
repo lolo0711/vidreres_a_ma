@@ -111,7 +111,7 @@ function inbox80(){
  ${switches80(labels,options.keys,'key')}
  <label class="switch791"><input type="checkbox" role="switch" name="dst82" ${prefs.dst82!==false?'checked':''}>${t('Canvis d’hora','Cambios de hora')}</label>
  <label class="switch791"><input type="checkbox" role="switch" name="season82" ${prefs.season82!==false?'checked':''}>${t('Canvis d’estació','Cambios de estación')}</label>
- <label>${t('Resum diari a partir de','Resumen diario a partir de')}<input name="hour" type="time" required value="${safe79(options.hour)}"></label>
+ <label>${t('Resum diari a partir de','Resumen diario a partir de')}<input name="hour" type="text" placeholder="HH:MM" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" required value="${safe79(options.hour)}"></label>
  <button type="button" id="off80">${t('Desactiva els avisos locals','Desactivar avisos locales')}</button></form>
  <p class="hint81">${t('Consulta a Perfil si pots rebre avisos veïnals amb l’app tancada.','Consulta en Perfil si puedes recibir avisos vecinales con la app cerrada.')}</p></div>
  <div class="save81"><button form="options81" class="primary">${t('Desa les preferències','Guardar preferencias')}</button></div>`
