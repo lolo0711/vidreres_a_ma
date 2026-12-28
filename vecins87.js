@@ -81,11 +81,17 @@ async function save87(b){
  try{await request79(data);location.reload()}catch{b.nextElementSibling.textContent=t('No s’ha desat. Revisa els camps i la connexió.','No guardado. Revisa los campos y la conexión.');b.disabled=false}
 }
 addEventListener('DOMContentLoaded',async()=>{
+ updateChanges91(read63('waste91',[]))
  if(typeof google81==='undefined')return
  try{
-  const res=await fetch('./api/editorial')
+  const res=await fetch('./api/editorial',{cache:'no-store'})
   if(!res.ok)return
-  for(const x of await res.json())records87.set(x.id,x)
+  const entries=await res.json()
+  const before=JSON.stringify([...changes91.values()])
+  updateChanges91(entries)
+  save63('waste91',[...changes91.values()])
+  if(before!==JSON.stringify([...changes91.values()])&&['home','waste'].includes(page)&&!document.querySelector('#configure90'))render()
+  for(const x of entries)if(!x.id.startsWith('waste-'))records87.set(x.id,x)
   document.querySelectorAll('[data-board87]').forEach(el=>el.outerHTML=board87(el.dataset.board87))
   if(page==='farms891'&&!document.querySelector('#q87')?.value&&!document.querySelector('[data-zone891][aria-pressed=true]')?.dataset.zone891&&!document.querySelector('#protection87')?.value)render891(main)
  }catch{/* Offline seed */}

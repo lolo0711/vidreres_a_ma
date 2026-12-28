@@ -1,10 +1,64 @@
 // Dates use the existing Europe/Madrid helpers. Missing ≠ no service.
 const symbols86={o:'🍂',p:'▤',e:'♻',s:'✚',r:'●',v:'♢'}
 const missing86=()=>t('Pendent de verificar','Pendiente de verificar')
-function codes86(date,z=prefs.zone){
+const changes91=new Map()
+function week91(date){
+ const d=new Date(date+'T00:00Z')
+ d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7))
+ return Math.ceil(((d-Date.UTC(d.getUTCFullYear(),0,1))/86400000+1)/7)
+}
+function collection91(date,z=prefs.zone){
  const sector=catalog86.sectors[z]
- if(!Number.isInteger(sector))return
- return catalog86.exceptions[date]??catalog86.byZone?.[z]?.[date]??catalog86.days[date]?.[sector]
+ if(!Number.isInteger(sector))return {}
+ const change=changes91.get('waste-'+date+'-'+z)
+ const official=change?.codes??catalog86.exceptions[date]??catalog86.days[date]?.[sector]
+ if(official!=null)return {codes:official,source:change?.source,confirmed:true}
+ const published=catalog86.byZone?.[z]?.[date]
+ if(published!=null)return {codes:published,local:true}
+ if(date<'2026-02-01')return {}
+ // February 2026 starts on Sunday of ISO week 5. Reuse the published
+ // weekday for the corresponding ISO week parity, including week 53.
+ const dow=new Date(date+'T00:00Z').getUTCDay()
+ const ref=1+(week91(date)%2?7:0)+(dow+6)%7
+ const key='2026-02-'+String(ref+1).padStart(2,'0')
+ return {codes:catalog86.days[key]?.[sector],provisional:true}
+}
+function codes86(date,z=prefs.zone){return collection91(date,z).codes}
+function source91(date,z=prefs.zone){
+ const v=collection91(date,z)
+ if(v.provisional)return t('Habitual · provisional','Habitual · provisional')
+ if(v.local)return t('Calendari La Goba','Calendario La Goba')
+ return v.confirmed?t('Municipal','Municipal'):''
+}
+function labelWaste91(date){
+ const name=source91(date)
+ return name?'<small class="source91">'+name+'</small>':''
+}
+function updateChanges91(entries){
+ changes91.clear()
+ for(const x of entries)if(x.id?.startsWith('waste-')&&/^[oepsrv]{0,6}$/.test(x.codes))changes91.set(x.id,x)
+}
+function wasteAdmin91(){
+ return `<details class="block781"><summary>${t('Excepcions de recollida','Excepciones de recogida')}</summary>
+ <form data-act="waste91"><label>Zona<select name="zone">${Object.keys(catalog86.sectors).map(z=>'<option>'+esc(z)+'</option>').join('')}</select></label>
+ <label>${t('Data','Fecha')}<input type="date" name="date" required></label>
+ ${Object.keys(symbols86).map(k=>`<label><input type="checkbox" name="fraction" value="${k}">${t(...wasteLabels[k])}</label>`).join('')}
+ <p>${t('Sense fraccions = sense servei','Sin fracciones = sin servicio')}</p>
+ <label>${t('Font municipal','Fuente municipal')}<input type="url" name="source" placeholder="https://vidreres.cat/…"></label>
+ <label><input name="resetRule" type="checkbox">${t('Restaurar calendari','Restaurar calendario')}</label>
+ <button class="primary">${t('Desar','Guardar')}</button><output></output></form></details>`
+}
+async function submitWaste91(form){
+ const fd=new FormData(form),msg=form.querySelector('output')
+ try{
+  const x={action:'waste91',zone:fd.get('zone'),date:fd.get('date'),codes:fd.getAll('fraction').join(''),source:fd.get('source'),reset:fd.has('resetRule')}
+  await request79(x)
+  const id='waste-'+x.date+'-'+x.zone
+  if(x.reset)changes91.delete(id);else changes91.set(id,{...x,id})
+  save63('waste91',[...changes91.values()])
+  msg.textContent=t('Desat','Guardado')
+  if(['home','waste'].includes(page))render()
+ }catch{msg.textContent=t('Revisa la font municipal i els permisos','Revisa la fuente municipal y los permisos')}
 }
 function wasteDay(date,z=prefs.zone){
  if(z==='Aiguaviva Park')return t('Àrees de contenidors amb clau electrònica','Áreas de contenedores con llave electrónica')
@@ -16,8 +70,9 @@ function wasteDay(date,z=prefs.zone){
  return codes?[...codes].map(k=>t(...wasteLabels[k])).join(' · '):t('Sense servei','Sin servicio')
 }
 function nextWaste78(){
- const d=Object.keys({...catalog86.byZone?.[prefs.zone],...catalog86.days,...catalog86.exceptions}).sort().find(x=>x>localDate()&&codes86(x))
- return d?t('Següent data documentada','Siguiente fecha documentada')+' · '+fmt63(d)+' · '+wasteDay(d):''
+ let d
+ for(let n=1;n<=21;n++)if(codes86(dateOffset(n))){d=dateOffset(n);break}
+ return d?source91(d)+' · '+fmt63(d)+' · '+wasteDay(d):''
 }
 let cursor86,year86=false
 function calendar86(){
@@ -34,15 +89,16 @@ function calendar86(){
   const first=new Date(Date.UTC(y,j,1)),n=new Date(Date.UTC(y,j+1,0)).getUTCDate()
   const dates=Array.from({length:n},(_,i)=>new Date(Date.UTC(y,j,i+1)).toISOString().slice(0,10))
   const known=dates.filter(d=>codes86(d)!=null).length
-  const changes=dates.filter(d=>d in catalog86.exceptions)
+  const changes=dates.filter(d=>d in catalog86.exceptions||changes91.has('waste-'+d+'-'+prefs.zone))
   return `<section class="month86">${year86?`<h4>${name(j)}</h4>`:''}
   <div class="grid86">${Array.from({length:7},(_,i)=>`<small>${new Date(Date.UTC(2026,1,2+i)).toLocaleDateString(locale,{weekday:'short',timeZone:'UTC'}).replace('.','')}</small>`).join('')}
   ${dates.map((date,i)=>{
    const c=codes86(date),change=changes.includes(date)
-   const title=fmt63(date)+' · '+(change?t('Canvi','Cambio')+' · ':'')+wasteDay(date)
+   const title=fmt63(date)+' · '+source91(date)+' · '+(change?t('Canvi','Cambio')+' · ':'')+wasteDay(date)
    return `<button class="${c==null?'pending86':c?'pickup86':'off86'}" ${!i?`style="grid-column:${(first.getUTCDay()+6)%7+1}"`:''} ${date===today?'aria-current="date"':''} aria-pressed="false" aria-label="${esc(title)}" onclick="selectDay86(this)">${i+1}<span aria-hidden="true">${dots(c)}</span></button>`
   }).join('')}</div>
   <output aria-live="polite"></output>
+  ${dates.some(d=>collection91(d).provisional)?'<small>'+t('Horari habitual provisional. Les excepcions municipals tenen prioritat.','Horario habitual provisional. Las excepciones municipales tienen prioridad.')+'</small>':''}
   ${known<dates.length?`<p class="note86">${known}/${dates.length} ${t('dies documentats','días documentados')} · ${t('Dies sense símbol · pendents de confirmar','Días sin símbolo · pendientes de confirmar')}</p>`:''}
   ${changes.length?`<h4>${t('Canvis de servei','Cambios de servicio')}</h4>${changes.map(d=>`<div class="change86"><b>${d.slice(-2)} ${name(j).slice(0,3)}</b><span>${esc(wasteDay(d))}</span></div>`).join('')}`:''}</section>`
  }

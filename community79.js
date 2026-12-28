@@ -63,7 +63,7 @@ function draw79(){
  const date=n=>new Date(n).toLocaleString(prefs.lang==='es'?'es-ES':'ca-ES',{dateStyle:'short',timeStyle:'short'})
  let html=`<div class="top79"><strong>${labels[tab79]}</strong>${button('close','✕ '+t('Tanca','Cerrar'))}</div>
  <p role="status" id="feedback79"></p>`
- if(me&&!me.blocked&&tab79==='admin')html+=button('tab','← '+labels.profile,'profile')+(me.admin?editor87():'')
+ if(me&&!me.blocked&&tab79==='admin')html+=button('tab','← '+labels.profile,'profile')+(me.admin?wasteAdmin91()+editor87():'')
  const erase=button('erase',t('Elimina el perfil i les publicacions','Eliminar perfil y publicaciones'))
  if(me?.blocked)html+=t('Perfil suspès','Perfil suspendido')+erase
  else if(tab79==='profile'){
@@ -162,6 +162,7 @@ async function send79(data){
  }finally{loading79=false}
 }
 panel79.onsubmit=async event=>{
+ if(event.target.dataset.act==='waste91'){event.preventDefault();return submitWaste91(event.target)}
  event.preventDefault()
  const form=event.target
  const fields=new FormData(form)

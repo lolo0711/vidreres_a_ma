@@ -3,7 +3,7 @@ function zonePicker781(){
  return `<label class="picker781">${t('Zona','Zona')}<select onchange="prefs.zone=this.value;viewedZone13=null;save()">${zones.map(z=>`<option value="${esc(z)}" ${prefs.zone===z?'selected':''}>${esc(zoneName(z))}</option>`).join('')}</select></label>`
 }
 function waste781(){
- return `<div class="block781">${zonePicker781()}${[0,1].map(n=>`<div class="day781"><strong>${n?t('Demà','Mañana'):t('Avui','Hoy')}</strong><div>${wasteChips(wasteDay(dateOffset(n)))}</div></div>`).join('')}<small>${esc(nextWaste78())}</small></div>`
+ return `<div class="block781">${zonePicker781()}${[0,1].map(n=>`<div class="day781"><strong>${n?t('Demà','Mañana'):t('Avui','Hoy')}</strong><div>${wasteChips(wasteDay(dateOffset(n)))}${labelWaste91(dateOffset(n))}</div></div>`).join('')}<small>${esc(nextWaste78())}</small></div>`
 }
 function shiftRows781(){
  return Object.entries(shifts78()).flatMap(([day,ids])=>ids.map(id=>[day,pharmacies[id]]))

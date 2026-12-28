@@ -233,4 +233,4 @@ async function click90(e){
  try{await api90(op,{id,peer,updated:x.updated,adult:op==='join'?'on':undefined});await refresh90()}
  catch(err){error90(b.closest('article').querySelector('output:last-child'),err);b.disabled=false}
 }
-function wasteTile90(){return `<section class="block781"><strong>${ico('waste')} ${t('Porta a porta','Puerta a puerta')}</strong>${zonePicker781()}<button class="waste781" onclick="go('waste')">${wasteChips(wasteDay(localDate()))}<small>${t('Demà','Mañana')} · ${esc(wasteDay(dateOffset(1)))}</small></button></section>`}
+function wasteTile90(){return `<section class="block781"><strong>${ico('waste')} ${t('Porta a porta','Puerta a puerta')}</strong>${zonePicker781()}<button class="waste781" onclick="go('waste')">${wasteChips(wasteDay(localDate()))}${labelWaste91(localDate())}<small>${t('Demà','Mañana')} · ${esc(wasteDay(dateOffset(1)))}</small>${labelWaste91(dateOffset(1))}</button></section>`}
