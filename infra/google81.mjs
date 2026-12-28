@@ -1,3 +1,4 @@
+import {connect91,probe91} from './schema91.mjs'
 import {vapid82,charge82,collect82} from './services82.mjs'
 import {createRemoteJWKSet,jwtVerify} from 'jose'
 import {api} from './api.mjs'
@@ -26,7 +27,7 @@ export async function handle81(request,env,ctx,verifyKeys=keys){
  if(path==='/api/ready90'&&request.method==='GET'){
   try{
    // Compile the joins without reading or returning any account records.
-   await env.DB.prepare('SELECT i.payload,m.member,p.recipient,b.other,s.cards FROM items90 i,members90 m,private90 p,blocks90 b,settings90 s LIMIT 0').all()
+   await probe91(env.DB)
    return response({ready:true})
   }catch{return response({ready:false},503)}
  }
@@ -111,9 +112,15 @@ export async function handle81(request,env,ctx,verifyKeys=keys){
  if(!url.searchParams.has('badge')&&!url.searchParams.has('photo')){
   try{Object.assign(authEnv,await vapid82(env))}catch{console.warn('Push unavailable')}
  }
+ if(post&&(await req.clone().json().catch(()=>null))?.action==='social90'){
+  try{await connect91(env.DB)}catch{console.error('D1 social schema unavailable');return reject(503)}
+ }
  return api(req,env.DB,'',authEnv,ctx)
 }
-export default {async scheduled(event,env){await Promise.all([env.DB.prepare('DELETE FROM presence84 WHERE seen<?').bind(Date.now()-300000).run(),env.REVE_STATUS_KEY?collect82(env):false])},async fetch(request,env,ctx){
+export default {async scheduled(event,env){await Promise.all([connect91(env.DB),env.DB.prepare('DELETE FROM presence84 WHERE seen<?').bind(Date.now()-300000).run(),env.REVE_STATUS_KEY?collect82(env):false])},async fetch(request,env,ctx){
+ // Initialise only the reviewed, additive release tables once per production binding.
+ // Independent of the request body and never blocks the existing board or static assets.
+ if(env.DB && ctx?.waitUntil)ctx.waitUntil(connect91(env.DB).catch(()=>console.error('0.91 schema unavailable')))
  try{return await handle81(request,env,ctx)}
  catch{return response({error:503},503)}
 }}

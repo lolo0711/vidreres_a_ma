@@ -50,6 +50,32 @@ const social=async(c,op,data={},expected=200)=>{
  return r.json()
 }
 const post90={kind:'ride',title:'Girona',origin:'Vidreres',zone:'La Goba',body:'Estudis',date:'2030-10-12',time:'13:00',point:'Biblioteca',capacity:1,adult:'on',mode:'offer'}
+const pref91={zone:'La Goba',busFavorites89:['Olot - Estació'],vidTeamFavorites:['a'],display:{theme:'dark',font:'17',lang:'ca',simple:false}}
+await social(b,'preferences',{values:pref91})
+const same91=await login('b')
+assert.equal((await social(same91,'list')).zone,'La Goba')
+assert.deepEqual((await social(same91,'list')).preferences.busFavorites89,pref91.busFavorites89)
+assert.equal((await social(a,'list')).preferences.busFavorites89,undefined)
+await social(b,'preferences',{values:{admin:true}},400)
+const waste91={action:'waste91',zone:'La Goba',date:'2027-01-05',codes:'',source:'https://vidreres.cat/'}
+assert.equal((await community(b,waste91)).status,403)
+assert.equal((await community(a,waste91)).status,200)
+assert.equal((await community(a,{...waste91,reset:true})).status,200)
+const base91=(await social(a,'list')).boardCount
+await community(b,{action:'create',kind:'neighbor',title:'Test local',body:'Prova'})
+const key91=(await (await community(a)).json()).posts[0].id
+await community(a,{action:'create',parent:key91,body:'Resposta'})
+assert.equal((await social(a,'list')).boardCount,base91+1)
+await community(b,{action:'solve',id:key91})
+assert.equal((await social(a,'list')).boardCount,base91)
+await community(b,{action:'delete',id:key91})
+const meet91={...post90,kind:'meet',category:'sports'}
+await social(a,'save',meet91)
+const meetId=(await social(b,'list')).items[0].id
+await social(b,'join',{id:meetId,adult:'on'})
+assert.equal((await social(a,'list')).items[0].joined,1)
+await social(a,'delete',{id:meetId})
+assert(!(await social(b,'list')).items.some(x=>x.id===meetId))
 await social(b,'save',{...post90,adult:''},400)
 await social(b,'save',{...post90,title:'Carrer Major 23'},400)
 await social(b,'save',post90)

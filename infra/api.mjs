@@ -74,6 +74,18 @@ export async function api(request,db,activation,env={},ctx){
  if(!data||typeof data!=='object')return fail(400)
  const {action,id}=data
  const ok=()=>reply({ok:true})
+ if(action==='waste91'){
+  if(!me?.admin||me.blocked)return fail(403)
+  const {zone,date,codes,source}=data
+  if(!['Nucli urbà','Mas Flassià','La Goba','Puigventós','Terrafortuna'].includes(zone)||typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||!new Date(date).toISOString().startsWith(date))return fail(400)
+  const key='waste-'+date+'-'+zone
+  if(data.reset===true)await sql('DELETE FROM editorial87 WHERE id=?',key).run()
+  else{
+   if(typeof codes!=='string'||!/^[oepsrv]{0,6}$/.test(codes)||new Set(codes).size!==codes.length||typeof source!=='string'||!/^https:\/\/(www\.)?vidreres\.cat\/[^\s]*$/.test(source)||source.length>500)return fail(400)
+   await sql('INSERT INTO editorial87 VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body,updated=excluded.updated',key,JSON.stringify({zone,date,codes,source}),now).run()
+  }
+  return ok()
+ }
  if(action==='editorial87'){
   if(!me?.admin||me.blocked)return fail(403)
   if(typeof id!=='string'||!/^(farm|board|association)-[a-z0-9-]{1,60}$/.test(id))return fail(400)
@@ -362,6 +374,25 @@ async function social90({sql,list,db,uid,me,now,data:d}){
  }
  const active=(x,p)=>x.kind==='market'?x.created>cutoff:!!next(p)
  const ok=()=>reply({ok:true})
+ if(op==='preferences'){
+  const values=d.values
+  if(!values||typeof values!=='object'||Array.isArray(values)||JSON.stringify(values).length>30000)return fail(400)
+  const ops=[]
+  for(const [key,value] of Object.entries(values)){
+   if(key==='zone'){
+    if(!['Nucli urbà','Mas Flassià','La Goba','Puigventós','Terrafortuna','Aiguaviva Park','Altres / Otras','Totes / Todas',''].includes(value))return fail(400)
+    ops.push(sql('UPDATE profiles SET zone=? WHERE id=?',value,uid))
+    continue
+   }
+   if(key==='display'){
+    if(!value||!['ca','es','oc'].includes(value.lang)||!['auto','light','dark'].includes(value.theme)||!['17','19','21','23','25'].includes(String(value.font))||typeof value.simple!=='boolean')return fail(400)
+   }else if(!['busFavorites89','vidTeamFavorites','vidSportsFavorites','shopStars781','jobs65-favs','charge91','stars','lines91','stops91'].includes(key)||
+    !Array.isArray(value)||value.length>300||!value.every(v=>Number.isSafeInteger(v)||typeof v==='string'&&v.length<=200))return fail(400)
+   ops.push(sql('INSERT INTO preferences91(owner,name,value) VALUES(?,?,?) ON CONFLICT(owner,name) DO UPDATE SET value=excluded.value',uid,key,JSON.stringify(value)))
+  }
+  if(ops.length)await db.batch(ops)
+  return ok()
+ }
  if(op==='cards'){
   const c=d.cards
   if(!Array.isArray(c)||c.length<2||c.length>4||new Set(c.map(x=>x?.key)).size!==c.length||
@@ -370,7 +401,9 @@ async function social90({sql,list,db,uid,me,now,data:d}){
   return ok()
  }
  if(op==='list'){
-  const items=await list(`SELECT i.id,i.kind,i.payload,i.capacity,i.state,i.created,i.updated,i.owner=? AS mine,
+  const board=await sql("SELECT count(*) AS total FROM posts p JOIN profiles u ON u.id=p.owner WHERE p.kind='neighbor' AND p.parent IS NULL AND p.created>? AND p.state='live' AND coalesce(p.solved,0)=0 AND u.blocked=0",cutoff).first()
+  const preferences=Object.fromEntries((await list('SELECT name,value FROM preferences91 WHERE owner=?',uid)).map(r=>[r.name,JSON.parse(r.value)]))
+  const items=await list(`SELECT u.alias,i.id,i.kind,i.payload,i.capacity,i.state,i.created,i.updated,i.owner=? AS mine,
    (SELECT count(*) FROM members90 m WHERE m.item=i.id AND m.state='yes') AS joined,
    (SELECT state FROM members90 m WHERE m.item=i.id AND m.member=?) AS membership
    FROM items90 i JOIN profiles u ON u.id=i.owner WHERE u.blocked=0 AND
@@ -378,12 +411,12 @@ async function social90({sql,list,db,uid,me,now,data:d}){
    (owner=? AND other=i.owner) OR (other=? AND owner=i.owner)))) ORDER BY i.updated DESC`,uid,uid,uid,me.admin,uid,uid)
   const members=await list(`SELECT item,member,m.state FROM members90 m JOIN items90 i ON i.id=m.item WHERE i.owner=? AND i.kind='ride'`,uid)
   const messages=await list(`SELECT id,item,sender=? AS mine,CASE WHEN sender=? THEN recipient ELSE sender END AS peer,body,created FROM private90 WHERE sender=? OR recipient=? ORDER BY id DESC LIMIT 100`,uid,uid,uid,uid)
-  return reply({admin:!!me.admin,scope:uid.slice(0,16),cards:JSON.parse((await sql('SELECT cards FROM settings90 WHERE owner=?',uid).first())?.cards||'null'),members,messages,
+  return reply({boardCount:board.total,preferences,zone:me.zone,alias:me.alias,admin:!!me.admin,scope:uid.slice(0,16),cards:JSON.parse((await sql('SELECT cards FROM settings90 WHERE owner=?',uid).first())?.cards||'null'),members,messages,
    items:items.flatMap(({payload,...x})=>{const p=JSON.parse(payload),current=active(x,p);return current||x.mine||me.admin?[{...x,p,current,next:x.kind==='market'?null:next(p)}]:[]})})
  }
  const x=Number.isSafeInteger(id)?await sql('SELECT i.* FROM items90 i JOIN profiles u ON u.id=i.owner WHERE i.id=? AND u.blocked=0',id).first():null
  const mine=x?.owner===uid
- const bad=s=>/@|https?:|www\.|(?:\d[\s()+.\/-]*){8}|\b(carrer|calle|avinguda|avenida|domicilio|passeig|piso|portal|whatsapp|telegram|armas?|armes|pistola|drogas?|drogues|tabaco|tabac|alcohol|medicamentos?|medicaments?|explosivos?|munici[oó]|vape|pornografia)\b/i.test(s)
+ const bad=s=>/@|https?:|www\.|(?:\d[\s()+.\/-]*){8}|\b(carrer|calle|avinguda|avenida|domicilio|passeig|piso|portal|whatsapp|telegram|armas?|armes|pistola|municiones|cannabis|coca[ií]na|hero[iï]na|fentanilo|nicotina|falsificaciones|falsificacions|mascotas|mascotes|animales|animals|explosius|drogas?|drogues|tabaco|tabac|alcohol|medicamentos?|medicaments?|explosivos?|munici[oó]|vape|pornografia)\b/i.test(s)
  if(op==='save'){
   if(id!=null&&!mine)return fail(403)
   const kind=x?.kind||d.kind
@@ -435,6 +468,11 @@ async function social90({sql,list,db,uid,me,now,data:d}){
   const r=await sql('UPDATE items90 SET state=?,updated=? WHERE id=? AND updated=?',op==='approve'?'live':'hidden',now,id,d.updated).run()
   return r.meta.changes?ok():fail(409)
  }
+ if(op==='leave'&&!mine){
+  const r=await sql('DELETE FROM members90 WHERE member=? AND item=?',uid,id).run()
+  if(r.meta.changes)await notice(x.owner,'cancel90').run()
+  return ok()
+ }
  if(!mine&&(!me.admin&&x.state!=='live'||(!me.admin||!['photos','report','block'].includes(op))&&await blocked(uid,x.owner)))return fail(403)
  if(op==='photos')return reply({photos:JSON.parse(x.photos)})
  if(op==='report'&&!mine){
@@ -445,11 +483,6 @@ async function social90({sql,list,db,uid,me,now,data:d}){
   const peer=mine?d.peer:x.owner
   if(!peer||peer===uid||mine&&!await sql('SELECT 1 FROM private90 WHERE item=? AND sender=? AND recipient=?',id,peer,uid).first())return fail(403)
   await sql('INSERT OR IGNORE INTO blocks90 VALUES(?,?)',uid,peer).run()
-  return ok()
- }
- if(op==='leave'&&!mine){
-  const r=await sql('DELETE FROM members90 WHERE member=? AND item=?',uid,id).run()
-  if(r.meta.changes)await notice(x.owner,'cancel90').run()
   return ok()
  }
  const p=JSON.parse(x.payload)
