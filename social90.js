@@ -5,7 +5,7 @@ const names90=()=>({
  guard:t('Farmàcies','Farmacias'),waste:t('Porta a porta','Puerta a puerta'),bus:t('Autobusos','Autobuses'),
  sport:t('Equips','Equipos'),charge:t('Recàrrega','Recarga'),agenda:'Agenda',library:'Biblioteca',
  ride:t('Trajectes','Trayectos'),market:t('Mercat veïnal','Mercado vecinal'),meet:t('Trobades','Quedadas'),
- all:t('Tot','Todo'),jobs:t('Feina','Empleo'),gift:t('Regal','Regalo'),sale:t('Venda','Venta'),swap:t('Intercanvi','Intercambio'),wanted:t('Busco','Busco'),
+ neighbor:t('Veïnal','Vecinal'),announcements:t('Anuncis','Anuncios'),all:t('Tot','Todo'),jobs:t('Feina','Empleo'),gift:t('Regal','Regalo'),sale:t('Venda','Venta'),swap:t('Intercanvi','Intercambio'),wanted:t('Busco','Busco'),
  offer:t('Ofereixo','Ofrezco'),seek:'Busco',available:t('Disponible','Disponible'),reserved:t('Reservat','Reservado'),sold:t('Venut','Vendido'),
  pending:t('En revisió','En revisión'),hidden:t('Retirat','Retirado'),reported:t('Denunciat','Denunciado'),
  books:t('Llibres','Libros'),home:t('Llar','Hogar'),leisure:t('Lleure','Ocio'),other:t('Altres','Otros'),tech:'Tecnologia',youth:t('Joventut','Juventud'),sports:t('Esport','Deporte')
@@ -21,12 +21,23 @@ function start90(k){
 }
 async function refresh90(){
  const seq=++loading90,route=page
- let data
- try{data=await api90('list')}catch{}
+ let data,status=''
+ await writing91
+ const rev=revision91
+ try{
+  data=await api90('list')
+  if(!Number.isInteger(data.boardCount)||!Array.isArray(data.items))throw Error('schema')
+ }catch(e){
+  data=null
+  status=['401','403'].includes(e.message)?'auth':'error'
+  if(status==='error')console.warn('Comunitat · consulta fallida',/^\d+$/.test(e.message)?e.message:'network/schema')
+ }
  if(seq!==loading90||route!==page)return
+ if(rev!==revision91)return refresh90()
+ status91=status
  shared90=data||null
+ if(data&&hydrate91(data)&&page==='home'&&!document.querySelector('#configure90')){render();return}
  if(page==='home'&&!prefs.simple){
-  if(data?.cards&&!read63('pending90',false))save63('cards90',data.cards)
   if(cards90().some(x=>x.key==='charge'))loadCharging781().then(updateCharge90)
   const el=document.querySelector('#tiles90')
   if(el&&!document.querySelector('#configure90'))el.innerHTML=tiles90()
@@ -35,7 +46,7 @@ async function refresh90(){
 }
 const cards90=()=>read63('cards90',[{key:'guard'},{key:'waste'}])
 function chargeText90(target){
- return cachedCharging781()?.points.filter(x=>!target||x.id===target).map(x=>esc(x.station+' · '+state781(x)[1])).join('<br>')||'—'
+ return cachedCharging781()?.points.filter(x=>read63('charge91',[]).length?read63('charge91',[]).includes(x.id):!target||x.id===target).map(x=>esc(x.station+' · '+state781(x)[1])).join('<br>')||'—'
 }
 function updateCharge90(){
  const el=document.querySelector('#tile-charge')
@@ -44,7 +55,7 @@ function updateCharge90(){
 setInterval(()=>{
  if(document.hidden||page!=='home')return
  updateCharge90()
- if(document.querySelector('#tile-bus'))fill90()
+ if(!document.querySelector('#configure90'))refresh90()
 },60000)
 function tiles90(){
  return cards90().map(({key:k,target,stop})=>{
@@ -52,26 +63,41 @@ function tiles90(){
   if(k==='waste')return wasteTile90()
   const route={bus:'transport',sport:'sports',charge:'charging',ride:'carpool',market:'community'}[k]||k
   let body=''
-  if(k==='agenda'){const a=feedItems('agenda').find(x=>x.date>=localDate());if(a)body=esc(a.date+' · '+a.title)}
-  if(k==='library')body=libraryHours781()
-  if(k==='sport')body=all63().filter(x=>target?x.key===target:teamFav63.has(x.key)).map(x=>esc(x.name+' · '+(matches63(x,'upcoming')[0]?.date||'—'))).join('<br>')
+  if(k==='agenda'){const a=feedItems('agenda').find(x=>x.date>=localDate()&&(!target||x.title.toLowerCase().includes(target.toLowerCase())));if(a)body=esc(fmt91(a.date)+' · '+a.title)}
+  if(k==='library')body=libraryHours781()+' '+esc(feedItems('agenda').find(x=>x.date>=localDate()&&/biblioteca/i.test(x.title))?.title||'')
+  if(k==='sport')body=all63().filter(x=>teamFav63.size?teamFav63.has(x.key):x.key===target).map(x=>esc(x.name+' · '+fmt91(matches63(x,'upcoming')[0]?.date||'—')+' · '+(matches63(x,'results')[0]?.m?.join(' ')||''))).join('<br>')
   if(k==='charge')body=chargeText90(target)
-  if(keys90.includes(k))body=esc(live90(k)?.[0]?.p.title||'—')
-  return `<section class="block781"><strong>${label90(k)}</strong><button class="waste781" id="tile-${k}" onclick="${k==='market'?"start90('market')":"go('"+route+"')"}">${body||'—'}</button></section>`
+  if(keys90.includes(k))body=esc(live90(k)?.find(x=>!target||x.p.category===target||x.p.title.toLowerCase().includes(target.toLowerCase()))?.p.title||'—')
+  return `<section class="block781 service91 ${k}91"><strong>${icon91(k)} ${label90(k)}</strong><button class="waste781" id="tile-${k}" onclick="${k==='market'?"start90('market')":"go('"+route+"')"}">${body||'—'}</button></section>`
  }).join('')
 }
 function summary90(){
- return `<div class="top90"><h2>${t('La comunitat avui','La comunidad hoy')}</h2><button onclick="inbox80()" aria-label="${t('Bústia','Buzón')}">✉ <span id="badge79"></span></button></div><div class="stats90">${keys90.map(k=>`<button onclick="start90('${k}')"><b id="count-${k}">—</b>${k==='market'?t('Anuncis','Anuncios'):label90(k)}</button>`).join('')}</div><div class="links90"><button class="club79" onclick="start90('all')">${t('Espai veïnal','Espacio vecinal')}</button><button onclick="go('shops')">${t('Comerços','Comercios')}</button><button class="invite82" onclick="go('participa')">Participa</button></div>`
+ return `<div class="top90"><h2>${t('La comunitat avui','La comunidad hoy')}</h2><button class="club79" onclick="start90('all')">${t('Veure tot','Ver todo')} <span aria-hidden="true">›</span></button></div><div class="stats90">${keys90.map(k=>`<button onclick="start90('${k==='market'?'announcements':'active'+k}')">${icon91(k)}<b id="count-${k}">—</b>${k==='market'?t('Anuncis','Anuncios'):label90(k)}</button>`).join('')}</div><div id="state91" role="status"></div><div class="links90"><button onclick="inbox80()">${t('Bústia','Buzón')} <span id="badge79"></span></button><button onclick="go('shops')">${t('Comerços','Comercios')}</button><button class="invite82" onclick="go('participa')">Participa</button></div>`
 }
 async function fill90(){
- for(const k of keys90){const el=document.getElementById('count-'+k);if(el)el.textContent=live90(k)?.length??'—'}
+ const state=document.getElementById('state91')
+ if(state)state.innerHTML=message91()
+ for(const k of keys90){
+  const el=document.getElementById('count-'+k)
+  if(el)el.textContent=shared90?live90(k).length+(k==='market'?shared90.boardCount:0):'—'
+ }
  const b=document.querySelector('#tile-bus'),cfg=cards90().find(x=>x.key==='bus')
  if(!b||!cfg)return
  try{
   const {trips}=await timetable89()
-  const rows=departures89(trips,localDate(),cfg.stop,false).filter(x=>x.path[0][2].slice(0,5)>=clock78()&&(!cfg.target||x.destination===cfg.target))
-  b.textContent=rows.filter((x,i)=>rows.findIndex(y=>y.id===x.id)===i).slice(0,2).map(x=>x.path[0][2].slice(0,5)+' '+x.destination.split(' - ')[0]+(cfg.stop?'':' · '+x.path[0][0].split(' · ')[0])).join(' · ')||t('Sense més sortides avui','Sin más salidas hoy')
- }catch{}
+  const fav=read63('busFavorites89',[]),lines=read63('lines91',[]),stops=read63('stops91',[])
+  const [h,m]=clock78().split(':').map(Number)
+  const rows=departures89(trips,localDate(),stops.length?'':cfg.stop,false).filter(x=>x.minutes>=h*60+m&&
+   (!lines.length||lines.includes(x.line.join(' · ')))&&(!stops.length||stops.includes(x.path[0][0]))&&
+   (fav.length?fav.includes(x.destination):!cfg.target||x.destination===cfg.target))
+  b.innerHTML=rows.filter((x,i)=>rows.findIndex(y=>y.id===x.id)===i).slice(0,2).map(x=>`<span class="busrow91"><b>${String(Math.floor(x.minutes/60)).padStart(2,'0')}:${String(x.minutes%60).padStart(2,'0')}</b> ${esc(x.destination.split(' - ')[0])}<small>${esc(x.path[0][0])} · ${esc(x.line.join(' · '))}</small></span>`).join('')||t('Sense més sortides avui','Sin más salidas hoy')
+  if(!fav.length&&!cfg.target)b.innerHTML+='<small>☆ '+t('Tria preferits','Elige favoritos')+'</small>'
+ }catch{b.textContent=t('Consulta els horaris','Consulta los horarios')}
+}
+function message91(){
+ if(status91==='auth')return `<button onclick="open79()">${t('Connecta el perfil','Conecta tu perfil')}</button>`
+ if(status91==='error')return `<button onclick="refresh90()">${t('No s’ha pogut consultar la comunitat. Torna-ho a provar','No se pudo consultar la comunidad. Reintentar')}</button>`
+ return ''
 }
 async function configure90(){
  draft90=cards90()
@@ -88,8 +114,10 @@ async function configure90(){
   el.innerHTML=draft90.map(({key:k,target,stop},i)=>{
    const select=(key,values,v,title)=>`<label>${title}<select data-field="${key}" data-index="${i}"><option value="">—</option>${options90(values,v)}</select></label>`
    return `<div class="bar90"><strong>${label90(k)}</strong><button data-move="${i}" ${!i?'disabled':''} aria-label="${t('Pujar','Subir')}">↑</button><button data-remove="${i}" ${draft90.length<=2?'disabled':''} aria-label="${t('Treure','Quitar')}">×</button></div>`+
-   (k==='bus'?select('stop',stopList,stop,'Parada')+select('target',targets(stop),target,t('Destí','Destino')):k==='charge'?select('target',cachedCharging781()?.points.map(p=>p.id)||[],target,t('Punt','Punto')):k==='sport'?`<label>${label90(k)}<select onchange="draft90[${i}].target=this.value"><option value="">★ ${t('Preferits','Favoritos')}</option>${all63().map(x=>`<option value="${esc(x.key)}" ${x.key===target?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:'')
+   (k==='market'?select('target',['home','books','tech','sports','other'],target,t('Categoria','Categoría')):['ride','agenda'].includes(k)?`<label>${t('Filtra per text','Filtra por texto')}<input maxlength="90" value="${esc(target||'')}" data-index="${i}" data-field="target"></label>`:k==='bus'?select('stop',stopList,stop,'Parada')+select('target',targets(stop),target,t('Destí','Destino')):k==='charge'?select('target',cachedCharging781()?.points.map(p=>p.id)||[],target,t('Punt','Punto')):k==='sport'?`<label>${label90(k)}<select onchange="draft90[${i}].target=this.value"><option value="">★ ${t('Preferits','Favoritos')}</option>${all63().map(x=>`<option value="${esc(x.key)}" ${x.key===target?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:'')
   }).join('')+(draft90.length<4?`<select aria-label="${t('Afegir','Añadir')}" id="add90"><option value="">＋ ${t('Afegir','Añadir')}</option>${options90(['guard','waste','bus','sport','charge','agenda','library','ride','market'].filter(k=>!draft90.some(x=>x.key===k)))}</select>`:'')+`<button class="primary" id="save90">${t('Desar','Guardar')}</button><button onclick="render()">${t('Cancel·lar','Cancelar')}</button>`
+  el.insertAdjacentHTML('beforeend',`<button id="reset91">${t('Restableix','Restaurar')}</button>`)
+  el.querySelector('#reset91').onclick=()=>{draft90=[{key:'guard'},{key:'waste'}];draw()}
   el.querySelectorAll('[data-field]').forEach(field=>field.onchange=()=>{
    const card=draft90[+field.dataset.index]
    card[field.dataset.field]=field.value
@@ -101,7 +129,7 @@ async function configure90(){
   if(add)add.onchange=()=>{if(add.value)draft90.push({key:add.value});draw()}
   el.querySelector('#save90').onclick=async()=>{
    save63('cards90',draft90);save63('pending90',true)
-   if(shared90)try{await api90('cards',{cards:draft90});save63('pending90',false)}catch{}
+   if(shared90)try{await api90('cards',{cards:draft90,scope:shared90.scope});save63('pending90',false)}catch{}
    render()
   }
  }
@@ -130,16 +158,16 @@ function item90(x){
  const {id,kind:k,p,mine,state,current}=x,ride=k==='ride',market=k==='market',active=current&&state==='live'
  const button=(op,title,peer='')=>`<button ${op==='star'?'aria-label="'+t('Preferit','Favorito')+'" aria-pressed="'+favorite+'"':''} data-op="${op}" data-id="${id}" data-peer="${esc(peer)}">${title}</button>`
  const fresh=!mine&&x.updated>last90
- const date=new Date(x.created).toLocaleDateString('ca')
+ const date=new Date(x.created).toLocaleDateString('en-GB',{timeZone:'Europe/Madrid'})
  const favorite=read63('stars90-'+shared90.scope,[]).includes(id)
  const chat=market?shared90.messages.filter(m=>m.item===id):[]
  const peers=mine?[...new Set(chat.map(m=>m.peer))]:['']
  const info=`<p>${esc(p.body)}</p>`+(market?'':`<p>${esc(p.point)} · ${x.joined}/${x.capacity} · ${x.capacity-x.joined} ${t('lliures','libres')}</p>`)
- return `<article data-item="${id}" data-mode="${esc(p.mode)}" data-cat="${esc(p.category)}" data-mine="${+!!mine}" data-star="${+favorite}" class="${fresh?'fresh90':''}">
+ return `<article data-created="${Number(x.created)}" data-item="${id}" data-mode="${esc(p.mode)}" data-cat="${esc(p.category)}" data-mine="${+!!mine}" data-star="${+favorite}" class="${fresh?'fresh90':''}">
  ${market?(p.images?`<div data-pics="${id}"></div>`:'<div class="placeholder90">♧</div>'):''}
- <small>${fresh?t('Nou','Nuevo')+' · ':''}${market?label90(p.mode):label90(k)} · ${date}</small>
+ <small>${icon91(k)} ${esc(x.alias)} · ${fresh?t('Nou','Nuevo')+' · ':''}${market?label90(p.mode):label90(k)} · ${date}</small>
  <strong>${ride?esc(p.origin)+' → ':''}${esc(p.title)}</strong>
- ${market?`<b>${p.mode==='sale'?esc(p.price)+' €':label90(p.mode)}</b> · ${label90(p.status)}`:`<time>${esc(x.next||p.date)} · ${esc(p.time)}${p.back?' ↩ '+esc(p.back):''}</time>${p.days?.length?p.days.map(n=>t('dg dl dt dc dj dv ds','do lu ma mi ju vi sá').split(' ')[n]).join(' ')+' → '+esc(p.until):''}${ride?label90(p.mode)+(p.price?' · '+esc(p.price)+' €':''):label90(p.category)}`}
+ ${market?`<b>${p.mode==='sale'?esc(p.price)+' €':label90(p.mode)}</b> · ${label90(p.status)}`:`<time>${esc(fmt91(x.next||p.date))} · ${esc(p.time)}${p.back?' ↩ '+esc(p.back):''}</time>${p.days?.length?p.days.map(n=>t('dg dl dt dc dj dv ds','do lu ma mi ju vi sá').split(' ')[n]).join(' ')+' → '+esc(fmt91(p.until)):''}${ride?label90(p.mode)+(p.price?' · '+esc(p.price)+' €':''):label90(p.category)}`}
  <small>${esc(p.zone)} ${state!=='live'?' · '+label90(state):!current?t('· Finalitzat','· Finalizado'):''}</small>
  ${market?button('star',favorite?'★':'☆')+'<details><summary>'+t('Detalls','Detalles')+'</summary>':''}
  ${info}<div class="bar90">
@@ -162,31 +190,40 @@ function socialPage90(host,kind){
 function paint90(){
  const root=document.querySelector('#social90')
  if(!root)return
+ const existing=root.querySelector('#board90')
+ if(existing)root.after(existing)
+ existing?.querySelectorAll('[data-item]').forEach(x=>x.remove())
  const k=page==='carpool'?'ride':['youth','meetups'].includes(page)?'meet':filter90,market=k==='market',all=k==='all',s=shared90
  if(s){
   const key='seen90-'+s.scope+'-'+k
   last90=read63(key,Date.now())
   save63(key,Date.now())
  }
- const visible=s?.items.filter(x=>(all||x.kind===k)&&(x.current||x.mine||s.admin))||[]
+ const visible=k==='announcements'?(live90('market')||[]):k.startsWith('active')?(live90(k.slice(6))||[]):s?.items.filter(x=>(all||x.kind===k)&&(x.current||x.mine||s.admin))||[]
  if(k==='meet'||k==='ride')visible.sort((a,b)=>(a.next||'9999').localeCompare(b.next||'9999'))
- const tabs=['all','meet','market','ride','jobs']
+ const tabs=['all','neighbor','meet','market','ride','jobs']
  const picker=(name,values,title)=>`<select name="${name}" aria-label="${title}"><option value="">${title}</option>${options90(values)}</select>`
  const local=page==='carpool'||page==='meetups'
  root.innerHTML=`<div class="top90"><h2>${page==='community'?t('Veïns','Vecinos'):k==='meet'?t('Pròximes trobades','Próximas quedadas'):t('Trajectes','Trayectos')}</h2><button onclick="inbox80()">✉ ${t('Bústia','Buzón')}</button></div>
- ${page==='community'?`<div class="tabs90">${tabs.map(v=>`<button aria-pressed="${v===k}" onclick="start90('${v}')">${v==='market'?t('Mercat','Mercado'):v==='ride'?t('Cotxe','Coche'):label90(v)}</button>`).join('')}</div>`:''}
- <div class="bar90"><button class="primary" data-op="new">＋ ${t('Nova publicació','Nueva publicación')}</button><button onclick="refresh90()" aria-label="${t('Actualitzar','Actualizar')}">↻</button></div>
- <div id="compose90"></div><div role="status">${!s?`<button onclick="open79()">${t('Connecta el perfil per veure la comunitat','Conecta tu perfil para ver la comunidad')}</button>`:''}</div>
+ ${page==='community'?`<div class="tabs90">${tabs.map(v=>`<button aria-pressed="${v===k.replace(/^active/,'')}" onclick="start90('${v}')">${v==='market'?t('Mercat','Mercado'):v==='ride'?t('Cotxe','Coche'):label90(v)}</button>`).join('')}</div>`:''}
+ <div class="bar90"><button class="primary" data-op="new">＋ ${t('Nova publicació','Nueva publicación')}</button><button onclick="refresh90();document.querySelector('#veins83 [data-act=refresh]')?.click()" aria-label="${t('Actualitzar','Actualizar')}">↻</button></div>
+ <div id="compose90"></div><div role="status">${!s?message91():k==='announcements'?label90(k):''}</div>
  ${market||k==='ride'?`<div id="find90"><input type="search" aria-label="${t('Cerca','Buscar')}" placeholder="${k==='ride'?t('Destí','Destino'):t('Cerca','Buscar')}">${picker('mode',market?['sale','gift','swap','wanted']:['offer','seek'],t('Tipus','Tipo'))}${market?picker('cat',['home','books','tech','sports','other'],t('Categoria','Categoría'))+`<label><input type="checkbox" name="star">★ ${t('Preferits','Favoritos')}</label><label><input type="checkbox" name="mine">${t('Els meus anuncis','Mis anuncios')}</label>`:''}</div>`:''}
- <div class="${market?'grid90':''}">${visible.map(item90).join('')}</div>
- ${s&&!visible.length&&!all&&k!=='jobs'?t('Sense publicacions actives','Sin publicaciones activas'):''}
- ${k==='jobs'||all?jobsRows65().slice(0,all?2:12).map(x=>`<article><small>${label90('jobs')} · ${esc(x.published)}</small><strong>${jobText65(x.title)}</strong>${esc(x.place)} · <a href="${esc(x.url)}" rel="noopener" target="_blank">${t('Oferta','Oferta')} ↗</a></article>`).join('')+'<button onclick="go(\'jobs\')">'+t('Totes les ofertes','Todas las ofertas')+'</button>':''}
+ <div id="items91" class="${market?'grid90':''}">${visible.map(item90).join('')}</div>
+ ${s&&!visible.length&&!all&&!['neighbor','announcements','jobs'].includes(k)?t('Sense publicacions actives','Sin publicaciones activas'):''}
+ ${k==='jobs'||all?jobsRows65().slice(0,all?2:12).map(x=>`<article><small>${label90('jobs')} · ${esc(fmt91(x.published))}</small><strong>${jobText65(x.title)}</strong>${esc(x.place)} · <a href="${esc(x.url)}" rel="noopener" target="_blank">${t('Oferta','Oferta')} ↗</a></article>`).join('')+'<button onclick="go(\'jobs\')">'+t('Totes les ofertes','Todas las ofertas')+'</button>':''}
  ${local?`<details ${(k==='ride'?rideForm57:form55)?'open':''}><summary>${t('Prova local · només en aquest dispositiu','Prueba local · solo en este dispositivo')}</summary><div id="legacy90"></div></details>`:''}
  ${page==='youth'?feedItems('agenda').filter(x=>x.date>=localDate()&&/jove|juvenil|esport|taller|lleure/i.test(x.title)).map(x=>event67(x)).join('')+'<details><summary>'+t('Més opcions','Más opciones')+'</summary>'+youthMenu62()+'</details>':''}`
  if(local)root.querySelector('#legacy90').innerHTML=k==='ride'?carpool57():youth55()
  const board=document.querySelector('#board90')
- if(all&&!board.firstChild)feed83(board)
- board.hidden=!all
+ board.hidden=!(all||k==='neighbor'||k==='announcements')
+ board.dataset.filter=k
+ if(!board.hidden&&!board.firstChild)feed83(board)
+ if(!board.hidden){
+  root.querySelector('#items91').after(board)
+  mergeFeed91()
+ }
+
  const find=root.querySelector('#find90')
  if(find)find.oninput=()=>root.querySelectorAll('[data-item]').forEach(a=>{
   const val=n=>find.querySelector('[name='+n+']')
@@ -213,13 +250,14 @@ async function submit90(e){
  }catch(err){error90(f.querySelector('output'),err)}finally{f.sending=false}
 }
 async function click90(e){
+ if(e.target.closest('#board90')&&!e.target.closest('[data-item]'))return
  const b=e.target.closest('button[data-op]')
  if(!b)return
  const {op,peer,kind}=b.dataset,id=+b.dataset.id
- if(!shared90)return open79()
+ if(!shared90){if(op==='new'&&document.querySelector('#board90 .composer80'))return composeBoard91();return open79()}
  const x=shared90.items.find(x=>x.id===id),out=document.querySelector('#compose90')
  if(op==='new'){
-  out.innerHTML=keys90.map(v=>`<button data-op="edit" data-kind="${v}">${label90(v)}</button>`).join('')+`<button onclick="tab79='neighbor';open79()">${t('Tauler','Tablón')}</button>`
+  out.innerHTML=keys90.map(v=>`<button data-op="edit" data-kind="${v}">${label90(v)}</button>`).join('')+`<button onclick="composeBoard91()">${t('Tauler','Tablón')}</button>`
   return
  }
  if(op==='edit'){out.innerHTML=editor90(kind||x.kind,x);out.scrollIntoView({block:'nearest'});return}
@@ -234,3 +272,102 @@ async function click90(e){
  catch(err){error90(b.closest('article').querySelector('output:last-child'),err);b.disabled=false}
 }
 function wasteTile90(){return `<section class="block781"><strong>${ico('waste')} ${t('Porta a porta','Puerta a puerta')}</strong>${zonePicker781()}<button class="waste781" onclick="go('waste')">${wasteChips(wasteDay(localDate()))}${labelWaste91(localDate())}<small>${t('Demà','Mañana')} · ${esc(wasteDay(dateOffset(1)))}</small>${labelWaste91(dateOffset(1))}</button></section>`}
+
+let status91='',writing91=Promise.resolve(),revision91=0
+const keys91=['busFavorites89','vidTeamFavorites','vidSportsFavorites','shopStars781','jobs65-favs','charge91','lines91','stops91']
+const fmt91=s=>String(s??'').replace(/^(\d{4})-(\d{2})-(\d{2})/,'$3/$2/$1')
+const display91=({lang,theme,font,simple})=>({lang,theme,font,simple})
+function sync91(k,v){
+ const owner=shared90?.scope
+ if(!owner)return
+ if(k==='stars90-'+owner)k='stars'
+ if(!keys91.includes(k)&&!['stars','vidPrefs'].includes(k))return
+ const values=k==='vidPrefs'?{display:display91(v),zone:v.zone}:{[k]:v}
+ queue91(owner,values)
+}
+function queue91(owner,values){
+ const key='pending91-'+owner
+ const change=++revision91
+ save63(key,{...read63(key,{}),...values})
+ writing91=writing91.then(async()=>{
+  if(change!==revision91||shared90?.scope!==owner)return
+  try{
+   await api90('preferences',{values:read63(key,{}),scope:owner})
+   if(change===revision91)localStorage.removeItem(key)
+  }catch{console.warn('Preferències pendents de sincronitzar')}
+ })
+}
+function hydrate91(data){
+ const owner=data.scope,previous=read63('owner91',''),switching=previous&&previous!==owner
+ const pending=read63('pending91-'+owner,{}),remote={...data.preferences,...pending}
+ const seed={}
+ const before=JSON.stringify(prefs)
+ if(switching){
+  save63('pending90',false)
+  save63('cards90',data.cards||[{key:'guard'},{key:'waste'}])
+  Object.assign(prefs,defaults)
+ }
+ save63('owner91',owner)
+ if(remote.display)Object.assign(prefs,display91(remote.display))
+ else seed.display=display91(prefs)
+ if(remote.zone||data.zone)prefs.zone=remote.zone||data.zone
+ else if(prefs.zone!==defaults.zone)seed.zone=prefs.zone
+ try{localStorage.setItem('vidPrefs',JSON.stringify(prefs))}catch{}
+ for(const k of [...keys91,'stars']){
+  const key=k==='stars'?'stars90-'+owner:k
+  const local=read63(key,[])
+  const value=remote[k]??(switching?[]:local)
+  if(!remote[k]&&value.length)seed[k]=value
+  try{localStorage.setItem(key,JSON.stringify(value))}catch{}
+  const set=k==='vidTeamFavorites'?teamFav63:k==='vidSportsFavorites'?clubFav63:null
+  if(set){set.clear();value.forEach(x=>set.add(x))}
+  if(k==='jobs65-favs')J65.favorites=value
+ }
+ if(Object.keys(seed).length||Object.keys(pending).length)queue91(owner,seed)
+ if(!document.querySelector('#configure90')){
+  if(read63('pending90',false)||(!data.cards&&read63('cards90',null))){
+   const cards=cards90()
+   api90('cards',{cards,scope:owner}).then(()=>{if(shared90?.scope===owner&&JSON.stringify(cards)===JSON.stringify(cards90()))save63('pending90',false)}).catch(()=>{})
+  }else if(data.cards)save63('cards90',data.cards)
+ }
+ return before!==JSON.stringify(prefs)
+}
+function icon91(k){
+ const path={
+ meet:'M8 2v4m8-4v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01 M5 4h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Z',
+ market:'M15 5.5 21 3v16l-6-2.5a15 15 0 0 0-5.8-1.2H5A3 3 0 0 1 2 12v-2a3 3 0 0 1 3-3h4.2A15 15 0 0 0 15 5.5ZM6 15.5l2 5.5h4l-2-5.5',
+ ride:'M2 10h20M4 10l2-5q.5-1 2-1h8q1.5 0 2 1l2 5M4 10q-1 1-1 3v4q0 1 1 1h16q1 0 1-1v-4q0-2-1-3M5 18v2m14-2v2M7 14h.01M17 14h.01',
+ sliders:'M3 5h4m4 0h10M7 3v4M3 12h10m4 0h4m-4-2v4M3 19h2m4 0h12m-12-2v4',
+ bus:'M5 18V5q0-2 2-2h10q2 0 2 2v13H5Zm0-7h14M8 15h.1m7.9 0h.1M7 18v3m10-3v3',
+ sport:'M8 3h8v7a4 4 0 0 1-8 0ZM8 5H3q0 6 5 6m8-6h5q0 6-5 6m-4 3v6m-5 1h10',
+ charge:'M14 2 4 14h7l-1 8 10-12h-7Z',library:'M4 3v18M9 3v18M14 3l6 18',neighbor:'M3 20v-9l9-8 9 8v9h-6v-7H9v7Z'
+ }
+ return `<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${path[k]||path.meet}"/></svg>`
+}
+function composeBoard91(){
+ if(filter90!=='neighbor')start90('neighbor')
+ const out=document.querySelector('#compose90');if(out)out.innerHTML=''
+ const board=document.querySelector('#board90')
+ if(!board)return
+ const show=()=>{
+  const el=board.querySelector('.composer80')
+  if(!el)return false
+  el.open=true;el.querySelector('input[name=title]').focus();return true
+ }
+ if(show())return
+ const obs=new MutationObserver(()=>{if(show())obs.disconnect()})
+ obs.observe(board,{childList:true,subtree:true});setTimeout(()=>obs.disconnect(),5000)
+}
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden&&page==='home')refresh90()
+ if(!document.hidden&&['home','waste'].includes(page))loadEditorial91()
+ if(!document.hidden&&page==='charging')loadCharging781()
+})
+function mergeFeed91(){
+ if(!['all','announcements'].includes(filter90)||threadId83())return
+ const list=document.querySelector('#list83'),items=document.querySelector('#items91')
+ if(!list||!items)return
+ const cards=[...list.querySelectorAll(':scope > [data-created]'),...items.children]
+ if(!cards.length)return
+ list.replaceChildren(...cards.sort((a,b)=>Number(b.dataset.created)-Number(a.dataset.created)))
+}

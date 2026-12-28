@@ -47,7 +47,7 @@ export async function api(request,db,activation,env={},ctx){
   }
   me.avatar=(await sql('SELECT avatar FROM profiles WHERE id=?',uid).first()).avatar
   const thread=Number(url.searchParams.get('anunci'))||0
-  const posts=await list(`SELECT CASE WHEN u.feedPhoto THEN u.avatar END AS face,p.category,p.pictures,p.solved,p.parent,p.id,p.title,p.body,p.kind,p.state,p.created,u.alias,u.zone,p.owner=? AS mine
+  const posts=await list(`SELECT CASE WHEN u.feedPhoto THEN u.avatar END AS face,p.category,p.pictures,p.solved,p.parent,p.id,p.title,p.body,p.kind,p.state,p.created,u.alias,CASE WHEN u.showZone THEN u.zone END AS zone,p.owner=? AS mine
     FROM posts p JOIN profiles u ON u.id=p.owner WHERE p.created>? AND u.blocked=0 AND (?=0 OR p.id=? OR p.parent=?) AND
     (p.state='live' OR p.owner=?) AND (p.parent IS NULL OR EXISTS(
      SELECT 1 FROM posts root JOIN profiles author ON root.owner=author.id WHERE root.id=p.parent AND root.created>? AND root.state='live' AND author.blocked=0)) ORDER BY p.id DESC LIMIT 240`,uid,cutoff,thread,thread,thread,uid,cutoff)
@@ -356,6 +356,7 @@ function validPhoto80(v){
 
 // Same authenticated identity, origin check, body limit and profile as the original board.
 async function social90({sql,list,db,uid,me,now,data:d}){
+ if(d.scope!==undefined&&d.scope!==uid.slice(0,16))return fail(403)
  if(!me||me.blocked)return fail(403)
  const {op,id}=d
  const notice=(who,msg)=>sql('INSERT INTO notices(recipient,message,created) VALUES(?,?,?)',who,msg,now)

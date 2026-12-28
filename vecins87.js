@@ -80,7 +80,8 @@ async function save87(b){
  b.disabled=true
  try{await request79(data);location.reload()}catch{b.nextElementSibling.textContent=t('No s’ha desat. Revisa els camps i la connexió.','No guardado. Revisa los campos y la conexión.');b.disabled=false}
 }
-addEventListener('DOMContentLoaded',async()=>{
+addEventListener('DOMContentLoaded',loadEditorial91)
+async function loadEditorial91(){
  updateChanges91(read63('waste91',[]))
  if(typeof google81==='undefined')return
  try{
@@ -95,7 +96,7 @@ addEventListener('DOMContentLoaded',async()=>{
   document.querySelectorAll('[data-board87]').forEach(el=>el.outerHTML=board87(el.dataset.board87))
   if(page==='farms891'&&!document.querySelector('#q87')?.value&&!document.querySelector('[data-zone891][aria-pressed=true]')?.dataset.zone891&&!document.querySelector('#protection87')?.value)render891(main)
  }catch{/* Offline seed */}
-})
+}
 function guide87(){
  const items=[
  ['🟤','Orgànica','Orgánica','Peles i marro de cafè','Pieles y posos de café','Plàstic','Plástico'],

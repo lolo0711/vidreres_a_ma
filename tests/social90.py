@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 import hashlib,shutil,subprocess,os,time
-out=Path('/workspace/Capturas-090')
+out=Path('/workspace/Capturas-091')
 out.mkdir(exist_ok=True)
 base='http://127.0.0.1:18790/'
 subprocess.run(['python','infra/build.py','/tmp/local79'],env=dict(os.environ,ACTIVATION_HASH=hashlib.sha256(b'local-fixture').hexdigest()),check=True)
@@ -94,6 +94,19 @@ try:
     u.evaluate("go('home')")
     u.wait_for_function("document.querySelector('#count-meet')?.textContent==='1'")
     assert u.inner_text('#count-ride')=='0' and u.inner_text('#count-market')=='1'
+    u.evaluate("document.querySelector('.stats90').scrollIntoView({block:'center'})")
+    shot(u,'comunitat')
+    a.evaluate("request79({action:'create',kind:'neighbor',title:'Prova local',body:'Publicació de prova'})")
+    u.evaluate('refresh90()')
+    assert u.inner_text('#count-market')=='2'
+    u.click('.stats90 button:nth-child(2)')
+    u.wait_for_selector('#list83 .post83')
+    u.wait_for_selector('#list83 [data-item]')
+    key=u.evaluate("state79.posts.find(x=>x.title==='Prova local').id")
+    u.evaluate("parent=>request79({action:'create',parent,body:'Resposta'})",key)
+    a.evaluate("id=>request79({action:'solve',id})",key)
+    u.evaluate("go('home')")
+    u.wait_for_function("document.querySelector('#count-market')?.textContent==='1'")
     u.click('[onclick="configure90()"]')
     u.select_option('#add90','bus')
     u.click('[data-move="2"]')
@@ -107,6 +120,28 @@ try:
     assert u.evaluate('cards90()[1].key')=='bus'
     u.evaluate("document.querySelector('.homeheading14').scrollIntoView()")
     shot(u,'inicio')
+    u.click('[onclick="configure90()"]')
+    u.select_option('#add90','agenda')
+    u.click('#save90')
+    u.wait_for_function('cards90().length===4')
+    assert u.locator('#tiles90>section').count()==4
+    u.clock.set_fixed_time('2026-12-28T07:00:00Z')
+    u.evaluate("render()")
+    u.wait_for_function("!!shared90")
+    u.evaluate('''async()=>{const dest=departures89((await timetable89()).trips,'2026-12-28','',false).find(x=>x.destination.startsWith('Olot')).destination;save63('busFavorites89',[dest]);await writing91;await fill90()}''')
+    assert 'Olot' in u.inner_text('#tile-bus') and 'Girona' not in u.inner_text('#tile-bus')
+    u.evaluate("document.querySelector('.homeheading14').scrollIntoView()")
+    assert u.evaluate("localDate()==='2026-12-28'&&collection91(localDate()).codes!==undefined")
+    shot(u,'favorits')
+    u.evaluate("prefs.zone='Terrafortuna';save();writing91")
+    v=b.new_context(viewport=dict(width=390,height=890),is_mobile=True,service_workers='block')
+    v.add_cookies([dict(name='test',value='B',url=base)])
+    w=v.new_page()
+    w.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+    w.goto(base)
+    w.click('[data-w=skip]')
+    w.wait_for_function("prefs.zone==='Terrafortuna'&&cards90().length===4&&read63('busFavorites89',[])[0]?.startsWith('Olot')",timeout=6000)
+    v.close()
     u.evaluate("go('waste')")
     shot(u,'residuos')
     u.go_back()

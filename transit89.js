@@ -84,6 +84,16 @@ async function board89(host){
      if(star)favorites.delete(x.destination);else favorites.add(x.destination)
      save63('busFavorites89',[...favorites]);draw()
     }
+    if(!s.reverse){
+     const details=b.querySelector('details')
+     for(const [key,value,title] of [['lines91',x.line.join(' · '),t('Línia','Línea')],['stops91',x.path[0][0],'Parada']]){
+      const btn=document.createElement('button'),saved=new Set(read63(key,[]))
+      btn.textContent=(saved.has(value)?'★ ':'☆ ')+title+' · '+value
+      btn.setAttribute('aria-pressed',String(saved.has(value)))
+      btn.onclick=()=>{saved.has(value)?saved.delete(value):saved.add(value);save63(key,[...saved]);draw()}
+      details.append(btn)
+     }
+    }
     return b
    }
    list.innerHTML=`<h3>${s.reverse?t('Tornada a','Vuelta a')+' '+esc(s.stop||'Vidreres'):t('Horaris de pas','Horarios de paso')}</h3><small>${prettyDate19(day)} · ${t('Horari programat','Horario programado')}</small>`

@@ -41,7 +41,9 @@ const google81=(()=>{
  }
  async function logout(){
   try{
+   await writing91
    await post('logout')
+   shared90=null;loading90++
    window.google?.accounts?.id?.disableAutoSelect()
    state79={};save63('sync791',false);badge79()
    location.replace('./')

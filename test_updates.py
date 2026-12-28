@@ -8,6 +8,15 @@ import update_municipal as app
 
 
 class Updates(unittest.TestCase):
+    def test_cofgi_day(self):
+        row='<tr><td>Nom</td><td>VIDRERES</td><td>09:00 - 21:00</td><td></td><td>Zona</td><td>972875009</td></tr>'
+        page='GUÀRDIA DEL DIA 01/01/2027'+row+row.replace('VIDRERES','ALTRE')*15
+        self.assertEqual(len(app.college91(page,date(2027,1,1))['rows']),1)
+        with self.assertRaises(ValueError):
+            app.college91(page,date(2027,1,2))
+        with self.assertRaises(ValueError):
+            app.college91('GUÀRDIA DEL DIA 01/01/2027'+row,date(2027,1,1))
+
     def test_release(self):
         for path in Path(".").glob("*.json"):
             json.loads(path.read_text())

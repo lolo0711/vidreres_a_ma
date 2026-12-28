@@ -60,7 +60,7 @@ function draw79(){
  const button=(act,label,id='')=>`<button type="button" data-act="${act}" data-id="${e(id)}">${label}</button>`
  const tabs=['neighbor','shop','news','profile',...(me?.admin?['admin']:[])]
  if(!me||!tabs.includes(tab79))tab79='profile'
- const date=n=>new Date(n).toLocaleString(prefs.lang==='es'?'es-ES':'ca-ES',{dateStyle:'short',timeStyle:'short'})
+ const date=n=>new Date(n).toLocaleString(prefs.lang==='es'?'es-ES':'ca-ES',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Europe/Madrid'})
  let html=`<div class="top79"><strong>${labels[tab79]}</strong>${button('close','✕ '+t('Tanca','Cerrar'))}</div>
  <p role="status" id="feedback79"></p>`
  if(me&&!me.blocked&&tab79==='admin')html+=button('tab','← '+labels.profile,'profile')+(me.admin?wasteAdmin91()+editor87():'')
@@ -150,7 +150,7 @@ async function send79(data){
   await request79(data)
   if(['localImage','moderate82','withdraw82'].includes(data.action)){places82=null;render()}
   if(data.action==='erase')save63('sync791',false)
-  if(data.action==='profile')tab79='profile'
+  if(data.action==='profile'){tab79='profile';if('zone' in data){prefs.zone=data.zone||defaults.zone;save63('vidPrefs',prefs)};if(page==='home')render()}
   if(data.action==='activate')tab79='admin'
   if(data.action==='suggest82')choice85={kind:'mine'}
   await open79()
@@ -251,6 +251,7 @@ function feed83(main){
  let posts=[],me,busy=false
  const feedback=text=>{const el=host.querySelector('[role=status]');if(el){el.textContent=text;el.scrollIntoView({block:'nearest'})}}
  async function load(focus=0){
+  document.querySelector('#items91')?.append(...host.querySelectorAll('[data-item]'))
   host.innerHTML=heading+loading87()
   try{
    const r=await fetch('./api/community'+(id?'?anunci='+id:''),{cache:'no-store'})
@@ -287,7 +288,7 @@ function feed83(main){
   }
  }
  function author(p){
-  const date=new Date(p.created).toLocaleString(prefs.lang==='es'?'es-ES':'ca-ES',{dateStyle:'short',timeStyle:'short'})
+  const date=new Date(p.created).toLocaleString(prefs.lang==='es'?'es-ES':'ca-ES',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Europe/Madrid'})
   const edit=p.mine&&!p.solved&&p.kind==='neighbor'
   return `<div class="author83">${p.face?`<img alt="" src="data:image/webp;base64,${p.face}">`:zone87('',p.alias)}
    <div><strong>${e(p.alias)}</strong><small>${e(p.zone||'')} · ${e(date)}</small></div>
@@ -298,7 +299,7 @@ function feed83(main){
  }
  function card(p){
   const replies=posts.filter(r=>r.parent===p.id).reverse()
-  return `<article id="post83-${p.id}" class="post83 ${p.kind==='news'?'featured83':''}">${author(p)}
+  return `<article data-created="${Number(p.created)}" id="post83-${p.id}" class="post83 ${p.kind==='news'?'featured83':''}">${author(p)}
    <span class="tag83">${p.kind==='news'?t('★ Destacat','★ Destacado'):category80(p.category)}</span>
    ${p.solved?'<strong class="solved83">'+t('Resolt','Resuelto')+'</strong>':''}
    <h3>${e(p.title)}</h3><p>${e(p.body)}</p>
@@ -309,10 +310,12 @@ function feed83(main){
    ${p.solved?'':`<form data-act="create" data-parent="${p.id}"><textarea aria-label="${t('Resposta','Respuesta')}" placeholder="${t('Escriu una resposta…','Escribe una respuesta…')}" name="body" rows="2" required maxlength="500"></textarea><button>${t('Envia','Enviar')}</button></form>`}</div></article>`
  }
  function draw(){
-  const f=filters83
+  const f=filter90==='neighbor'?filters83:{active:filter90==='announcements'}
   const roots=posts.filter(p=>!p.parent&&(id?p.id===id:(!f.category||f.category===(p.kind==='news'?'news':p.category))&&(!f.zone||p.zone===f.zone)&&(!f.active||(!p.solved&&p.kind==='neighbor'))))
   roots.sort((a,b)=>Number(b.kind==='news')-Number(a.kind==='news')||(f.old?a.id-b.id:b.id-a.id))
+  document.querySelector('#items91')?.append(...host.querySelectorAll('[data-item]'))
   host.querySelector('#list83').innerHTML=roots.map(card).join('')||'<p>'+ (id?t('Anunci no disponible.','Anuncio no disponible.'):t('No hi ha anuncis amb aquests filtres.','No hay anuncios con estos filtros.'))+'</p>'
+  mergeFeed91()
  }
  async function send(data,focus){
   if(busy)return
@@ -327,6 +330,7 @@ function feed83(main){
   finally{busy=false}
  }
  host.onsubmit=event=>{
+  if(event.target.dataset.op)return
   event.preventDefault()
   const form=event.target
   if(form.busy||form.photoError)return

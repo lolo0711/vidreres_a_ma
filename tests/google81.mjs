@@ -108,6 +108,10 @@ const market90=(await social(b,'list')).items[0]
 await social(b,'message',{id:market90.id,adult:'on',body:'Disponible?'})
 assert.equal((await social(a,'list')).messages[0].body,'Disponible?')
 assert.equal((await social(c90,'list')).messages.length,0)
+for(const status of ['reserved','sold','available']){
+ await social(a,'save',{...post90,id:market90.id,kind:'market',mode:'gift',category:'books',status})
+ assert.equal((await social(b,'list')).items.find(x=>x.id===market90.id).p.status,status)
+}
 await social(b,'block',{id:market90.id})
 assert.equal((await social(b,'list')).items.length,0)
 await social(a,'delete',{id:market90.id})
