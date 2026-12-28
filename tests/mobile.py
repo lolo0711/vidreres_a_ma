@@ -70,7 +70,7 @@ with sync_playwright() as pw:
     page.evaluate("save63('cards90',[{key:'waste'},{key:'guard'}])")
     App.legacy = False
     page.evaluate('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
-    page.wait_for_function("caches.keys().then(a=>a.includes('vidreres-v091')&&!a.includes('vidreres-v078'))")
+    page.wait_for_function("caches.keys().then(a=>a.includes('vidreres-v091-r2')&&!a.includes('vidreres-v078'))")
     assert page.evaluate('validJobData65(jobsData65)&&valid63(data63)')
     assert page.evaluate("""() => {
         const team=all63().find(x=>x.id==='juvenil-f')
