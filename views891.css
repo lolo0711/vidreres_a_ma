@@ -1,5 +1,5 @@
 /* V10 components only. Keep the app's header, navigation and font preference. */
-.view891{--soft891:#f6eac4;--sub891:#62605a;--gold891:#80601b;max-width:488px;margin:auto;font-size:.95em;line-height:1.5;overflow-wrap:anywhere;color:var(--fg)}
+.view891{--soft891:#f6eac4;--sub891:#62605a;--gold891:#80601b;max-width:488px;margin:auto;font-size:1em;line-height:1.5;overflow-wrap:anywhere;color:var(--fg)}
 body.dark .view891{--soft891:#403722;--sub891:#c8c5bd;--gold891:#e5c36b}
 #main .view891 [hidden]{display:none!important}
 #main .view891 h1{font-size:1.75em;line-height:1.15;margin:0 0 8px;letter-spacing:normal}

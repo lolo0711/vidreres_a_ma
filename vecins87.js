@@ -184,16 +184,27 @@ function drawPhones(){
  const q=norm(document.getElementById('phoneq').value),fav=read63('phones87',[])
  const groups=[
  [/policia|mossos/,t('Seguretat','Seguridad')],[/salut|cap |hospital|farmacia|metge|sanitat/,t('Salut','Salud')],
- [/deixalleria|recollida|residu|porta a porta/,t('Residus','Residuos')],[/aigua|llum|gas |avari|electric/,t('Avaries','Averías')],
+ [/deixalleria|recollida|residu|porta a porta/,t('Residus','Residuos')],[/\baigua\b|llum|gas |avari|electric/,t('Avaries','Averías')],
  [/teisa|sarfa|sagales|bus|taxi|renfe/,t('Transport','Transporte')],[/./,t('Serveis i altres','Servicios y otros')]]
  const sections=new Map([['★ '+t('Favorits','Favoritos'),[]],...groups.map(g=>[g[1],[]])])
+ const entities=new Map()
  for(const x of phones87()){
+  if(/pendent de validar/i.test(x[0]))continue
+  const key=norm(x[0]).trim()
+  if(!entities.has(key))entities.set(key,new Map())
+  entities.get(key).set(x[2].replace(/\s/g,''),x)
+ }
+ for(const records of entities.values()){
+  const rows=[...records.values()]
+  if(!rows.some(x=>norm(x.join(' ')).includes(q)||x[2].includes(q.replace(/\s/g,''))))continue
+  const entity=rows[0]
+  const label=rows.some(x=>fav.includes(x[2]))?[...sections.keys()][0]:groups.find(g=>g[0].test(norm(entity[0]+' ')))[1]
+  sections.get(label).push('<section class="entity089">'+rows.map((x,i)=>{
   const n=x[2].replace(/\s/g,''),star=fav.includes(n)
-  if(!norm(x.join(' ')).includes(q)&&!n.includes(q.replace(/\s/g,'')))continue
-  const label=star?[...sections.keys()][0]:groups.find(g=>g[0].test(norm(x[0]+' ')))[1]
-  sections.get(label).push(`<div class="tel87"><button data-tel="${esc(n)}" aria-label="${t('Favorit','Favorito')} · ${esc(t(x[0],x[1]))}" aria-pressed="${star}" onclick="star87(this.dataset.tel)">${star?'★':'☆'}</button>
-  <details><summary>${esc(t(x[0],x[1]))}<small>${esc(n.replace(/^(\d{3})(\d{3})(\d{3})$/,'$1 $2 $3'))}</small></summary>${esc([x[3],t(x[4],x[5])].filter(Boolean).join(' · '))} <a href="${esc(x[6]||publicSource)}">${t('Font','Fuente')} ↗</a></details>
-  <a aria-label="${t('Truca','Llamar')} ${esc(n)}" href="tel:${esc(n)}">${ico('phones')}</a></div>`)
+  return `<div class="tel87"><button data-tel="${esc(n)}" aria-label="${t('Favorit','Favorito')} · ${esc(t(x[0],x[1]))}" aria-pressed="${star}" onclick="star87(this.dataset.tel)">${star?'★':'☆'}</button>
+  <details><summary>${i?t('Altres telèfons','Otros teléfonos'):esc(t(x[0],x[1]))}<small>${esc(n.replace(/^(\d{3})(\d{3})(\d{3})$/,'$1 $2 $3'))}</small></summary>${esc([x[3],t(x[4],x[5])].filter(Boolean).join(' · '))} <a href="${esc(x[6]||publicSource)}">${t('Font','Fuente')} ↗</a></details>
+  <a aria-label="${t('Truca','Llamar')} ${esc(n)}" href="tel:${esc(n)}">${ico('phones')}</a></div>`
+  }).join('')+'</section>')
  }
  document.getElementById('phonelist').innerHTML=[...sections].map(([label,rows])=>rows.length?`<h3>${label}</h3>${rows.join('')}`:'').join('')||t('Cap resultat','Sin resultados')
 }

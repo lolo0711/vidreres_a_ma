@@ -187,7 +187,8 @@ function market86(){
 function transfer86(){
  return `<details class="block781"><summary>${t('Opcions avançades · preferències','Opciones avanzadas · preferencias')}</summary><p>${t('Desa el fitxer i obre’l al nou domini. Només idioma, zona, tema, lletra i mode senzill. Torna a iniciar sessió i activa els avisos.','Guarda el archivo y ábrelo en el nuevo dominio. Solo idioma, zona, tema, letra y modo sencillo. Vuelve a iniciar sesión y activa las notificaciones.')}</p>
  <button onclick="export86()">${t('Desa el fitxer','Guardar archivo')}</button>
- <label>${t('Importa','Importar')}<input type="file" accept=".json" onchange="import86(this)" style="max-width:100%"></label><output role="status"></output></details>`
+ <button type="button" onclick="this.nextElementSibling.click()">${prefs.lang==='oc'?'Importar preferéncies':t('Importa preferències','Importar preferencias')}</button>
+ <input hidden type="file" accept=".json" onchange="import86(this)"><output role="status"></output></details>`
 }
 function export86(){
  const {lang,zone,theme,font,simple}=prefs
@@ -195,9 +196,11 @@ function export86(){
 }
 async function import86(el){
  try{
-  const file=el.files[0];if(!file||file.size>2048)throw Error()
+  const file=el.files[0];if(!file)return
+  el.value=''
+  if(file.size>2048)throw Error()
   const {lang,zone,theme,font,simple}=JSON.parse(await file.text())
-  if(!['ca','es','oc'].includes(lang)||!zones.includes(zone)||!['auto','light','dark'].includes(theme)||!['17','21','25'].includes(font)||typeof simple!=='boolean')throw Error()
-  if(confirm(t('Substituir les preferències?','¿Sustituir las preferencias?'))){Object.assign(prefs,{lang,zone,theme,font,simple});save()}
+  if(!['ca','es','oc'].includes(lang)||!zones.includes(zone)||!['auto','light','dark'].includes(theme)||!['17','19','21','23','25'].includes(String(font))||typeof simple!=='boolean')throw Error()
+  if(confirm(t('Substituir les preferències?','¿Sustituir las preferencias?'))){Object.assign(prefs,{lang,zone,theme,font:String(font),simple});save()}
  }catch{el.closest('details').querySelector('output').textContent=t('Fitxer no vàlid','Archivo no válido')}
 }
