@@ -1,3 +1,7 @@
+## 0.92 · 29/12/2026
+
+[Elecciones, escolarización y revisión visual](docs/beta-092.md)
+
 ## 0.89 consolidada · 29/12/2026
 
 [Navegación, accesos, arranque V10, directorio, cifras, preferencias y caché](docs/consolidada-089.md)

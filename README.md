@@ -1,3 +1,7 @@
+# Vidreres a mà · beta privada 0.92
+
+[Guía, fuentes y restauración](docs/beta-092.md)
+
 # Vidreres a mà · 0.89 consolidada
 
 [Guía, comprobaciones y restauración](docs/consolidada-089.md)
