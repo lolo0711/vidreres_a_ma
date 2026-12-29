@@ -56,7 +56,7 @@ function draw79(){
   panel79.scrollTop=0
   return
  }
- const labels={neighbor:t('Anuncis','Anuncios'),shop:t('Comerços','Comercios'),news:t('Avisos','Avisos'),profile:t('Perfil','Perfil'),admin:t('Gestió','Gestión')}
+ const labels={neighbor:t('Anuncis','Anuncios'),shop:t('Comerços','Comercios'),news:t('Bústia','Buzón'),profile:t('Perfil','Perfil'),admin:t('Gestió','Gestión')}
  const button=(act,label,id='')=>`<button type="button" data-act="${act}" data-id="${e(id)}">${label}</button>`
  const tabs=['neighbor','shop','news','profile',...(me?.admin?['admin']:[])]
  if(!me||!tabs.includes(tab79))tab79='profile'
@@ -112,7 +112,7 @@ function draw79(){
   }else{
    if(tab79==='news'){
     const pending=notices.filter(n=>!n.seen).length
-    html+=`<section class="personal83"><div class="feed80"><strong>${t('Activitat personal','Actividad personal')}</strong>
+    html+=`<section id="chats95"></section><section class="personal83"><div class="feed80"><strong>${t('Activitat personal','Actividad personal')}</strong>
       ${button('refresh',t('Actualitza','Actualizar'))}</div>
       <div class="status83"><span>${pending?pending+' '+t('sense llegir','sin leer'):t('Tot al dia','Todo al día')}</span>
       ${pending?button('read',t('Marca-ho tot com a llegit','Marcar todo como leído'),notices[0].id):''}</div>`
@@ -141,6 +141,8 @@ function draw79(){
  if(tab79==='neighbor'||tab79==='profile')html+='<footer class="extra80">'+button('youth','Espai Jove')+button('local',t('Esborranys locals','Borradores locales'))+'</footer>'
  if(typeof google81!=='undefined'&&(tab79==='profile'||me?.blocked))html+=button('logout',t('Tanca la sessió','Cerrar sesión'))
  panel79.innerHTML=html
+ const chats=panel79.querySelector("#chats95")
+ if(chats)loadChats95(chats)
  panel79.scrollTop=0
 }
 async function send79(data){

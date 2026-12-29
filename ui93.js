@@ -180,3 +180,74 @@ function rideActive94(panel){
  const active=!!(panel.querySelector('input[type=search]').value||panel.querySelector('select').value||panel.querySelector('[name=ownride]').checked)
  document.querySelector('.rideTools94 [aria-expanded]').classList.toggle('filtered94',active)
 }
+
+function mail95(){
+ choice85=null
+ tab79='news'
+ open79()
+}
+async function loadChats95(host){
+ const title=`<h3>${tr79('Missatges privats','Mensajes privados')}</h3>`
+ host.innerHTML=title+'…'
+ try{
+  const {messages,items}=await api90('list')
+  if(!host.isConnected)return
+  const threads=new Map()
+  for(const m of messages){
+   const item=items.find(x=>x.kind==='market'&&x.id===m.item)
+   if(!item)continue
+   const key=JSON.stringify([item.id,m.peer])
+   if(!threads.has(key))threads.set(key,{item,peer:m.peer,rows:[]})
+   threads.get(key).rows.push(m)
+  }
+  host.innerHTML=title+([...threads.values()].map(({item,peer,rows})=>`
+   <details><summary>${mark93('bag','orange')}<span><strong>${esc(item.p.title)}</strong><small>${esc(rows[0].body)}</small></span></summary>
+    ${rows.reverse().map(m=>`<p class="${m.mine?'mine95':''}"><b>${m.mine?tr79('Tu','Tú'):tr79('Rebut','Recibido')}</b> · ${esc(m.body)}</p>`).join('')}
+    ${item.state==='live'&&item.current?`<form data-id="${Number(item.id)}" data-peer="${esc(item.mine?peer:'')}"><label>${tr79('Resposta','Respuesta')}<textarea name="body" required maxlength="400"></textarea></label>${adult90()}<button class="primary">${tr79('Envia','Enviar')}</button><output></output></form>`:''}
+   </details>`).join('')||`<p>${tr79('No tens converses disponibles','No tienes conversaciones disponibles')}</p>`)
+  host.onsubmit=async e=>{
+   e.preventDefault();e.stopPropagation()
+   const f=e.target,b=f.querySelector('button')
+   if(b.disabled)return
+   b.disabled=true
+   try{
+    await api90('message',{...Object.fromEntries(new FormData(f)),id:Number(f.dataset.id),peer:f.dataset.peer})
+    await loadChats95(host)
+    if(host.isConnected&&panel79.open){
+     const sent=[...host.querySelectorAll('form')].find(x=>x.dataset.id===f.dataset.id&&x.dataset.peer===f.dataset.peer)
+     if(sent)sent.closest('details').open=true
+    }
+   }catch(err){error90(f.querySelector('output'),err);b.disabled=false}
+  }
+ }catch{
+  host.innerHTML=title+`<button onclick="loadChats95(this.parentElement)">${tr79('No s’han pogut carregar. Torna-ho a provar','No se han podido cargar. Reintentar')}</button>`
+ }
+}
+let agendaMode95='next'
+function event95(x){
+ const date=date67(x.date),locale=prefs.lang==='es'?'es':'ca'
+ const title=esc(prefs.lang==='es'&&x.es?x.es:x.title)
+ const tone=/biblioteca|conte|lectura/.test(norm(x.title+' '+x.place))?'purple':/esport|partit|cursa/.test(norm(x.title))?'green':'gold'
+ const span=x.end&&x.end!==x.date?' · '+t('fins al ','hasta el ')+fmt91(x.end):''
+ return `<details class="event95" data-color="${tone}"><summary>
+  <time datetime="${esc(x.date)}"><b>${date.getDate()}</b>${date.toLocaleDateString(locale,{month:'short'})}</time>
+  <span><small>${date.toLocaleDateString(locale,{weekday:'long'})}${esc(span)}</small>
+  <strong>${title}</strong>${x.time?`<b>${esc(x.time)}${x.endTime?' – '+esc(x.endTime):''}</b>`:''}
+  ${x.place?`<small>${esc(x.place)}</small>`:''}</span></summary>
+  ${note781(x)?`<p>${esc(note781(x))}</p>`:''}
+  ${x.place?`<a href="${map40(x.place)}">${t('Mapa','Mapa')}</a> · `:''}
+  <a href="${esc(x.url)}" target="_blank" rel="noopener">${t('Fitxa municipal','Ficha municipal')} ↗</a></details>`
+}
+function agenda95(){
+ const now=localDate(),month=agendaMode95==='month'
+ const tabs=`<div class="switch29 agendaTabs95">${[['next',t('Pròxims actes','Próximos eventos')],['month',t('Calendari','Calendario')]].map(([k,n])=>`<button aria-pressed="${agendaMode95===k}" onclick="agendaMode95='${k}';render()">${n}</button>`).join('')}</div>`
+ if(month)return tabs+calendar67()
+ const items=feedItems('agenda').filter(x=>x.date>now||eventDay781(x,now)&&((x.end||x.date)>now||!x.endTime||x.endTime>=clock78())).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))
+ let prev=''
+ return tabs+`<div class="agenda95">${items.map(x=>{
+  const group=x.date<=now?t('Avui','Hoy'):x.date===dateOffset(1)?t('Demà','Mañana'):date67(x.date).toLocaleDateString(prefs.lang==='es'?'es':'ca',{month:'long',year:'numeric'})
+  const heading=group===prev?'':`<h3>${group}</h3>`
+  prev=group
+  return heading+event95(x)
+ }).join('')||t('Sense actes publicats','Sin eventos publicados')}</div><small>${t('Actualització municipal','Actualización municipal')} · ${esc(fmt91(municipal?.agendaUpdated||municipal?.updated||'—'))}</small>`
+}

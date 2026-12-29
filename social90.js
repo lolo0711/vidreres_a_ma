@@ -72,7 +72,7 @@ function tiles90(cards=cards90()){
  }).join('')
 }
 function summary90(){
- return `<div class="top90"><h2>${t('La comunitat avui','La comunidad hoy')}</h2><button class="club79" onclick="start90('all')">${t('Veure tot','Ver todo')} <span aria-hidden="true">›</span></button></div><div class="stats90">${keys90.map(k=>`<button onclick="start90('${k==='market'?'announcements':'active'+k}')">${icon91(k)}<b id="count-${k}">—</b>${k==='market'?t('Anuncis','Anuncios'):label90(k)}</button>`).join('')}</div><div id="state91" role="status"></div><div class="links90"><button onclick="inbox80()">${t('Bústia','Buzón')} <span id="badge79"></span></button><button onclick="go('shops')">${t('Comerços','Comercios')}</button><button class="invite82" onclick="go('participa')">Participa</button></div>`
+ return `<div class="top90"><h2>${t('La comunitat avui','La comunidad hoy')}</h2><button class="club79" onclick="start90('all')">${t('Veure tot','Ver todo')} <span aria-hidden="true">›</span></button></div><div class="stats90">${keys90.map(k=>`<button onclick="start90('${k==='market'?'announcements':'active'+k}')">${icon91(k)}<b id="count-${k}">—</b>${k==='market'?t('Anuncis','Anuncios'):label90(k)}</button>`).join('')}</div><div id="state91" role="status"></div><div class="links90"><button onclick="mail95()">${t('Bústia','Buzón')} <span id="badge79"></span></button><button onclick="go('shops')">${t('Comerços','Comercios')}</button><button class="invite82" onclick="go('participa')">Participa</button></div>`
 }
 async function fill90(){
  const state=document.getElementById('state91')
@@ -229,8 +229,8 @@ function paint90(){
  const empty=type==='ride'?t('Encara no hi ha trajectes','Todavía no hay trayectos'):type==='meet'?t('Encara no hi ha trobades','Todavía no hay quedadas'):t('Encara no hi ha anuncis','Todavía no hay anuncios')
  const hint=type==='ride'?t('Ofereix places al teu cotxe o publica el trajecte que necessites.','Ofrece plazas en tu coche o publica el trayecto que necesitas.'):type==='meet'?t('Proposa un pla per compartir amb altres veïns.','Propón un plan para compartir con otros vecinos.'):t('Dona una segona vida al que ja no utilitzes.','Da una segunda vida a lo que ya no usas.')
 
- root.innerHTML=`<div class="top90"><h2>${page==='community'?t('Veïns','Vecinos'):k==='meet'?t('Pròximes trobades','Próximas quedadas'):t('Trajectes','Trayectos')}</h2><button onclick="inbox80()"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.7" fill="none"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg> ${t('Bústia','Buzón')}</button></div>
- ${page==='community'?`<div class="tabs90 nav94">${tabs.map(v=>`<button data-tab="${v}" aria-pressed="${v===k.replace(/^active/,'')}" onclick="start90('${v}')">${cardMark93(v)} ${v==='market'?'De mà en mà':v==='ride'?t('Cotxe','Coche'):label90(v)}</button>`).join('')}</div>`:''}
+ root.innerHTML=`<div class="top90"><h2>${page==='community'?t('Veïns','Vecinos'):k==='meet'?t('Pròximes trobades','Próximas quedadas'):t('Trajectes','Trayectos')}</h2><button onclick="mail95()"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.7" fill="none"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg> ${t('Bústia','Buzón')}</button></div>
+ ${page==='community'?`<div class="menu69 community95">${tabs.map(v=>`<button class="tile69" data-tone="${({neighbor:'green',meet:'purple',market:'orange',ride:'blue',jobs:'teal'})[v]||'slate'}" data-tab="${v}" aria-pressed="${v===k.replace(/^active/,'')}" onclick="start90('${v}')">${icon91(v==='market'?'bag':v).replace('<svg ','<svg class="icon69" ')}<span>${v==='market' ?'De mà en mà':v==='ride'?t('Cotxe','Coche'):label90(v)}</span></button>`).join('')}</div>`:''}
  ${market?`<small>${t('Compra, ven, regala i intercanvia entre veïns.','Compra, vende, regala e intercambia entre vecinos.')}</small>`:''}
  <div class="bar90 publish93 ${rideView?'rideTools94':''}">${k==='jobs'?'':`<button class="primary" data-op="new" data-type="${type}">＋ ${action||t('Nova publicació','Nueva publicación')}</button>`}${rideView?`<button aria-label="${t('Filtres','Filtros')}" aria-expanded="false" onclick="toggleRide94(this)">${icon91('sliders')}</button><button aria-label="${t('Actualitzar','Actualizar')}" onclick="refresh90()">${mark93('refresh','gold')}</button>`:''}</div><div class="line29 feedHead93" ${rideView?'hidden':''}><b>${t('Últimes publicacions','Últimas publicaciones')}</b><span>${all?`<button aria-label="${t('Filtra les publicacions','Filtrar publicaciones')}" aria-expanded="false" onclick="toggleFeed93(this)">${icon91('sliders')}</button>`:''}<button onclick="refresh90();document.querySelector('#veins83 [data-act=refresh]')?.click()" aria-label="${t('Actualitzar','Actualizar')}">${mark93('refresh','gold')}</button></span></div>
  ${all?`<input hidden type="search" id="searchFeed93" placeholder="${t('Cerca publicacions','Buscar publicaciones')}" oninput="filterFeed93()">`:''}
@@ -254,7 +254,7 @@ function paint90(){
   mergeFeed91()
  }
 
- root.querySelector('.tabs90 [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})
+ root.querySelector('.community95 [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})
  for(const b of root.querySelectorAll('#youthR2 button'))b.onclick=()=>{
   for(const opt of b.parentNode.children)opt.setAttribute('aria-pressed',String(opt===b))
   for(const a of root.querySelectorAll('[data-item]'))a.hidden=b.dataset.group!=='all'&&a.dataset.cat!==b.dataset.group

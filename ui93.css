@@ -185,3 +185,45 @@ body.large #main .nav94:not(.tabs90),body.large #main .mob57{grid-template-colum
 #main .mob94 button>span{overflow-wrap:anywhere}
 body[data-page=carpool] #main .panel:has(#social90){margin-top:0}
 #main #routefilter button{height:44px;box-sizing:border-box;padding-block:0;line-height:1.15}
+/* Community, zone selector and public calendar */
+#main #social90 .community95{margin:12px 0}
+#main #social90 .community95 button{margin:0;white-space:normal}
+#main #social90 .community95 button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor;font-weight:650}
+#main .waste93 .picker781{position:relative;display:flex;align-items:center;text-align:left;padding:12px;gap:10px;cursor:pointer}
+#main .waste93 .picker781 span{min-width:0;overflow-wrap:anywhere}
+#main .waste93 .picker781 :is(small,strong){display:block;margin:0}
+#main .waste93 .picker781 b{margin-left:auto;font-size:.88em;color:var(--accent);white-space:nowrap}
+#main .waste93 .picker781 select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+#main .waste93 .picker781:focus-within{outline:2px solid var(--accent)}
+#chats95 details{padding:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:6px 0;overflow-wrap:anywhere}
+#chats95 summary{display:flex;align-items:center;gap:10px;list-style:none}
+#chats95 summary span{min-width:0}
+#chats95 small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#chats95 summary:after{content:'⌄';margin-left:auto}
+#chats95 .mine95{background:var(--soft);border-radius:12px;padding:8px}
+#main .agendaTabs95{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;background:var(--card);border-radius:15px;border:1px solid var(--line);margin:0 0 14px}
+#main .agendaTabs95 button{background:transparent;color:var(--fg);margin:0;min-height:44px;border:0;border-radius:11px;font-size:.95em}
+#main .agendaTabs95 [aria-pressed=true]{background:var(--soft);color:var(--accent);font-weight:650}
+#main .agenda95 h3{margin:18px 0 10px;text-transform:capitalize;font-size:1.04em}
+#main .event95{padding:14px;background:var(--card);border:1px solid var(--line);border-radius:17px;margin:0 0 10px;overflow-wrap:anywhere}
+#main .event95 summary{display:grid;grid-template-columns:54px minmax(0,1fr) 12px;gap:12px;align-items:start;list-style:none;padding:0;cursor:pointer}
+#main .event95 summary:after{content:'›';font-size:1.4em;color:var(--ink);align-self:center}
+#main .event95[open] summary:after{transform:rotate(90deg)}
+#main .event95 time{background:var(--wash);color:var(--ink);border-radius:13px;text-align:center;padding:9px 2px;font-size:.84em;font-weight:600;text-transform:uppercase}
+#main .event95 time b{display:block;font-size:1.9em;line-height:1.1}
+#main .event95 summary strong{font-size:1.08em;display:block;margin:3px 0;line-height:1.28}
+#main .event95 summary small{display:block;font-size:.86em;color:var(--quiet93);font-weight:400}
+#main .event95 summary small:first-child{color:var(--ink);font-weight:600;text-transform:capitalize}
+#main .event95 summary span b{color:var(--ink);font-variant-numeric:tabular-nums}
+#main .event95[open] summary{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+#main .agenda95 .event95:first-of-type{background:linear-gradient(115deg,var(--wash),var(--card) 75%);border-color:color-mix(in srgb,var(--ink) 24%,var(--card))}
+#main .agenda95 .event95:first-of-type time{background:var(--pigment);color:white}
+#main .v67-days button:has(.v67-dot){color:var(--accent);background:var(--soft);font-weight:700}
+#main .v67-days button[aria-current=date]{box-shadow:inset 0 0 0 2px var(--accent)}
+#main .v67-days button[aria-pressed=true]{background:#246650;color:white}
+body #main #social90 .community95 button.tile69 svg.icon69 path{stroke:currentColor!important;stroke-width:1.75;fill:none!important}
+body #space79 #chats95 label:has(input[name=adult]){display:flex;align-items:center;gap:8px;min-height:44px}
+body #space79 #chats95 input[name=adult]{width:19px!important;height:19px!important;min-height:0!important;flex:none;margin:0}
+#main .agendaTabs95+.agenda95 h3:first-child{margin-top:0}
+#main .agenda95 h3,#main .event95 summary small:first-child{text-transform:none}
+#main .agenda95 h3:first-letter,#main .event95 summary small:first-child:first-letter{text-transform:uppercase}

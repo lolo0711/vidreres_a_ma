@@ -1,9 +1,9 @@
 // Presentation helpers for the single-page shell. No network or storage on import.
-function zonePicker781(){
- return `<label class="picker781">${t('Zona','Zona')}<select onchange="prefs.zone=this.value;viewedZone13=null;save()">${zones.map(z=>`<option value="${esc(z)}" ${prefs.zone===z?'selected':''}>${esc(zoneName(z))}</option>`).join('')}</select></label>`
+function zonePicker781(full=false){
+ return `<label class="picker781">${full?`${mark93('pin','gold')}<span><small>${t('La teva zona','Tu zona')}</small><strong>${esc(zoneName(prefs.zone))}</strong></span><b>${t('Canviar','Cambiar')} ⌄</b>`:t('Zona','Zona')}<select aria-label="${t('Canviar zona','Cambiar zona')}" onchange="prefs.zone=this.value;viewedZone13=null;save()">${zones.map(z=>`<option value="${esc(z)}" ${prefs.zone===z?'selected':''}>${esc(zoneName(z))}</option>`).join('')}</select></label>`
 }
 function waste781(){
- return `<div class="waste93">${zonePicker781()}${days94(prefs.zone,true)}<small>${esc(nextWaste78())}</small></div>`
+ return `<div class="waste93">${zonePicker781(true)}${days94(prefs.zone,true)}${codes86(dateOffset(1))?'':`<small>${esc(nextWaste78())}</small>`}</div>`
 }
 function shiftRows781(){
  return Object.entries(shifts78()).flatMap(([day,ids])=>ids.map(id=>[day,pharmacies[id]]))
