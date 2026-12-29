@@ -37,6 +37,22 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory='.')) as server
         p.screenshot(path=out/f'editor-{mode}.png')
         p.click('[data-remove="1"]')
         assert p.locator('.choice93').count()==3
+        p.evaluate("historyTab50='figures';go('history')")
+        assert not p.locator('#content figure').count()
+        p.evaluate("window.scrollTo(0,document.documentElement.scrollHeight)")
+        p.wait_for_timeout(350)
+        p.screenshot(path=out/f'xifres-{mode}.png')
+        p.evaluate("go('routes')")
+        for width in [320,360,393]:
+            p.set_viewport_size(dict(width=width,height=852))
+            assert p.evaluate("new Set([...document.querySelectorAll('#routefilter button')].map(b=>b.getBoundingClientRect().top)).size===1")
+            assert p.locator('[data-route891=fav]').bounding_box()['x']<width-30
+        p.wait_for_timeout(450)
+        p.screenshot(path=out/f'routes-{mode}.png')
+        p.evaluate("go('mobility')")
+        p.wait_for_function("!document.querySelector('#mob-bus').textContent.includes('Consultant')")
+        assert p.locator('.nav94 button').count()==4
+        p.screenshot(path=out/f'mobility-{mode}.png')
         p.evaluate("go('phones')")
         p.locator('#phonelist [data-tel]').first.click()
         p.click('#phoneTabs93 button:last-child')
@@ -46,6 +62,9 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory='.')) as server
         p.locator('.chips93 button').nth(1).click()
         assert p.locator('#news93 details:visible summary:not([data-news=book])').count()==0
         p.evaluate("go('waste')")
+        p.locator('#guide93').evaluate("e=>e.scrollIntoView({block:'start'})")
+        p.wait_for_timeout(500)
+        p.screenshot(path=out/f'guia-{mode}.png')
         p.fill('#guide93 input','envasos')
         assert p.locator('#guide93 details:visible').count()==1
         p.evaluate("go('community')")
