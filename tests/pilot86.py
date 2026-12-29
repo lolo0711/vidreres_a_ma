@@ -29,7 +29,7 @@ with sync_playwright() as pw:
    p.evaluate('k=>go(k)',k)
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(k,w)
    if k=='settings':
-    assert p.locator('.view891 .item891').count()==7
+    assert p.locator('.view891 .item891').count()==10
     assert not p.locator('button[onclick="export86()"]').is_visible()
     import json
     p.click('.advanced891>summary');p.click('.advanced891 details>summary')

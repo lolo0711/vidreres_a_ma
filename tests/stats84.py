@@ -51,6 +51,7 @@ with sync_playwright() as pw:
    p.wait_for_function("document.querySelector('.aerial85 img')?.naturalWidth===960")
    if zone=='La Goba':p.screenshot(path=f'/tmp/goba85-{w}.png')
   p.evaluate("avatar82(null,'Prueba');go('settings')")
+  p.click('.item891[onclick*=privacy891]')
   assert not p.locator('[onchange*="toggleStats84"]').is_checked()
   p.evaluate("document.querySelector('[onchange*=toggleStats84]').click();go('weather')")
   p.wait_for_timeout(200)

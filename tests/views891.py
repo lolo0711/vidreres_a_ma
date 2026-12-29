@@ -32,11 +32,11 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory='public81')) as
             p.wait_for_selector('.advanced891')
         assert p.evaluate("document.body.classList.contains('dark')")
         p.click('[onclick*=help891]')
-        assert p.locator('#install89 details').count()==4
+        assert p.locator('#install89 details').count()==5
         check()
         p.go_back()
         p.wait_for_selector('.advanced891')
-        p.click('.advanced891>summary')
+        p.click('[onclick*=privacy891]')
         assert p.locator('[onchange*=toggleStats84]').is_visible()
         check()
         p.evaluate("go('routes')")

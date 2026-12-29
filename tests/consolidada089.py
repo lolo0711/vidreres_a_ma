@@ -44,7 +44,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory='.')) as server
             if k=='more':p.evaluate('Promise.all([...document.querySelectorAll(".cover85 img")].map(i=>{i.loading="eager";return i.decode()}))')
             if k=='phones':
                 assert not p.locator('[href="tel:615392146"]').count()
-                assert p.locator('[data-tel="972875880"]').evaluate("e=>e.closest('section').matches('h3 ~ section') && e.closest('#phonelist').innerText.split('Serveis i altres')[1].includes('Biblioteca Aiguaviva')")
+                assert p.locator('[data-tel="972875880"]').evaluate("e=>e.closest('section').matches('.group93 > summary ~ section') && e.closest('#phonelist').innerText.split('Serveis i altres')[1].includes('Biblioteca Aiguaviva')")
                 assert p.locator('section.entity089:has([data-tel="972850000"]) .tel87').count()==2
             p.screenshot(path=out/f'{k}-{mode}.png')
             print(k,p.evaluate("main.innerText.trim().slice(0,35)"),flush=True)
