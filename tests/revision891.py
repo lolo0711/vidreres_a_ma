@@ -1,7 +1,8 @@
 """V10 navigation and persistence against built assets, without external traffic."""
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from functools import partial
-import threading,shutil
+import threading,shutil,json
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -17,6 +18,11 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory='.')) as server
         p.on('pageerror',lambda e:errors.append(str(e)))
         p.set_default_timeout(10000)
         p.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url) else r.abort())
+        # The live municipal feed rotates at midnight. Replay the archived COFGI day.
+        daily=json.loads(Path('tests/cofgi-20261228.json').read_text())
+        data=dict(json.loads(Path('municipal.json').read_text()),daily91=daily,guardsChecked=daily['date'],guardsUpdated=daily['date'],previous91=None)
+        data['guards']['2026-12-27']=[3]
+        p.route('**/municipal.json*',lambda r:r.fulfill(json=data))
         p.goto(url)
         p.click('[data-w=skip]')
         p.evaluate("prefs.lang='es';prefs.theme='dark';go('transport')")

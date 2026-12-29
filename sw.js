@@ -1,4 +1,4 @@
-const CACHE = 'vidreres-v091-r2'
+const CACHE = 'vidreres-v089-consolidada-1'
 const scope = self.registration.scope
 const home = new URL('index.html', scope).href
 const shell = ['social90.js','social90.css','sagales90.js','views891.js','views891.css','transit89.json','transit89.js','vecins87.js','vecins87.css','pilot86.js','catalog86.js','pilot86.css','media/aiguaviva.jpg','media/goba.jpg','media/puigventos.jpg','media/terrafortuna.jpg','vida82.js','media/ranxers.webp','media/moli.webp','media/espriu.webp','media/institut.webp','media/casanova.webp','media/pla.webp','index.html', 'manifest.json', 'beta781.css', 'beta781.js', 'charging781.js', 'community79.js','neighbors80.js','welcome80.js', 'directory79.js', 'rules791.js','games791.js','beta791.css','media/mas-flassia.webp', 'icon-maskable83.png', 'media/castell.webp', 'media/santa-maria.webp', 'media/vidreres.webp', 'media/ajuntament.webp', 'media/cal-pere.webp', 'media/casino.webp', 'icon.svg?v=83', 'icon-192-83.png', 'icon-512-83.png']
@@ -9,7 +9,7 @@ self.addEventListener('install', event => event.waitUntil((async () => {
 })()))
 self.addEventListener('activate', event => event.waitUntil((async () => {
   for (const key of await caches.keys()) {
-    if (/^vidreres-v\d+$/.test(key) && key !== CACHE) await caches.delete(key)
+    if (/^vidreres-v\d+(?:-[a-z0-9]+)*$/.test(key) && key !== CACHE) await caches.delete(key)
   }
   await self.clients.claim()
   for (const client of await self.clients.matchAll({type:'window'})) {

@@ -2,8 +2,8 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 import hashlib,shutil,subprocess,os,time
-out=Path('/workspace/Revision091')
-out.mkdir(exist_ok=True)
+out=Path('/workspace/Comparativa089Final/social')
+out.mkdir(exist_ok=True,parents=True)
 base='http://127.0.0.1:18790/'
 subprocess.run(['python','infra/build.py','/tmp/local79'],env=dict(os.environ,ACTIVATION_HASH=hashlib.sha256(b'local-fixture').hexdigest()),check=True)
 server=subprocess.Popen(['node','tests/community.mjs','--serve'],env=dict(os.environ,TEST_PORT='18790'))
