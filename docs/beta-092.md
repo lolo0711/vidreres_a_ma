@@ -1,6 +1,6 @@
 # Vidreres a mà · beta privada 0.92
 
-29/12/2026 · Compilación 092-beta-29. [Manual de base](manual-091.md) · [Esquema y relaciones](entrega-091.md) · [Operación](revision-091-r2.md).
+29/12/2026 · Compilación 092-beta-29-r2. [Manual de base](manual-091.md) · [Esquema y relaciones](entrega-091.md) · [Operación](revision-091-r2.md).
 
 ## Cómo probar la beta
 

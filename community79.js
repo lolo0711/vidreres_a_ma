@@ -343,7 +343,7 @@ function feed83(main){
   const button=event.target.closest('button[data-act]')
   if(!button||busy)return
   const action=button.dataset.act,n=Number(button.dataset.id)
-  if(action==='refresh')return load()
+  if(action==='refresh'){if(host.dataset.loadError&&button.parentNode===host&&host.closest('#social90'))refresh90();return load()}
   if(action==='all')return viewThread83(0)
   if(action==='thread')return id===n?host.querySelector('.replies791 textarea')?.focus():viewThread83(n)
   if(action==='login'){tab79='profile';return open79()}

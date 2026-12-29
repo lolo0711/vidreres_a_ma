@@ -260,4 +260,4 @@ body #main .menu69 button.tile69{min-height:78px!important}
 #social90 .extra29 button{font-size:.87em;padding:4px 0;color:var(--accent);border:0;background:none}
 #social90 .extra29 svg{width:20px;height:20px;padding:0}
 #social90:has(.extra29) #list83+.top83{display:none}
-#social90:has(.socialStatus29>button) #veins83[data-load-error]{display:none}
+#social90:has(#board90:not([hidden]) #veins83[data-load-error]) .socialStatus29{display:none}
