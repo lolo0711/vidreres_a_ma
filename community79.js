@@ -252,6 +252,7 @@ function feed83(main){
  const feedback=text=>{const el=host.querySelector('[role=status]');if(el){el.textContent=text;el.scrollIntoView({block:'nearest'})}}
  async function load(focus=0){
   document.querySelector('#items91')?.append(...host.querySelectorAll('[data-item]'))
+  delete host.dataset.loadError
   host.innerHTML=heading+loading87()
   try{
    const r=await fetch('./api/community'+(id?'?anunci='+id:filter90==='announcements'?'?active=1':''),{cache:'no-store'})
@@ -284,6 +285,7 @@ function feed83(main){
    if(focus)host.querySelector('#post83-'+focus)?.scrollIntoView({block:'center'})
   }catch(err){
    const auth=['401','403'].includes(err.message)||pages79
+   host.dataset.loadError=auth?'auth':'network'
    host.innerHTML=heading+'<p>'+(auth?t('Entra amb el teu perfil per llegir, publicar i respondre anuncis.','Entra con tu perfil para leer, publicar y responder anuncios.'):t('No s’han pogut carregar els anuncis.','No se han podido cargar los anuncios.'))+'</p>'+(auth?btn('login',t('Obre el perfil','Abrir perfil')):btn('refresh',t('Torna-ho a provar','Reintentar')))
   }
  }

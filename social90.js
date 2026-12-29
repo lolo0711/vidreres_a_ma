@@ -96,7 +96,7 @@ async function fill90(){
 }
 function message91(){
  if(status91==='auth')return `<button onclick="open79()">${t('Connecta el perfil','Conecta tu perfil')}</button>`
- if(status91==='error')return `<button onclick="refresh90()">${t('No s’ha pogut consultar la comunitat. Torna-ho a provar','No se pudo consultar la comunidad. Reintentar')}</button>`
+ if(status91==='error')return `<button onclick="refresh90();document.querySelector('#veins83 [data-act=refresh]')?.click()">${t('No s’ha pogut consultar la comunitat. Torna-ho a provar','No se pudo consultar la comunidad. Reintentar')}</button>`
  return ''
 }
 async function configure90(){
@@ -213,11 +213,12 @@ function paint90(){
  const empty=type==='ride'?t('Encara no hi ha trajectes','Todavía no hay trayectos'):type==='meet'?t('Encara no hi ha trobades','Todavía no hay quedadas'):t('Encara no hi ha anuncis','Todavía no hay anuncios')
  const hint=type==='ride'?t('Ofereix places al teu cotxe o publica el trajecte que necessites.','Ofrece plazas en tu coche o publica el trayecto que necesitas.'):type==='meet'?t('Proposa un pla per compartir amb altres veïns.','Propón un plan para compartir con otros vecinos.'):t('Dona una segona vida al que ja no utilitzes.','Da una segunda vida a lo que ya no usas.')
 
- root.innerHTML=`<div class="top90"><h2>${page==='community'?t('Veïns','Vecinos'):k==='meet'?t('Pròximes trobades','Próximas quedadas'):t('Trajectes','Trayectos')}</h2><button onclick="inbox80()">✉ ${t('Bústia','Buzón')}</button></div>
+ root.innerHTML=`<div class="top90"><h2>${page==='community'?t('Veïns','Vecinos'):k==='meet'?t('Pròximes trobades','Próximas quedadas'):t('Trajectes','Trayectos')}</h2><button onclick="inbox80()"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.7" fill="none"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg> ${t('Bústia','Buzón')}</button></div>
  ${page==='community'?`<div class="tabs90">${tabs.map(v=>`<button data-tab="${v}" aria-pressed="${v===k.replace(/^active/,'')}" onclick="start90('${v}')">${icon91(v==='market'?'bag':v)} ${v==='market'?'De mà en mà':v==='ride'?t('Cotxe','Coche'):label90(v)}</button>`).join('')}</div>`:''}
  ${market?`<small>${t('Compra, ven, regala i intercanvia entre veïns.','Compra, vende, regala e intercambia entre vecinos.')}</small>`:''}
  <div class="bar90">${k==='jobs'?'':`<button class="primary" data-op="new" data-type="${type}">＋ ${action||t('Nova publicació','Nueva publicación')}</button>`}<button onclick="refresh90();document.querySelector('#veins83 [data-act=refresh]')?.click()" aria-label="${t('Actualitzar','Actualizar')}">↻</button></div>
- <div id="compose90"></div><div role="status">${!s?message91():k==='announcements'?label90(k):''}</div>
+ ${page==='community'&&all?`<div class="extra29"><button onclick="go('youth')">${ico('youth')} Espai Jove</button><button onclick="go('community',true)">${t('Esborranys locals','Borradores locales')}</button></div>`:''}
+ <div id="compose90"></div><div class="socialStatus29" role="status">${!s?message91():k==='announcements'?label90(k):''}</div>
  ${market||k==='ride'?`<div id="find90"><input type="search" aria-label="${t('Cerca','Buscar')}" placeholder="${k==='ride'?t('Destí','Destino'):t('Cerca','Buscar')}">${picker('mode',market?['sale','gift','swap','wanted']:['offer','seek'],t('Tipus','Tipo'))}${market?picker('cat',['home','books','tech','sports','other'],t('Categoria','Categoría'))+`<label><input type="checkbox" name="star">★ ${t('Preferits','Favoritos')}</label><label><input type="checkbox" name="mine">${t('Els meus anuncis','Mis anuncios')}</label>`:''}</div>`:''}
  ${youth?`<div class="quickR2" id="youthR2">${['all','sports','leisure','youth'].map(v=>`<button data-group="${v}" aria-pressed="${v==='all'}">${v==='all'?t('Totes','Todas'):label90(v)}</button>`).join('')}</div>`:''}
  <div id="items91"  class="${market?'grid90':''}">${visible.map(item90).join('')}</div>
