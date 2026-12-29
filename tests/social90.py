@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 import hashlib,shutil,subprocess,os,time
-out=Path('/workspace/Comparativa089Final/social')
+out=Path(os.environ.get('CAPTURES','/workspace/Beta29/social'))
 out.mkdir(exist_ok=True,parents=True)
 base='http://127.0.0.1:18790/'
 subprocess.run(['python','infra/build.py','/tmp/local79'],env=dict(os.environ,ACTIVATION_HASH=hashlib.sha256(b'local-fixture').hexdigest()),check=True)
@@ -126,6 +126,7 @@ try:
     u.click('[data-add=agenda]')
     u.click('#save90')
     u.wait_for_function('cards90().length===4')
+    u.wait_for_selector('#save90',state='detached')
     assert u.locator('#tiles90>section').count()==4
     u.clock.set_fixed_time('2026-12-28T07:00:00Z')
     u.evaluate("render()")

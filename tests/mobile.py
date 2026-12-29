@@ -19,7 +19,7 @@ class App(SimpleHTTPRequestHandler):
             self.send_response(200)
             self.send_header('Content-Type', 'text/javascript')
             self.end_headers()
-            self.wfile.write(b"""self.addEventListener('install', e=>e.waitUntil(Promise.all(['vidreres-v078','vidreres-v091-r2','control'].map(k=>caches.open(k)))))""")
+            self.wfile.write(b"""self.addEventListener('install', e=>e.waitUntil(Promise.all(['vidreres-v078','vidreres-v091-r2','vidreres-v089-consolidada-1','control'].map(k=>caches.open(k)))))""")
         else:
             super().do_GET()
 
@@ -70,7 +70,7 @@ with sync_playwright() as pw:
     page.evaluate("save63('cards90',[{key:'waste'},{key:'guard'}])")
     App.legacy = False
     page.evaluate('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
-    page.wait_for_function("caches.keys().then(a=>a.includes('vidreres-v089-consolidada-1')&&!a.includes('vidreres-v078')&&!a.includes('vidreres-v091-r2')&&a.includes('control'))")
+    page.wait_for_function("caches.keys().then(a=>a.includes('vidreres-v092-beta-29')&&!a.includes('vidreres-v089-consolidada-1')&&!a.includes('vidreres-v078')&&!a.includes('vidreres-v091-r2')&&a.includes('control'))")
     assert page.evaluate('validJobData65(jobsData65)&&valid63(data63)')
     assert page.evaluate("""() => {
         const team=all63().find(x=>x.id==='juvenil-f')
@@ -146,7 +146,7 @@ with sync_playwright() as pw:
     page.click('#rural87>button')
     page.locator('main img').first.scroll_into_view_if_needed()
     page.wait_for_function("document.querySelector('main img')?.naturalWidth>0")
-    assert page.evaluate("VERSION==='0.89' && !document.getElementById('releaseNotice')")
+    assert page.evaluate("VERSION==='0.92' && !document.getElementById('releaseNotice')")
     page.evaluate("()=>{prefs.lang='es';save()}")
     page.unroute_all()
     context.set_offline(True)
