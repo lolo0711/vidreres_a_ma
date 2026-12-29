@@ -1,4 +1,6 @@
-# Vidreres a mà 0.91 · guía de prueba
+# Vidreres a mà 0.89 consolidada · guía de prueba
+
+En la barra inferior usa Inici, Zona, Veïns y Explorar. Para trasladar las preferencias básicas, guarda el archivo desde Opciones avanzadas y selecciona Importar preferencias en el dispositivo de destino. Las sesiones y permisos de notificación se activan en cada dispositivo.
 
 1. Abre [la aplicación](https://vidreresama.mrgstudio.es) y entra con tu perfil. En Configuración comprueba la versión y usa la búsqueda de actualizaciones si aparece una anterior. Cierra las demás pestañas y vuelve a abrir la PWA. Conserva los datos del sitio.
 2. En la cabecera comprueba tu zona. Si utilizas un dispositivo compartido, cierra sesión al terminar. Las preferencias de presentación y favoritos tienen una copia en el navegador.

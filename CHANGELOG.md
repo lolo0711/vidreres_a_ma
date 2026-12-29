@@ -1,3 +1,7 @@
+## 0.89 consolidada · 29/12/2026
+
+[Navegación, accesos, arranque V10, directorio, cifras, preferencias y caché](docs/consolidada-089.md)
+
 ## 0.91 · revisión 091-r2
 
 Can Turronet sin duplicados al navegar. Personalización, galería, filtros sociales y favoritos de transporte. [Informe](docs/revision-091-r2.md)
