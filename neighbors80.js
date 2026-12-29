@@ -65,7 +65,7 @@ function topic80(){
  return {neighbor:tr79('Nou anunci','Nuevo anuncio'),animal:category80('animal'),reply:tr79('Resposta al teu anunci','Respuesta a tu anuncio'),news:tr79('Avís destacat','Aviso destacado'),shop:tr79('Comerç aprovat','Comercio aprobado')}
 }
 function switches80(labels,selected,name){
- return Object.entries(labels).map(([k,label])=>`<label class="switch791"><input type="checkbox" role="switch" name="${name}" value="${k}" ${selected.includes(k)?'checked':''}>${label}</label>`).join('')
+ return Object.entries(labels).map(([k,label])=>`<label class="switch791"><input type="checkbox" role="switch" name="${name}" value="${k}" ${selected.includes(k)?'checked':''}>${name==="key"?cardMark93(({health:"guard",sports:"sport",charging:"charge",weather:"globe",daily:"star"})[k]||k):""}${label}</label>`).join('')
 }
 function topics80(me){
  return `<form data-act="topics"><h3>${tr79('Avisos veïnals','Avisos vecinales')}</h3>${switches80(topic80(),me.topics.split(','),'topic')}<button>${tr79('Desa els temes','Guardar temas')}</button></form>`
@@ -101,14 +101,14 @@ function count80(){
 function inbox80(){
  const t=tr79, options=read63('choices80',{keys:[],hour:'08:00'}),seen=read63('seen80',[]),rows=reminders80()
  const labels={waste:t('Recollida · ','Recogida · ')+safe79(zoneName(prefs.zone)),health:t('Farmàcia','Farmacia'),weather:t('Pluja','Lluvia'),daily:t('Repte diari','Reto diario'),agenda:t('Agenda · avui i demà','Agenda · hoy y mañana'),sports:t('Resultats · equips preferits','Resultados · equipos favoritos'),jobs:t('Feina','Empleo'),news:t('Notícies','Noticias'),charging:t('Recàrrega · últimes dades','Recarga · últimos datos')}
- alerts80.innerHTML=`<div class="top79"><strong>🔔 ${t('Notificacions','Notificaciones')}</strong><button onclick="alerts80.close()" aria-label="${t('Tanca','Cerrar')}">✕</button></div>
+ alerts80.innerHTML=`<div class="top79"><strong>${mark93("bell","gold")} ${t('Notificacions','Notificaciones')}</strong><button onclick="alerts80.close()" aria-label="${t('Tanca','Cerrar')}">✕</button></div>
  <div class="scroll81">
  <button onclick="alerts80.close();tab79='news';open79()">${t('Avisos veïnals','Avisos vecinales')} →</button>
  ${rows.map((r,i)=>`<button class="row80" data-row="${i}">${seen.includes(r.id)?'':'● '}${safe79(r.title)}</button>`).join('')}
  ${rows.length?`<button id="seen80">${t('Marca com a llegits','Marcar como leídos')}</button>`:'<p>'+t('Sense avisos locals','Sin avisos locales')+'</p>'}
  <form id="options81"><h3>${t('En aquest dispositiu','En este dispositivo')}</h3>
  <p class="hint81">${t('Tria què vols veure quan obris l’app.','Elige qué ver al abrir la app.')}</p>
- ${switches80(labels,options.keys,'key')}
+ ${[[t('Serveis del poble','Servicios del pueblo'),['waste','health','weather','agenda','charging']],[t('Comunitat i interessos','Comunidad e intereses'),['daily','sports','jobs','news']]].map(([title,keys])=>`<h3>${title}</h3><div class="alerts93">${switches80(Object.fromEntries(keys.map(k=>[k,labels[k]])),options.keys,'key')}</div>`).join('')}
  <label class="switch791"><input type="checkbox" role="switch" name="dst82" ${prefs.dst82!==false?'checked':''}>${t('Canvis d’hora','Cambios de hora')}</label>
  <label class="switch791"><input type="checkbox" role="switch" name="season82" ${prefs.season82!==false?'checked':''}>${t('Canvis d’estació','Cambios de estación')}</label>
  <label>${t('Resum diari a partir de','Resumen diario a partir de')}<input name="hour" type="text" placeholder="HH:MM" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" required value="${safe79(options.hour)}"></label>

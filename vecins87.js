@@ -106,11 +106,11 @@ function guide87(){
  ['🟢','Vidre','Vidrio','Pots i ampolles sense taps','Tarros y botellas sin tapas','Miralls o ceràmica','Espejos o cerámica'],
  ['🛋','Voluminosos','Voluminosos','Mobles amb cita','Muebles con cita','Runa','Escombros'],
  ['🔋','Especials','Especiales','Piles i pintures a la deixalleria','Pilas y pinturas al punto limpio','Barrejar productes','Mezclar productos']]
- return `<section class="block781 card87"><h3>${t('On va cada cosa?','¿Dónde va cada cosa?')}</h3>${items.map(([i,a,b,c,d,e,f])=>`<details><summary>${i} ${t(a,b)}</summary>✓ ${t(c,d)}<br>✕ No · ${t(e,f)}</details>`).join('')}</section>
- <section class="block781"><h3>${t('Deixalleria mòbil','Punto limpio móvil')}</h3>
+ return `<section id="guide93" class="block781 card87"><h3>${t('On va cada cosa?','¿Dónde va cada cosa?')}</h3><input type="search" placeholder="${t('Cerca un residu','Buscar un residuo')}" oninput="for(const row of this.parentElement.querySelectorAll('details'))row.hidden=!norm(row.textContent).includes(norm(this.value))">${items.map(([i,a,b,c,d,e,f])=>`<details><summary>${i} ${t(a,b)}</summary>✓ ${t(c,d)}<br>✕ No · ${t(e,f)}</details>`).join('')}</section>
+ <section id="mobile93" class="block781"><h3>${t('Deixalleria mòbil','Punto limpio móvil')}</h3>
  <p>${t('Sense parades ni dates confirmades per a','Sin paradas ni fechas confirmadas para')} ${esc(zoneName(prefs.zone))}.</p>
  <a href="mailto:portaporta@vidreres.cat?subject=${encodeURIComponent('Deixalleria mòbil · '+prefs.zone)}">${t('Demana el calendari i les parades','Consultar calendario y paradas')} ↗</a></section>
- <section class="block781"><h3>${t('Deixalleria municipal','Punto limpio municipal')}</h3>
+ <section id="recycle93" class="block781"><h3>${t('Deixalleria municipal','Punto limpio municipal')}</h3>
  <p>${t('Servei diferent de l’aportació excepcional. Mobles, electrodomèstics, piles i pintures.','Servicio distinto de la aportación excepcional. Muebles, electrodomésticos, pilas y pinturas.')}</p>
  <a href="https://www.google.com/maps/search/?api=1&query=deixalleria+municipal+Vidreres">Camí Vell de Caldes, s/n ↗</a>
  <p>${t('Dl., dc. i dv.','Lun., mié. y vie.')} 8–15 h<br>${t('Dt. i dj.','Mar. y jue.')} 9–13 / 15–18 h<br>${t('Ds.','Sáb.')} 9–14 h</p>
@@ -120,19 +120,20 @@ let install89=null
 function installation89(){
  const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone||sessionInstalled89
  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
- const guide=(title,open,steps)=>`<details ${open?'open':''}><summary>${title}</summary><ol>${steps.map(step=>'<li>'+step+'</li>').join('')}</ol></details>`
+ const guide=(title,open,steps)=>`<details ${open?'open':''}><summary>${mark93(title.includes('Chrome')||title.includes('Safari')?'phone':'screen')}<span><b>${title.split(' · ')[0]}</b><small>${title.split(' · ')[1]}</small></span></summary><ol>${steps.map(step=>'<li>'+step+'</li>').join('')}</ol></details>`
  return `${installed?'<p>'+t('Aplicació instal·lada','Aplicación instalada')+'</p>':install89?'<button class="cta891" onclick="promptInstall89()">＋ '+t('Instal·la l’aplicació','Instalar aplicación')+'</button>':''}
- <h2>${t('Quin mòbil tens?','¿Qué móvil tienes?')}</h2><div class="box891">
- ${guide('Android · Chrome',!ios,[
+ <h2>${t('Com instal·lar l’aplicació','Cómo instalar la aplicación')}</h2><div class="box891">
+ ${guide('Android · '+t('Guia pas a pas amb Chrome','Guía paso a paso con Chrome'),false,[
  t('Obre Vidreres a mà a Chrome.','Abre Vidreres a mà en Chrome.'),
  t('Prem els tres punts ⋮.','Pulsa los tres puntos ⋮.'),
  t('Tria «Instal·la l’aplicació» o «Afegeix a la pantalla d’inici».','Elige «Instalar aplicación» o «Añadir a pantalla de inicio».'),
  t('Confirma i busca la icona al mòbil.','Confirma y busca el icono en el móvil.')])}
- ${guide('iPhone · Safari',ios,[
+ ${guide('iPhone · '+t('Guia pas a pas amb Safari','Guía paso a paso con Safari'),false,[
  t('Obre l’adreça a Safari.','Abre la dirección en Safari.'),
  t('Prem Compartir (quadrat amb fletxa).','Pulsa Compartir (cuadrado con flecha).'),
  t('Tria «Afegeix a la pantalla d’inici».','Elige «Añadir a pantalla de inicio».'),
  t('Prem Afegeix.','Pulsa Añadir.')])}
+ ${guide(t('Ordinador · Des del navegador','Ordenador · Desde el navegador'),false,[t('Obre el web amb Chrome o Edge.','Abre la web en Chrome o Edge.'),t('Si apareix la icona d’instal·lació a la barra d’adreces, selecciona-la i confirma.','Si aparece el icono de instalación en la barra de direcciones, selecciónalo y confirma.')])}
  <details><summary>${t('Cal instal·lar-la?','¿Hay que instalarla?')}</summary>${t('No. També pots utilitzar-la des del navegador.','No. También puedes usarla desde el navegador.')}</details>
  <details><summary>${t('Ja tinc l’aplicació antiga','Ya tengo la aplicación anterior')}</summary>${t('Conserva-la fins que hagis comprovat el nou accés i les preferències.','Consérvala hasta comprobar el nuevo acceso y las preferencias.')}</details></div>`
 }
@@ -182,6 +183,9 @@ function star87(number){
 }
 function drawPhones(){
  const q=norm(document.getElementById('phoneq').value),fav=read63('phones87',[])
+ const tabs=document.querySelector('#phoneTabs93')
+ const only=tabs?.lastElementChild.getAttribute('aria-pressed')==='true'
+ if(tabs)tabs.querySelector('span').textContent='('+fav.length+')'
  const groups=[
  [/policia|mossos/,t('Seguretat','Seguridad')],[/salut|cap |hospital|farmacia|metge|sanitat/,t('Salut','Salud')],
  [/deixalleria|recollida|residu|porta a porta/,t('Residus','Residuos')],[/\baigua\b|llum|gas |avari|electric/,t('Avaries','Averías')],
@@ -195,10 +199,10 @@ function drawPhones(){
   entities.get(key).set(x[2].replace(/\s/g,''),x)
  }
  for(const records of entities.values()){
-  const rows=[...records.values()]
+  const rows=[...records.values()].filter(x=>!only||fav.includes(x[2].replace(/\s/g,"")))
   if(!rows.some(x=>norm(x.join(' ')).includes(q)||x[2].includes(q.replace(/\s/g,''))))continue
   const entity=rows[0]
-  const label=rows.some(x=>fav.includes(x[2]))?[...sections.keys()][0]:groups.find(g=>g[0].test(norm(entity[0]+' ')))[1]
+  const label=only?[...sections.keys()][0]:groups.find(g=>g[0].test(norm(entity[0]+' ')))[1]
   sections.get(label).push('<section class="entity089">'+rows.map((x,i)=>{
   const n=x[2].replace(/\s/g,''),star=fav.includes(n)
   return `<div class="tel87"><button data-tel="${esc(n)}" aria-label="${t('Favorit','Favorito')} · ${esc(t(x[0],x[1]))}" aria-pressed="${star}" onclick="star87(this.dataset.tel)">${star?'★':'☆'}</button>
@@ -206,7 +210,7 @@ function drawPhones(){
   <a aria-label="${t('Truca','Llamar')} ${esc(n)}" href="tel:${esc(n)}">${ico('phones')}</a></div>`
   }).join('')+'</section>')
  }
- document.getElementById('phonelist').innerHTML=[...sections].map(([label,rows])=>rows.length?`<h3>${label}</h3>${rows.join('')}`:'').join('')||t('Cap resultat','Sin resultados')
+ document.getElementById('phonelist').innerHTML=[...sections].map(([label,rows],i)=>rows.length?`<details open class="group93"><summary>${mark93(['star','shield','heart','waste','charge','bus','tel'][i],['gold','blue','pink','green','orange','teal','gray'][i])}<h3>${label}</h3></summary>${rows.join('')}</details>`:'').join('')||t('Cap resultat','Sin resultados')
 }
 function transition88(){
  if(location.hostname!=='vidreres-pilot.lolo-claro.workers.dev')return ''

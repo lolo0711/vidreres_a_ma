@@ -1,0 +1,128 @@
+// Shared visual vocabulary. No data fetching or persistence.
+function mark93(key,tone='blue'){
+ const shapes={
+ user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 7 0 0 1 16 0',
+ globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q-8 10 0 20 8-10 0-20Z',
+ moon:'M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11ZM17 3v6m-3-3h6',
+ access:'M14 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3 8l9 1 9-1m-9 1v5l-5 8m5-8 5 8',
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ bell:'M6 9a6 6 0 0 1 12 0c0 6 3 6 3 9H3c0-3 3-3 3-9ZM10 21h4',
+ pin:'M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+ shield:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5Z',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 4 3l-1 1v1m0 3v.1',
+ refresh:'M21 4v6h-6M3 20v-6h6M4 9a9 9 0 0 1 17 1M3 14a9 9 0 0 0 17 1',
+ tel:'M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-4 1A19 19 0 0 1 3 7q-1-4 1-4Z',
+ heart:'M12 21 3 12A6 6 0 0 1 12 4a6 6 0 0 1 9 8ZM4 12h5l2-4 3 8 2-4h5',
+ school:'M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7',
+ book:'M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ baby:'M21 13a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM11 4q6-5 2 2m-5 6h.1m7.8 0h.1M9 16q3 3 6 0',
+ chart:'M4 20v-8h3v8zM11 20V4h3v16zM18 20V8h3v12z',
+ town:'M2 9l10-6 10 6ZM3 21h18M5 18V9m5 9V9m4 9V9m5 9V9',
+ group:'M11 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM1 21a6 6 0 0 1 12 0M15 4a4 4 0 0 1 0 8m1 3q6 0 6 6',
+ phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2Zm4 17h2',
+ screen:'M2 4h20v13H2zM12 17v4m-5 0h10',
+ news:'M5 3h16v16q0 2-2 2H5q-3 0-3-3V8h3Zm0 5v10M9 7h8m-8 4h8m-8 4h5',
+ star:'m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z',
+ vote:'M6 4h12v10H6zM9 8l2 2 4-4M4 12l-2 5v4h20v-4l-2-5M2 17h20'
+ }
+ const svg=shapes[key]?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${shapes[key]}"/></svg>`:icon91(key)
+ return `<span class="mark93" data-color="${tone}" aria-hidden="true">${svg}</span>`
+}
+function jump93(id){
+ const node=document.getElementById(id)
+ if(!node)return
+ if(node.tagName==='DETAILS')node.open=true
+ node.scrollIntoView({block:'start'})
+}
+function tiles93(items){
+ return '<div class="tiles93">'+items.map(([key,tone,label,id])=>`<button data-color="${tone}" onclick="jump93('${id}')">${mark93(key,tone)}${label}</button>`).join('')+'</div>'
+}
+function options93(){
+ const row=(icon,tone,label,action,value='')=>`<button class="item891" onclick="${action}">${mark93(icon,tone)}<strong>${esc(label)}</strong>${value?'<small>'+esc(value)+'</small>':''}<span aria-hidden="true">›</span></button>`
+ const goTo=k=>"go('"+k+"891')"
+ const zone=zoneName(prefs.zone)
+ const alias=document.getElementById('session83')?.textContent.trim()
+ return `<h1>${t('Configuració','Configuración')}</h1><p class="sub891">${t('Personalitza la teva experiència','Personaliza tu experiencia')}</p>${transition88()}
+ <h2>${t('El meu compte','Mi cuenta')}</h2><div class="box891 profile93">${row('user','gold',alias||t('El meu perfil','Mi perfil'),goTo('account'),zone+' · '+t('Edita el perfil','Editar perfil'))}</div>
+ <h2>${t('Personalització','Personalización')}</h2><div class="box891">
+ ${row('globe','blue','Idioma',goTo('language'),({ca:'Català',oc:'Aranés',es:'Castellano'})[prefs.lang])}
+ ${row('moon','purple',t('Aparença','Apariencia'),goTo('theme'),({auto:t('Automàtic','Automático'),dark:t('Fosc','Oscuro'),light:t('Clar','Claro')})[prefs.theme])}
+ ${row('access','pink',t('Accessibilitat','Accesibilidad'),goTo('access'))}
+ ${row('grid','gold',t('Personalitzar inici','Personalizar inicio'),"go('home');configure90()")}</div>
+ <h2>${t('Preferències','Preferencias')}</h2><div class="box891">
+ ${row('bell','gold',t('Notificacions','Notificaciones'),'inbox80()')}
+ ${row('pin','green',t('La meva zona','Mi zona'),goTo('account'),zone)}
+ ${row('shield','blue',t('Privacitat','Privacidad'),"go('privacy891')")}</div>
+ <h2>${t('Aplicació','Aplicación')}</h2><div class="box891">
+ ${row('help','blue',t('Ajuda i instal·lació','Ayuda e instalación'),goTo('help'))}
+ ${row('refresh','green',t('Cercar actualitzacions','Buscar actualizaciones'),'checkUpdate()',VERSION)}
+ <div id="updateStatus" role="status"></div>
+ <details class="advanced891"><summary>${mark93('sliders','gray')}${t('Opcions avançades','Opciones avanzadas')}</summary>${transfer86()}</details></div>
+ <p class="note891">MRG Studio · ${t('Aplicació independent no oficial','Aplicación independiente no oficial')}</p>`
+}
+function cardMark93(k){
+ return mark93(k==='market'?'bag':k,({guard:'green',waste:'olive',bus:'blue',ride:'blue',meet:'purple',agenda:'purple',market:'orange',sport:'gold',charge:'green',library:'pink',jobs:'teal',neighbor:'green'})[k]||'blue')
+}
+function bindOrder93(el,move){
+ const rows=[...el.querySelectorAll('.choice93')]
+ rows.forEach((row,i)=>{
+  const handle=row.querySelector('[data-move]')
+  let start,over=i,drag=false
+  handle.onpointerdown=e=>{
+   start=e.clientY;drag=false;over=i
+   handle.setPointerCapture(e.pointerId)
+  }
+  handle.onpointermove=e=>{
+   if(start==null||Math.abs(start-e.clientY)<5&&!drag)return
+   drag=true
+   const dest=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-pos]')
+   if(dest&&el.contains(dest))over=Number(dest.dataset.pos)
+   rows.forEach((r,j)=>r.classList.toggle('over93',j===over))
+  }
+  handle.onpointercancel=()=>{start=null;drag=false;rows.forEach(r=>r.classList.remove('over93'))}
+  handle.onpointerup=()=>{start=null;rows.forEach(r=>r.classList.remove('over93'));if(drag&&over!==i)move(i,over)}
+  handle.onclick=()=>{if(!drag)move(i,i?i-1:rows.length-1);drag=false}
+  handle.onkeydown=e=>{
+   if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();move(i,(i+rows.length+(e.key==='ArrowDown'?1:-1))%rows.length)}
+  }
+ })
+}
+function sos93(){
+ return `<div class="sos93"><a href="tel:112">${mark93('tel')}<b>112</b>${t('Emergències','Emergencias')}<small>${t('Emergències greus','Emergencias graves')}</small></a><a href="tel:061">${mark93('heart')}<b>061</b>Salut Respon<small>${t('Consultes sanitàries','Consultas sanitarias')}</small></a></div>`
+}
+function phonesTabs93(){
+ return `<div class="chips93" id="phoneTabs93"><button aria-pressed="true" onclick="this.nextElementSibling.setAttribute('aria-pressed',false);this.setAttribute('aria-pressed',true);drawPhones()">${t('Tots','Todos')}</button><button aria-pressed="false" onclick="this.previousElementSibling.setAttribute('aria-pressed',false);this.setAttribute('aria-pressed',true);drawPhones()">${t('Preferits','Favoritos')} <span></span></button></div>`
+}
+function newsCards93(news){
+ const cats=[['all','gray',t('Totes','Todas')],['book','purple','Cultura',/bibliotec|cultur|teatre|concert/],['school','blue',t('Educació','Educación'),/escol|institut|educa|alumn/],['waste','green',t('Serveis','Servicios'),/recollida|residu|servei|aigua|obres/],['star','orange',t('Festes','Fiestas'),/reis|nadal|festa|ranxo|carnestoltes/]]
+ return `<h3>${t('Últimes notícies','Últimas noticias')}</h3><div class="chips93">${cats.map(([k,,n],i)=>`<button aria-pressed="${!i}" onclick="filterNews93(this,'${k}')">${n}</button>`).join('')}</div>
+ <div id="news93">${news.map(x=>{
+  const [key,tone,label]=cats.slice(1).find(c=>c[3].test(norm(x.title)))||['news','blue',t('Actualitat','Actualidad')]
+  return agenda781(x).replace('<summary>',`<summary data-news="${key}">${mark93(key,tone)}<span class="tag93" data-color="${tone}">${label}</span>`).replace('</summary>',`<span class="read93">${t('Llegeix notícia','Leer noticia')} ›</span></summary>`)
+ }).join('')}</div><p id="none93" hidden>${t('Cap notícia en aquesta categoria','No hay noticias en esta categoría')}</p>`
+}
+function filterNews93(button,k){
+ for(const b of button.parentNode.children)b.setAttribute('aria-pressed',b===button)
+ for(const s of document.querySelectorAll('#news93 summary[data-news]'))s.parentNode.hidden=k!=='all'&&s.dataset.news!==k
+ document.querySelector('#none93').hidden=!!document.querySelector('#news93 details:not([hidden])')
+}
+function mandate93(){
+ return `<section class="summary93"><small>${t('Mandat municipal','Mandato municipal')} 2023–2027</small><div>${[[13,t('Regidors','Concejales')],[8,t('Govern','Gobierno')],[5,t('Oposició','Oposición')]].map(([v,n])=>`<span><b>${v}</b>${n}</span>`).join('')}</div><i></i><small>${t('Ple de constitució · 2023','Pleno de constitución · 2023')}</small></section>`
+}
+function sportsTiles93(){
+ return '<div class="sportTiles93">'+[['star','gold',t('Preferits','Favoritos'),'favorites'],['sport','green',t('Futbol','Fútbol'),'football'],['sport','orange',t('Bàsquet','Baloncesto'),'basket'],['sport','blue',t('Futbol sala','Fútbol sala'),'futsal']].map(([icon,tone,label,key])=>`<button aria-pressed="${key==='favorites'?ST63.nav===key:ST63.kind===key&&ST63.nav==='competition'}" onclick="resetSports63();${key==='favorites'?"ST63.nav='favorites'":"ST63.kind='"+key+"'"};render()">${mark93(icon,tone)}${label}</button>`).join('')+'</div>'
+}
+function filterFeed93(){
+ const field=document.querySelector('#searchFeed93')
+ if(!field)return
+ const query=norm(field.value.trim())
+ for(const card of document.querySelectorAll('#list83 > [data-created],#items91 > [data-created],#social90 > article')){
+  card.hidden=!!query&&!norm(card.textContent).includes(query)
+ }
+}
+function toggleFeed93(button){
+ const input=document.querySelector('#searchFeed93')
+ input.hidden=!input.hidden
+ button.setAttribute('aria-expanded',!input.hidden)
+ if(input.hidden){input.value='';filterFeed93()}else input.focus()
+}

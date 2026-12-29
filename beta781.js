@@ -3,7 +3,7 @@ function zonePicker781(){
  return `<label class="picker781">${t('Zona','Zona')}<select onchange="prefs.zone=this.value;viewedZone13=null;save()">${zones.map(z=>`<option value="${esc(z)}" ${prefs.zone===z?'selected':''}>${esc(zoneName(z))}</option>`).join('')}</select></label>`
 }
 function waste781(){
- return `<div class="block781">${zonePicker781()}${[0,1].map(n=>`<div class="day781"><strong>${n?t('Demà','Mañana'):t('Avui','Hoy')}</strong><div>${wasteChips(wasteDay(dateOffset(n)))}${labelWaste91(dateOffset(n))}</div></div>`).join('')}<small>${esc(nextWaste78())}</small></div>`
+ return `<div class="waste93">${zonePicker781()}${[0,1].map(n=>`<div class="day781"><strong>${n?t('Demà','Mañana'):t('Avui','Hoy')}</strong><small>${fmt91(dateOffset(n))}</small><div>${wasteChips(wasteDay(dateOffset(n)))}${labelWaste91(dateOffset(n))}</div></div>`).join('')}<small>${esc(nextWaste78())}</small></div>`
 }
 function shiftRows781(){
  return Object.entries(shifts78()).flatMap(([day,ids])=>ids.map(id=>[day,pharmacies[id]]))
@@ -182,7 +182,7 @@ function schoolLinks781(name,phone,email,url){
 }
 function localFest781(){
  const dates=[['2027-02-09','Dimarts del Ranxo','Martes del Ranxo'],['2027-09-06','Dilluns de Festa Major','Lunes de Fiesta Mayor']].filter(d=>d[0]>=localDate())
- return dates.length?`<div class="block781 fest781"><strong>${t('Festius locals','Festivos locales')} · 2027</strong>${dates.map(([date,a,b])=>`<p>${prettyDate19(date)} · ${t(a,b)}</p>`).join('')}${link('https://vidreres.cat/vidreres-fixa-els-dos-dies-festius-locals-per-a-lany-2027/','Acord del Ple','Acuerdo del Pleno')}</div>`:''
+ return dates.length?`<div class="block781 fest781"><strong>${t('Festius locals','Festivos locales')} · 2027</strong>${dates.map(([date,a,b])=>`<div class="festival93"><time datetime="${date}"><b>${date.slice(8)}</b>${new Date(date+'T12:00:00').toLocaleString(prefs.lang==='es'?'es':'ca',{month:'long'})}</time><strong>${t(a,b)}</strong></div>`).join('')}${link('https://vidreres.cat/vidreres-fixa-els-dos-dies-festius-locals-per-a-lany-2027/','Acord del Ple','Acuerdo del Pleno')}</div>`:''
 }
 function stalls88(){
  const groups=new Map(),sources=new Set()

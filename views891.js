@@ -1,33 +1,7 @@
 // V10 screens use the application's existing history, storage and data sources.
-function row891(icon,title,destination,value=''){
- return `<button class="item891" onclick="go('${destination}')"><span aria-hidden="true">${icon}</span><strong>${esc(title)}</strong>${value?'<small>'+esc(value)+'</small>':''}<span aria-hidden="true">›</span></button>`
-}
-function preferences891(){
- const user=document.getElementById('session83')?.textContent.trim()
- const theme={auto:t('Automàtic','Automático'),dark:t('Fosc','Oscuro'),light:t('Clar','Claro')}
- return `<h1>${t('Configuració','Configuración')}</h1>
- <p class="sub891">${t('Personalitza la teva experiència.','Personaliza tu experiencia.')}</p>
- ${transition88()}
- <h2>${t('El meu compte','Mi cuenta')}</h2>
- <div class="box891">${row891('♙',user||t('El meu perfil','Mi perfil'),'account891',zoneName(prefs.zone))}</div>
- <h2>${t('Personalització','Personalización')}</h2>
- <div class="box891">
- ${row891('◎','Idioma','language891',({ca:'Català',es:'Castellano',oc:'Aranés'})[prefs.lang])}
- ${row891('◐',t('Aparença','Apariencia'),'theme891',theme[prefs.theme])}
- ${row891('Aa',t('Accessibilitat','Accesibilidad'),'access891')}</div>
- <h2>${t('Aplicació','Aplicación')}</h2>
- <div class="box891">
- ${row891('?',t('Ajuda i instal·lació','Ayuda e instalación'),'help891')}
- <details class="advanced891"><summary>${t('Opcions avançades','Opciones avanzadas')}</summary>
- ${style82()}${transfer86()}</details>
- <button class="item891" onclick="inbox80()"><span aria-hidden="true">♧</span><strong>${t('Notificacions','Notificaciones')}</strong> ›</button>
- <button class="item891" onclick="checkUpdate()"><span aria-hidden="true">↻</span><strong>${t('Cercar actualitzacions','Buscar actualizaciones')}</strong><small>${VERSION}</small></button>
- <div id="updateStatus" role="status"></div></div>
- <p class="note891">MRG Studio · ${t('Aplicació independent no oficial','Aplicación independiente no oficial')}</p>`
-}
 function help891(){
  return `<h1>${t('Ajuda i instal·lació','Ayuda e instalación')}</h1>
- <div class="hero891"><h2>${t('Porta Vidreres sempre amb tu','Lleva Vidreres siempre contigo')}</h2>
+ <div class="hero891"><div class="install93"><img src="icon-192-83.png" alt="" width="34"></div><h2>${t('Porta Vidreres sempre amb tu','Lleva Vidreres siempre contigo')}</h2>
  <p>${t('Accedeix a l’aplicació des de la pantalla d’inici del mòbil, sense passar per una botiga d’aplicacions.','Accede a la aplicación desde la pantalla de inicio del móvil, sin pasar por una tienda de aplicaciones.')}</p>
  <a class="cta891" href="https://vidreresama.mrgstudio.es/">${t('Obre','Abrir')} Vidreres a mà</a></div>
  <div id="install89">${installation89()}</div>
@@ -36,7 +10,7 @@ function help891(){
 }
 function render891(host){
  const screens={
-  settings:preferences891,help891,farms891:rural87,
+  settings:options93,privacy891:()=>`<h1>${t("Privacitat","Privacidad")}</h1><div class="box891 pad891">${style82()}</div>`,help891,farms891:rural87,
   routes:routeBox,library:library44,market:()=>market781()+market86()+alerts781(/mercat setmanal/),
   transport:()=>`<h1>${t('Autobusos','Autobuses')}</h1><p class="sub891">${t('Horaris de pas per Vidreres','Horarios de paso por Vidreres')}</p><div id="transit891"></div>`,
   ...preferenceScreens891()
@@ -105,7 +79,7 @@ function news29(items){
  const all=items.slice(0,12)
  const notices=all.filter(x=>x.date>=dateOffset(-45)&&/avis|alerta|tall de|interrupcio|servei de recollida|restriccio|emergencia/.test(norm(x.title)))
  const news=all.filter(x=>!notices.includes(x))
- return (notices.length?`<div class="notice29"><h3>${t('Avisos municipals','Avisos municipales')}</h3>${notices.map(agenda781).join('')}</div>`:'')+(news.length?`<h3>${t('Últimes notícies','Últimas noticias')}</h3>${news.map(agenda781).join('')}`:'')
+ return (notices.length?`<div class="notice29"><h3>${t('Avisos municipals','Avisos municipales')}</h3>${notices.map(agenda781).join('')}</div>`:'')+(news.length?newsCards93(news):'')
 }
 function enrol29(key='all'){
  const data={
@@ -131,8 +105,11 @@ function education29(){
   const info=`<small>${age} ${t('anys · orientatiu','años · orientativo')}</small><p>${esc(address)}</p>${schoolLinks781(name,phone,email,url)}`
   return i>=3?`<article class="card29 school29">${photo}<div><b>${esc(name)}</b>${info}</div></article>`:`<details class="card29"><summary>${esc(name)}</summary>${photo}${info}</details>`
  }
- return enrol29()+`<h2>${t('Centres educatius','Centros educativos')}</h2><details class="card29"><summary>Infantil · 0–3 ${t('anys','años')}</summary>${school(0)}${school(1)}</details>
- <h3>${t('Infantil i primària','Infantil y primaria')}</h3>${school(3)}${school(2)}
- <h3>${t('Secundària','Secundaria')}</h3>${school(4)}
- <details class="card29"><summary>${t('Altres opcions formatives','Otras opciones formativas')}</summary>${['Centre de Formació d’Adults','Escola Municipal de Música','Escola Municipal d’Arts plàstiques','Oficina Municipal d’Escolarització'].map(n=>`<p>${n}</p>`).join('')}${link('https://vidreres.cat/','Informació municipal','Información municipal')}</details>`
+ return tiles93([['baby','orange','0–3 '+t('anys','años'),'infant93'],['school','blue',t('Primària','Primaria'),'primary93'],['book','green',t('Secundària','Secundaria'),'secondary93'],['chart','purple',t('Educació en xifres','Educación en cifras'),'enrol29']])+`<h2>${t('Centres educatius','Centros educativos')}</h2><details id="infant93" class="card29"><summary>Infantil · 0–3 ${t('anys','años')}</summary>${school(0)}${school(1)}</details>
+ <h3 id="primary93">${t('Infantil i primària','Infantil y primaria')}</h3>${school(3)}${school(2)}
+ <h3 id="secondary93">${t('Secundària','Secundaria')}</h3>${school(4)}
+ <details class="card29"><summary>${t('Altres opcions formatives','Otras opciones formativas')}</summary>${['Centre de Formació d’Adults','Escola Municipal de Música','Escola Municipal d’Arts plàstiques','Oficina Municipal d’Escolarització'].map(n=>`<p>${n}</p>`).join('')}${link('https://vidreres.cat/','Informació municipal','Información municipal')}</details>${enrol29()}`
+}
+function row891(icon,title,destination,value=''){
+ return `<button class="item891" onclick="go('${destination}')"><span aria-hidden="true">${icon}</span><strong>${esc(title)}</strong>${value?'<small>'+esc(value)+'</small>':''}<span aria-hidden="true">›</span></button>`
 }
