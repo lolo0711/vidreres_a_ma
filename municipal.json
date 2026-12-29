@@ -391,6 +391,36 @@
   "guardsChecked": "2026-12-29",
   "guardsStatus": "ok",
   "daily91": {
+    "date": "2026-12-29",
+    "source": "https://www.cofgi.org/farmacies/farmacies-de-guardia",
+    "rows": [
+      {
+        "name": "ROTILI STEFANO",
+        "town": "SILS",
+        "start": "09:00",
+        "end": "21:00",
+        "address": "Ctra. Sta. Coloma, 2",
+        "phone": "972168750"
+      },
+      {
+        "name": "J. VILARDELL FAJULA",
+        "town": "VIDRERES",
+        "start": "09:00",
+        "end": "21:00",
+        "address": "C/ Girona, 37 local B",
+        "phone": "972875009"
+      },
+      {
+        "name": "M. DOLORS AMIEL COMALADA",
+        "town": "SANTA COLOMA DE FARNERS",
+        "start": "09:30",
+        "end": "09:30",
+        "address": "C/Pare Lluis Rodes, 50",
+        "phone": "972840082"
+      }
+    ]
+  },
+  "previous91": {
     "date": "2026-12-28",
     "source": "https://www.cofgi.org/farmacies/farmacies-de-guardia",
     "rows": [
