@@ -68,6 +68,9 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory='.')) as server
         p.fill('#guide93 input','envasos')
         assert p.locator('#guide93 details:visible').count()==1
         p.evaluate("go('community')")
+        icons=p.locator('.community95 button.tile69 svg.icon69 path')
+        icons.last.wait_for(state="visible")
+        assert icons.count()==6 and icons.evaluate_all("nodes=>nodes.every(x=>getComputedStyle(x).stroke!=='none' && x.getBoundingClientRect().width>0)")
         p.click('.feedHead93 button:first-child')
         p.fill('#searchFeed93','zzzzzz')
         assert p.locator('#social90 > article:visible').count()==0

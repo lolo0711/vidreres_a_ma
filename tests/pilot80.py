@@ -52,7 +52,7 @@ with sync_playwright() as pw:
   tab.wait_for_selector('#space79 .edit87')
   tab.click('#space79 [data-act=close]')
   tab.click('#nav button:nth-child(3)')
-  tab.click(".tabs90 button:nth-child(2)");tab.wait_for_selector('#veins83 .filters83')
+  tab.click(".community95 button:nth-child(2)");tab.wait_for_selector('#veins83 .filters83')
   assert not tab.locator('#space79').is_visible()
  snap('menu80')
  click('#social90 [data-op=new]')
