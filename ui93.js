@@ -173,7 +173,7 @@ function days94(zone,full=false){
   const date=dateOffset(n),value=wasteDay(date,zone),none=value===t('Sense servei','Sin servicio')
   return `<div class="day781"><small>${n?t('Demà','Mañana'):t('Avui','Hoy')} · ${fmt91(date)}</small>
    ${none?`<strong>${mark93('meet','gray')}${t('Sense recollida','Sin recogida')}</strong><small>${t('No cal treure cap cubell','No hay que sacar ningún cubo')}</small>`:value.split(' · ').map(v=>`<strong>${/org|envas|paper|papel|vidr|resta|tèxtil|textil|bolquer|pañal/i.test(v)?bin94(v):mark93('help','gray')}${esc(v)}</strong>`).join('')}
-   ${full?labelWaste91(date):''}</div>`
+   ${full?labelWaste91(date,zone):''}</div>`
  }).join('')}</div>`
 }
 function rideActive94(panel){
@@ -250,4 +250,49 @@ function agenda95(){
   prev=group
   return heading+event95(x)
  }).join('')||t('Sense actes publicats','Sin eventos publicados')}</div><small>${t('Actualització municipal','Actualización municipal')} · ${esc(fmt91(municipal?.agendaUpdated||municipal?.updated||'—'))}</small>`
+}
+
+function zone15(){
+ const available=zones.slice(1,-1)
+ const selected=viewedZone13||prefs.zone
+ const z=available.includes(selected)?selected:available[0]
+ const index=zones.indexOf(z),news=zoneNews781(z)
+ const image=place82('zones'+index,index===6?photo35(8):index===1?photo35(1):aerial85(z))
+ const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(z+' Vidreres Girona')
+ const contacts=z==='Nucli urbà'?[0,2,4,6]:z==='Aiguaviva Park'?[5]:[]
+ const service=(page,icon,tone,label)=>`<button class="tile69" data-tone="${tone}" onclick="go('${page}')">${ico(icon)}<span>${label}</span></button>`
+ const sameSource=source91(localDate(),z)===source91(dateOffset(1),z)
+ const source=sameSource?source91(localDate(),z):''
+ return `<section class="zone96">
+  <div class="cover96">${image}
+   <label><span>${t('La meva zona','Mi zona')}</span>
+    <strong>${esc(z)} <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></strong>
+    <select aria-label="${t('Canviar zona','Cambiar zona')}" onchange="viewedZone13=this.value;render()">${available.map(n=>`<option value="${esc(n)}" ${n===z?'selected':''}>${esc(zoneName(n))}</option>`).join('')}</select>
+   </label>
+   <a class="map96" href="${map}" target="_blank" rel="noopener">${mark93('pin','green')}Mapa</a>
+  </div>
+  <div class="head96"><h3>${t('Recollida de residus','Recogida de residuos')}</h3>
+   <button onclick="prefs.zone=zones[${index}];save();go('waste')">${t('Calendari','Calendario')} ›</button></div>
+  ${z==='Aiguaviva Park'?`<div class="bins96">${mark93('waste','green')}${esc(wasteDay(localDate(),z))}</div>`:days94(z,!sameSource)}
+  ${source.length?`<small class="source96">${esc(source)}</small>`:''}
+  <div class="menu69">
+   ${service('transport','transport','blue',t('Transport','Transporte'))}
+   ${service('community','neighbors','green',t('Veïns','Vecinos'))}
+   ${service('groups','groups','purple',t('Associacions','Asociaciones'))}
+  </div>
+  ${news?`<h3>${t('Actualitat de la zona','Actualidad de la zona')}</h3>${news}`:''}
+  ${board87(z)}
+  <h3>${t('Telèfons útils','Teléfonos útiles')}</h3>
+  <div class="contacts96">${[...contacts,9,10].map(i=>serviceCard(services[i])).join('')}</div>
+  ${fiesta86(z)}
+  <h3>${t('Llocs i activitats','Lugares y actividades')}</h3>
+  ${place781(z)}
+  ${z==='La Goba'?`<div class="local96">${[['Piscina','Piscina'],['Xiringuito','Chiringuito'],['Activitats veïnals','Actividades vecinales']].map(x=>`<span>${photo15(t(...x))}${t(...x)}</span>`).join('')}<small>${t('Informació aportada per un veí · Horaris pendents','Información aportada por un vecino · Horarios pendientes')}</small></div>`:''}
+  <section class="population96"><h3>${t('Evolució de la població','Evolución de la población')}</h3>
+   <strong>${population14[z].toLocaleString('ca-ES')}</strong> ${t('habitants','habitantes')} · 2025
+   ${evolution78(z)}
+   <small>${t('Entitat singular','Entidad singular')} · <a href="https://idescat.cat/codis/?c=172137&id=50&n=9&t=01-01-2025">Idescat</a></small>
+   <small>${t('Habitatges · Sense dada oficial','Viviendas · Sin dato oficial')}</small>
+  </section>
+ </section>`
 }

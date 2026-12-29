@@ -30,8 +30,8 @@ function source91(date,z=prefs.zone){
  if(v.local)return t('Calendari La Goba','Calendario La Goba')
  return v.confirmed?t('Municipal','Municipal'):''
 }
-function labelWaste91(date){
- const name=source91(date)
+function labelWaste91(date,z=prefs.zone){
+ const name=source91(date,z)
  return name?'<small class="source91">'+name+'</small>':''
 }
 function updateChanges91(entries){

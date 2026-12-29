@@ -166,8 +166,8 @@ function place781(z){
  ${z==='Mas Flassià'?link('https://vidreres.cat/mas-flassia/','Història municipal','Historia municipal'):''}
  ${z==='Aiguaviva Park'?'<a href="mailto:aiguavivaparc@gmail.com">AAVV · Aiguaviva Parc</a>':''}
  ${water?`<p>${t('Servei municipal d’aigua des de l’agost de 2024.','Servicio municipal de agua desde agosto de 2024.')}</p>${link('https://vidreres.cat/wp-content/uploads/2024/11/FAQS_Aigua-def.pdf','Gestió de l’aigua','Gestión del agua')}`:''}
- ${z==='Nucli urbà'?place82('town','')+[0,2,4,6].map(i=>serviceCard(services[i])).join(''):''}
- ${z==='Aiguaviva Park'?serviceCard(services[5]):''}
+ ${z==='Nucli urbà'?place82('town',''):''}
+ ${z==='Aiguaviva Park'?'<p>AAVV Barri Aiguaviva Parc · Amics i Joves d’Aiguaviva</p>':''}
  ${z==='Mas Flassià'?photo35(6)+link(map40('Carrer de la Masia, Mas Flassià'),'Carrer de la Masia','Carrer de la Masia'):''}
  ${z==='La Goba'?link(map40('Piscina La Goba'),'Piscina · Mapa','Piscina · Mapa'):''}
  ${['Terrafortuna','Puigventós'].includes(z)?`<p>${t('Accés per la C-63','Acceso por la C-63')} · ${esc(z)}</p>${link(map40('C-63 '+z),'Mapa','Mapa')} ${link('https://vidreres.cat/visita-a-les-obres-de-la-carretera-c-63-a-vidreres/','Accessos i obres','Accesos y obras')}`:''}
