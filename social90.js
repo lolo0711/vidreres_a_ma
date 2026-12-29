@@ -12,7 +12,7 @@ const names90=()=>({
 })
 const label90=k=>Object.hasOwn(names90(),k)?names90()[k]:esc(k)
 const options90=(values,selected)=>values.map(v=>`<option value="${esc(v)}" ${selected===v?'selected':''}>${label90(v)}</option>`).join('')
-const live90=k=>shared90?.items.filter(x=>x.current&&x.state==='live'&&x.kind===k&&(k==='market'?x.p.status==='available':k==='ride'?x.joined<x.capacity:true))
+const live90=(k,data=shared90)=>data?.items.filter(x=>x.current&&x.state==='live'&&x.kind===k&&(k==='market'?x.p.status==='available':k==='ride'?x.joined<x.capacity:true))
 const keys90=['meet','market','ride']
 function start90(k){
  filter90=k
@@ -46,7 +46,7 @@ async function refresh90(){
 }
 const cards90=()=>read63('cards90',[{key:'guard'},{key:'waste'}])
 function chargeText90(target){
- return cachedCharging781()?.points.filter(x=>read63('charge91',[]).length?read63('charge91',[]).includes(x.id):!target||x.id===target).map(x=>esc(x.station+' · '+state781(x)[1])).join('<br>')||'—'
+ return cachedCharging781()?.points.filter(x=>read63('charge91',[]).length?read63('charge91',[]).includes(x.id):!target||x.id===target).map(x=>esc((x.name||x.address||x.operator||x.id)+' · '+state781(x)[1])).join('<br>')||'—'
 }
 function updateCharge90(){
  const el=document.querySelector('#tile-charge')
@@ -82,7 +82,9 @@ async function fill90(){
   if(el)el.textContent=shared90?live90(k).length+(k==='market'?shared90.boardCount:0):'—'
  }
  const b=document.querySelector('#tile-bus'),cfg=cards90().find(x=>x.key==='bus')
- if(!b||!cfg)return
+ if(b&&cfg)await busRows94(b,cfg)
+}
+async function busRows94(b,cfg){
  try{
   const {trips}=await timetable89()
   const fav=read63('busFavorites89',[]),lines=read63('lines91',[]),stops=read63('stops91',[])
@@ -153,7 +155,7 @@ function editor90(kind,x){
  const p=x?.p||{},ride=kind==='ride',market=kind==='market'
  const input=(key,title,type='text',extra='required')=>`<label>${title}<input name="${key}" type="${type}" value="${esc(p[key]||'')}" ${extra}></label>`
  const sel=(key,title,values)=>`<label>${title}<select name="${key}">${options90(values,p[key]||(key==='zone'?prefs.zone:''))}</select></label>`
- const hour=(name,title,req=true)=>input(name,title,'text',(req?'required ':'')+'placeholder="HH:MM" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]"')
+ const hour=(name,title,req=true)=>input(name,title,'text',(req?'required ':'')+'inputmode="numeric" oninput="hour94(this,event)" onblur="hour94(this)" placeholder="HH:MM" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]"')
  return `<form data-op="save" data-kind="${kind}" data-id="${x?.id||''}">
  <h3>${label90(kind)}</h3><small>${t('Revisió prèvia. Sense telèfons, adreces ni imatges de persones.','Revisión previa. Sin teléfonos, domicilios ni imágenes de personas.')}</small>
  ${ride?sel('mode',t('Places','Plazas'),['offer','seek'])+input('origin',t('Origen públic','Origen público')):''}
@@ -182,7 +184,7 @@ function item90(x){
  <strong>${ride?esc(p.origin)+' → ':''}${esc(p.title)}</strong>
  ${market?`<b class="price93">${p.mode==='sale'?esc(p.price)+' €':label90(p.mode)}</b>`:''}
  <small>${market?'':esc(fmt91(x.next||p.date))+' · '}${esc(p.zone)}${market?' · '+label90(p.status):''} ${state!=='live'?' · '+label90(state):!current?t('· Finalitzat','· Finalizado'):''}</small>
- ${ride?`<div class="ride93"><div>${t('Anada','Ida')}<b>${esc(p.time)}</b></div><div>${t('Tornada','Vuelta')}<b>${esc(p.back||'—')}</b></div><div>${t('Aportació','Aportación')}<b>${Number(p.price)?esc(p.price)+' €':t('Gratuït','Gratis')}</b></div></div><div class="line29"><span>${esc(p.point)}</span><b>${x.capacity-x.joined} ${t('lliures','libres')}</b></div>`:market?'':`<time>${esc(p.time)} · ${label90(p.category)}</time>`}
+ ${ride?`<div class="ride93"><div>${t('Anada','Ida')}<b>${esc(p.time)}</b></div><div>${t('Tornada','Vuelta')}<b>${esc(p.back||'—')}</b></div><div>${t('Aportació','Aportación')}<b>${Number(p.price)?esc(p.price)+' €':t('Gratuït','Gratis')}</b></div></div><div class="line29"><span>${esc(p.point)}</span><b>${x.capacity-x.joined} ${x.capacity-x.joined===1?t('plaça lliure','plaza libre'):t('places lliures','plazas libres')}</b></div>`:market?'':`<time>${esc(p.time)} · ${label90(p.category)}</time>`}
  ${!market&&p.days?.length?p.days.map(n=>t('dg dl dt dc dj dv ds','do lu ma mi ju vi sá').split(' ')[n]).join(' ')+' → '+esc(fmt91(p.until)):''}
  ${market?button('star',favorite?'♥':'♡')+'<details><summary>'+t('Veure article','Ver artículo')+'</summary>':''}
  <small>${esc(x.alias)} · ${market||ride?label90(p.mode)+' · ':''}${date}</small>
@@ -222,18 +224,19 @@ function paint90(){
  const local=(page==='carpool'&&rides57().length)||(page==='meetups'&&events55().length)
  const type=k.replace(/^active/,'')
  const action={market:t('Publica un anunci','Publica un anuncio'),ride:t('Publica un trajecte','Publica un trayecto'),meet:t('Crea una trobada','Crea una quedada'),neighbor:t('Publica al tauler','Publica en el tablón')}[type]
+ const rideView=k==='ride'||k==='activeride'
  const youth=page==='youth'
  const empty=type==='ride'?t('Encara no hi ha trajectes','Todavía no hay trayectos'):type==='meet'?t('Encara no hi ha trobades','Todavía no hay quedadas'):t('Encara no hi ha anuncis','Todavía no hay anuncios')
  const hint=type==='ride'?t('Ofereix places al teu cotxe o publica el trajecte que necessites.','Ofrece plazas en tu coche o publica el trayecto que necesitas.'):type==='meet'?t('Proposa un pla per compartir amb altres veïns.','Propón un plan para compartir con otros vecinos.'):t('Dona una segona vida al que ja no utilitzes.','Da una segunda vida a lo que ya no usas.')
 
  root.innerHTML=`<div class="top90"><h2>${page==='community'?t('Veïns','Vecinos'):k==='meet'?t('Pròximes trobades','Próximas quedadas'):t('Trajectes','Trayectos')}</h2><button onclick="inbox80()"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.7" fill="none"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg> ${t('Bústia','Buzón')}</button></div>
- ${page==='community'?`<div class="tabs90">${tabs.map(v=>`<button data-tab="${v}" aria-pressed="${v===k.replace(/^active/,'')}" onclick="start90('${v}')">${icon91(v==='market'?'bag':v)} ${v==='market'?'De mà en mà':v==='ride'?t('Cotxe','Coche'):label90(v)}</button>`).join('')}</div>`:''}
+ ${page==='community'?`<div class="tabs90 nav94">${tabs.map(v=>`<button data-tab="${v}" aria-pressed="${v===k.replace(/^active/,'')}" onclick="start90('${v}')">${cardMark93(v)} ${v==='market'?'De mà en mà':v==='ride'?t('Cotxe','Coche'):label90(v)}</button>`).join('')}</div>`:''}
  ${market?`<small>${t('Compra, ven, regala i intercanvia entre veïns.','Compra, vende, regala e intercambia entre vecinos.')}</small>`:''}
- <div class="bar90 publish93">${k==='jobs'?'':`<button class="primary" data-op="new" data-type="${type}">＋ ${action||t('Nova publicació','Nueva publicación')}</button>`}</div><div class="line29 feedHead93"><b>${t('Últimes publicacions','Últimas publicaciones')}</b><span>${all?`<button aria-label="${t('Filtra les publicacions','Filtrar publicaciones')}" aria-expanded="false" onclick="toggleFeed93(this)">${icon91('sliders')}</button>`:''}<button onclick="refresh90();document.querySelector('#veins83 [data-act=refresh]')?.click()" aria-label="${t('Actualitzar','Actualizar')}">${mark93('refresh','gold')}</button></span></div>
+ <div class="bar90 publish93 ${rideView?'rideTools94':''}">${k==='jobs'?'':`<button class="primary" data-op="new" data-type="${type}">＋ ${action||t('Nova publicació','Nueva publicación')}</button>`}${rideView?`<button aria-label="${t('Filtres','Filtros')}" aria-expanded="false" onclick="toggleRide94(this)">${icon91('sliders')}</button><button aria-label="${t('Actualitzar','Actualizar')}" onclick="refresh90()">${mark93('refresh','gold')}</button>`:''}</div><div class="line29 feedHead93" ${rideView?'hidden':''}><b>${t('Últimes publicacions','Últimas publicaciones')}</b><span>${all?`<button aria-label="${t('Filtra les publicacions','Filtrar publicaciones')}" aria-expanded="false" onclick="toggleFeed93(this)">${icon91('sliders')}</button>`:''}<button onclick="refresh90();document.querySelector('#veins83 [data-act=refresh]')?.click()" aria-label="${t('Actualitzar','Actualizar')}">${mark93('refresh','gold')}</button></span></div>
  ${all?`<input hidden type="search" id="searchFeed93" placeholder="${t('Cerca publicacions','Buscar publicaciones')}" oninput="filterFeed93()">`:''}
  ${page==='community'&&all?`<div class="extra29"><button onclick="go('youth')">${ico('youth')} Espai Jove</button><button onclick="go('community',true)">${t('Esborranys locals','Borradores locales')}</button></div>`:''}
  <div id="compose90"></div><div class="socialStatus29" role="status">${!s?message91():k==='announcements'?label90(k):''}</div>
- ${market||k==='ride'?`<div id="find90"><input type="search" aria-label="${t('Cerca','Buscar')}" placeholder="${k==='ride'?t('Destí','Destino'):t('Cerca','Buscar')}">${picker('mode',market?['sale','gift','swap','wanted']:['offer','seek'],t('Tipus','Tipo'))}${market?picker('cat',['home','books','tech','sports','other'],t('Categoria','Categoría'))+`<label><input type="checkbox" name="star">★ ${t('Preferits','Favoritos')}</label><label><input type="checkbox" name="mine">${t('Els meus anuncis','Mis anuncios')}</label>`:''}</div>`:''}
+ ${market||rideView?`<div id="find90" ${rideView?'hidden':''}><input type="search" aria-label="${t('Cerca','Buscar')}" placeholder="${k==='ride'?t('Destí','Destino'):t('Cerca','Buscar')}">${picker('mode',market?['sale','gift','swap','wanted']:['offer','seek'],t('Tipus','Tipo'))}${market?picker('cat',['home','books','tech','sports','other'],t('Categoria','Categoría'))+`<label><input type="checkbox" name="star">★ ${t('Preferits','Favoritos')}</label><label><input type="checkbox" name="mine">${t('Els meus anuncis','Mis anuncios')}</label>`:''}</div>`:''}
  ${youth?`<div class="quickR2" id="youthR2">${['all','sports','leisure','youth'].map(v=>`<button data-group="${v}" aria-pressed="${v==='all'}">${v==='all'?t('Totes','Todas'):label90(v)}</button>`).join('')}</div>`:''}
  <div id="items91"  class="${market?'grid90':''}">${visible.map(item90).join('')}</div>
  ${s&&!visible.length&&!all&&!['neighbor','announcements','jobs'].includes(k)?`<section class="emptyR2 ${type}R2">${icon91(market?'bag':type)}<strong>${empty}</strong><p>${hint}</p></section>`:''}
@@ -266,12 +269,13 @@ function paint90(){
    const b=document.createElement('button')
    b.textContent=opt.value?opt.textContent:t('Tots','Todos')
    b.setAttribute('aria-pressed',String(!opt.value))
-   b.onclick=()=>{mode.value=opt.value;for(const btn of group.children)btn.setAttribute('aria-pressed',String(b===btn));find.oninput()}
+   b.onclick=()=>{mode.value=opt.value;for(const btn of group.children)btn.setAttribute('aria-pressed',String(b===btn));find.oninput();if(rideView)rideActive94(find)}
    group.append(b)
   }
   find.firstChild.after(group)
   find.firstChild.placeholder=market?t('Cerca articles…','Busca artículos…'):t('On vols anar?','¿A dónde quieres ir?')
   if(!market)find.insertAdjacentHTML('beforeend',`<label class="mineR2"><input type="checkbox" name="ownride">${t('Els meus trajectes i reserves','Mis trayectos y reservas')}</label>`)
+  if(rideView)find.addEventListener('input',()=>rideActive94(find))
   find.oninput=()=>root.querySelectorAll('[data-item]').forEach(a=>{
   const val=n=>find.querySelector('[name='+n+']')
   a.hidden=!!val('ownride')?.checked&&a.dataset.mine!=='1'&&!a.querySelector('[data-op=leave]')||!a.querySelector('strong').textContent.toLowerCase().includes(find.firstChild.value.toLowerCase())||['mode','cat'].some(n=>val(n)?.value&&val(n).value!==a.dataset[n])||['mine','star'].some(n=>val(n)?.checked&&a.dataset[n]!=='1')

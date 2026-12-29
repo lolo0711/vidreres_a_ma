@@ -104,9 +104,10 @@ function guide87(){
  ['🟡','Envasos','Envases','Llaunes i brics','Latas y briks','Joguines','Juguetes'],
  ['🔵','Paper i cartró','Papel y cartón','Caixes plegades','Cajas plegadas','Paper brut d’oli','Papel manchado de aceite'],
  ['🟢','Vidre','Vidrio','Pots i ampolles sense taps','Tarros y botellas sin tapas','Miralls o ceràmica','Espejos o cerámica'],
+ ['','Tèxtil sanitari','Textil sanitario','Bolquers i compreses','Pañales y compresas','Roba','Ropa'],
  ['🛋','Voluminosos','Voluminosos','Mobles amb cita','Muebles con cita','Runa','Escombros'],
  ['🔋','Especials','Especiales','Piles i pintures a la deixalleria','Pilas y pinturas al punto limpio','Barrejar productes','Mezclar productos']]
- return `<section id="guide93" class="block781 card87"><h3>${t('On va cada cosa?','¿Dónde va cada cosa?')}</h3><input type="search" placeholder="${t('Cerca un residu','Buscar un residuo')}" oninput="for(const row of this.parentElement.querySelectorAll('details'))row.hidden=!norm(row.textContent).includes(norm(this.value))">${items.map(([i,a,b,c,d,e,f])=>`<details><summary>${i} ${t(a,b)}</summary>✓ ${t(c,d)}<br>✕ No · ${t(e,f)}</details>`).join('')}</section>
+ return `<section id="guide93" class="block781 card87"><h3>${t('On va cada cosa?','¿Dónde va cada cosa?')}</h3><input type="search" placeholder="${t('Cerca un residu','Buscar un residuo')}" oninput="for(const row of this.parentElement.querySelectorAll('details'))row.hidden=!norm(row.textContent).includes(norm(this.value))">${items.map(([i,a,b,c,d,e,f])=>`<details><summary>${bin94(a)} ${t(a,b)}</summary>✓ ${t(c,d)}<br>✕ No · ${t(e,f)}</details>`).join('')}</section>
  <section id="mobile93" class="block781"><h3>${t('Deixalleria mòbil','Punto limpio móvil')}</h3>
  <p>${t('Sense parades ni dates confirmades per a','Sin paradas ni fechas confirmadas para')} ${esc(zoneName(prefs.zone))}.</p>
  <a href="mailto:portaporta@vidreres.cat?subject=${encodeURIComponent('Deixalleria mòbil · '+prefs.zone)}">${t('Demana el calendari i les parades','Consultar calendario y paradas')} ↗</a></section>

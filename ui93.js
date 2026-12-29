@@ -126,3 +126,57 @@ function toggleFeed93(button){
  button.setAttribute('aria-expanded',!input.hidden)
  if(input.hidden){input.value='';filterFeed93()}else input.focus()
 }
+
+function hour94(el,event){
+ const raw=el.value
+ if(!raw||event?.isComposing||event?.inputType?.startsWith('delete'))return
+ let next=raw
+ if(/^\d{4}$/.test(raw))next=raw.slice(0,2)+':'+raw.slice(2)
+ else if(/^\d{3}$/.test(raw)&&(!event||Number(raw.slice(0,2))>23))next='0'+raw[0]+':'+raw.slice(1)
+ else if(!event&&/^\d:\d\d$/.test(raw))next='0'+raw
+ if(next!==raw)el.value=next
+}
+function toggleRide94(btn){
+ const panel=document.querySelector('#find90')
+ panel.hidden=!panel.hidden
+ btn.setAttribute('aria-expanded',!panel.hidden)
+}
+function mobility94(){
+ const get=k=>document.getElementById('mob-'+k)
+ busRows94(get('bus'),cards90().find(c=>c.key==='bus')||{target:'',stop:''})
+ const charge=get('charge'),rides=get('ride')
+ const show=()=>{
+  const text=chargeText90(cards90().find(c=>c.key==='charge')?.target)
+  charge.innerHTML=text==='—'?t('Consulta els punts de recàrrega','Consulta los puntos de recarga'):text.split('<br>').slice(0,2).join('<br>')
+ }
+ show()
+ loadCharging781().then(show).catch(show)
+ api90('list').then(data=>{
+  const rows=live90('ride',data).sort((a,b)=>(a.next||a.p.date).localeCompare(b.next||b.p.date)||a.p.time.localeCompare(b.p.time))
+  rides.innerHTML=rows.slice(0,2).map(({p,next})=>`<span><b>${esc(p.time)}</b> ${esc(p.origin)} → ${esc(p.title)}<small>${esc(fmt91(next||p.date))}</small></span>`).join('')||t('Cap trajecte disponible','Sin trayectos disponibles')
+ }).catch(()=>{rides.textContent=t('Consulta els trajectes i reserves','Consulta los trayectos y reservas')})
+}
+function bin94(label){
+ const k=norm(label)
+ const [tone,path]=/organ/.test(k)?['orange','M12 7C1 1 1 15 7 21l5-1 5 1C23 15 23 1 12 7ZM12 7q0-5 5-5']:
+ /envas/.test(k)?['gold','M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M8 4l9 5']:
+ /paper|papel/.test(k)?['blue','M5 2h10l4 4v16H5ZM9 8h4m-4 5h6m-6 4h6']:
+ /vidr/.test(k)?['green','M9 2h6v6l3 5v8H6v-8l3-5ZM9 6h6M6 14h12']:
+ /textil|bolquers|pañal/.test(k)?['purple','M3 5h18v6q0 10-9 10T3 11ZM3 10q8 0 8 11m2 0q0-11 8-11']:
+ /especial/.test(k)?['orange','M12 3 2 21h20ZM12 10v4m0 3v.1']:
+ /volumin/.test(k)?['teal','M5 12V6h14v6M3 11h4v4h10v-4h4v9H3Z']:
+ ['gray','M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7']
+ return `<span class="mark93" data-color="${tone}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg></span>`
+}
+function days94(zone,full=false){
+ return `<div class="waste93 days94">${[0,1].map(n=>{
+  const date=dateOffset(n),value=wasteDay(date,zone),none=value===t('Sense servei','Sin servicio')
+  return `<div class="day781"><small>${n?t('Demà','Mañana'):t('Avui','Hoy')} · ${fmt91(date)}</small>
+   ${none?`<strong>${mark93('meet','gray')}${t('Sense recollida','Sin recogida')}</strong><small>${t('No cal treure cap cubell','No hay que sacar ningún cubo')}</small>`:value.split(' · ').map(v=>`<strong>${/org|envas|paper|papel|vidr|resta|tèxtil|textil|bolquer|pañal/i.test(v)?bin94(v):mark93('help','gray')}${esc(v)}</strong>`).join('')}
+   ${full?labelWaste91(date):''}</div>`
+ }).join('')}</div>`
+}
+function rideActive94(panel){
+ const active=!!(panel.querySelector('input[type=search]').value||panel.querySelector('select').value||panel.querySelector('[name=ownride]').checked)
+ document.querySelector('.rideTools94 [aria-expanded]').classList.toggle('filtered94',active)
+}
