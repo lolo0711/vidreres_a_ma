@@ -1,4 +1,12 @@
 const contacts79={
+ "Jordi Hernández - Pintura & Decoració": {"category": "repair,professional", "address": "Orient, 14", "phone": "", "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/jordihernandezpinturadecoracio"},
+ "La barberia d'en Pou": {"category": "beauty", "address": "Pau Casals, 4", "phone": "", "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/barberiapou"},
+ "Les costures de Noa": {"category": "fashion,professional", "address": "Plaça Lluís Companys, 1", "phone": "", "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/costures-noa"},
+ "Livevision": {"category": "technology,professional", "address": "Pol. Ind. Vidreres, nau 5", "phone": "623179838", "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/livevision"},
+ "Mariona Carrillo Boschdemont": {"category": "home,professional", "address": "Pau Casals, 5", "phone": "972850006", "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/projectesmariona"},
+ "Mercat · 003 · ROBA MARIA ASSUMPCIÓ MORA": {"category": "market", "address": "Plaça Lluís Companys", "phone": "", "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/003robamariaassumpciomora"},
+ "Ysbel Vistage": {"category": "fashion", "address": "Catalunya, 6", "phone": "644187578", "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/ysbel-vistage"},
+
  "El món de les xuxes":{"category":"food","address":"Carrer doctor deulofeu, 2","phone":"685677776","source":"https://acesvidreres.cat/associat/el-mon-de-les-xuxes/","keywords":""},
  "Forn de pa INVERCO":{"category":"food","address":"Eduard Toldrà, 4","phone":"972875142","source":"https://acesvidreres.cat/associat/forn-de-pa-inverco/","keywords":""},
  "Peixateria Masnou":{"category":"food","address":"Carrer Pompeu Fabra, 17","phone":"972850891","source":"https://acesvidreres.cat/associat/peixateria-masnou/","keywords":""},
@@ -686,8 +694,8 @@ function contact79(name,address,phone,restaurantIndex){
  return `<div class="contact79">
  ${name==='Casino La Unió'?photo35(5):''}
  ${phone==='972191867'?`<details><summary>${t('Carta i vals regal','Carta y vales regalo')}</summary>
- <p>${t('Val de migdia, de dilluns a divendres','Vale de mediodía, de lunes a viernes')} · 16,50 € / 1</p>
- <p>${t('Val de menú d’arròs per a dos, sense begudes','Vale de menú de arroz para dos, sin bebidas')} · 64 € / 2</p>
+ <p>${t('Val de migdia, de dilluns a divendres','Vale de mediodía, de lunes a viernes')} · 18,50 € / 1</p>
+ <p>${t('Val de menú d’arròs per a dos, sense begudes','Vale de menú de arroz para dos, sin bebidas')} · 64 € / 2</p><p>Gourmet · 99 € / 2</p>
  ${external('https://themain.cat/regala/',t('Confirma els preus dels vals','Confirma los precios de los vales'))} · ${external('https://themain.cat/menu-cartes/','Carta')}</details>`:''}
  ${hours?`<details><summary>${t('Horari habitual','Horario habitual')}</summary>${hours}<small>${t('Confirma els festius','Confirma los festivos')}</small></details>`:''}
  ${!call?`<small>${t('Telèfon sense confirmar','Teléfono sin confirmar')}</small>`:''}

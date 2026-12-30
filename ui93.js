@@ -1,6 +1,8 @@
 // Shared visual vocabulary. No data fetching or persistence.
 function mark93(key,tone='blue'){
  const shapes={
+ pool:'M2 16q2-2 5 0t5 0 5 0 5 0M2 21q2-2 5 0t5 0 5 0 5 0M4 13l6-6-4-3 2-2 7 6-5 5M21 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+ parasol:'M2 11a10 9 0 0 1 20 0ZM12 2q-4 4-4 9m4-9q4 4 4 9m-4 0v10m-6 0h12',
  user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 7 0 0 1 16 0',
  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q-8 10 0 20 8-10 0-20Z',
  moon:'M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11ZM17 3v6m-3-3h6',
@@ -283,11 +285,11 @@ function zone15(){
   ${news?`<h3>${t('Actualitat de la zona','Actualidad de la zona')}</h3>${news}`:''}
   ${board87(z)}
   <h3>${t('Telèfons útils','Teléfonos útiles')}</h3>
-  <div class="contacts96">${[...contacts,9,10].map(i=>serviceCard(services[i])).join('')}</div>
+  <div class="contacts96">${[...contacts,9,10,15].map(i=>serviceCard(services[i])).join('')}</div>
   ${fiesta86(z)}
   <h3>${t('Llocs i activitats','Lugares y actividades')}</h3>
   ${place781(z)}
-  ${z==='La Goba'?`<div class="local96">${[['Piscina','Piscina'],['Xiringuito','Chiringuito'],['Activitats veïnals','Actividades vecinales']].map(x=>`<span>${photo15(t(...x))}${t(...x)}</span>`).join('')}<small>${t('Informació aportada per un veí · Horaris pendents','Información aportada por un vecino · Horarios pendientes')}</small></div>`:''}
+  ${z==='La Goba'?`<div class="local96">${[['Piscina','Piscina'],['Xiringuito','Chiringuito'],['Activitats veïnals','Actividades vecinales']].map((x,i)=>i?`<span>${i===1?mark93('parasol','orange'):mark93('group','purple')}${t(...x)}</span>`:`<span>${mark93('pool','blue')}<a href="${map40('Piscina La Goba')}" target="_blank" rel="noopener">Piscina · Mapa ↗</a></span>`).join('')}<small>${t('Informació aportada per un veí · Horaris pendents','Información aportada por un vecino · Horarios pendientes')}</small></div>`:''}
   <section class="population96"><h3>${t('Evolució de la població','Evolución de la población')}</h3>
    <strong>${population14[z].toLocaleString('ca-ES')}</strong> ${t('habitants','habitantes')} · 2025
    ${evolution78(z)}
@@ -295,4 +297,39 @@ function zone15(){
    <small>${t('Habitatges · Sense dada oficial','Viviendas · Sin dato oficial')}</small>
   </section>
  </section>`
+}
+
+function cover97(key,title,original){
+ const id=({shops:4,restaurants:7,schools:9,charging:8,mobility:2,sports:2,senior:5,routes:0,library:1,market:4,jobs:3})[key]
+ if(id===undefined||prefs.simple)return original
+ return '<div class="hero97">'+familyPhoto85('',title,id).replaceAll('h3>',key==='jobs'?'h2>':original.startsWith('<h1')?'h1>':'h2>')+'</div>'
+}
+function rating97(i){
+ const root=document.getElementById('restresults53')
+ if(!root?.scores)return root?.failed?t('Connecta el perfil o torna-ho a provar','Conecta el perfil o vuelve a intentarlo'):'…'
+ const score=root.scores.get(restData53[i][0])
+ const hint=score?score.score.toLocaleString(prefs.lang==='es'?'es':'ca',{minimumFractionDigits:1})+' / 5 · '+score.total+' '+t('vots','votos'):t('Sigues el primer a valorar','Sé el primero en valorar')
+ return `<details><summary>${[1,2,3,4,5].map(n=>n<=Math.round(score?.score||0)?'★':'☆').join('')} <small>${hint}</small></summary>
+ ${t('La teva valoració','Tu valoración')} <div>${[1,2,3,4,5].map(n=>`<button aria-label="${n} / 5" aria-pressed="${score?.mine===n}" onclick="ratings97(${i},${n})">${n<=score?.mine?'★':'☆'}</button>`).join('')}</div><small role="status"></small></details>`
+}
+async function ratings97(i,stars){
+ const root=document.getElementById('restresults53')
+ if(root.pending)return
+ root.pending=true
+ try{
+  const {ratings}=await api90(stars?'rate':'ratings',stars?{venue:restData53[i][0],stars}:{})
+  root.scores=new Map(ratings.map(r=>[r.venue,r]))
+ }catch{
+  root.failed=true
+  if(stars){
+   const msg=root.querySelector('[data-score="'+i+'"] [role=status]')
+   if(msg)msg.textContent=t('No s’ha desat el vot','No se ha guardado el voto')
+   return
+  }
+ }finally{root.pending=false}
+ if(!root.isConnected)return
+ const top=document.getElementById('best97')
+ top.disabled=!root.scores
+ if(top.checked)drawRestaurants53()
+ else root.querySelectorAll('[data-score]').forEach(el=>el.innerHTML=rating97(+el.dataset.score))
 }

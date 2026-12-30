@@ -160,7 +160,35 @@ async function promptInstall89(){
  try{await event.prompt()}finally{refreshInstall89()}
 }
 function phones87(){
- const extra=[['Policia local','Policía local','972850000'],['Biblioteca','Biblioteca','972851285'],['Piscina municipal','Piscina municipal','972850027'],['Pavelló','Pabellón','972058752'],['Llar de jubilats','Hogar de jubilados','972850907'],['Acollida d’animals','Acogida de animales','972342030'],['Mossos · Santa Coloma','Mossos · Santa Coloma','972181675'],['TEISA','TEISA','972260196'],['SARFA','SARFA','972850157'],['Sagalés','Sagalés','972365832']]
+ const extra=[
+ ["Can Xiberta", "Can Xiberta", "972851328"],
+ ["Can Turronet", "Can Turronet", "972851251"],
+ ["Defensor del ciutadà", "Defensor del ciudadano", "633809029"],
+ ["Llar d’infants Sant Iscle", "Guardería Sant Iscle", "972850917"],
+ ["Llar d’infants El Sorrer", "Guardería El Sorrer", "646571809"],
+ ["Escola Sant Iscle", "Escuela Sant Iscle", "972850103"],
+ ["Preescolar Sant Iscle", "Preescolar Sant Iscle", "972850836"],
+ ["Escola Salvador Espriu", "Escuela Salvador Espriu", "972850808"],
+ ["Institut Vidreres", "Instituto Vidreres", "972850711"],
+ ["Farmàcia Vilardell", "Farmacia Vilardell", "972875009"],
+ ["Farmàcia Casanovas", "Farmacia Casanovas", "972851515"],
+ ["Farmàcia Biraud", "Farmacia Biraud", "972875666"],
+ ["Farmàcia Moré", "Farmacia Moré", "972850575"],
+ ["Consell Comarcal", "Consejo Comarcal", "972842161"],
+ ["Recaptació comarcal", "Recaudación comarcal", "972840178"],
+ ["Recaptació Vidreres", "Recaudación Vidreres", "972851094"],
+ ["Taxi Rafael Vico", "Taxi Rafael Vico", "972851139"],
+ ["Taxi Rafael Vico", "Taxi Rafael Vico", "609316932"],
+ ["Funerària La Selva 24 h", "Funeraria La Selva 24 h", "972850663"],
+ ["Funerària La Selva 24 h", "Funeraria La Selva 24 h", "699460133"],
+ ["Rectoria", "Rectoría", "972165272"],
+ ["Bombers Maçanet", "Bomberos Maçanet", "972858828"],
+ ["Veterinari", "Veterinario", "972850114"],
+ ["Veterinari", "Veterinario", "972858785"],
+ ["Correus", "Correos", "972851133"],
+ ["Oficina de treball de Salt", "Oficina de empleo de Salt", "972942950"],
+ ["Notaria Vidreres", "Notaría Vidreres", "972875958"],
+ ['Policia local','Policía local','972850000'],['Biblioteca','Biblioteca','972851285'],['Piscina municipal','Piscina municipal','972850027'],['Pavelló','Pabellón','972058752'],['Llar de jubilats','Hogar de jubilados','972850907'],['Acollida d’animals','Acogida de animales','972342030'],['Mossos · Santa Coloma','Mossos · Santa Coloma','972181675'],['TEISA','TEISA','972260196'],['SARFA','SARFA','972850157'],['Sagalés','Sagalés','972365832']]
  return [...services,...extra.filter(x=>!services.some(y=>y[2]===x[2])).map(x=>[...x,'','','','https://vidreres.cat/'+(x[0]==='Sagalés'?'transport-public/':'informacio-dinteres/')])]
 }
 function bus87(){
@@ -188,7 +216,7 @@ function drawPhones(){
  const only=tabs?.lastElementChild.getAttribute('aria-pressed')==='true'
  if(tabs)tabs.querySelector('span').textContent='('+fav.length+')'
  const groups=[
- [/policia|mossos/,t('Seguretat','Seguridad')],[/salut|cap |hospital|farmacia|metge|sanitat/,t('Salut','Salud')],
+ [/policia|mossos|bombers/,t('Seguretat','Seguridad')],[/salut|cap |hospital|farmacia|metge|sanitat/,t('Salut','Salud')],
  [/deixalleria|recollida|residu|porta a porta/,t('Residus','Residuos')],[/\baigua\b|llum|gas |avari|electric/,t('Avaries','Averías')],
  [/teisa|sarfa|sagales|bus|taxi|renfe/,t('Transport','Transporte')],[/./,t('Serveis i altres','Servicios y otros')]]
  const sections=new Map([['★ '+t('Favorits','Favoritos'),[]],...groups.map(g=>[g[1],[]])])

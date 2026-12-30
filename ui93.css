@@ -276,3 +276,24 @@ body #main #content .zone96 .menu69 button.tile69 svg.icon69{color:inherit!impor
 #main .cover96 figure[hidden],#main .cover96 img[hidden]{display:none!important}
 #main .cover96 figure>p:not([hidden]){grid-area:3/1/4/-1}
 body.large #main .zone96 .menu69 button.tile69{flex-basis:100%!important;grid-template-columns:32px 1fr;min-height:54px!important;justify-items:start;padding-inline:14px!important}
+
+body #main .hero97 .cover85 :is(h1,h2){min-height:clamp(100px,32vw,134px);display:flex;align-items:end;color:white;margin:0;padding:16px 30px 16px 0;font-size:1.55rem;font-weight:700;text-shadow:0 1px 5px #0009}
+#main .filters97{display:flex;gap:6px;flex-wrap:wrap}
+body #main #content .filters97 label{display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:24px;padding:7px 10px;font-size:.81rem;background:var(--card);margin:0}
+body #main #content .filters97 input{width:15px;height:15px;min-height:0;margin:0;accent-color:#267559}
+body #main #content .filters97 label:has(:checked){background:#ddb64b;color:#222}
+body #main #content .rating97{margin:5px 0}
+body #main #content .rating97 :is(summary,button),body #main #content .price97{color:#936715;list-style:none;padding:5px 0}
+body.dark #main #content .rating97 :is(summary,button),body.dark #main #content .price97{color:#fed77a}
+body #main #content .rating97 button{font-size:1.32rem;width:18%;min-height:44px}
+body #main #content .rating97 small{font-size:.77rem}
+body #main #content :is(.resthead53 button,.shopcard53 .star781,.evRow781 [data-charge]){width:42px!important;min-width:42px;min-height:42px;padding:0!important;border:0;background:transparent;font-size:1.55rem;margin:0}
+body #main #content :is(.resthead53 button,.shopcard53 .star781,.evRow781 [data-charge])[aria-pressed=true]{color:#cc4162}
+body #main #content :is(.restcard53,.shopcard53) :is(p,h3,details,.links79){margin-block:5px}
+body #main #content :is(.restcard53,.shopcard53) p:empty{display:none}
+body #main #content .shop53>button:first-child{order:1;background:transparent;border:none;font-size:.87rem}
+body #main #content .evRow781{display:flow-root;padding:12px 0;line-height:1.45}
+body #main #content .evRow781 small{display:block;font-size:.76rem}
+body #main #content .evRow781 .status781{font-size:.92rem;margin:0 0 4px;line-height:1.25}
+body #main #content .evRow781 .status781.reserved:before{background:#d58d0c}
+body #main #content .evRow781 .status781.busy:before{background:#c64f53}

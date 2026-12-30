@@ -105,7 +105,7 @@ function libraryEvents781(){
 }
 function shopStar781(index,name){
  const selected=read63('shopStars781',[]).includes(name)
- return `<button class="star781" aria-label="${t('Preferit','Favorito')} · ${esc(name)}" aria-pressed="${selected}" onclick="toggleShop781(${index})">${selected?'★':'☆'}</button>`
+ return `<button class="star781" aria-label="${t('Preferit','Favorito')} · ${esc(name)}" aria-pressed="${selected}" onclick="toggleShop781(${index})">${selected?'♥':'♡'}</button>`
 }
 let shopNames781=[]
 function toggleShop781(i){
@@ -113,13 +113,14 @@ function toggleShop781(i){
  if(items.has(name))items.delete(name);else items.add(name)
  save63('shopStars781',[...items]);drawShops()
 }
-function opening781(phone){
+function opening781(phone,check=false){
  const time=clock78(),day=new Date(localDate()+'T12:00Z').getUTCDay()
  let open
  if(phone==='611425515')open=(day===0||day>=3)&&time>='12:00'&&time<'16:00'||[5,6].includes(day)&&time>='19:00'&&time<'23:30'
  if(phone==='972851182')open=time>='06:00'||time<'01:00'
  if(open===undefined)return ''
  const holiday=['12-24','12-25','12-26','12-31','01-01','01-05','01-06'].includes(localDate().slice(5))
+ if(check)return open&&!holiday
  return `<small class="hours781">${holiday?t('Confirma l’horari especial','Confirma el horario especial'):open?t('Obert segons horari habitual','Abierto según horario habitual'):t('Tancat segons horari habitual','Cerrado según horario habitual')}</small>`
 }
 function zoneNews781(z){
@@ -169,7 +170,7 @@ function place781(z){
  ${z==='Nucli urbà'?place82('town',''):''}
  ${z==='Aiguaviva Park'?'<p>AAVV Barri Aiguaviva Parc · Amics i Joves d’Aiguaviva</p>':''}
  ${z==='Mas Flassià'?photo35(6)+link(map40('Carrer de la Masia, Mas Flassià'),'Carrer de la Masia','Carrer de la Masia'):''}
- ${z==='La Goba'?link(map40('Piscina La Goba'),'Piscina · Mapa','Piscina · Mapa'):''}
+ 
  ${['Terrafortuna','Puigventós'].includes(z)?`<p>${t('Accés per la C-63','Acceso por la C-63')} · ${esc(z)}</p>${link(map40('C-63 '+z),'Mapa','Mapa')} ${link('https://vidreres.cat/visita-a-les-obres-de-la-carretera-c-63-a-vidreres/','Accessos i obres','Accesos y obras')}`:''}
  ${link(map40('Can Turronet, Orient 40'),'Oficina de residus · Orient, 40','Oficina de residuos · Orient, 40')}</div>`
 }

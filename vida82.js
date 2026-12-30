@@ -342,8 +342,8 @@ async function submit84(event){
   form.querySelector('[role=status]').textContent=t('No s’ha enviat. Torna-ho a provar.','No se ha enviado. Vuelve a intentarlo.')
  }
 }
-function familyPhoto85(tone,label){
- const id={blue:1,green:0,purple:7,orange:5,red:11,teal:8,berry:6}[tone]
+function familyPhoto85(tone,label,photo){
+ const id=photo??{blue:1,green:0,purple:7,orange:5,red:11,teal:8,berry:6}[tone]
  if(id===undefined||prefs.simple)return '<h3>'+label+'</h3>'
  const [name,url,source,author,license,lic]=photos35[id]
  return `<div class="cover85"><img loading="lazy" decoding="async" src="${url}" alt=""><h3>${label}</h3>

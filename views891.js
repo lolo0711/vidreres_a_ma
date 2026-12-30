@@ -24,7 +24,7 @@ function render891(host){
    ${link('https://vidreres.cat/wp-content/uploads/2025/06/Vidreres-Rutes-a-peu-i-en-bicicleta.pdf','Mapa municipal de rutes (PDF)','Mapa municipal de rutas (PDF)')}</div>`
  }
  if(!Object.hasOwn(screens,page))return false
- host.innerHTML=`<div class="view891">${screens[page]()}</div>`
+ host.innerHTML=`<div class="view891">${screens[page]().replace(/<h1>(.*?)<\/h1>/,(h,title)=>cover97(page,title,h))}</div>`
  for(const e of host.querySelectorAll('[data-pref891]')){
   if(e.type==='checkbox')e.checked=prefs[e.id]
   else e.value=prefs[e.id]
