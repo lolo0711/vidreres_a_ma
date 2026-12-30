@@ -33,7 +33,7 @@ function state781(point){
  const states={
   AVAILABLE:['free',t('Lliure','Libre')],
   CHARGING:['busy',t('En càrrega','Ocupado')],
-  RESERVED:['busy',t('Reservat','Reservado')],
+  RESERVED:['reserved',t('Reservat','Reservado')],
   BLOCKED:['busy',t('Bloquejat','Bloqueado')],
   INOPERATIVE:['out82',t('Inoperatiu','Inoperativo')],
   OUTOFORDER:['out82',t('Fora de servei','Fuera de servicio')],
@@ -44,10 +44,12 @@ function state781(point){
 }
 function prices781(plug){
  const units={ENERGY:'€/kWh',TIME:'€/h',FLAT:'€',PARKING_TIME:'€/h · P',CONGESTION_TIME:'€/h · '+t('congestió','congestión')}
- if(!plug.priceAt||Date.now()-Date.parse(plug.priceAt)>24*3600000)return ''
+ if(!Number.isFinite(Date.parse(plug.priceAt))||Date.parse(plug.priceAt)>Date.now()||Date.now()-Date.parse(plug.priceAt)>24*3600000)return ''
  const current=(plug.rates||[]).filter(r=>(!r.start||Date.parse(r.start)<=Date.now())&&(!r.end||Date.parse(r.end)>Date.now())&&Number.isFinite(r.price)&&units[r.unit])
  if(!current.length)return ''
- return `<details><summary>${t('Tarifes REVE','Tarifas REVE')} · ${stamp781(plug.priceAt)}</summary>${current.map(r=>`<p>${r.price} ${units[r.unit]} · ${r.vat==null?t('sense IVA','sin IVA'):'+ '+r.vat+'% IVA'} ${r.restricted?t('· Amb condicions','· Con condiciones'):''}</p>`).join('')}<small>${t('Components de preu. Confirma la tarifa amb l’operador.','Componentes de precio. Confirma la tarifa con el operador.')}</small></details>`
+ const energy=current.filter(r=>r.unit==='ENERGY')
+ const amounts=[...new Set(energy.map(r=>r.price.toLocaleString('ca',{maximumFractionDigits:6})))]
+ return `<details><summary>${amounts.length?'<b>'+amounts.join(' / ')+' €/kWh</b> · ':''}${t('Tarifes REVE','Tarifas REVE')} · ${stamp781(plug.priceAt)}</summary>${current.map(r=>`<p>${r.price} ${units[r.unit]} · ${r.vat==null?t('IVA sense confirmar','IVA sin confirmar'):'+ '+r.vat+'% IVA'} ${r.restricted?t('· Amb condicions','· Con condiciones'):''}</p>`).join('')}<small>${t('Components de preu. Confirma la tarifa amb l’operador.','Componentes de precio. Confirma la tarifa con el operador.')}</small></details>`
 }
 function stamp781(value){
  return Number.isFinite(Date.parse(value))?new Intl.DateTimeFormat(prefs.lang==='es'?'es':'ca',{timeZone:'Europe/Madrid',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(value)):'—'
@@ -58,9 +60,9 @@ function evRow781(point){
   const type=({IEC_62196_T2:t('Tipus 2','Tipo 2'),IEC_62196_T2_COMBO:'CCS2',IEC_62196_T1:t('Tipus 1','Tipo 1'),IEC_62196_T1_COMBO:'CCS1'})[plug.type]||plug.type
   return `<div>${esc(type||t('Connector','Conector'))} · ${plug.kw?esc(plug.kw)+' kW':'—'}${prices781(plug)}</div>`
  }).join('')
- return `<section class="evRow781"><button style="float:right" data-charge="${esc(point.id)}" aria-label="${t('Preferit','Favorito')}" aria-pressed="${read63('charge91',[]).includes(point.id)}" onclick="toggleCharge91(this)">${read63('charge91',[]).includes(point.id)?'★':'☆'}</button><strong class="status781 ${color}">${label}</strong>${plugs}
+ return `<section class="evRow781"><button style="float:right" data-charge="${esc(point.id)}" aria-label="${t('Preferit','Favorito')}" aria-pressed="${read63('charge91',[]).includes(point.id)}" onclick="toggleCharge91(this)">${read63('charge91',[]).includes(point.id)?'♥':'♡'}</button><strong class="status781 ${color}">${label}</strong>${plugs}
 
- ${point.checkedAt?`<small>REVE · ${t('Última consulta vàlida','Última consulta válida')} ${stamp781(point.checkedAt)} · ${t('Últim canvi','Último cambio')} ${stamp781(point.reportedAt)}</small>`:''}</section>`
+ ${point.checkedAt?`<small>REVE · ${t('Verificat','Verificado')} ${stamp781(point.checkedAt)}</small>${point.reportedAt?`<details><summary>${esc(point.id)}</summary>${t('Últim canvi','Último cambio')} ${stamp781(point.reportedAt)}</details>`:''}`:''}</section>`
 }
 function validCharging781(data){
  return data?.schema===1&&Date.parse(data.queriedAt)<=Date.now()&&Array.isArray(data.points)&&data.points.length>0&&data.points.length<=500&&data.points.every(p=>
@@ -91,7 +93,7 @@ function evPanel781(data){
  const info=data?`${t('Última còpia','Última copia')} · ${stamp781(data.queriedAt)}` : t('Sense dades locals confirmades de REVE','Sin datos locales confirmados de REVE')
  return `<div class="ev781">
  <div class="block781"><strong>${stations781.length} ${t('ubicacions','ubicaciones')}</strong> · ${count===1?t('1 lliure confirmat','1 libre confirmado'):count+' '+t('lliures confirmats','libres confirmados')}
- <p>${info}</p>${data?.health86?.mode==='snapshot'?`<small>${t('Actualitza consulta l’última publicació. Les lectures caduquen als 20 minuts.','Actualizar consulta la última publicación. Las lecturas caducan a los 20 minutos.')}</small>`:''}<small>${t('Sense estat verificable','Sin estado verificable')} · ${data?.points.filter(x=>state781(x)[0]==='unknown').length||0}</small><br><small>${t('Cobertura parcial. Estat del punt compartit pels seus connectors.','Cobertura parcial. Los conectores comparten el estado del punto.')}</small>
+ <details><summary>${info}</summary>${data?.health86?.mode==='snapshot'?`<small>${t('Actualitza consulta l’última publicació. Les lectures caduquen als 20 minuts.','Actualizar consulta la última publicación. Las lecturas caducan a los 20 minutos.')}</small>`:''}<small>${t('Sense estat verificable','Sin estado verificable')} · ${data?.points.filter(x=>state781(x)[0]==='unknown').length||0}</small><br><small>${t('Cobertura parcial. Estat del punt compartit pels seus connectors.','Cobertura parcial. Los conectores comparten el estado del punto.')}</small></details>
  <button onclick="loadCharging781(true)" ${evBusy781?'disabled':''}>${t('Actualitza','Actualizar')} ↻</button>
  <small role="status">${refresh791}</small><details id="mapDetails781" ${openMap?'open':''} ontoggle="if(this.open)showMap781(stations781)"><summary>${t('Mapa de punts','Mapa de puntos')}</summary><div id="evMap781"></div></details></div>
  ${stations781.map((x,i)=>`<article id="station781-${i}" class="block781">
@@ -154,15 +156,15 @@ async function loadCharging781(manual=false){
   evBusy781=false
   clearTimeout(timer91)
   const stale=failed||cachedCharging781()?.points.some(p=>Date.now()-checked781(p)>=1200000)
-  retry91=stale?Math.min(3,retry91+1):0
-  timer91=setTimeout(()=>{if(!document.hidden&&(page==='charging'||page==='home'&&document.querySelector('#tile-charge')))loadCharging781().then(updateCharge90)},[900000,30000,90000,900000][retry91])
+  retry91=stale?Math.min(4,retry91+1):0
+  timer91=setTimeout(()=>{if(!document.hidden&&(page==='charging'||page==='home'&&document.querySelector('#tile-charge')))loadCharging781().then(updateCharge90)},[300000,30000,90000,180000,300000][retry91])
   if(page==='charging'){
    const content=document.getElementById('content')
    content.innerHTML=evPanel781(cachedCharging781())+(failed?`<small>${t('No s’ha pogut renovar la còpia.','No se ha podido renovar la copia.')}</small>`:'')
   }
  }
 }
-setInterval(()=>{if(!document.hidden&&typeof page!=='undefined'&&page==='charging')loadCharging781()},300000)
+
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden&&page==='charging'){
   document.getElementById('content').innerHTML=evPanel781(cachedCharging781())
@@ -175,7 +177,11 @@ function mergeCatalog91(data,previous){
  for(const p of data.points){
   const old=points.get(p.id)
   const plugs=new Map((old?.plugs||[]).map(c=>[c.id,c]))
-  for(const c of p.plugs)plugs.set(c.id,c)
+  for(const c of p.plugs){
+   const before=plugs.get(c.id)
+   const keep=before?.rates&&Date.parse(before.priceAt)>(Date.parse(c.priceAt)||0)
+   plugs.set(c.id,keep?{...c,rates:before.rates,priceAt:before.priceAt}:c)
+  }
   points.set(p.id,{...old,...p,plugs:[...plugs.values()]})
  }
  return {...data,points:[...points.values()]}
@@ -183,5 +189,5 @@ function mergeCatalog91(data,previous){
 function toggleCharge91(b){
  const ids=new Set(read63('charge91',[])),id=b.dataset.charge
  ids.has(id)?ids.delete(id):ids.add(id)
- save63('charge91',[...ids]);b.textContent=ids.has(id)?'★':'☆';b.setAttribute('aria-pressed',String(ids.has(id)))
+ save63('charge91',[...ids]);b.textContent=ids.has(id)?'♥':'♡';b.setAttribute('aria-pressed',String(ids.has(id)))
 }

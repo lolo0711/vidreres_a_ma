@@ -7,6 +7,19 @@ import update_reve as api
 
 
 class Charging(unittest.TestCase):
+    @patch.dict('os.environ',{'REVE_STATUS_WORKER':'0'})
+    def test_partial_outage_and_recovery(self):
+        def get(path,*args):
+            if path.endswith('/status'):
+                return {'evse_id':'a','status':'AVAILABLE'},1
+            raise OSError(429)
+        data=api.refresh(dict(cursor=dict(evseSeedAt=api.STAMP),points=[dict(id='a',station='one',plugs=[])]),get)
+        self.assertEqual(data['points'][0]['checkedAt'],api.STAMP)
+        def down(*args):
+            raise OSError(503)
+        self.assertEqual(api.refresh(data,down)['points'],data['points'])
+        self.assertEqual(api.refresh(data,get)['points'][0]['status'],'AVAILABLE')
+
     @patch('builtins.print',new=lambda *a,**kw:None)
     @patch.dict('os.environ',{'REVE_STATUS_WORKER':'0'})
     def test_delayed_job_budget(self):

@@ -9,7 +9,7 @@ on:
     branches: [main]
     paths: ['.github/workflows/reve.yml', 'update_reve.py']
   schedule:
-    - cron: '8,23,38,53 * * * *'
+    - cron: '6,18,30,42,54 * * * *'
 permissions:
   contents: write
 concurrency: reve-vidreres-main

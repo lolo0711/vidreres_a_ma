@@ -49,8 +49,10 @@ def fetch(path, query=None):
         connection.request('GET', target, headers={'x-api-key':key, 'Accept':'application/json'})
         r = connection.getresponse()
         print(f'::notice::REVE {path.split("/")[0]} HTTP {r.status}')
-        if r.status in (401,403,429):
+        if r.status in (401,403):
             raise PermissionError(r.status)
+        if r.status == 429:
+            raise OSError('Rate limited')
         if r.status != 200:
             raise OSError(r.status)
         body = r.read(12000001)
@@ -194,7 +196,14 @@ def refresh(previous, getter=fetch):
         cursor['statusCalls']+=1
         point['attemptAt']=STAMP
         attempt('EVSE',lambda:status(point,getter))
-    tariffs=attempt('tariffs',lambda:page_of('connectors/tariffs',cursor,getter))
+    resource='connectors/tariffs'
+    # Alternate a known matching page with continued discovery.
+    cached=cursor.get('localTariffPage')
+    reuse=cached and not cursor.get('lastTariffReuse')
+    scan={resource:cached} if reuse else cursor
+    page=scan.get(resource,1)
+    cursor['lastTariffReuse']=bool(reuse)
+    tariffs=attempt('tariffs',lambda:page_of(resource,scan,getter))
     for row in tariffs or []:
         p=points.get(row.get('evse_id'))
         if not p:
@@ -203,6 +212,7 @@ def refresh(previous, getter=fetch):
             if plug['id']==value(row.get('connector_id')):
                 prices=rates(row)
                 if prices:
+                    cursor['localTariffPage']=page
                     plug.update(rates=prices,priceAt=STAMP)
     if quota:
         for point in points.values():
@@ -218,7 +228,7 @@ def refresh(previous, getter=fetch):
 
 def main():
     old=json.loads(DATA.read_text()) if DATA.exists() else {}
-    if old and timedelta(0)<=NOW-datetime.fromisoformat(old['queriedAt'])<timedelta(minutes=14):
+    if old and timedelta(0)<=NOW-datetime.fromisoformat(old['queriedAt'])<timedelta(minutes=11):
         print('Recent refresh. No requests.')
         return
     if not os.getenv('REVE_API_KEY'):
