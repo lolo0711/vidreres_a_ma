@@ -12,9 +12,9 @@ export async function vapid82(env){
  return read()
 }
 // Optional Worker-only status collection. Inventory and tariffs continue on GitHub.
-// Do not set REVE_STATUS_KEY until GitHub's status job has been disabled.
+function reveKey82(env){return env.reve_api_key||env.REVE_API_KEY||env.REVE_STATUS_KEY}
 export async function collect82(env,now=Date.now(),inventory=null){
- if(!env.REVE_STATUS_KEY)return false
+ if(!reveKey82(env))return false
  const db=env.DB
  const slot=await db.prepare("INSERT INTO charge_checks(id,attempted) VALUES('refresh82',?) ON CONFLICT(id) DO UPDATE SET attempted=excluded.attempted WHERE attempted<=?").bind(now,Math.min(now-600000,Math.floor(now/720000)*720000-1)).run()
  if(!slot.meta.changes)return false
@@ -25,7 +25,7 @@ export async function collect82(env,now=Date.now(),inventory=null){
  if(!point)return false
  const id=point.id
  await db.prepare('INSERT INTO charge_checks(id,attempted) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET attempted=excluded.attempted').bind(id,now).run()
- const r=await fetch('https://www.mapareve.es/api/external/v1/evses/'+encodeURIComponent(id)+'/status',{redirect:'error',headers:{'x-api-key':env.REVE_STATUS_KEY,Accept:'application/json'},signal:AbortSignal.timeout(6000)})
+ const r=await fetch('https://www.mapareve.es/api/external/v1/evses/'+encodeURIComponent(id)+'/status',{redirect:'error',headers:{'x-api-key':reveKey82(env),Accept:'application/json'},signal:AbortSignal.timeout(6000)})
  if(!r.ok){console.warn('REVE status',r.status);return false}
  let v=await r.json()
  if(Array.isArray(v)&&v.length===1)v=v[0]
@@ -47,7 +47,7 @@ async function latest82(env,manual=false){
 export async function charge82(env,manual){
  const data=await latest82(env,manual)
  let updated=false
- if(env.REVE_STATUS_KEY&&(manual||env.ENABLE_REVE_RECOVERY==="1"))try{updated=await collect82(env,Date.now(),data)}catch{console.warn('REVE refresh failed')}
+ if(reveKey82(env)&&(manual||env.ENABLE_REVE_RECOVERY==="1"))try{updated=await collect82(env,Date.now(),data)}catch{console.warn('REVE refresh failed')}
  for(const row of (await env.DB.prepare('SELECT * FROM charge_checks WHERE checked IS NOT NULL').all()).results){
   const p=data.points.find(p=>p.id===row.id)
   if(p&&row.checked<=Date.now()&&!(Date.parse(p.checkedAt)>=row.checked&&Date.parse(p.checkedAt)<=Date.now())){
@@ -55,7 +55,7 @@ export async function charge82(env,manual){
    if(row.checked>Date.parse(data.queriedAt))data.queriedAt=p.checkedAt
   }
  }
- data.health86={mode:env.REVE_STATUS_KEY?'worker':'snapshot',stale:data.points.filter(p=>!(Date.parse(p.checkedAt)<=Date.now()&&Date.now()-Date.parse(p.checkedAt)<1200000)).length}
+ data.health86={mode:reveKey82(env)?'worker':'snapshot',stale:data.points.filter(p=>!(Date.parse(p.checkedAt)<=Date.now()&&Date.now()-Date.parse(p.checkedAt)<1200000)).length}
  if(updated)data.channel='reve'
  return data
 }

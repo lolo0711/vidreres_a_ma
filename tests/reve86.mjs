@@ -29,6 +29,12 @@ const snapshot=await charge82(env,false)
 assert.equal(snapshot.points.filter(p=>p.status==='CHARGING'&&Date.parse(p.checkedAt)>start).length,2)
 assert.equal(snapshot.health86.stale,2)
 assert(!JSON.stringify(snapshot).includes('fixture'))
+for(const name of ["reve_api_key","REVE_API_KEY","REVE_STATUS_KEY"]){
+ const config={DB,[name]:"fixture"}
+ assert.equal((await charge82(config,false)).health86.mode,"worker")
+ assert.equal(await collect82(config,start+(calls+1)*720000),true)
+}
+assert.equal((await charge82({DB},false)).health86.mode,"snapshot")
 const req=new Request('https://test.invalid/api/charge')
 assert.equal((await handle81(req,{...env,API_LIMIT:{limit:async()=>({success:false})}})).status,429)
 console.log('REVE: quota, rotation, failed response, stale readings, no key exposure, rate limit OK')
