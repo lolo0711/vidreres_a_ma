@@ -26,6 +26,7 @@ jobs:
       - run: |
           # Keep inventory and prices here even when D1 handles live readings.
           if curl -fsS --max-time 15 https://vidreresama.mrgstudio.es/api/charge | jq -e '.health86.mode=="worker"' >/dev/null; then
+            echo "REVE: estados gestionados desde Cloudflare"
             export REVE_STATUS_WORKER=1
           fi
           python -I update_reve.py

@@ -88,4 +88,15 @@ jobs:
             echo "::error::Falta verificar la migración social 0010–0012 en D1"
             exit 1
           fi
-          curl -fsS --retry 2 --max-time 20 "$base/api/charge" | jq -e '{mode:.health86.mode,stale:.health86.stale,points:[.points[]|{id,checkedAt,status}]}'
+          for i in {1..18}; do
+            if curl -fsS --max-time 20 "$base/api/charge" -o charge && jq -e '.health86.revision==2' charge >/dev/null; then break; fi
+            sleep 8
+          done
+          jq '{health86,points:[.points[]|{id,checkedAt,status}]}' charge
+          jq -e '.health86.revision==2' charge
+          if jq -e '.health86.mode=="snapshot"' charge >/dev/null; then
+            echo "::warning::REVE sin secreto de ejecución en el Worker"
+          fi
+          if jq -e '.health86.stale>0' charge >/dev/null; then
+            echo "::warning::Hay lecturas caducadas de REVE"
+          fi

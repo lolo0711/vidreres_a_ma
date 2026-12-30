@@ -55,7 +55,7 @@ export async function charge82(env,manual){
    if(row.checked>Date.parse(data.queriedAt))data.queriedAt=p.checkedAt
   }
  }
- data.health86={mode:reveKey82(env)?'worker':'snapshot',stale:data.points.filter(p=>!(Date.parse(p.checkedAt)<=Date.now()&&Date.now()-Date.parse(p.checkedAt)<1200000)).length}
+ data.health86={revision:2,updated,mode:reveKey82(env)?'worker':'snapshot',stale:data.points.filter(p=>!(Date.parse(p.checkedAt)<=Date.now()&&Date.now()-Date.parse(p.checkedAt)<1200000)).length}
  if(updated)data.channel='reve'
  return data
 }
