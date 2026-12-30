@@ -297,3 +297,11 @@ body #main #content .evRow781 small{display:block;font-size:.76rem}
 body #main #content .evRow781 .status781{font-size:.92rem;margin:0 0 4px;line-height:1.25}
 body #main #content .evRow781 .status781.reserved:before{background:#d58d0c}
 body #main #content .evRow781 .status781.busy:before{background:#c64f53}
+body #main #content .evRow781{position:relative;padding-right:44px}
+body #main #content .evRow781 [data-charge]{position:absolute;top:7px;right:0}
+body #main #content .evRow781 .status781.out82{color:white;background:#46525b;border-radius:8px;padding:4px 8px}
+body #main #content .evRow781 .status781.out82:before{background:white}
+body #main #content .contact79 .context85{background:transparent;color:var(--quiet93);padding:5px 0;font-size:.81rem;text-align:left;border:none}
+body #main .zone96 .block781>a:has([data-color]){display:flex;align-items:center;gap:8px;margin-top:8px}
+body #main #content .rating97:empty{display:none}
+body #main #content .stale97{display:block;border-inline-start:3px solid #ddb64b;padding:5px 10px;margin-bottom:12px}

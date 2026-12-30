@@ -170,7 +170,7 @@ function place781(z){
  ${z==='Nucli urbà'?place82('town',''):''}
  ${z==='Aiguaviva Park'?'<p>AAVV Barri Aiguaviva Parc · Amics i Joves d’Aiguaviva</p>':''}
  ${z==='Mas Flassià'?photo35(6)+link(map40('Carrer de la Masia, Mas Flassià'),'Carrer de la Masia','Carrer de la Masia'):''}
- 
+
  ${['Terrafortuna','Puigventós'].includes(z)?`<p>${t('Accés per la C-63','Acceso por la C-63')} · ${esc(z)}</p>${link(map40('C-63 '+z),'Mapa','Mapa')} ${link('https://vidreres.cat/visita-a-les-obres-de-la-carretera-c-63-a-vidreres/','Accessos i obres','Accesos y obras')}`:''}
  <a href="${map40('Can Turronet, Orient 40')}" target="_blank" rel="noopener">${mark93('waste','green')} ${t('Oficina de residus','Oficina de residuos')} · Orient, 40 ↗</a></div>`
 }

@@ -307,7 +307,7 @@ function cover97(key,title,original){
 }
 function rating97(i){
  const root=document.getElementById('restresults53')
- if(!root?.scores)return root?.failed?t('Connecta el perfil o torna-ho a provar','Conecta el perfil o vuelve a intentarlo'):'…'
+ if(!root?.scores)return root?.failed?'':'…'
  const score=root.scores.get(restData53[i][0])
  const hint=score?score.score.toLocaleString(prefs.lang==='es'?'es':'ca',{minimumFractionDigits:1})+' / 5 · '+score.total+' '+t('vots','votos'):t('Sigues el primer a valorar','Sé el primero en valorar')
  return `<details><summary>${[1,2,3,4,5].map(n=>n<=Math.round(score?.score||0)?'★':'☆').join('')} <small>${hint}</small></summary>
@@ -322,6 +322,11 @@ async function ratings97(i,stars){
   root.scores=new Map(ratings.map(r=>[r.venue,r]))
  }catch{
   root.failed=true
+  if(!stars&&root.isConnected){
+   const note=document.createElement('small')
+   note.textContent=t('Valoracions no disponibles. Comprova la connexió i el perfil.','Valoraciones no disponibles. Comprueba la conexión y el perfil.')
+   root.before(note)
+  }
   if(stars){
    const msg=root.querySelector('[data-score="'+i+'"] [role=status]')
    if(msg)msg.textContent=t('No s’ha desat el vot','No se ha guardado el voto')
