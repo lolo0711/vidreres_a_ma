@@ -1,4 +1,4 @@
-// Generated from drizzle 0010 and 0011. Checked by tests/schema91.mjs.
+// Generated from drizzle 0010 onwards. Checked by tests/schema91.mjs.
 export const ddl91=[
   "CREATE TABLE IF NOT EXISTS items90(\n id INTEGER PRIMARY KEY AUTOINCREMENT, owner TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n kind TEXT NOT NULL, payload TEXT NOT NULL, photos TEXT NOT NULL, capacity INTEGER NOT NULL,\n state TEXT NOT NULL, created INTEGER NOT NULL, updated INTEGER NOT NULL\n)",
   "CREATE INDEX IF NOT EXISTS recent90 ON items90(updated)",
@@ -6,5 +6,6 @@ export const ddl91=[
   "CREATE TABLE IF NOT EXISTS private90(\n id INTEGER PRIMARY KEY AUTOINCREMENT, item INTEGER REFERENCES items90(id) ON DELETE CASCADE,\n sender TEXT REFERENCES profiles(id) ON DELETE CASCADE, recipient TEXT REFERENCES profiles(id) ON DELETE CASCADE,\n body TEXT NOT NULL, created INTEGER NOT NULL\n)",
   "CREATE TABLE IF NOT EXISTS blocks90(owner TEXT REFERENCES profiles(id) ON DELETE CASCADE, other TEXT REFERENCES profiles(id) ON DELETE CASCADE, PRIMARY KEY(owner,other))",
   "CREATE TABLE IF NOT EXISTS settings90(owner TEXT PRIMARY KEY REFERENCES profiles(id) ON DELETE CASCADE, cards TEXT NOT NULL)",
-  "CREATE TABLE IF NOT EXISTS preferences91(\n owner TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n name TEXT NOT NULL, value TEXT NOT NULL CHECK(json_valid(value)),\n PRIMARY KEY(owner,name)\n)"
+  "CREATE TABLE IF NOT EXISTS preferences91(\n owner TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n name TEXT NOT NULL, value TEXT NOT NULL CHECK(json_valid(value)),\n PRIMARY KEY(owner,name)\n)",
+  "CREATE TABLE IF NOT EXISTS ratings97(\n owner TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n venue TEXT NOT NULL, stars INTEGER NOT NULL CHECK(stars BETWEEN 1 AND 5),\n PRIMARY KEY(owner,venue)\n)"
 ]

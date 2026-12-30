@@ -60,6 +60,13 @@ try:
     a=device(390,'A','light')
     u=device(320,'B','dark')
     a.evaluate("request79({action:'activate',code:'local-fixture'})")
+    for browser,vote,avg in [(a,5,5),(u,3,4),(a,4,3.5)]:
+        browser.evaluate("go('restaurants')")
+        browser.click('[data-score="0"] summary')
+        browser.click(f'[data-score="0"] button[aria-label="{vote} / 5"]')
+        browser.wait_for_function("avg=>document.querySelector('#restresults53').scores?.get(restData53[0][0])?.score===avg",arg=avg)
+    assert a.evaluate("document.querySelector('#restresults53').scores.get(restData53[0][0]).total")==2
+    shot(a,'ratings')
     create(a,'ride','Girona')
     u.evaluate("go('mobility')")
     u.wait_for_function("document.querySelector('#mob-ride').textContent.includes('Girona')")

@@ -15,6 +15,7 @@ sqlite.exec(readFileSync('drizzle/0008_feedback85.sql','utf8'))
 sqlite.exec(readFileSync('drizzle/0009_editorial.sql','utf8'))
 sqlite.exec(readFileSync('drizzle/0011_preferences.sql','utf8'))
 sqlite.exec(readFileSync('drizzle/0010_social.sql','utf8'))
+sqlite.exec(readFileSync("drizzle/0012_ratings.sql","utf8"))
 const db={prepare(q){
  const stmt=sqlite.prepare(q)
  let args=[]

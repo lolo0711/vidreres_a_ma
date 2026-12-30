@@ -361,6 +361,13 @@ async function social90({sql,list,db,uid,me,now,data:d}){
  if(d.scope!==undefined&&d.scope!==uid.slice(0,16))return fail(403)
  if(!me||me.blocked)return fail(403)
  const {op,id}=d
+ if(op==='ratings'||op==='rate'){
+  if(op==='rate'){
+   if(!["Can Castells by Bandarra", "SAÒ Restaurant-Gastrobar", "The Main Restaurant", "Cafè de la Selis", "Can Magí", "Can Pou", "El Portal", "Reptes Taverna", "Mozzafiato cucina italiana", "La Selecta", "Casino La Unió", "Verquin", "Doner Bon Gust", "Mozzica", "Ca la Paqui", "Bar Strada", "Bar Manolo", "Els Forasters", "El Tapeo", "Bar-Restaurante La Piscina"].includes(d.venue)||!Number.isInteger(d.stars)||d.stars<1||d.stars>5)return fail(400)
+   await sql('INSERT INTO ratings97(owner,venue,stars) VALUES(?,?,?) ON CONFLICT(owner,venue) DO UPDATE SET stars=excluded.stars',uid,d.venue,d.stars).run()
+  }
+  return reply({ratings:await list('SELECT venue,ROUND(AVG(stars),1) AS score,COUNT(*) AS total,MAX(CASE WHEN owner=? THEN stars ELSE 0 END) AS mine FROM ratings97 r JOIN profiles u ON u.id=r.owner WHERE u.blocked=0 GROUP BY venue',uid)})
+ }
  const notice=(who,msg)=>sql('INSERT INTO notices(recipient,message,created) VALUES(?,?,?)',who,msg,now)
  const blocked=(a,b)=>sql('SELECT 1 FROM blocks90 WHERE (owner=? AND other=?) OR (owner=? AND other=?)',a,b,b,a).first()
  const cutoff=now-30*86400000
