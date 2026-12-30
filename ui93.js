@@ -364,7 +364,7 @@ function collection100(zone){
   const date=dateOffset(n),v=wasteDay(date,zone),codes=codes86(date,zone)
   const none=v===t('Sense servei','Sin servicio')
   const labels=[t('Avui','Hoy'),t('Demà','Mañana'),t('Demà passat','Pasado mañana')]
-  const items=v.split(/ · |, | i | y /)
+  const items=v.includes(' · ')?v.split(' · '):v.split(/, | (?:i|y) (?=bolquers|pañales|orgànica|orgánica|envasos|envases)/i)
   return `<article class="pickup100"><div class="date100"><b>${labels[n]}</b><span>${fmt91(date)}</span></div>
   ${!n&&codes?`<h3>${t('Què toca treure?','¿Qué toca sacar?')}</h3>`:''}
   ${none?`<strong>${t('Sense recollida','Sin recogida')}</strong><small>${t('No cal treure cap cubell','No hay que sacar ningún cubo')}</small>`:!codes?esc(v):`<div class="bins100">${items.map(label=>`<div>${bin94(label)}<b>${esc(label)}</b></div>`).join('')}</div>`}

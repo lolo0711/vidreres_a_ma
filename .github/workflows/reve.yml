@@ -23,7 +23,12 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
           persist-credentials: false
-      - run: python -I update_reve.py
+      - run: |
+          # Keep inventory and prices here even when D1 handles live readings.
+          if curl -fsS --max-time 15 https://vidreresama.mrgstudio.es/api/charge | jq -e '.health86.mode=="worker"' >/dev/null; then
+            export REVE_STATUS_WORKER=1
+          fi
+          python -I update_reve.py
         env:
           REVE_STATUS_WORKER: ${{ vars.REVE_STATUS_WORKER }}
           REVE_API_KEY: ${{ secrets.REVE_API_KEY }}

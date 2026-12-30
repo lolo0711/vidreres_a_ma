@@ -348,7 +348,7 @@ body #main #content .s64 .sports87 button[aria-pressed=true]{color:var(--accent)
 #main .collection100 button b{color:var(--accent);font-size:.89em}
 body #main #liveweather .temp100,body #main .weather14 .temp100{color:var(--ink);font-weight:700}
 body #main #liveweather .week100{padding:7px 10px;container-type:inline-size}
-body #main #liveweather .forecast{display:block;margin:0}
+body #main #liveweather .forecast{display:block!important;margin:0}
 body #main #liveweather .week100 .row100{display:grid;grid-template-columns:1.35fr 1.94fr 1fr .75fr .75fr;align-items:center;text-align:start;gap:4px;padding:9px 0;border:0;border-bottom:1px solid var(--line);background:transparent;border-radius:0;font-size:.84em;min-height:0}
 body #main #liveweather .week100>.row100{color:var(--quiet93);font-size:.75em}
 body #main #liveweather .row100>:nth-child(n+3){text-align:end}
@@ -357,3 +357,17 @@ body #main #liveweather .row100 .sky100{display:flex;align-items:center;color:va
 body #main #liveweather .sky100 svg{width:19px;height:19px;flex:none;color:inherit;stroke:currentColor}
 body #main #liveweather .forecast .row100:last-child{border:0}
 @container(max-width:21em){body #main #liveweather .week100 .row100{font-size:.74em;gap:2px}body #main #liveweather .row100 .sky100{padding:5px 2px;gap:2px}}
+#main .evHead100{display:flex;justify-content:space-between;align-items:center;font-size:1.13em}
+#main .evHead100 button{font-size:.84em;border:0;background:transparent;color:var(--accent)}
+#main .ev781 .evInfo100{background:var(--soft);padding:12px 15px;border-color:var(--gold);font-size:.9em}
+#main .ev781 .live100{background:color-mix(in srgb,#419781 12%,var(--card));border-color:#419781}
+#main .evInfo100 details{margin:3px 0}
+#main .ev781 .evRow781{padding:10px 42px 10px 0;position:relative;font-size:.9em}
+#main .ev781 .evRow781 [data-charge]{position:absolute;right:0;top:8px;width:40px;height:44px;background:transparent;border:0;font-size:22px}
+body #main #content .ev781 .evInfo100:not(.live100){background:color-mix(in srgb,#efba32 17%,var(--card))!important;border:1px solid #d5a84088}
+body #main #content .ev781 .evRow781{padding:12px 42px 12px 27px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 6px}
+.evRow781 .bolt100{position:absolute;left:0;top:15px;color:#37947e}
+body #main #content .evRow781 .status781{grid-column:2;grid-row:1;font-size:.81rem}
+body #main #content .evRow781>div{grid-column:1;font-weight:600}
+body #main #content .evRow781 details{margin:0;grid-column:1/-1;font-size:.85rem;overflow-wrap:anywhere}
+@media(max-width:370px){body #main #content .evRow781 .status781{grid-column:1/-1}}

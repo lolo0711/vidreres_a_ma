@@ -60,9 +60,9 @@ function evRow781(point){
   const type=({IEC_62196_T2:t('Tipus 2','Tipo 2'),IEC_62196_T2_COMBO:'CCS2',IEC_62196_T1:t('Tipus 1','Tipo 1'),IEC_62196_T1_COMBO:'CCS1'})[plug.type]||plug.type
   return `<div>${esc(type||t('Connector','Conector'))} · ${plug.kw?esc(plug.kw)+' kW':'—'}${prices781(plug)}</div>`
  }).join('')
- return `<section class="evRow781"><button style="float:right" data-charge="${esc(point.id)}" aria-label="${t('Preferit','Favorito')}" aria-pressed="${read63('charge91',[]).includes(point.id)}" onclick="toggleCharge91(this)">${read63('charge91',[]).includes(point.id)?'♥':'♡'}</button><strong class="status781 ${color}">${label}</strong>${plugs}
+ return `<section class="evRow781"><svg class="bolt100" width="21" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h8l-1 8 11-13h-9z"/></svg><button style="float:right" data-charge="${esc(point.id)}" aria-label="${t('Preferit','Favorito')}" aria-pressed="${read63('charge91',[]).includes(point.id)}" onclick="toggleCharge91(this)">${read63('charge91',[]).includes(point.id)?'♥':'♡'}</button><strong class="status781 ${color}">${color==='unknown'&&Date.now()-Date.parse(point.checkedAt)>=1200000?t('Sense confirmar','Sin confirmar'):label}</strong>${plugs}
 
- ${point.checkedAt?`<small>REVE · ${t('Verificat','Verificado')} ${stamp781(point.checkedAt)}</small>${point.reportedAt?`<details><summary>${esc(point.id)}</summary>${t('Últim canvi','Último cambio')} ${stamp781(point.reportedAt)}</details>`:''}`:''}</section>`
+ <details><summary>${esc(point.id)}</summary>${point.checkedAt?`<small>REVE · ${t('Lectura','Lectura')} ${stamp781(point.checkedAt)}</small>`:''}${point.reportedAt?`<small>${t('Últim canvi','Último cambio')} ${stamp781(point.reportedAt)}</small>`:''}</details></section>`
 }
 function validCharging781(data){
  return data?.schema===1&&Date.parse(data.queriedAt)<=Date.now()&&Array.isArray(data.points)&&data.points.length>0&&data.points.length<=500&&data.points.every(p=>
@@ -90,19 +90,24 @@ function evPanel781(data){
  }
  const openMap=document.querySelector('#mapDetails781')?.open
  const count=data?.points.filter(x=>state781(x)[0]==='free').length||0
- const info=data?`${t('Última còpia','Última copia')} · ${stamp781(data.queriedAt)}` : t('Sense dades locals confirmades de REVE','Sin datos locales confirmados de REVE')
+ const points=data?.points||[]
+ const busy=points.filter(p=>state781(p)[0]==='busy'&&p.status==='CHARGING').length
+ const live=points.filter(p=>state781(p)[0]!=='unknown').length
+ const last=Math.max(...points.map(p=>Date.parse(p.checkedAt)).filter(n=>n<=Date.now()))
+ const info=Number.isFinite(last)?t('Última lectura de REVE','Última lectura de REVE')+' · '+stamp781(new Date(last).toISOString()):t('Sense lectures de REVE','Sin lecturas de REVE')
  return `<div class="ev781">
- <div class="block781"><strong>${stations781.length} ${t('ubicacions','ubicaciones')}</strong> · ${count===1?t('1 lliure confirmat','1 libre confirmado'):count+' '+t('lliures confirmats','libres confirmados')}
+ <div class="evHead100"><strong>${stations781.length} ${t('ubicacions','ubicaciones')}</strong><button onclick="loadCharging781(true)" ${evBusy781?'disabled':''}>↻ ${t('Actualitza','Actualizar')}</button></div>
+ <div class="block781 evInfo100 ${live?'live100':''}"><strong>${live?count+' '+t('lliures','libres')+' · '+busy+' '+t('en càrrega','ocupados')+' · '+live+'/'+points.length+' '+t('verificats','verificados'):t('Disponibilitat sense confirmar','Disponibilidad sin confirmar')}</strong>
  <details><summary>${info}</summary>${data?.health86?.mode==='snapshot'?`<small>${t('Actualitza consulta l’última publicació. Les lectures caduquen als 20 minuts.','Actualizar consulta la última publicación. Las lecturas caducan a los 20 minutos.')}</small>`:''}<small>${t('Sense estat verificable','Sin estado verificable')} · ${data?.points.filter(x=>state781(x)[0]==='unknown').length||0}</small><br><small>${t('Cobertura parcial. Estat del punt compartit pels seus connectors.','Cobertura parcial. Los conectores comparten el estado del punto.')}</small></details>
- <button onclick="loadCharging781(true)" ${evBusy781?'disabled':''}>${t('Actualitza','Actualizar')} ↻</button>
+
  <small role="status">${refresh791}</small><details id="mapDetails781" ${openMap?'open':''} ontoggle="if(this.open)showMap781(stations781)"><summary>${t('Mapa de punts','Mapa de puntos')}</summary><div id="evMap781"></div></details></div>
  ${stations781.map((x,i)=>`<article id="station781-${i}" class="block781">
  <h3><span class="badge781">${i+1}</span> ${esc(x.name||x.operator||x.address)}</h3>
  <small>${esc(x.address)}${x.operator&&x.operator!==x.name?' · '+esc(x.operator):''}</small>
- ${x.points.length?x.points.map(evRow781).join(''):`<p>${esc(x.power)}</p><span class="status781 unknown">${t('Sense confirmació · directori local','Sin confirmar · directorio local')}</span>`}
+ ${x.points.length?x.points.map(evRow781).join(''):`<p>${esc(x.power)}</p><span class="status781 unknown">${t('Sense dades en directe · directori local','Sin datos en directo · directorio local')}</span>`}
  ${!x.points.some(p=>p.plugs.some(c=>prices781(c)))?`<small>${t('Tarifa per confirmar','Tarifa por confirmar')}</small>`:''}
  <div class="actions56"><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}">${t('Com arribar','Cómo llegar')} ↗</a>
- ${x.extra?`<a href="${x.extra.url}">Electromaps</a><a href="https://openchargemap.org/poi/details/${x.extra.ocm}">Open Charge Map · CC BY 4.0</a>`:''}</div></article>`).join('')}
+ ${x.points.length?`<a href="https://www.mapareve.es/" target="_blank" rel="noopener">Consultar REVE ↗</a>`:''}${x.extra?`<a href="${x.extra.url}">Electromaps</a><a href="https://openchargemap.org/poi/details/${x.extra.ocm}">Open Charge Map · CC BY 4.0</a>`:''}</div></article>`).join('')}
  <small>${t('Font','Fuente')} · <a href="https://www.mapareve.es/">REVE · Red Eléctrica de España</a>. ${t('El gris indica estat desconegut o fora de servei. Consulta l’operador abans de sortir.','Gris indica estado desconocido o fuera de servicio. Consulta al operador antes de salir.')}</small></div>`
 }
 let evCopy781

@@ -2,7 +2,7 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 const config=JSON.parse(readFileSync('wrangler.jsonc','utf8'))
-if(process.env.ENABLE_REVE_CRON==='1'){config.vars={...config.vars,ENABLE_REVE_RECOVERY:'1'};config.triggers={crons:['*/12 * * * *']}}
+if(process.env.ENABLE_REVE_CRON!=='0'){config.vars={...config.vars,ENABLE_REVE_RECOVERY:'1'};config.triggers={crons:['*/12 * * * *']}}
 if(process.env.ENABLE_MRG_DOMAIN==='1'){
  config.workers_dev=true
  config.routes=[{pattern:'vidreresama.mrgstudio.es',custom_domain:true}]
