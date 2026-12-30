@@ -308,14 +308,14 @@ const art98={
  sports:'sports',schools:'schools',restaurants:'restaurants',shops:'shops',health:'health',library:'library',
  charging:'charging',transport:'bus',mobility:'bus',carpool:'car',waste:'waste',weather:'weather',market:'market',
  community:'community',drafts83:'community',youth:'youth',meetups:'youth',senior:'senior',jobs:'jobs',festes:'festes',agenda:'agenda',
- phones:'phones',participa:'volunteer',groups:'volunteer',news:'news',memory:'games',daily:'games',elections:'vote',results29:'vote',
+ phones:'phones',participa:'volunteer',groups:'volunteer',news:'news',memory:'games',daily:'games',politics:'vote',elections:'vote',results29:'vote',
  figures:'town',settings:'town',quicksettings:'town',help891:'phones',account891:'community',language891:'news',theme891:'weather',access891:'volunteer',privacy891:'phones'
 }
 function illustration98(key,title,tag){
  return `<div class="cover85 art98"><img src="media/menu98-${key}.webp" alt="" decoding="async"><${tag}>${title}</${tag}></div>`
 }
 function cover97(key,title,original){
- const id=({routes:0,history:1,politics:3,farms891:6})[key]
+ const id=({routes:0,history:1,farms891:6})[key]
  const tag=original.startsWith('<h1')?'h1':'h2'
  const art=art98[key]
  if(!art&&id===undefined)return original

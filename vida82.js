@@ -344,7 +344,7 @@ async function submit84(event){
 }
 function familyPhoto85(tone,label,photo){
  const id=photo??{blue:3}[tone]
- const art={green:'sports',purple:'schools',orange:'shops',red:'health',teal:'bus',berry:'community'}[tone]
+ const art={blue:'town',green:'sports',purple:'schools',orange:'shops',red:'health',teal:'bus',berry:'community'}[tone]
  if(art)return illustration98(art,label,'h3')
  if(id===undefined)return '<h3>'+label+'</h3>'
  const [name,url,source,author,license,lic]=photos35[id]
