@@ -34,7 +34,7 @@ export async function collect82(env,now=Date.now(),inventory=null){
  return true
 }
 async function latest82(env,manual=false){
- const query=manual?'?refresh='+Math.floor(Date.now()/60000):''
+ const query='?refresh='+Math.floor(Date.now()/(manual?60000:90000))+(manual?'m':'a')
  try{
   const res=await fetch('https://raw.githubusercontent.com/lolo0711/vidreres_a_ma/main/charging.json'+query,{cf:{cacheTtl:manual?60:90},redirect:'error',signal:AbortSignal.timeout(4500)})
   if(res.ok){
