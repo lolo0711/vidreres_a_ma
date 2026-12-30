@@ -246,7 +246,7 @@ function participation85(){
  ['missing','missing','Falta informació?','¿Falta información?'],
  ['other','other','Proposa una millora','Propón una mejora'],
  ['mine','mine','Les meves aportacions','Mis aportaciones']]
- return `<section class="share85"><h2>${t('Participa amb','Participa con')} Vidreres a mà</h2>
+ return `<section class="share85">${cover97('participa',t('Participa amb','Participa con')+' Vidreres a mà','')}
  <p>${t('Les propostes són privades. Revisem les fotos abans de publicar-les.','Las propuestas son privadas. Revisamos las fotos antes de publicarlas.')}</p>
  ${items.map(([kind,icon,ca,es])=>`<button data-kind="${kind}" onclick="participate82('${kind}')">${symbol85(icon)}<span>${t(ca,es)}</span><b aria-hidden="true">›</b></button>`).join('')}</section>`
 }
@@ -343,8 +343,10 @@ async function submit84(event){
  }
 }
 function familyPhoto85(tone,label,photo){
- const id=photo??{blue:1,green:0,purple:7,orange:5,red:11,teal:8,berry:6}[tone]
- if(id===undefined||prefs.simple)return '<h3>'+label+'</h3>'
+ const id=photo??{blue:3}[tone]
+ const art={green:'sports',purple:'schools',orange:'shops',red:'health',teal:'bus',berry:'community'}[tone]
+ if(art)return illustration98(art,label,'h3')
+ if(id===undefined)return '<h3>'+label+'</h3>'
  const [name,url,source,author,license,lic]=photos35[id]
  return `<div class="cover85"><img loading="lazy" decoding="async" src="${url}" alt=""><h3>${label}</h3>
  <details><summary aria-label="${t('Crèdits de la fotografia','Créditos de la fotografía')}">ⓘ</summary>

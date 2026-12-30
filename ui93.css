@@ -305,3 +305,20 @@ body #main #content .contact79 .context85{background:transparent;color:var(--qui
 body #main .zone96 .block781>a:has([data-color]){display:flex;align-items:center;gap:8px;margin-top:8px}
 body #main #content .rating97:empty{display:none}
 body #main #content .stale97{display:block;border-inline-start:3px solid #ddb64b;padding:5px 10px;margin-bottom:12px}
+
+/* Portades 0.98 */
+body #main :is(.family83,.hero97) .cover85{border-radius:17px;background:#12473f}
+body #main .art98:before{background:linear-gradient(32deg,#003d36fa 0%,#003d36ac 24%,transparent 60%),linear-gradient(0deg,#07272055,transparent 58%)}
+body #main .hero97 .cover85 :is(h1,h2),body #main .family83 .cover85 h3{display:flex;align-items:flex-end;min-height:clamp(98px,31vw,152px);line-height:1.16;letter-spacing:-.02em;color:white;text-shadow:0 1px 5px #002820;overflow-wrap:anywhere;padding-block:14px}
+body #main .family83 .cover85 h3{font-size:1.26rem}
+body #main .art98 img{object-position:60% 30%}
+body[data-page=community] #main .hero97+#social90>.top90 h2{display:none}
+body[data-page=community] #main .hero97+#social90>.top90{justify-content:end}
+body #main .sportTiles93 button[data-color]{background:var(--wash);color:var(--ink);border:1px solid transparent;justify-content:start;padding:9px 7px;font-size:.95rem;font-weight:600;line-height:1.2}
+body #main .sportTiles93 button[aria-pressed=true]{border-color:currentColor}
+body #main .sportTiles93 .mark93{background:none;width:29px;height:29px}
+body #main .sportTiles93 .mark93 svg{width:24px;height:24px}
+body #main .sportTiles93+.sports87 button{border:0;border-bottom:3px solid transparent;background:none;color:var(--fg);border-radius:0;padding:7px 2px}
+body #main .sportTiles93+.sports87 button[aria-pressed=true]{border-color:var(--ink93,#bb9029);font-weight:700}
+body #main #content .s64 .sports87 button[aria-pressed]{background:transparent!important;color:var(--fg)!important;border:0!important;border-radius:0!important;border-bottom:3px solid transparent!important;box-shadow:none!important}
+body #main #content .s64 .sports87 button[aria-pressed=true]{color:var(--accent)!important;border-bottom-color:currentColor!important;font-weight:700}

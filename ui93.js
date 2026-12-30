@@ -2,6 +2,9 @@
 function mark93(key,tone='blue'){
  const shapes={
  waterdrop:'M12 2C10 6 4 11 4 15a8 7 0 0 0 16 0c0-4-6-9-8-13ZM8 15q0 3 3 3',
+ football:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 7l5 4-2 5H9l-2-5zM12 7V2M7 11 2.5 9.5M17 11l4.5-1.5M9 16l-3 4m9-4 3 4',
+ basket:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2v20M5 5q7 7 0 14M19 5q-7 7 0 14',
+ futsal:'M2 20V5h20v15M6 20V9h12v11M2 5l4 4m16-4-4 4M6 14h12M10 9v11m4-11v11',
  pool:'M2 16q2-2 5 0t5 0 5 0 5 0M2 21q2-2 5 0t5 0 5 0 5 0M4 13l6-6-4-3 2-2 7 6-5 5M21 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
  parasol:'M2 11a10 9 0 0 1 20 0ZM12 2q-4 4-4 9m4-9q4 4 4 9m-4 0v10m-6 0h12',
  user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 7 0 0 1 16 0',
@@ -113,7 +116,7 @@ function mandate93(){
  return `<section class="summary93"><small>${t('Mandat municipal','Mandato municipal')} 2023–2027</small><div>${[[13,t('Regidors','Concejales')],[8,t('Govern','Gobierno')],[5,t('Oposició','Oposición')]].map(([v,n])=>`<span><b>${v}</b>${n}</span>`).join('')}</div><i></i><small>${t('Ple de constitució · 2023','Pleno de constitución · 2023')}</small></section>`
 }
 function sportsTiles93(){
- return '<div class="sportTiles93">'+[['star','gold',t('Preferits','Favoritos'),'favorites'],['sport','green',t('Futbol','Fútbol'),'football'],['sport','orange',t('Bàsquet','Baloncesto'),'basket'],['sport','blue',t('Futbol sala','Fútbol sala'),'futsal']].map(([icon,tone,label,key])=>`<button aria-pressed="${key==='favorites'?ST63.nav===key:ST63.kind===key&&ST63.nav==='competition'}" onclick="resetSports63();${key==='favorites'?"ST63.nav='favorites'":"ST63.kind='"+key+"'"};render()">${mark93(icon,tone)}${label}</button>`).join('')+'</div>'
+ return '<div class="sportTiles93">'+[['star','gold',t('Preferits','Favoritos'),'favorites'],['football','green',t('Futbol','Fútbol'),'football'],['basket','orange',t('Bàsquet','Baloncesto'),'basket'],['futsal','purple',t('Futbol sala','Fútbol sala'),'futsal']].map(([icon,tone,label,key])=>`<button data-color="${tone}" aria-pressed="${key==='favorites'?ST63.nav===key:ST63.kind===key&&ST63.nav==='competition'}" onclick="resetSports63();${key==='favorites'?"ST63.nav='favorites'":"ST63.kind='"+key+"'"};render()">${mark93(icon,tone)}${label}</button>`).join('')+'</div>'
 }
 function filterFeed93(){
  const field=document.querySelector('#searchFeed93')
@@ -300,10 +303,24 @@ function zone15(){
  </section>`
 }
 
+// Shared, text-free art. Translated headings remain available to screen readers.
+const art98={
+ sports:'sports',schools:'schools',restaurants:'restaurants',shops:'shops',health:'health',library:'library',
+ charging:'charging',transport:'bus',mobility:'bus',carpool:'car',waste:'waste',weather:'weather',market:'market',
+ community:'community',drafts83:'community',youth:'youth',meetups:'youth',senior:'senior',jobs:'jobs',festes:'festes',agenda:'agenda',
+ phones:'phones',participa:'volunteer',groups:'volunteer',news:'news',memory:'games',daily:'games',elections:'vote',results29:'vote',
+ figures:'town',settings:'town',quicksettings:'town',help891:'phones',account891:'community',language891:'news',theme891:'weather',access891:'volunteer',privacy891:'phones'
+}
+function illustration98(key,title,tag){
+ return `<div class="cover85 art98"><img src="media/menu98-${key}.webp" alt="" decoding="async"><${tag}>${title}</${tag}></div>`
+}
 function cover97(key,title,original){
- const id=({shops:4,restaurants:7,schools:9,charging:8,mobility:2,sports:2,senior:5,routes:0,library:1,market:4,jobs:3})[key]
- if(id===undefined||prefs.simple)return original
- return '<div class="hero97">'+familyPhoto85('',title,id).replaceAll('h3>',key==='jobs'?'h2>':original.startsWith('<h1')?'h1>':'h2>')+'</div>'
+ const id=({routes:0,history:1,politics:3,farms891:6})[key]
+ const tag=original.startsWith('<h1')?'h1':'h2'
+ const art=art98[key]
+ if(!art&&id===undefined)return original
+ const banner=art?illustration98(art,title,tag):familyPhoto85('',title,id).replaceAll('h3>',tag+'>')
+ return '<div class="hero97">'+banner+'</div>'
 }
 function rating97(i){
  const root=document.getElementById('restresults53')

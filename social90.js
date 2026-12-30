@@ -200,7 +200,7 @@ function item90(x){
 let last90=0
 function socialPage90(host,kind){
  if(page==='community')filter90=kind
- host.innerHTML='<section id="social90" class="ui90"></section><div id="board90"></div>'
+ host.innerHTML=(page==='community'?cover97(page,t('Veïns','Vecinos'),''):'')+'<section id="social90" class="ui90"></section><div id="board90"></div>'
  shared90=null
  paint90()
  refresh90()
