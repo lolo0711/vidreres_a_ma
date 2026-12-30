@@ -95,7 +95,12 @@ def merge(snapshot, feed):
 if __name__ == '__main__':
     urls = list(dict.fromkeys(filter(None, (os.getenv('SPORTS_FEED'), os.getenv('SPORTS_FEED_BASKET'), os.getenv('SPORTS_FEED_FUTSAL')))))
     if not urls or os.getenv('SPORTS_REUSE_APPROVED') != 'yes':
-        print('::warning::Sports unchanged. No authorized feed configured.')
+        missing = 'SPORTS_REUSE_APPROVED' if os.getenv('SPORTS_REUSE_APPROVED') != 'yes' else 'SPORTS_FEED / SPORTS_FEED_BASKET / SPORTS_FEED_FUTSAL'
+        print(f'::warning::Sports unchanged. Missing {missing}.')
+        if os.getenv('GITHUB_STEP_SUMMARY'):
+            with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
+                stamp=json.loads(Path('sports.json').read_text())['updatedAt']
+                print(f'### Esports · sin importación federativa\nFalta configurar {missing}. Último archivo publicado {stamp}.',file=summary)
     else:
         path = Path('sports.json')
         updated = json.loads(path.read_text())

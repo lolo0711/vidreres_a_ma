@@ -1,6 +1,7 @@
 // Shared visual vocabulary. No data fetching or persistence.
 function mark93(key,tone='blue'){
  const shapes={
+ waterdrop:'M12 2C10 6 4 11 4 15a8 7 0 0 0 16 0c0-4-6-9-8-13ZM8 15q0 3 3 3',
  pool:'M2 16q2-2 5 0t5 0 5 0 5 0M2 21q2-2 5 0t5 0 5 0 5 0M4 13l6-6-4-3 2-2 7 6-5 5M21 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
  parasol:'M2 11a10 9 0 0 1 20 0ZM12 2q-4 4-4 9m4-9q4 4 4 9m-4 0v10m-6 0h12',
  user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 7 0 0 1 16 0',
