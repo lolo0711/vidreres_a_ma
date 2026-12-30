@@ -356,3 +356,37 @@ async function ratings97(i,stars){
  if(top.checked)drawRestaurants53()
  else root.querySelectorAll('[data-score]').forEach(el=>el.innerHTML=rating97(+el.dataset.score))
 }
+
+// Full waste view. Keep the two-day summary in Zona.
+function collection100(zone){
+ if(!Number.isInteger(catalog86.sectors[zone]))return `<div class="block781">${esc(wasteDay(dateOffset(0),zone))}</div>`
+ const day=n=>{
+  const date=dateOffset(n),v=wasteDay(date,zone),codes=codes86(date,zone)
+  const none=v===t('Sense servei','Sin servicio')
+  const labels=[t('Avui','Hoy'),t('Demà','Mañana'),t('Demà passat','Pasado mañana')]
+  const items=v.split(/ · |, | i | y /)
+  return `<article class="pickup100"><div class="date100"><b>${labels[n]}</b><span>${fmt91(date)}</span></div>
+  ${!n&&codes?`<h3>${t('Què toca treure?','¿Qué toca sacar?')}</h3>`:''}
+  ${none?`<strong>${t('Sense recollida','Sin recogida')}</strong><small>${t('No cal treure cap cubell','No hay que sacar ningún cubo')}</small>`:!codes?esc(v):`<div class="bins100">${items.map(label=>`<div>${bin94(label)}<b>${esc(label)}</b></div>`).join('')}</div>`}
+  ${labelWaste91(date,zone)}</article>`
+ }
+ return `<div class="collection100">${day(0)}${day(1)}${day(2)}<button onclick="jump93('cal86')">${t('Calendari de recollida','Calendario de recogida')} <b>${t('Veure mes','Ver mes')} ›</b></button></div>`
+}
+function degrees100(v,unit='°'){
+ if(!Number.isFinite(v))return '—'
+ const tone=v<=5?'blue':v<=15?'teal':v<24?'gold':v<30?'orange':'hot'
+ return `<span class="temp100" data-color="${tone}">${Math.round(v)}${unit}</span>`
+}
+function sky100(code,max,wind){
+ const [tone,label]=code>=95?['purple',t('Tempesta','Tormenta')]:
+ (code>=71&&code<=77)||code===85||code===86?['ice',t('Neu','Nieve')]:
+ code>=51?['blue',t('Pluja','Lluvia')]:
+ [45,48].includes(code)?['gray',t('Boira','Niebla')]:
+ wind>=35?['teal',t('Vent','Viento')]:max>=30?['hot','Calor']:
+ code<=1?['gold','Sol']:['gray',t('Núvols','Nubes')]
+ const glyph=tone==='teal'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M3 16h6a3 3 0 1 1-3 3"/></svg>':weatherIcon(tone==='gold'?0:code)
+ return `<span class="sky100" data-color="${tone}">${glyph}${label}</span>`
+}
+function week100(d){
+ return `<section class="week100"><div class="row100"><span>${t('Dia','Día')}</span><span>${t('Temps','Tiempo')}</span><span>Precip.</span><span>Mín.</span><span>${t('Màx.','Máx.')}</span></div><div class="forecast">${d.time.map((date,i)=>`<div class="row100"><b>${dayName(date,i)}</b>${sky100(d.weather_code[i],d.temperature_2m_max[i],d.wind_speed_10m_max?.[i])}<span>${d.precipitation_probability_max[i]}%</span>${degrees100(d.temperature_2m_min[i])}${degrees100(d.temperature_2m_max[i])}</div>`).join('')}</div></section>`
+}

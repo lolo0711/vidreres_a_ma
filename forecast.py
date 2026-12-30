@@ -9,7 +9,7 @@ import json
 MADRID = ZoneInfo('Europe/Madrid')
 CURRENT = 'temperature_2m,wind_speed_10m,wind_gusts_10m,weather_code,apparent_temperature,relative_humidity_2m'
 HOURLY = 'temperature_2m,precipitation_probability'
-DAILY = 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,daylight_duration'
+DAILY = 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,daylight_duration,wind_speed_10m_max'
 URL = ('https://api.open-meteo.com/v1/forecast?latitude=41.79&longitude=2.78'
        f'&current={CURRENT}&hourly={HOURLY}&daily={DAILY}&timezone=Europe%2FMadrid&forecast_days=7')
 
