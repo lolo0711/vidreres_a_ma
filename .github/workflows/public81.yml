@@ -89,11 +89,11 @@ jobs:
             exit 1
           fi
           for i in {1..18}; do
-            if curl -fsS --max-time 20 "$base/api/charge" -o charge && jq -e '.health86.revision==2' charge >/dev/null; then break; fi
+            if curl -fsS --max-time 20 "$base/api/charge" -o charge && jq -e '.health86.revision==3' charge >/dev/null; then break; fi
             sleep 8
           done
           jq '{health86,points:[.points[]|{id,checkedAt,status}]}' charge
-          jq -e '.health86.revision==2' charge
+          jq -e '.health86.revision==3' charge
           if jq -e '.health86.mode=="snapshot"' charge >/dev/null; then
             echo "::warning::REVE sin secreto de ejecución en el Worker"
           fi

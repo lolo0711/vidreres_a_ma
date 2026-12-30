@@ -35,14 +35,28 @@ export async function collect82(env,now=Date.now(),inventory=null){
 }
 async function latest82(env,manual=false){
  const query='?refresh='+Math.floor(Date.now()/(manual?60000:90000))+(manual?'m':'a')
- try{
-  const res=await fetch('https://raw.githubusercontent.com/lolo0711/vidreres_a_ma/main/charging.json'+query,{cf:{cacheTtl:manual?60:90},redirect:'error',signal:AbortSignal.timeout(4500)})
-  if(res.ok){
+ let best
+ const sources=[
+  ['raw','https://raw.githubusercontent.com/lolo0711/vidreres_a_ma/main/charging.json'+query],
+  ['contents','https://api.github.com/repos/lolo0711/vidreres_a_ma/contents/charging.json?ref=main']
+ ]
+ for(const [source,url] of sources){
+  try{
+   const res=await fetch(url,{headers:{'User-Agent':'Vidreres-a-ma',Accept:'application/vnd.github.raw+json'},cf:{cacheTtl:manual?60:90},redirect:'error',signal:AbortSignal.timeout(3000)})
+   if(!res.ok)continue
    const data=await res.json()
-   if(data?.schema===1&&data.points?.length&&Number.isFinite(Date.parse(data.queriedAt)))return data
-  }
- }catch{console.warn('REVE inventory fallback')}
- return (await env.ASSETS.fetch(new Request('https://vidreres-pilot.lolo-claro.workers.dev/charging.json'))).json()
+   if(data?.schema!==1||!data.points?.length||!(Date.parse(data.queriedAt)<=Date.now()))continue
+   if(!best||Date.parse(data.queriedAt)>Date.parse(best.queriedAt))best={...data,inventorySource:source}
+   if(data.points.every(p=>Date.now()-Date.parse(p.checkedAt)<1200000))break
+  }catch{console.warn('REVE inventory fallback',source)}
+ }
+ if(best&&Date.now()-Date.parse(best.queriedAt)<1200000)return best
+ if(env.ASSETS){
+  const local=await (await env.ASSETS.fetch(new Request('https://vidreres-pilot.lolo-claro.workers.dev/charging.json'))).json()
+  if(!best||Date.parse(local.queriedAt)>Date.parse(best.queriedAt))return {...local,inventorySource:'assets'}
+ }
+ if(!best)throw Error('Missing inventory')
+ return best
 }
 export async function charge82(env,manual){
  const data=await latest82(env,manual)
@@ -55,7 +69,7 @@ export async function charge82(env,manual){
    if(row.checked>Date.parse(data.queriedAt))data.queriedAt=p.checkedAt
   }
  }
- data.health86={revision:2,updated,mode:reveKey82(env)?'worker':'snapshot',stale:data.points.filter(p=>!(Date.parse(p.checkedAt)<=Date.now()&&Date.now()-Date.parse(p.checkedAt)<1200000)).length}
+ data.health86={revision:3,source:data.inventorySource,updated,mode:reveKey82(env)?'worker':'snapshot',stale:data.points.filter(p=>!(Date.parse(p.checkedAt)<=Date.now()&&Date.now()-Date.parse(p.checkedAt)<1200000)).length}
  if(updated)data.channel='reve'
  return data
 }
