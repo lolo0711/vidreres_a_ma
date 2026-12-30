@@ -29,6 +29,7 @@ assert.equal(calls,5)
 const snapshot=await charge82(env,false)
 assert.equal(snapshot.points.filter(p=>p.status==='CHARGING'&&Date.parse(p.checkedAt)>start).length,2)
 assert.equal(snapshot.health86.stale,2)
+assert.equal(snapshot.health86.result,"OK")
 assert(!JSON.stringify(snapshot).includes('fixture'))
 for(const name of ["reve_api_key","REVE_API_KEY","REVE_STATUS_KEY"]){
  const config={DB,[name]:"fixture"}
