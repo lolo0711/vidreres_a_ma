@@ -2,15 +2,6 @@
   "updated": "2026-12-18",
   "agenda": [
     {
-      "date": "2026-12-29",
-      "end": "2026-12-29",
-      "title": "Hora del conte i joc de pistes",
-      "url": "https://vidreres.cat/agenda/hora-del-conte-i-joc-de-pistes/",
-      "place": "Biblioteca Joan Rigau i Sala",
-      "time": "17:00",
-      "endTime": "19:00"
-    },
-    {
       "date": "2026-12-30",
       "end": "2026-12-30",
       "title": "Activitats per a gent gran",
@@ -46,6 +37,11 @@
     }
   ],
   "news": [
+    {
+      "title": "L’Ajuntament de Vidreres renova part de les cistelles de bàsquet de l’Escola Salvador Espriu",
+      "url": "https://vidreres.cat/lajuntament-de-vidreres-renova-part-de-les-cistelles-de-basquet-de-lescola-salvador-espriu/",
+      "date": "2026-12-30"
+    },
     {
       "title": "Tres detinguts a Vidreres per una baralla amb armes blanques",
       "url": "https://vidreres.cat/tres-detinguts-a-vidreres-per-una-baralla-amb-armes-blanques/",
@@ -90,15 +86,10 @@
       "title": "Nova subvenció per a despeses d’habitatge concedida a l’Ajuntament de Vidreres per part de la Diputació de Girona",
       "url": "https://vidreres.cat/nova-subvencio-per-a-despeses-dhabitatge-concedida-a-lajuntament-de-vidreres-per-part-de-la-diputacio-de-girona/",
       "date": "2026-11-24"
-    },
-    {
-      "title": "Vidreres transforma el vidre en art, cultura i participació ciutadana",
-      "url": "https://vidreres.cat/vidreres-transforma-el-vidre-en-art-cultura-i-participacio-ciutadana/",
-      "date": "2026-11-19"
     }
   ],
-  "agendaUpdated": "2026-12-29",
-  "newsUpdated": "2026-12-29",
+  "agendaUpdated": "2026-12-30",
+  "newsUpdated": "2026-12-30",
   "guards": {
     "2026-01-03": [
       3
@@ -337,7 +328,7 @@
       3
     ]
   },
-  "guardsUpdated": "2026-12-29",
+  "guardsUpdated": "2026-12-30",
   "programme": [
     {
       "date": "2026-12-25",
@@ -388,10 +379,10 @@
       "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
     }
   ],
-  "guardsChecked": "2026-12-29",
+  "guardsChecked": "2026-12-30",
   "guardsStatus": "ok",
   "daily91": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "source": "https://www.cofgi.org/farmacies/farmacies-de-guardia",
     "rows": [
       {
@@ -411,17 +402,17 @@
         "phone": "972875009"
       },
       {
-        "name": "M. DOLORS AMIEL COMALADA",
+        "name": "M. VIDAL TIXIS",
         "town": "SANTA COLOMA DE FARNERS",
         "start": "09:30",
         "end": "09:30",
-        "address": "C/Pare Lluis Rodes, 50",
-        "phone": "972840082"
+        "address": "Pça. Europa, 1 local 1",
+        "phone": "640803817"
       }
     ]
   },
   "previous91": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "source": "https://www.cofgi.org/farmacies/farmacies-de-guardia",
     "rows": [
       {
