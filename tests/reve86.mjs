@@ -16,6 +16,7 @@ data.points=data.points.slice(0,2)
 for(const p of data.points)p.checkedAt='2000-01-01T00:00Z'
 let calls=0
 globalThis.fetch=async (url,options)=>{
+ assert.equal(options.redirect,'manual')
  if(url.startsWith('https://raw.'))return Response.json(data)
  if(url.startsWith('https://api.github.com/')){assert.ok(!options.headers['x-api-key']);return Response.json(data)}
  assert.equal(options.headers['x-api-key'],'fixture')

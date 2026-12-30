@@ -31,14 +31,14 @@ export async function collect82(env,now=Date.now(),inventory=null){
  if(!point)return result('NO_POINT')
  const id=point.id
  await db.prepare('INSERT INTO charge_checks(id,attempted) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET attempted=excluded.attempted').bind(id,now).run()
- const r=await fetch('https://www.mapareve.es/api/external/v1/evses/'+encodeURIComponent(id)+'/status',{redirect:'error',headers:{'x-api-key':reveKey82(env),Accept:'application/json'},signal:AbortSignal.timeout(6000)})
+ const r=await fetch('https://www.mapareve.es/api/external/v1/evses/'+encodeURIComponent(id)+'/status',{redirect:'manual',headers:{'x-api-key':reveKey82(env),Accept:'application/json'},signal:AbortSignal.timeout(6000)})
  if(!r.ok){console.warn('REVE status',r.status);return result('HTTP_'+r.status)}
  let v=await r.json()
  if(Array.isArray(v)&&v.length===1)v=v[0]
  if(v?.evse_id!==id||!['AVAILABLE','CHARGING','RESERVED','BLOCKED','INOPERATIVE','OUTOFORDER','UNKNOWN','REMOVED','PLANNED'].includes(v.status))return result('INVALID')
  await db.prepare('UPDATE charge_checks SET checked=?,status=?,changed=? WHERE id=?').bind(now,v.status,Number.isFinite(Date.parse(v.last_status_updated))?v.last_status_updated:null,id).run()
  return result('OK')
- }catch{return result('ERROR')}
+ }catch(e){return result(['TimeoutError','TypeError','SyntaxError','AbortError'].includes(e.name)?e.name:'ERROR')}
 }
 async function latest82(env,manual=false){
  const query='?refresh='+Math.floor(Date.now()/(manual?60000:90000))+(manual?'m':'a')
@@ -49,7 +49,7 @@ async function latest82(env,manual=false){
  ]
  for(const [source,url] of sources){
   try{
-   const res=await fetch(url,{headers:{'User-Agent':'Vidreres-a-ma',Accept:'application/vnd.github.raw+json'},cf:{cacheTtl:manual?60:90},redirect:'error',signal:AbortSignal.timeout(3000)})
+   const res=await fetch(url,{headers:{'User-Agent':'Vidreres-a-ma',Accept:'application/vnd.github.raw+json'},cf:{cacheTtl:manual?60:90},redirect:'manual',signal:AbortSignal.timeout(3000)})
    if(!res.ok)continue
    const data=await res.json()
    if(data?.schema!==1||!data.points?.length||!(Date.parse(data.queriedAt)<=Date.now()))continue
@@ -79,7 +79,7 @@ export async function charge82(env,manual){
    if(row.checked>Date.parse(data.queriedAt))data.queriedAt=p.checkedAt
   }
  }
- data.health86={revision:4,attempt:refresh?.attempted,result:refresh?.status,source:data.inventorySource,updated,mode:reveKey82(env)?'worker':'snapshot',stale:data.points.filter(p=>!(Date.parse(p.checkedAt)<=Date.now()&&Date.now()-Date.parse(p.checkedAt)<1200000)).length}
+ data.health86={revision:5,attempt:refresh?.attempted,result:refresh?.status,source:data.inventorySource,updated,mode:reveKey82(env)?'worker':'snapshot',stale:data.points.filter(p=>!(Date.parse(p.checkedAt)<=Date.now()&&Date.now()-Date.parse(p.checkedAt)<1200000)).length}
  if(updated)data.channel='reve'
  return data
 }
