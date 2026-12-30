@@ -21,10 +21,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),Assets) as server,sync_playwright() as 
         window.splash=[el.innerText,el.querySelector('img').width]
     })""")
     p.goto(base)
-    assert '0.96' in p.evaluate('splash[0]') and p.evaluate('splash[1]')==88
+    assert '0.97' in p.evaluate('splash[0]') and p.evaluate('splash[1]')==88
     p.click('[data-w=skip]')
     p.evaluate("prefs.lang='es';go('settings')")
-    for v,expected in [('0.96','Versión actual'),('0.97','Actualizar ahora'),('0.86','aún publica'),('invalid','No se ha podido')]:
+    for v,expected in [('0.97','Versión actual'),('0.98','Actualizar ahora'),('0.86','aún publica'),('invalid','No se ha podido')]:
         p.wait_for_function('!checking')
         p.route('**/version.json?*',lambda r:r.fulfill(json={'version':v}))
         p.click('[onclick="checkUpdate()"]')
