@@ -1,4 +1,6 @@
 const contacts79={
+ "Finques Niu":{category:"professional",address:"Carrer Lloret, 35",phone:"972167238",web:"https://www.finquesniu.com/",source:"https://www.finquesniu.com/ca/qui-som",keywords:"immobiliària inmobiliaria lloguer alquiler pisos finques"},
+ "Enric Ros":{category:"repair",address:"Ctra. Lloret de Mar a Vidreres, km 10,8",phone:"972850187",email:"enricros@enricros.info",web:"https://enricros.es/",source:"https://enricros.es/contacto",keywords:"Eric Ros materials construcció materiales construcción transporte transport 972850177"},
  "Jordi Hernández - Pintura & Decoració": {"category": "repair,professional", "address": "Orient, 14", "phone": "", "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/jordihernandezpinturadecoracio"},
  "La barberia d'en Pou": {"category": "beauty", "address": "Pau Casals, 4", "phone": "", "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/barberiapou"},
  "Les costures de Noa": {"category": "fashion,professional", "address": "Plaça Lluís Companys, 1", "phone": "", "source": "https://www.ddgi.cat/comerc-a-casa/vidreres/public/negocis/costures-noa"},
@@ -709,4 +711,58 @@ function contact79(name,address,phone,restaurantIndex){
  <button class="context85" data-place="${esc(name)}" onclick="participate82('hours',this.dataset.place)">${t('Has detectat un error? Ajuda’ns a corregir-lo','¿Has detectado un error? Ayúdanos a corregirlo')} ›</button>
  ${source&&source!==web?external(source,t('Font de contacte','Fuente de contacto')):''}
  </div>`
+}
+
+// Fetch only moderated public fields. Keep the existing directory available offline.
+let listings103=[],request103=0
+async function refreshShops103(){
+ const seq=++request103
+ try{
+  const response=await fetch('./api/community?shops=1',{cache:'no-store',signal:AbortSignal.timeout(10000)})
+  if(!response.ok)return
+  const rows=await response.json()
+  if(seq!==request103||!Array.isArray(rows))return
+  const changed=JSON.stringify(rows)!==JSON.stringify(listings103)
+  listings103=rows
+  if(changed&&page==='shops'&&document.querySelector('#shopresults'))drawShops()
+ }catch{}
+}
+function checkShops103(){
+ if(page==='shops'&&!document.hidden)refreshShops103()
+}
+setInterval(checkShops103,30000)
+document.addEventListener('visibilitychange',checkShops103)
+
+function mergeShops103(rows){
+ const key=name=>norm(name).trim().replace(/(?:[ ,.-]+(?:vidreres|s\.?l\.?u?|s\.?a)\.?)+$/,'').replace(/[^a-z0-9]/g,'').replace(/^ericros$/,'enricros')
+ const names=new Map(rows.map(row=>[key(row[1]),row]))
+ const seen=new Set()
+ for(const {title,body,category} of listings103){
+  const id=key(title)||title
+  if(seen.has(id))continue
+  seen.add(id)
+  const phone=body.match(/(?:^|\D)([6789](?:[ .-]?\d){8})(?!\d)/)?.[1].replace(/\D/g,'')||''
+  const type=categories.some(([k])=>k===category&&k!=='all')?category:'professional'
+  const existing=names.get(id)
+  if(existing){
+   if(category===type){
+    existing[0]=type
+    existing[2]=body
+    if(phone)existing[3]=phone
+   }
+   continue
+  }
+  rows.push([type,title,body,phone])
+ }
+ return rows
+}
+function shopFields103(x={}){
+ const label=tr79
+ return `<label>${label('Nom comercial','Nombre comercial')}<input name="title" required maxlength="90" value="${esc(x.title||'')}"></label>
+ <label>${label('Categoria','Categoría')}<select name="category">${categories.filter(([k])=>k!=='all').map(([k,ca,es])=>`<option value="${k}" ${k===(x.category&&x.category!=='general'?x.category:'professional')?'selected':''}>${label(ca,es)}</option>`).join('')}</select></label>
+ <label>${label('Adreça, horari i contacte públic','Dirección, horario y contacto público')}<textarea name="body" required maxlength="1000" rows="3">${esc(x.body||'')}</textarea></label>`
+}
+function manageShops103(){
+ return `<details><summary>${tr79('Comerços aprovats','Comercios aprobados')} · ${state79.shops?.length||0}</summary>
+ ${(state79.shops||[]).map(x=>`<details><summary>${esc(x.title)}</summary><form data-act="editShop103" data-entry="${x.id}">${shopFields103(x)}<button class="primary">${tr79('Desa els canvis','Guardar cambios')}</button><button type="button" data-act="hide" data-id="${x.id}">${tr79('Oculta','Ocultar')}</button></form></details>`).join('')}</details>`
 }

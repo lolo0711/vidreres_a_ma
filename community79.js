@@ -102,7 +102,7 @@ function draw79(){
     (p.mine?button('delete',t('Elimina','Eliminar'),p.id):button('report',t('Denuncia','Denunciar'),p.id))+
     (me.admin&&p.state==='live'?button('hide',t('Amaga','Ocultar'),p.id):'')}</article>`
   if(tab79==='admin'){
-   html+='<h2>⚙ '+labels.admin+'</h2>'+button('stats84',t('Estadístiques de l’aplicació','Estadísticas de la aplicación'))+button('tab',t('Publica un avís destacat','Publicar aviso destacado'),'news')+contribute82(true)+admin82()+(me.admin?sportsHealth86():"")
+   html+='<h2>⚙ '+labels.admin+'</h2>'+button('stats84',t('Estadístiques de l’aplicació','Estadísticas de la aplicación'))+button('tab',t('Publica un avís destacat','Publicar aviso destacado'),'news')+manageShops103()+contribute82(true)+admin82()+(me.admin?sportsHealth86():"")
    html+='<p>'+t('Membres actius','Miembros activos')+' · '+people.filter(u=>!u.blocked).length+' · '+t('Denúncies','Denuncias')+' · '+review.reduce((n,p)=>n+p.flags,0)+'</p>'
    html+='<h2>'+t('Moderació','Moderación')+' · '+review.length+'</h2>'+['shop','other'].map(k=>{
     const group=review.filter(p=>(p.kind==='shop'&&!p.parent&&!p.flags)===(k==='shop'))
@@ -127,8 +127,8 @@ function draw79(){
    }
    if(tab79==='shop')html+='<p class="hint80">'+t('Proposa un negoci que falta al directori. Les propostes es revisen abans de publicar-se.','Propón un negocio que falte en el directorio. Las propuestas se revisan antes de publicarse.')+'</p>'
    if(tab79!=='news'||me.admin)html+=`<details class="composer80"><summary>${tab79==='shop'?t('Proposa un comerç','Proponer comercio'):tab79==='news'?t('Publica un avís','Publicar aviso'):t('Publica un anunci','Publicar anuncio')}</summary>
-    <form data-act="create">${picker80(tab79==='neighbor')}<label>${tab79==='shop'?t('Nom comercial','Nombre comercial'):t('Títol','Título')}<input name="title" maxlength="90" required></label>
-    <label>${tab79==='shop'?t('Adreça, horari i contacte públic','Dirección, horario y contacto público'):t('Missatge','Mensaje')}<textarea name="body" rows="3" maxlength="1000" required></textarea></label>
+    <form data-act="create">${picker80(tab79==='neighbor')}${tab79==='shop'?shopFields103():`<label>${t('Títol','Título')}<input name="title" maxlength="90" required></label>
+    <label>${t('Missatge','Mensaje')}<textarea name="body" rows="3" maxlength="1000" required></textarea></label>`}
     <button class="primary">${me.admin||tab79!=='shop'?'Publicar':t('Envia a revisió','Enviar a revisión')}</button></form></details>`
    const entries=posts.filter(p=>p.kind===tab79&&!p.parent)
    const thread=p=>card(p)+(p.state==='live'?`<div class="replies791">${posts.filter(x=>x.parent===p.id).reverse().map(x=>card(x)).join('')}
@@ -150,6 +150,7 @@ async function send79(data){
  loading79=true
  try{
   await request79(data)
+  if(['approve','hide','editShop103','publishShop103','delete','block'].includes(data.action)||data.kind==='shop')await refreshShops103()
   if(['localImage','moderate82','withdraw82'].includes(data.action)){places82=null;render()}
   if(data.action==='erase')save63('sync791',false)
   if(data.action==='profile'){tab79='profile';if('zone' in data){prefs.zone=data.zone||defaults.zone;save63('vidPrefs',prefs)};if(page==='home')render()}
@@ -168,6 +169,9 @@ panel79.onsubmit=async event=>{
  event.preventDefault()
  const form=event.target
  const fields=new FormData(form)
+ if(['editShop103','publishShop103'].includes(form.dataset.act)){
+  return send79({...Object.fromEntries(fields),action:form.dataset.act,id:Number(form.dataset.entry)})
+ }
  if(form.dataset.act==='moderate82'){
   const decision=event.submitter?.value
   if(decision==='publish'&&!fields.get('slot'))return form.querySelector('select').focus()

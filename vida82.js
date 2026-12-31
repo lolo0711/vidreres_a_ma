@@ -169,16 +169,17 @@ let picture82=''
 function contribute82(admin=false){
  const labels={image:t('Fotografia','Fotografía'),shop:t('Comerç o servei nou','Nuevo comercio o servicio'),hours:t('Horari incorrecte','Horario incorrecto'),missing:t('Informació que falta','Información que falta'),other:t('Altres millores','Otras mejoras')}
  const state={pending:t('En revisió','En revisión'),resolved:t('Revisat','Revisado'),rejected:t('Descartat','Descartado'),published:t('Foto publicada','Foto publicada')}
- const entries=(state79.suggestions||[]).filter(x=>admin?x.state==='pending':x.mine)
+ const entries=(state79.suggestions||[]).filter(x=>admin?x.state==='pending'||(x.kind==='shop'&&x.state==='resolved'):x.mine)
  const options=Object.entries(slots82()).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')
  const cards=entries.map(x=>`<article><strong>${labels[x.kind]}</strong>
- <small>${admin?esc(x.alias)+' · ':''}${new Date(x.created).toLocaleDateString('en-GB',{timeZone:'Europe/Madrid'})} · ${x.state==='published'&&!x.destination?state.resolved:state[x.state]}</small>
+ <small>${admin?esc(x.alias)+' · ':''}${new Date(x.created).toLocaleDateString('en-GB',{timeZone:'Europe/Madrid'})} · ${x.kind==='shop'&&x.state==='published'&&!x.destination?t('Publicat al directori','Publicado en el directorio'):x.state==='published'&&!x.destination?state.resolved:state[x.state]}</small>
  <p>${esc(x.body)}</p>
- ${admin?`<form data-act="moderate82" data-entry="${x.id}">
+ ${admin&&x.kind==='shop'?`<details><summary>${t('Revisa i publica al directori','Revisar y publicar en el directorio')}</summary><form data-act="publishShop103" data-entry="${x.id}">${shopFields103()}<button class="primary">${t('Aprova i publica','Aprobar y publicar')}</button></form></details>`:''}
+ ${admin?`<form data-act="moderate82"  data-entry="${x.id}">
  ${x.image?`<img loading="lazy" src="./api/community?submission=${x.id}" alt="${t('Proposta','Propuesta')}"><small>© ${esc(x.credit)} · ${t('Autorització declarada','Autorización declarada')}</small>
  <label>${t('On es publicarà?','¿Dónde se publicará?')}<select name="slot"><option value="">—</option>${options}</select></label>
  <button class="primary" value="publish">${t('Publica només la foto','Publicar solo la foto')}</button>`:''}
- <button value="resolved">${t('Marca com a revisat','Marcar como revisado')}</button>
+ ${x.kind==='shop'?'':`<button value="resolved">${t('Marca com a revisat','Marcar como revisado')}</button>`}
  <button value="rejected">${t('Descarta','Descartar')}</button></form>`:
  `<button data-act="withdraw82" data-id="${x.id}">${t('Retira la proposta i la foto','Retirar propuesta y foto')}</button>`}</article>`).join('')
  if(admin)return `<details class="contrib82"><summary>✉ ${t('Propostes veïnals','Propuestas vecinales')} · ${entries.length}</summary><small>${t('Verifica les dades abans de modificar el directori. Publicar substitueix la foto del lloc.','Verifica los datos antes de modificar el directorio. Publicar sustituye la foto del lugar.')}</small>${cards}</details>`
