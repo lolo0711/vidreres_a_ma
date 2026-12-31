@@ -1,4 +1,4 @@
-name: Verificar acceso 1.0.1
+name: Verificar acceso 1.0.2
 on:
   workflow_dispatch:
   push:
@@ -15,22 +15,22 @@ jobs:
           base=https://vidreresama.mrgstudio.es
           if [ "$GITHUB_REF_NAME" = main ]; then base=https://lolo0711.github.io/vidreres_a_ma; fi
           for i in {1..40}; do
-            if curl -fsSL "$base/version.json?check=$i" | jq -e '.version=="1.0.1" and .build=="101-beta-1"'; then break; fi
+            if curl -fsSL "$base/version.json?check=$i" | jq -e '.version=="1.0.2" and .build=="102-beta-1"'; then break; fi
             sleep 5
           done
           if [ "$GITHUB_REF_NAME" != main ]; then
             for i in {1..18}; do
-              if curl -fsS "https://vidreres-pilot.lolo-claro.workers.dev/version.json?check=$i" | jq -e '.version=="1.0.1" and .build=="101-beta-1"'; then break; fi
+              if curl -fsS "https://vidreres-pilot.lolo-claro.workers.dev/version.json?check=$i" | jq -e '.version=="1.0.2" and .build=="102-beta-1"'; then break; fi
               sleep 5
             done
-            curl -fsS --retry 3 https://vidreres-pilot.lolo-claro.workers.dev/version.json | jq -e '.version=="1.0.1" and .build=="101-beta-1"'
+            curl -fsS --retry 3 https://vidreres-pilot.lolo-claro.workers.dev/version.json | jq -e '.version=="1.0.2" and .build=="102-beta-1"'
           fi
           # Wait for the default URL to agree with the cache-busted deployment.
           for i in {1..18}; do
-            if curl -fsSL "$base/version.json" | jq -e '.version=="1.0.1" and .build=="101-beta-1"'; then break; fi
+            if curl -fsSL "$base/version.json" | jq -e '.version=="1.0.2" and .build=="102-beta-1"'; then break; fi
             sleep 5
           done
-          curl -fsSL "$base/version.json" | jq -e '.version=="1.0.1" and .build=="101-beta-1"'
+          curl -fsSL "$base/version.json" | jq -e '.version=="1.0.2" and .build=="102-beta-1"'
           curl --retry 3 -fsSL "$base/" -o app
           grep -q vecins87.js app
           for asset in social90.js social90.css sagales90.js; do
@@ -49,9 +49,14 @@ jobs:
           curl -fsSL "$base/transit89.js" -o transit.js
           grep -q "function departures89" transit.js
           curl -fsSL "$base/transit89.json" | jq -e '(.trips | length) > 0 and (.teisa.version != null)'
-          grep -q "const VERSION='1.0.1'" app
+          grep -q "const VERSION='1.0.2'" app
+          curl -fsSL "$base/catalog86.js" -o waste-data
+          grep -Fq '"2027-01-01": "ops"' waste-data
+          grep -Fq '"2027-01-06": "eosv"' waste-data
+          curl -fsSL "$base/pilot86.js" -o waste-ui
+          grep -Fq "Calendario vecinal · pendiente" waste-ui
           curl -fsSL "$base/sw.js" -o sw
-          grep -q vidreres-v101-beta-1 sw
+          grep -q vidreres-v102-beta-1 sw
           for asset in ui93.js ui93.css; do
             grep -q "$asset" app
             grep -q "$asset" sw
