@@ -118,6 +118,19 @@ with sync_playwright() as pw:
  s=p.evaluate("""()=>read63(Object.keys(localStorage).find(k=>k.startsWith('j791-1-day:')&&!k.endsWith(':guest')),null)""")
  click(f'.answer791[onclick="play791.move({s["answer"]})"]')
  q.wait_for_function("async()=> (await request79({action:'board'})).rows.length===1")
+ go('daily')
+ p.wait_for_function("document.querySelector('.progress101')?.textContent.includes('1/9')")
+ snap('rondas')
+ p.locator('.tiles791').screenshot(path=out/'partidas.png')
+ click('.tools791 button:last-child')
+ p.wait_for_selector('.mine101')
+ assert p.inner_text('.period80 .primary')=='Hoy'
+ assert '100 pts' in p.inner_text('.mine101')
+ snap('clasificacion')
+ for period in ['Semana','Mes','Récords','Hoy']:
+  p.locator('.period80 button',has_text=period).click()
+  p.wait_for_selector('.mine101')
+  assert p.inner_text('.period80 .primary')==period
  other=session('ana',360)
  assert api(other)['me']['alias']=='Anna'
  assert api(other,dict(action='progress'))['history'][0]['score']==100

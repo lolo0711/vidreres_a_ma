@@ -99,6 +99,12 @@ try:
     u.wait_for_selector('[data-op=leave]')
     shot(u,'jove')
     create(u,'market','Prova · insígnia')
+    u.click('[data-item] summary')
+    u.click('[data-op=delete]')
+    assert 'Prova · insígnia' in u.inner_text('dialog.ask101')
+    shot(u,'cancel-market')
+    u.click('dialog.ask101 [value=cancel]')
+    assert u.locator('[data-item]').count()==1
     visit(a,'market')
     a.click('[data-item] summary')
     a.click('[data-op=approve]')

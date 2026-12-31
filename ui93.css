@@ -390,3 +390,21 @@ dialog.ask101::backdrop{background:#0b211f80;backdrop-filter:blur(3px)}
 .ask101 p:empty{display:none}
 .ask101 footer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;padding:0}
 .ask101 button.danger101{background:#b12f34;color:white;border:0}
+#main .period101{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#main .period101 button{font-size:.82em;min-width:0;padding:6px 2px}
+#main .climate16{grid-template-columns:minmax(0,1fr);gap:12px}
+#main .climate16 .stats13{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#main .climate16 figure,#main .climate16 .stats13>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+#main .climate16 .stats13>div{border-top:3px solid #489ace}
+#main .climate16 .stats13>div:nth-child(2){border-color:#eb8038}
+#main .climate16 .stats13>div:nth-child(4){border-color:#299774}
+#main .climate16 .stats13>div:last-child{grid-column:1/-1}
+.climate16 i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.climate16 output{display:block;font-weight:600;font-size:.88em;margin-top:8px}
+.hit101{cursor:pointer}
+.hit101.selected101{fill:currentColor;fill-opacity:.07}
+body #main #play791 .tag101 svg{width:15px;height:15px;vertical-align:-2px;display:inline}
+body #main #play791 .launch82 .tag101{color:#145344;background:#def6eb}
+body #main #play791 .launch82 .free101{color:#235378;background:#e2eef9}
+body #main #play791 .launch82 .done101{color:#70510d;background:#fff1c8}
+#main .climate16 .hit101:focus:not(:focus-visible){outline:none}

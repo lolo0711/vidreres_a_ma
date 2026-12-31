@@ -408,3 +408,42 @@ function ask101(message,detail='',destructive=false){
   dialog.showModal()
  })
 }
+
+function graph16(rows,rain){
+ const values=rows.flatMap(r=>rain?[r.rain]:[r.min,r.max])
+ const hi=Math.ceil(Math.max(...values)/4)*4||4
+ const lo=rain?0:Math.min(Math.floor(Math.min(...values)/4)*4,hi-4)
+ const n=rows.length,step=280/n,x=i=>34+(i+.5)*step,y=v=>138-122*(v-lo)/(hi-lo)
+ const avg=rows.reduce((s,r)=>s+r.rain,0)/n
+ const label=r=>r.key.length===4?r.key:month17(r.key)
+ const text=(x,y,v,anchor='middle')=>`<text x="${x}" y="${y}" font-size="10" text-anchor="${anchor}" fill="currentColor">${v}</text>`
+ const grid=Array.from({length:5},(_,i)=>{
+  const v=lo+i*(hi-lo)/4
+  return `<path stroke="currentColor" opacity=".14" d="M34 ${y(v)}h280"/>${text(30,y(v)+3,v,'end')}`
+ }).join('')
+ const line=(key,color)=>{
+  let path='M'+x(0)+' '+y(rows[0][key])
+  rows.slice(1).forEach((r,i)=>{
+   const mid=x(i)+step/2
+   path+=` C${mid} ${y(rows[i][key])} ${mid} ${y(r[key])} ${x(i+1)} ${y(r[key])}`
+  })
+  return `<defs><linearGradient id="t101${key}" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".18"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+  <path d="${path} V138 H${x(0)}Z" fill="url(#t101${key})"/><path d="${path}" stroke="${color}" stroke-width="2.2" fill="none"/>
+  ${rows.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r[key])}" r="2.3" fill="${color}"/>`).join('')}`
+ }
+ const marks=rain?rows.map((r,i)=>`<rect x="${x(i)-step*.34}" y="${y(r.rain)}" width="${step*.68}" height="${138-y(r.rain)}" rx="3" fill="#227ebd" opacity="${.44+.56*r.rain/hi}" stroke="${r.rain&&r.rain===Math.max(...values)?'currentColor':'none'}"/>`).join('')+`<path d="M34 ${y(avg)}h280" stroke="currentColor" stroke-dasharray="4 4"/>`:line('max','#eb8038')+line('min','#358ad7')+line('mean','#299774')
+ const detail=r=>label(r)+(r.key.length===7?' '+r.key.slice(0,4):'')+' · '+(rain?r.rain.toFixed(1)+' mm':[r.max,r.mean,r.min].map(v=>v.toFixed(1)+'°').join(' / '))
+ const targets=rows.map((r,i)=>`${i%Math.ceil(n/7)===0?text(x(i),155,label(r)):''}<rect class="hit101" tabindex="0" role="button" aria-label="${detail(r)}" x="${x(i)-step/2}" y="0" width="${step}" height="160" fill="transparent"/>`).join('')
+ return `<svg viewBox="0 0 324 162" role="group" aria-label="${rain?'mm':'°C'}">${grid}${marks}${targets}</svg>
+ <small>${rain?'┄ '+t('Mitjana','Media')+' '+avg.toFixed(1)+' mm':`<i style="background:#eb8038"></i>${t('Màx.','Máx.')} · <i style="background:#299774"></i>${t('Mitjana','Media')} · <i style="background:#358ad7"></i>${t('Mín.','Mín.')}`}</small>
+ <output>${detail(rows[n-1])}</output>`
+}
+function highlight101(e){
+ const target=e.target.closest?.('.hit101')
+ if(!target)return
+ const fig=target.closest('figure')
+ fig.querySelector('.selected101')?.classList.remove('selected101')
+ target.classList.add('selected101')
+ fig.querySelector('output').textContent=target.getAttribute('aria-label')
+}
+for(const type of ['click','focusin','pointerover'])document.addEventListener(type,highlight101)

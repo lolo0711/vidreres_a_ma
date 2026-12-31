@@ -46,8 +46,11 @@ def route(r):
         params = parse_qs(urlsplit(r.request.url).query)
         start, end = [datetime.fromisoformat(params[k][0]) for k in ('start_date', 'end_date')]
         n = (end-start).days+1
+        import math
+        means=[15-9*math.cos(2*math.pi*i/365)+math.sin(i/120) for i in range(n)]
         series = dict(time=[str((start+timedelta(days=i)).date()) for i in range(n)],
-                      temperature_2m_max=[16]*n, temperature_2m_min=[7]*n, precipitation_sum=[1]*n)
+                      temperature_2m_max=[v+6 for v in means], temperature_2m_min=[v-6 for v in means],
+                      temperature_2m_mean=means, precipitation_sum=[(i//31)%5/2 for i in range(n)])
         r.fulfill(json={'daily': series}, headers={'access-control-allow-origin': '*'})
     elif r.request.url.startswith(url):
         r.continue_()
@@ -70,7 +73,7 @@ with sync_playwright() as pw:
     page.evaluate("save63('cards90',[{key:'waste'},{key:'guard'}])")
     App.legacy = False
     page.evaluate('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
-    page.wait_for_function("caches.keys().then(a=>a.includes('vidreres-v100-beta-1')&&!a.includes('vidreres-v089-consolidada-1')&&!a.includes('vidreres-v078')&&!a.includes('vidreres-v091-r2')&&a.includes('control'))")
+    page.wait_for_function("caches.keys().then(a=>a.includes('vidreres-v101-beta-1')&&!a.includes('vidreres-v089-consolidada-1')&&!a.includes('vidreres-v078')&&!a.includes('vidreres-v091-r2')&&a.includes('control'))")
     assert page.evaluate('validJobData65(jobsData65)&&valid63(data63)')
     assert page.evaluate("""() => {
         const team=all63().find(x=>x.id==='juvenil-f')
@@ -96,6 +99,12 @@ with sync_playwright() as pw:
                 assert page.locator('.forecast>div').count() == 7
                 page.evaluate('loadHistory15()')
                 assert page.locator('#hist15 svg').count() == 2
+                for period in (5,10,20,1):
+                    page.click(f'[data-years="{period}"]')
+                    count=12 if period==1 else period
+                    page.wait_for_function(f"document.querySelectorAll('#hist15 .hit101').length=={count*2}")
+                    page.locator('#hist15 .hit101').first.click()
+                    assert page.locator('#hist15 output').first.inner_text()==page.locator('.hit101').first.get_attribute('aria-label')
             if key == 'neighbors':
                 assert '615' in page.locator('main').inner_text()
     page.set_default_timeout(5000)
@@ -146,7 +155,7 @@ with sync_playwright() as pw:
     page.click('#rural87>button')
     page.locator('main img').first.scroll_into_view_if_needed()
     page.wait_for_function("document.querySelector('main img')?.naturalWidth>0")
-    assert page.evaluate("VERSION==='1.0.0' && !document.getElementById('releaseNotice')")
+    assert page.evaluate("VERSION==='1.0.1' && !document.getElementById('releaseNotice')")
     page.evaluate("()=>{prefs.lang='es';save()}")
     page.unroute_all()
     context.set_offline(True)

@@ -125,14 +125,15 @@ const play791=(()=>{
    const local=load(i,true)
    const active=saved.some(x=>x.g===i&&x.moves.length)||local?.seed===day()&&local.moves.length
    const label=!ready?'…':!online?tr('Local · no puntua|Local · no puntúa'):hit?tr('Completada|Completada')+' · '+hit.score+' pts':local?.seed===day()&&local.done?tr('Pendent de desar|Pendiente de guardar'):active?tr('En curs · puntua|En curso · puntúa'):tr('Puntua|Puntúa')
-   return `<small class="tag101 ${!online?'free101':hit?'done101':active?'active101':''}">${label}</small>`
+   const path=!online?'M5 5l14 14M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0':hit?'M6 3h12v5a6 6 0 0 1-12 0zM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 2v6m-5 1h10':active?'M12 6v6l4 2M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0':'M5 12l4 4L19 6'
+   return `<small class="tag101 ${!online?'free101':hit?'done101':active?'active101':''}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${path}"/></svg> ${label}</small>`
   }
 
   const today=day(),g=today%7,done=load(g,true)
-  const played=done?.seed===today&&done.done
+  const played=finished.some(x=>x.game===g)||done?.seed===today&&done.done
   return `<div id="play791" data-rounds="${id}"><section class="challenge791"><small>${tr('REPTE DEL DIA|RETO DEL DÍA')} · ${dateLabel(today)}</small>
    <h2>${title(g)}</h2>${badge(g)}<p>${tr('Ratxa|Racha')} · ${streak()} ${tr('dies|días')}</p>
-   ${btn('start('+g+',true)',played?(done.win?'✓ '+tr('Superat|Superado'):tr('Veure resultat|Ver resultado')):tr('Juga ara|Jugar ahora'),'primary')}</section>
+   ${btn('start('+g+',true)',played?(done?.win?'✓ '+tr('Superat|Superado'):tr('Veure resultat|Ver resultado')):tr('Juga ara|Jugar ahora'),'primary')}</section>
    <div class="tools791">${btn('history()',tr('Estadístiques|Estadísticas'))}${btn('board()',tr('Classificació|Clasificación'))}</div>
    <small>${tr('Amb perfil, els punts diaris es publiquen amb el teu àlies. Sense sessió, jugues en local.|Con perfil, los puntos diarios se publican con tu alias. Sin sesión, juegas en local.')}</small>
    <p class="progress101">${online?tr('Rondes d’avui|Rondas de hoy')+' · '+finished.length+'/9':ready?tr('Inicia sessió per puntuar|Inicia sesión para puntuar'):'…'}</p>
@@ -141,8 +142,8 @@ const play791=(()=>{
     <span><strong>${tr('Buscant el Ranxer|Buscando al Ranxer')}</strong><small>${tr('2 rondes al dia|2 rondas al día')}</small>${badge(finished.some(x=>x.game===7)?8:7)}</span>
     <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path fill="#ffe395" d="M6 4Q6 2 8 3L21 11Q23 12 21 13L8 21Q6 22 6 20Z"/></svg>
    </button>
-   <div class="tiles791">${names.map((n,i)=>`<article>${btn('start('+i+',true)','<b>'+title(i)+'</b>'+badge(i),'round101')}${btn('start('+i+')',(load(i,false)&&!load(i,false).done?tr('Continua|Continuar')+' · ':'')+tr('Entrenament|Entrenamiento'),'free101 game'+i)}</article>`).join('')}</div>
-   <p>${tr('Juga al teu ritme. Compta una ronda diària per joc i dues del Ranxer.|Juega a tu ritmo. Cuenta una ronda diaria por juego y dos del Ranxer.')}</p>
+   <div class="tiles791">${names.map((n,i)=>`<article>${btn('start('+i+',true)','<b>'+title(i)+'</b>'+badge(i),'round101')}${btn('start('+i+')',(load(i,false)&&!load(i,false).done?tr('Continua|Continuar')+' ':'')+tr('Pràctica|Práctica'),'free101 game'+i)}</article>`).join('')}</div>
+   <p>${tr('Juga al teu ritme. La pràctica no puntua. Compta una ronda diària per joc i dues del Ranxer.|Juega a tu ritmo. La práctica no puntúa. Cuenta una ronda diaria por juego y dos del Ranxer.')}</p>
    <details><summary>${tr('Sabies que…?|¿Sabías que…?')}</summary>${t(culture[0][2],culture[0][3])} ${link(culture[0][4],'Més informació','Más información')}<p>${tr('Encerts anteriors|Aciertos anteriores')}: ${Object.values(read63('vidQuiz',{})).filter(Boolean).length}</p></details></div>`
  }
  function push(){
