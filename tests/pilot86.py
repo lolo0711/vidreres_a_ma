@@ -23,8 +23,8 @@ with sync_playwright() as pw:
   p.click('.nav86 button:nth-child(2)')
   assert p.locator('.grid86').count()==12
   p.click('.nav86 button:last-child')
-  assert p.evaluate("codes86('2026-12-28')===''&&codes86('2027-01-08')==='pos'&&codes86('2027-01-10')==='ros'&&collection91('2027-01-11').provisional")
-  assert p.evaluate("codes86('2027-01-03')==='eos'&&collection91('2027-01-03','Terrafortuna').provisional&&codes86('2027-01-01')==='oes'&&codes86('2026-02-04')==='veos'")
+  assert p.evaluate("codes86('2026-12-28')===''&&codes86('2027-01-08')==='pos'&&codes86('2027-01-10')==='ros'&&collection91('2027-01-18').provisional")
+  assert p.evaluate("codes86('2027-01-03')==='eos'&&collection91('2027-01-03','Terrafortuna').provisional&&codes86('2027-01-01')==='ops'&&codes86('2027-01-06')==='eosv'&&codes86('2026-02-04')==='veos'")
   for k in ['waste','market','settings','sports','history','phones','transport','neighbors']:
    p.evaluate('k=>go(k)',k)
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(k,w)

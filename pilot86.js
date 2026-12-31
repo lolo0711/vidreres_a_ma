@@ -11,10 +11,19 @@ function collection91(date,z=prefs.zone){
  const sector=catalog86.sectors[z]
  if(!Number.isInteger(sector))return {}
  const change=changes91.get('waste-'+date+'-'+z)
- const official=change?.codes??catalog86.exceptions[date]??catalog86.days[date]?.[sector]
- if(official!=null)return {codes:official,source:change?.source,confirmed:true}
+ if(change)return {codes:change.codes,source:change.source,confirmed:true,exception:true}
+ const sectorDay=catalog86.days[date]?.[sector]
+ if(sectorDay!=null)return {codes:sectorDay,confirmed:true}
  const published=catalog86.byZone?.[z]?.[date]
- if(published!=null)return {codes:published,local:true}
+ if(published!=null)return {codes:published,local:true,conflict:date in catalog86.exceptions}
+ const general=catalog86.exceptions[date]
+ if(general!=null)return {codes:general,confirmed:true,exception:true,general:true}
+ // Preserve the two-week interval across ISO week 53 in La Goba.
+ if(z==='La Goba'&&date>='2027-01-18'){
+  const offset=(Date.parse(date)-Date.UTC(2027,0,4))/86400000
+  const ref=new Date(Date.UTC(2027,0,4+offset%14)).toISOString().slice(0,10)
+  return {codes:catalog86.byZone[z][ref==='2027-01-05'?'2027-01-12':ref],provisional:true}
+ }
  if(date<'2026-02-01')return {}
  // February 2026 starts on Sunday of ISO week 5. Reuse the published
  // weekday for the corresponding ISO week parity, including week 53.
@@ -27,6 +36,7 @@ function codes86(date,z=prefs.zone){return collection91(date,z).codes}
 function source91(date,z=prefs.zone){
  const v=collection91(date,z)
  if(v.provisional)return t('Habitual · provisional','Habitual · provisional')
+ if(v.conflict)return t('Calendari veïnal · pendent de confirmació municipal','Calendario vecinal · pendiente de confirmación municipal')
  if(v.local)return t('Calendari La Goba','Calendario La Goba')
  return v.confirmed?t('Municipal','Municipal'):''
 }
@@ -66,7 +76,7 @@ function wasteDay(date,z=prefs.zone){
  const codes=codes86(date,z)
  if(codes==null)return missing86()
  const h=holiday.find(x=>x[0]===date)
- if(h&&!changes91.has('waste-'+date+'-'+z)&&catalog86.exceptions[date]!=null)return t(h[1],h[2])
+ if(h&&collection91(date,z).general)return t(h[1],h[2])
  return codes?[...codes].map(k=>t(...wasteLabels[k])).join(' · '):t('Sense servei','Sin servicio')
 }
 function nextWaste78(){
@@ -93,7 +103,7 @@ function calendar86(){
   const first=new Date(Date.UTC(y,j,1)),n=new Date(Date.UTC(y,j+1,0)).getUTCDate()
   const dates=Array.from({length:n},(_,i)=>new Date(Date.UTC(y,j,i+1)).toISOString().slice(0,10))
   const known=dates.filter(d=>codes86(d)!=null).length
-  const changes=dates.filter(d=>d in catalog86.exceptions||changes91.has('waste-'+d+'-'+prefs.zone))
+  const changes=dates.filter(d=>collection91(d).exception)
   return `<section class="month86">${year86?`<h4>${name(j)}</h4>`:''}
   <div class="grid86">${Array.from({length:7},(_,i)=>`<small>${new Date(Date.UTC(2026,1,2+i)).toLocaleDateString(locale,{weekday:'short',timeZone:'UTC'}).replace('.','')}</small>`).join('')}
   ${dates.map((date,i)=>{
@@ -103,6 +113,7 @@ function calendar86(){
   }).join('')}</div>
   <output aria-live="polite"></output>
   ${dates.some(d=>collection91(d).provisional)?'<small>'+t('Horari habitual provisional. Les excepcions municipals tenen prioritat.','Horario habitual provisional. Las excepciones municipales tienen prioridad.')+'</small>':''}
+  ${dates.some(d=>collection91(d).conflict)?'<small>'+t('Per a La Goba es mostra el calendari veïnal. L’avís de festes no especifica les zones.','Para La Goba se muestra el calendario vecinal. El aviso de fiestas no especifica las zonas.')+'</small>':''}
   ${known<dates.length?`<p class="note86">${known}/${dates.length} ${t('dies documentats','días documentados')} · ${t('Dies sense símbol · pendents de confirmar','Días sin símbolo · pendientes de confirmar')}</p>`:''}
   ${changes.length?`<h4>${t('Canvis de servei','Cambios de servicio')}</h4>${changes.map(d=>`<div class="change86"><b>${d.slice(-2)} ${name(j).slice(0,3)}</b><span>${esc(wasteDay(d))}</span></div>`).join('')}`:''}</section>`
  }

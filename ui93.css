@@ -408,3 +408,4 @@ body #main #play791 .launch82 .tag101{color:#145344;background:#def6eb}
 body #main #play791 .launch82 .free101{color:#235378;background:#e2eef9}
 body #main #play791 .launch82 .done101{color:#70510d;background:#fff1c8}
 #main .climate16 .hit101:focus:not(:focus-visible){outline:none}
+@media(max-width:445px){#main .pickup100:first-child .bins100:has(>div:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
