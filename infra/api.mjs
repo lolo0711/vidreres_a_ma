@@ -237,7 +237,7 @@ export async function api(request,db,activation,env={},ctx){
   const player=await sql('SELECT ranked FROM players WHERE owner=?',uid).first()
   if(action==='board'){
    const record=data.record===true
-   const start=record?0:data.month?Math.floor(Date.parse(date.slice(0,8)+'01')/86400000):day-(day+3)%7
+   const start=record?0:data.today===true?day:data.month?Math.floor(Date.parse(date.slice(0,8)+'01')/86400000):day-(day+3)%7
    const game=Number.isInteger(data.game)?data.game:-1
    const scores=`SELECT r.owner,${record?"max":"sum"}(r.score) AS points,count(*) AS games FROM rounds r JOIN players p ON p.owner=r.owner
     JOIN profiles u ON u.id=p.owner WHERE (p.ranked=1 OR json_extract(r.saved,'$.public86')=1) AND u.blocked=0 AND r.day BETWEEN ? AND ? AND r.score>0 AND (?=-1 OR r.game=? OR (?=7 AND r.game=8)) GROUP BY r.owner`
@@ -248,6 +248,7 @@ export async function api(request,db,activation,env={},ctx){
      FROM scores JOIN profiles ON id=owner WHERE showZone=1 AND zone<>'' GROUP BY zone ORDER BY total DESC,zone`,...args)
    return reply({player,rows,areas})
   }
+  if(!player&&action==='progress'&&data.preview===true)return reply({scope,history:[],saved:[]})
   if(!player)return fail(403)
   if(action==='progress'){
    const history=await list('SELECT game,day,score FROM rounds WHERE owner=? AND score IS NOT NULL ORDER BY day DESC LIMIT 730',uid)

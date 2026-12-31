@@ -84,6 +84,7 @@ if(process.argv.includes('--serve')){
  assert.equal((await call('a',{action:'board'})).rows[0].points,100)
  assert.equal((await call('c',{action:'progress'})).saved[0].g,1)
  sqlite.exec("INSERT INTO rounds SELECT owner,game,day-50,110,saved,updated FROM rounds")
+ assert.equal((await call("c",{action:"board",today:true,game:1})).rows[0].points,100)
  assert.equal((await call('a',{action:'board',record:true,game:1})).rows[0].points,110)
  assert.equal((await call('a',{action:'board',month:true})).rows[0].points,100)
  assert.equal((await call('c',{action:'board',record:true})).rows[0].mine,1)

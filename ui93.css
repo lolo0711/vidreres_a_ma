@@ -371,3 +371,14 @@ body #main #content .evRow781 .status781{grid-column:2;grid-row:1;font-size:.81r
 body #main #content .evRow781>div{grid-column:1;font-weight:600}
 body #main #content .evRow781 details{margin:0;grid-column:1/-1;font-size:.85rem;overflow-wrap:anywhere}
 @media(max-width:370px){body #main #content .evRow781 .status781{grid-column:1/-1}}
+body #main #play791 .period80{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+body #main #play791 .period80 button{padding:6px 1px;font-size:clamp(13px,3.8vw,16px)}
+#play791 .mine101{padding:12px;border-radius:14px;background:#faeaba;color:#634511;font-weight:650}
+#play791 .tiles791 article{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+body #main #play791 .tiles791 article button{padding:10px;justify-content:center;align-items:flex-start;min-height:44px;background:transparent;border:0;border-radius:0;font-size:.92em;overflow-wrap:anywhere}
+body #main #play791 .tiles791 article .round101{flex:1;min-height:82px}
+#play791 .tag101{display:inline-block;background:#d9f3e5;color:#165636;padding:4px 8px;border-radius:9px;font-weight:600;font-size:.82em}
+#play791 .active101{background:#ffead2;color:#854415}
+#play791 .done101{background:#fff1c8;color:#70510d}
+#play791 .tag101.free101,body #main #play791 .tiles791 article .free101{background:#e2eef9;color:#235378;font-size:.82em}
+#play791 .progress101{font-weight:650;margin:15px 0 6px}
