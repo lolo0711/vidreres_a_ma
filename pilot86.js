@@ -201,6 +201,6 @@ async function import86(el){
   if(file.size>2048)throw Error()
   const {lang,zone,theme,font,simple}=JSON.parse(await file.text())
   if(!['ca','es','oc'].includes(lang)||!zones.includes(zone)||!['auto','light','dark'].includes(theme)||!['17','19','21','23','25'].includes(String(font))||typeof simple!=='boolean')throw Error()
-  if(confirm(t('Substituir les preferències?','¿Sustituir las preferencias?'))){Object.assign(prefs,{lang,zone,theme,font:String(font),simple});save()}
+  if(await ask101(t('Substituir les preferències?','¿Sustituir las preferencias?'))){Object.assign(prefs,{lang,zone,theme,font:String(font),simple});save()}
  }catch{el.closest('details').querySelector('output').textContent=t('Fitxer no vàlid','Archivo no válido')}
 }

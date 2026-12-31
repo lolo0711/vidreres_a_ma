@@ -171,7 +171,7 @@ panel79.onsubmit=async event=>{
  if(form.dataset.act==='moderate82'){
   const decision=event.submitter?.value
   if(decision==='publish'&&!fields.get('slot'))return form.querySelector('select').focus()
-  if(!decision||!confirm(tr79('Confirmes la revisió?','¿Confirmas la revisión?')))return
+  if(!decision||!await ask101(tr79('Confirmes la revisió?','¿Confirmas la revisión?')))return
   return send79({action:'moderate82',id:Number(form.dataset.entry),decision,slot:fields.get('slot')})
  }
  if(form.dataset.act==='suggest82'){
@@ -179,20 +179,20 @@ panel79.onsubmit=async event=>{
   if(fields.get('kind82')==='image'&&!form.photos?.length)return alert(tr79('Tria una foto','Elige una foto'))
   if(form.photos?.length&&(!fields.get('credit').trim()||!fields.get('rights')))return alert(tr79('Cal autoria i autorització','Faltan autor y autorización'))
  }
- if(form.dataset.act==='localImage'&&(!confirm(tr79('Confirmes el canvi de foto?','¿Confirmas el cambio de foto?'))))return
+ if(form.dataset.act==='localImage'&&(!await ask101(tr79('Confirmes el canvi de foto?','¿Confirmas el cambio de foto?'))))return
  if(form.dataset.act==='topics')return send79({action:'topics',topics:fields.getAll('topic')})
  fields.delete('images');fields.delete('camera')
  if(form.busy||form.photoError)return
  send79({...Object.fromEntries(fields),photos:form.photos||[],kind:tab79,parent:Number(form.dataset.parent)||null,action:form.dataset.act})
 }
-panel79.onclick=event=>{
+panel79.onclick=async event=>{
  const target=event.target.closest('button[data-act]')
  if(!target)return
  const {act,id}=target.dataset
  if(act==='stats84')return dashboard84()
  if(act==='thread'){panel79.close();return viewThread83(Number(id))}
  if(act==='participa'){panel79.close();return go('participa')}
- if(act==='withdraw82')return confirm(tr79('Vols retirar la proposta?','¿Retirar la propuesta?'))&&send79({action:act,id:Number(id)})
+ if(act==='withdraw82')return await ask101(tr79('Vols retirar la proposta?','¿Retirar la propuesta?'))&&send79({action:act,id:Number(id)})
  if(act==='myAlerts'){panel79.close();return inbox80()}
  if(act==='myGames'||act==='myBoard'){
   panel79.close();go('daily')
@@ -211,7 +211,7 @@ panel79.onclick=event=>{
  if(act==='close')return panel79.close()
  if(act==='refresh')return open79()
  if(act==='tab'){if(id==='neighbor'){panel79.close();return go('community')}tab79=id;return draw79()}
- if(['erase','delete','block','report','hide','solve'].includes(act)&&!confirm(tr79('Confirmes aquesta acció?','¿Confirmas esta acción?')))return
+ if(['erase','delete','block','report','hide','solve'].includes(act)&&!await ask101(tr79('Confirmes aquesta acció?','¿Confirmas esta acción?')))return
  if(['allow','block'].includes(act))return send79({action:'block',blocked:act==='block',id})
  send79({action:act,id:Number(id)})
 }
@@ -341,7 +341,7 @@ function feed83(main){
   const parent=Number(form.dataset.parent)||null
   send({action:'create',kind:'neighbor',parent,category:form.elements.category?.value,title:form.elements.title?.value,body:form.elements.body.value,photos:form.photos||[]},parent)
  }
- host.onclick=event=>{
+ host.onclick=async event=>{
   const button=event.target.closest('button[data-act]')
   if(!button||busy)return
   const action=button.dataset.act,n=Number(button.dataset.id)
@@ -359,7 +359,7 @@ function feed83(main){
    if(body?.trim())send({action,id:n,body},n)
    return
   }
-  if(confirm(button.textContent+'?'))send({action,id:n},post.parent||n)
+  if(await ask101(button.textContent+'?'))send({action,id:n},post.parent||n)
  }
  load()
 }

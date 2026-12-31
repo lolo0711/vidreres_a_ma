@@ -82,6 +82,7 @@ with sync_playwright() as pw:
  snap('fil83')
  click('.more83 summary')
  click('[data-act=solve]')
+ p.click('dialog.ask101 [value=ok]')
  p.get_by_text('Resuelto',exact=True).wait_for()
  p.set_viewport_size(dict(width=390,height=890))
  click('#social90 [data-op=new]')

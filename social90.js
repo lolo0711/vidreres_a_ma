@@ -325,8 +325,8 @@ async function click90(e){
   const key='stars90-'+shared90.scope,stars=new Set(read63(key,[]))
   stars.has(id)?stars.delete(id):stars.add(id);save63(key,[...stars]);paint90();return
  }
- if(op==='join'&&!confirm(t('Confirmes que ets major d’edat?','¿Confirmas que eres mayor de edad?')))return
- if(['delete','report','block','no','hide','leave'].includes(op)&&!confirm(b.textContent+'?'))return
+ if(op==='join'&&!await ask101(t('Confirmes que ets major d’edat?','¿Confirmas que eres mayor de edad?')))return
+ if(['delete','report','block','no','hide','leave'].includes(op)&&!await ask101(op==='delete'&&x?.kind==='market'?t('Vols eliminar aquest anunci?','¿Eliminar este anuncio?'):b.textContent+'?',op==='delete'?[x?.p.title,x?.p.mode==='sale'?x.p.price+' €':''].filter(Boolean).join(' · '):'',op==='delete'))return
  b.disabled=true
  try{await api90(op,{id,peer,updated:x.updated,adult:op==='join'?'on':undefined});await refresh90()}
  catch(err){error90(b.closest('article').querySelector('output:last-child'),err);b.disabled=false}

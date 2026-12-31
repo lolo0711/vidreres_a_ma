@@ -390,3 +390,21 @@ function sky100(code,max,wind){
 function week100(d){
  return `<section class="week100"><div class="row100"><span>${t('Dia','Día')}</span><span>${t('Temps','Tiempo')}</span><span>Precip.</span><span>Mín.</span><span>${t('Màx.','Máx.')}</span></div><div class="forecast">${d.time.map((date,i)=>`<div class="row100"><b>${dayName(date,i)}</b>${sky100(d.weather_code[i],d.temperature_2m_max[i],d.wind_speed_10m_max?.[i])}<span>${d.precipitation_probability_max[i]}%</span>${degrees100(d.temperature_2m_min[i])}${degrees100(d.temperature_2m_max[i])}</div>`).join('')}</div></section>`
 }
+
+function ask101(message,detail='',destructive=false){
+ return new Promise(resolve=>{
+  const dialog=document.createElement('dialog')
+  dialog.className='ask101'
+  dialog.setAttribute('aria-labelledby','question101')
+  const remove=destructive||/eliminar|esborrar/i.test(message)
+  dialog.innerHTML=`<form method="dialog">
+   <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="${remove?'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7':'M12 3a9 9 0 1 0 .01 0M12 8v5m0 3v.1'}"/></svg>
+   <h2 id="question101"></h2><p></p>${remove?`<small>${t('Aquesta acció no es pot desfer.','Esta acción no se puede deshacer.')}</small>`:''}
+   <footer><button autofocus value="cancel">${t('Cancel·lar','Cancelar')}</button><button class="${remove?'danger101':'primary'}" value="ok">${remove?t('Eliminar','Eliminar'):t('Confirma','Confirmar')}</button></footer></form>`
+  dialog.querySelector('h2').textContent=message
+  dialog.querySelector('p').textContent=detail
+  dialog.onclose=()=>{dialog.remove();resolve(dialog.returnValue==='ok')}
+  document.body.append(dialog)
+  dialog.showModal()
+ })
+}

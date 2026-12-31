@@ -39,6 +39,7 @@ with sync_playwright() as pw:
     p.on('dialog',lambda dialog:dialog.accept())
     p.evaluate("prefs.zone='Terrafortuna'")
     p.set_input_files('input[accept=".json"]',save.value.path())
+    p.click('dialog.ask101 [value=ok]')
     p.wait_for_function("prefs.zone==='La Goba'")
     assert p.evaluate("""()=>{const e={url:'https://vidreres.cat/',title:'Local',zone:'La Goba',confirmed:true,time:'16:00',date:dateOffset(1)}
     catalog86.confirmed=[e,e]

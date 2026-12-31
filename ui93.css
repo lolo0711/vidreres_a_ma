@@ -382,3 +382,11 @@ body #main #play791 .tiles791 article .round101{flex:1;min-height:82px}
 #play791 .done101{background:#fff1c8;color:#70510d}
 #play791 .tag101.free101,body #main #play791 .tiles791 article .free101{background:#e2eef9;color:#235378;font-size:.82em}
 #play791 .progress101{font-weight:650;margin:15px 0 6px}
+dialog.ask101{background:var(--card);color:inherit;border:1px solid var(--line);width:min(90vw,360px);padding:24px 18px;border-radius:23px;text-align:center;overflow-wrap:anywhere;box-shadow:0 12px 64px #0003}
+dialog.ask101::backdrop{background:#0b211f80;backdrop-filter:blur(3px)}
+.ask101 svg{color:var(--accent)}
+.ask101:has(.danger101) svg{color:#bc3636;background:#ffe5df;padding:10px;box-sizing:content-box;border-radius:18px}
+.ask101 h2{font-size:1.22em;margin:12px 0}
+.ask101 p:empty{display:none}
+.ask101 footer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;padding:0}
+.ask101 button.danger101{background:#b12f34;color:white;border:0}
