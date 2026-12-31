@@ -1,7 +1,7 @@
 import {connect91,probe91} from './schema91.mjs'
 import {vapid82,charge82,collect82} from './services82.mjs'
 import {createRemoteJWKSet,jwtVerify} from 'jose'
-import {api} from './api.mjs'
+import {api,shops103} from './api.mjs'
 
 const keys=createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'))
 const session='__Host-vid81',challenge='__Host-vidChallenge'
@@ -31,6 +31,7 @@ export async function handle81(request,env,ctx,verifyKeys=keys){
    return response({ready:true})
   }catch{return response({ready:false},503)}
  }
+ if(path==='/api/community'&&request.method==='GET'&&url.searchParams.has('shops'))return shops103(env.DB)
  if(path==='/api/editorial'&&request.method==='GET'){
   try{
    const {results}=await env.DB.prepare('SELECT id,body,updated FROM editorial87').all()

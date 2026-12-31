@@ -50,15 +50,22 @@ if(process.argv.includes('--serve')){
  await call('b',{action:'activate',code:'wrong'},403)
  await call('a',{action:'activate',code})
  await call('b',{action:'activate',code},409)
+ const directory=async()=> (await api(new Request(origin+'/api/community?shops=1'),db,hash)).json()
  await call('b',{action:'create',kind:'shop',title:'Test',body:'<script>'})
  assert.equal((await call('c')).posts.length,0)
  assert.equal((await call('a')).notices[0].message,'review')
  const id=(await call('a')).review[0].id
+ assert.deepEqual(await directory(),[])
  await call('b',{action:'approve',id},403)
  await call('a',{action:'approve',id})
  assert.equal((await call('c')).posts.length,1)
  assert.equal((await call('c')).notices.length,1)
  await call('c',{action:'create',parent:id,body:'Reply'})
+ assert.deepEqual(await directory(),[{title:'Test',body:'<script>',category:'general'}])
+ const edit={action:'editShop103',id,title:'Edited',body:'Public info',category:'food'}
+ await call('b',edit,403)
+ await call('a',edit)
+ assert.deepEqual(await directory(),[{title:'Edited',body:'Public info',category:'food'}])
  const comment=(await call('a')).posts[0].id
  assert.equal((await call('b')).posts.find(p=>p.parent===id).body,'Reply')
  await call('c',{action:'delete',id:comment})
@@ -67,6 +74,7 @@ if(process.argv.includes('--serve')){
  const p=(await call('a')).review[0]
  assert.equal(p.flags,1)
  await call('a',{action:'block',blocked:true,id:p.owner})
+ assert.deepEqual(await directory(),[])
  await call('b',profile,403)
  assert.equal((await call('c')).posts.length,0)
  await call('a',{action:'hide',id})
@@ -74,6 +82,17 @@ if(process.argv.includes('--serve')){
  assert.equal(sqlite.prepare('select count(*) n from posts').get().n,0)
  await call('a',{action:'create',kind:'news',title:'News',body:'Update'})
  assert.equal((await call('c')).notices.length,2)
+ await call('c',{action:'suggest82',kind82:'shop',body:'private text'})
+ const sid=(await call('a')).suggestions[0].id
+ const publish={...edit,id:sid,action:'publishShop103'}
+ await call('c',publish,403)
+ await call('a',publish)
+ await call('a',publish,409)
+ sqlite.exec("UPDATE posts SET created=0 WHERE kind='shop'")
+ await call('c',{action:'create',kind:'shop',title:'Private',body:'Pending'})
+ assert.deepEqual(await directory(),[{title:'Edited',body:'Public info',category:'food'}])
+ await call('a',{action:'hide',id:(await call('a')).shops[0].id})
+ assert.deepEqual(await directory(),[])
  const day=Date.parse(new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date()))/86400000
  const round={seed:day,g:1,level:0,size:0,es:1,moves:[Math.floor(day/7+day%7)%7],score:99999}
  await call('c',{action:'sync',round},403)

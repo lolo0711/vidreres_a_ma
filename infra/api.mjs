@@ -11,7 +11,13 @@ async function digest(input){
  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input))
  return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')
 }
+const shopTypes103=new Set('food restaurant pharmacy beauty driving technology market garage repair home fashion culture professional sport hotel'.split(' '))
+export async function shops103(db){
+ const {results}=await db.prepare("SELECT p.title,p.body,p.category FROM posts p JOIN profiles u ON u.id=p.owner WHERE p.kind='shop' AND p.parent IS NULL AND p.state='live' AND u.blocked=0 ORDER BY p.id DESC").all()
+ return reply(results)
+}
 export async function api(request,db,activation,env={},ctx){
+ if(request.method==='GET'&&new URL(request.url).searchParams.has('shops'))return shops103(db)
  const user=request.headers.get('oai-authenticated-user-id')
  if(!user)return fail(401)
  const uid=await digest('vidreres79/'+user)
@@ -55,13 +61,14 @@ export async function api(request,db,activation,env={},ctx){
      SELECT 1 FROM posts root JOIN profiles author ON root.owner=author.id WHERE root.id=p.parent AND root.created>? AND root.state='live' AND author.blocked=0)) ORDER BY p.id DESC ${activeBoard?'':'LIMIT 240'}`,uid,cutoff,thread,thread,thread,uid,cutoff)
   const notices=await list('SELECT id,message,seen,created,thread83 FROM notices WHERE recipient=? ORDER BY id DESC LIMIT 50',uid)
   const review=me.admin?await list(`SELECT p.*,u.alias,(SELECT count(*) FROM reports WHERE post=p.id) AS flags
-   FROM posts p JOIN profiles u ON u.id=p.owner WHERE p.created>? AND (p.state='pending' OR EXISTS(SELECT 1 FROM reports WHERE post=p.id))
+   FROM posts p JOIN profiles u ON u.id=p.owner WHERE (p.created>? OR (p.kind='shop' AND p.parent IS NULL)) AND (p.state='pending' OR EXISTS(SELECT 1 FROM reports WHERE post=p.id))
    ORDER BY p.id LIMIT 100`,cutoff):[]
+  const shops=me.admin?await list("SELECT p.id,p.title,p.body,p.category FROM posts p JOIN profiles u ON u.id=p.owner WHERE p.kind='shop' AND p.parent IS NULL AND p.state='live' AND u.blocked=0 ORDER BY p.title"):[]
   const people=me.admin?await list('SELECT id,alias,blocked FROM profiles WHERE admin=0 ORDER BY created DESC LIMIT 200'):[]
   const suggestions=await list(`SELECT s.id,s.kind,s.body,s.created,s.credit,s.state,s.photo IS NOT NULL AS image,u.alias,s.owner=? AS mine,
    (SELECT slot FROM local_images82 WHERE submission=s.id) AS destination FROM submissions82 s JOIN profiles u ON u.id=s.owner
-   WHERE s.owner=? OR (?=1 AND s.state='pending' AND u.blocked=0) ORDER BY s.created DESC LIMIT 100`,uid,uid,me.admin)
-  return reply({me,suggestions,posts,notices,review,people,pushKey:env.PUBLIC80||null,activation:!!activation})
+   WHERE s.owner=? OR (?=1 AND (s.state='pending' OR (s.kind='shop' AND s.state='resolved')) AND u.blocked=0) ORDER BY s.created DESC LIMIT 100`,uid,uid,me.admin)
+  return reply({me,shops,suggestions,posts,notices,review,people,pushKey:env.PUBLIC80||null,activation:!!activation})
  }
  if(request.method!=='POST')return fail(405)
  if(request.headers.get('origin')!==new URL(request.url).origin||
@@ -76,6 +83,23 @@ export async function api(request,db,activation,env={},ctx){
  if(!data||typeof data!=='object')return fail(400)
  const {action,id}=data
  const ok=()=>reply({ok:true})
+ if(action==='editShop103'||action==='publishShop103'){
+  if(!me?.admin||me.blocked)return fail(403)
+  const title=clean(data.title,90),body=clean(data.body,1000),category=data.category
+  if(!Number.isSafeInteger(id)||!title||!body||!shopTypes103.has(category))return fail(400)
+  if(action==='editShop103'){
+   const r=await sql("UPDATE posts SET title=?,body=?,category=? WHERE id=? AND kind='shop' AND parent IS NULL AND state='live'",title,body,category,id).run()
+   return r.meta.changes?ok():fail(409)
+  }
+  // Participation messages stay private. Copy only fields reviewed by the admin.
+  const [created]=await db.batch([
+   sql(`INSERT INTO posts(owner,kind,title,body,category,state,created,ticket)
+    SELECT ?,'shop',?,?,?,'live',?,? FROM submissions82 s JOIN profiles u ON u.id=s.owner
+    WHERE s.id=? AND s.kind='shop' AND s.state IN ('pending','resolved') AND u.blocked=0`,uid,title,body,category,now,'submission-shop-'+id,id),
+   sql("UPDATE submissions82 SET state='published',photo=NULL WHERE id=? AND kind='shop' AND state IN ('pending','resolved') AND EXISTS(SELECT 1 FROM posts WHERE ticket=?)",id,'submission-shop-'+id)
+  ])
+  return created.meta.changes?ok():fail(409)
+ }
  if(action==='waste91'){
   if(!me?.admin||me.blocked)return fail(403)
   const {zone,date,codes,source}=data
@@ -217,7 +241,7 @@ export async function api(request,db,activation,env={},ctx){
    return result[0].meta.changes?ok():fail(409)
   }
   if(!['resolved','rejected'].includes(data.decision))return fail(400)
-  const r=await sql("UPDATE submissions82 SET state=?,photo=NULL WHERE id=? AND state='pending'",data.decision,id).run()
+  const r=await sql("UPDATE submissions82 SET state=?,photo=NULL WHERE id=? AND (state='pending' OR (kind='shop' AND state='resolved' AND ?='rejected'))",data.decision,id,data.decision).run()
   return r.meta.changes?ok():fail(409)
  }
  if(['join','leave','sync','board','progress'].includes(action)){
@@ -289,12 +313,12 @@ export async function api(request,db,activation,env={},ctx){
   if(parent!==null&&!root)return fail(400)
   const title=root?.title||clean(data.title,90),body=clean(data.body,1000),kind=root?.kind||data.kind
   if(!title||!body||!['neighbor','shop',...(me.admin||root?['news']:[])].includes(kind))return fail(400)
-  const category=['animal','lost','help','gift','sale','incident','ride','general'].includes(data.category)?data.category:'general'
+  const category=kind==='shop'&&shopTypes103.has(data.category)?data.category:['animal','lost','help','gift','sale','incident','ride','general'].includes(data.category)?data.category:'general'
   const photos=data.photos??[]
   if(!Array.isArray(photos)||photos.length>(root?0:3)||!photos.every(validPhoto80))return fail(400)
   const live=me.admin||kind==='neighbor'||!!root
   const topic=root?'reply':kind==='neighbor'&&category==='animal'?'animal':kind
-  await sql('DELETE FROM posts WHERE created<=?',cutoff).run()
+  await sql(`DELETE FROM posts WHERE created<=? AND (kind<>'shop' OR parent IS NOT NULL OR state='hidden')`,cutoff).run()
   const ticket=crypto.randomUUID()
   const insert=sql(`INSERT INTO posts(owner,kind,title,body,state,created,parent,category,pictures,ticket)
     SELECT ?,?,?,?,?,?,?,?,?,? WHERE (SELECT count(*) FROM posts WHERE owner=? AND created>?)<10`,

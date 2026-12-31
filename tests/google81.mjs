@@ -21,6 +21,7 @@ const send=(path,cookie='',body,from=origin)=>handle81(new Request(origin+'/api/
 assert.deepEqual(await (await send('ready90')).json(),{ready:true})
 const community=(c,b)=>send('community',c,b)
 assert.equal((await community()).status,401)
+assert.deepEqual(await (await send('community?shops=1')).json(),[])
 assert.equal((await send('auth/start','',{},'https://other.invalid')).status,403)
 async function login(sub){
  const start=await send('auth/start','',{})
