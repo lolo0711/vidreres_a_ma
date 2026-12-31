@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "queriedAt": "2026-12-31T11:07:48+00:00",
+  "queriedAt": "2026-12-31T13:16:34+00:00",
   "cursor": {
-    "locations": 68,
-    "connectors/tariffs": 68,
+    "locations": 69,
+    "connectors/tariffs": 69,
     "evseSeedAt": "2026-12-30T15:47:21+00:00",
-    "statusHour": "2026-12-31T11",
+    "statusHour": "2026-12-31T13",
     "statusCalls": 0,
     "lastTariffReuse": false
   },
