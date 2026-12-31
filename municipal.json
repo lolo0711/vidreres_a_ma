@@ -2,15 +2,6 @@
   "updated": "2026-12-18",
   "agenda": [
     {
-      "date": "2026-12-30",
-      "end": "2026-12-30",
-      "title": "Activitats per a gent gran",
-      "url": "https://vidreres.cat/agenda/activitats-per-a-gent-gran-179/",
-      "place": "Casal del Jubilat i Pensionista",
-      "time": "16:30",
-      "endTime": "18:30"
-    },
-    {
       "date": "2027-01-01",
       "title": "Concert de Primer d’any",
       "es": "Concierto de Año Nuevo",
@@ -88,8 +79,8 @@
       "date": "2026-11-24"
     }
   ],
-  "agendaUpdated": "2026-12-30",
-  "newsUpdated": "2026-12-30",
+  "agendaUpdated": "2026-12-31",
+  "newsUpdated": "2026-12-31",
   "guards": {
     "2026-01-03": [
       3
@@ -328,7 +319,7 @@
       3
     ]
   },
-  "guardsUpdated": "2026-12-30",
+  "guardsUpdated": "2026-12-31",
   "programme": [
     {
       "date": "2026-12-25",
@@ -379,9 +370,39 @@
       "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
     }
   ],
-  "guardsChecked": "2026-12-30",
+  "guardsChecked": "2026-12-31",
   "guardsStatus": "ok",
   "daily91": {
+    "date": "2026-12-31",
+    "source": "https://www.cofgi.org/farmacies/farmacies-de-guardia",
+    "rows": [
+      {
+        "name": "ROTILI STEFANO",
+        "town": "SILS",
+        "start": "09:00",
+        "end": "21:00",
+        "address": "Ctra. Sta. Coloma, 2",
+        "phone": "972168750"
+      },
+      {
+        "name": "J. VILARDELL FAJULA",
+        "town": "VIDRERES",
+        "start": "09:00",
+        "end": "21:00",
+        "address": "C/ Girona, 37 local B",
+        "phone": "972875009"
+      },
+      {
+        "name": "M. DOLORS AMIEL COMALADA",
+        "town": "SANTA COLOMA DE FARNERS",
+        "start": "09:30",
+        "end": "09:30",
+        "address": "C/Pare Lluis Rodes, 50",
+        "phone": "972840082"
+      }
+    ]
+  },
+  "previous91": {
     "date": "2026-12-30",
     "source": "https://www.cofgi.org/farmacies/farmacies-de-guardia",
     "rows": [
@@ -408,36 +429,6 @@
         "end": "09:30",
         "address": "Pça. Europa, 1 local 1",
         "phone": "640803817"
-      }
-    ]
-  },
-  "previous91": {
-    "date": "2026-12-29",
-    "source": "https://www.cofgi.org/farmacies/farmacies-de-guardia",
-    "rows": [
-      {
-        "name": "ROTILI STEFANO",
-        "town": "SILS",
-        "start": "09:00",
-        "end": "21:00",
-        "address": "Ctra. Sta. Coloma, 2",
-        "phone": "972168750"
-      },
-      {
-        "name": "J. VILARDELL FAJULA",
-        "town": "VIDRERES",
-        "start": "09:00",
-        "end": "21:00",
-        "address": "C/ Girona, 37 local B",
-        "phone": "972875009"
-      },
-      {
-        "name": "M. DOLORS AMIEL COMALADA",
-        "town": "SANTA COLOMA DE FARNERS",
-        "start": "09:30",
-        "end": "09:30",
-        "address": "C/Pare Lluis Rodes, 50",
-        "phone": "972840082"
       }
     ]
   }
