@@ -218,7 +218,7 @@ function winter83(title){
  ${Array.from({length:34},(_,i)=>`<circle cx="${(17+i*97)%358}" cy="${(i*31)%89}" r="${i%3===0?1.5:.85}" fill="#fff" opacity=".62"/>`).join('')}
  <path fill="none" stroke="#90bfa8" d="M0 2Q58 26 116 2Q174 26 232 2"/>
  ${Array.from({length:12},(_,i)=>`<circle cx="${9+i*19}" cy="${[7,12,15,15,12,7][i%6]}" r="3" fill="${['#ffd674','#fe8881','#f5fff0'][i%3]}"/>`).join('')}</svg>
- <strong>${title.slice(3)}</strong><span>Agenda ›</span></button>`
+ <strong>${title.replace(/^[^ ]* /,'')}</strong><span>Agenda ›</span></button>`
 }
 
 function symbol85(key){
