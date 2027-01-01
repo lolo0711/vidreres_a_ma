@@ -79,8 +79,8 @@
       "date": "2026-11-24"
     }
   ],
-  "agendaUpdated": "2026-12-31",
-  "newsUpdated": "2026-12-31",
+  "agendaUpdated": "2027-01-01",
+  "newsUpdated": "2027-01-01",
   "guards": {
     "2026-01-03": [
       3
@@ -370,8 +370,8 @@
       "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
     }
   ],
-  "guardsChecked": "2026-12-31",
-  "guardsStatus": "ok",
+  "guardsChecked": "2027-01-01",
+  "guardsStatus": "unverified",
   "daily91": {
     "date": "2026-12-31",
     "source": "https://www.cofgi.org/farmacies/farmacies-de-guardia",

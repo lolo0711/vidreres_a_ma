@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2027-01-01",
   "offers": [
     {
       "id": "road",
@@ -166,54 +166,6 @@
       "conditions": [
         "Torns rotatius",
         "Turnos rotativos"
-      ]
-    },
-    {
-      "id": "admin",
-      "title": [
-        "Administratiu/iva i atenció al client",
-        "Administrativo/a y atención al cliente"
-      ],
-      "place": "La Cellera de Ter",
-      "area": "region",
-      "sector": "admin",
-      "shift": "part",
-      "contract": "temporary",
-      "salary": "1.100–1.200",
-      "salaryUnit": "month",
-      "published": "2026-12-04",
-      "ends": "2026-12-31",
-      "vacancies": 1,
-      "url": "https://ocupacio.selva.cat/oferta/administratiu-iva-datencio-al-client-i-magatzem",
-      "summary": [
-        "Atenció al client i gestió de comandes. FP administrativa i experiència. Requisits de residència a la zona.",
-        "Atención al cliente y gestión de pedidos. FP administrativa y experiencia. Requisitos de residencia en la zona."
-      ],
-      "conditions": [
-        "Dl–Dv 9–15 h · 6 mesos",
-        "L–V 9–15 h · 6 meses"
-      ]
-    },
-    {
-      "id": "selva-6a6b7283b9309f54",
-      "title": [
-        "Professionals d'atenció sociosanitària",
-        "Profesionales de atención sociosanitaria"
-      ],
-      "place": "Sils",
-      "area": "near",
-      "sector": "health",
-      "shift": "full",
-      "contract": "permanent",
-      "salary": "700",
-      "salaryUnit": "month",
-      "published": "2026-11-14",
-      "ends": "2026-12-31",
-      "vacancies": 3,
-      "url": "https://ocupacio.selva.cat/oferta/professionals-datencio-sociosanitaria",
-      "summary": [
-        "Jornada completa, caps de setmana en torn de matí i/o tarda.",
-        "Jornada completa, fines de semana en turno de mañana o tarde."
       ]
     }
   ]
