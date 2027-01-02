@@ -2,14 +2,6 @@
   "updated": "2026-12-18",
   "agenda": [
     {
-      "date": "2027-01-01",
-      "title": "Concert de Primer d’any",
-      "es": "Concierto de Año Nuevo",
-      "time": "19:00",
-      "place": "Casino la Unió",
-      "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
-    },
-    {
       "date": "2027-01-05",
       "title": "Cavalcada de Reis",
       "es": "Cabalgata de Reyes",
@@ -79,8 +71,8 @@
       "date": "2026-11-24"
     }
   ],
-  "agendaUpdated": "2027-01-01",
-  "newsUpdated": "2027-01-01",
+  "agendaUpdated": "2027-01-02",
+  "newsUpdated": "2027-01-02",
   "guards": {
     "2026-01-03": [
       3
@@ -370,19 +362,27 @@
       "url": "https://vidreres.cat/wp-content/uploads/2026/11/cartell_resum_nadal_26-27_310x630-3.pdf"
     }
   ],
-  "guardsChecked": "2027-01-01",
+  "guardsChecked": "2027-01-02",
   "guardsStatus": "unverified",
   "daily91": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "source": "https://www.cofgi.org/farmacies/farmacies-de-guardia",
     "rows": [
       {
-        "name": "J. VILARDELL FAJULA",
+        "name": "ROTILI STEFANO",
+        "town": "SILS",
+        "start": "09:00",
+        "end": "21:00",
+        "address": "Ctra. Sta. Coloma, 2",
+        "phone": "972168750"
+      },
+      {
+        "name": "D. BIRAUD",
         "town": "VIDRERES",
         "start": "09:00",
         "end": "21:00",
-        "address": "C/ Girona, 37 local B",
-        "phone": "972875009"
+        "address": "C/Josep Pla, 84",
+        "phone": "972875666"
       },
       {
         "name": "M. DOLORS AMIEL COMALADA",
@@ -395,17 +395,9 @@
     ]
   },
   "previous91": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "source": "https://www.cofgi.org/farmacies/farmacies-de-guardia",
     "rows": [
-      {
-        "name": "ROTILI STEFANO",
-        "town": "SILS",
-        "start": "09:00",
-        "end": "21:00",
-        "address": "Ctra. Sta. Coloma, 2",
-        "phone": "972168750"
-      },
       {
         "name": "J. VILARDELL FAJULA",
         "town": "VIDRERES",
